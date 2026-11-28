@@ -259,27 +259,89 @@
   },
   "about": {
     "eyebrow": "Sobre mi",
-    "title": "Construir coses útils per a la web",
-    "intro": "Sóc senseikatana. Disseny i construeixo productes web, eines per a developers i alguna llibreria open source.",
-    "paragraphs": [
-      "Treballo entre disseny de producte, enginyeria front-end i les decisions petites que hi ha al mig: la forma d'un flux, el text d'un estat buit, la superfície d'API amb què un equip ha de conviure.",
-      "Aquest lloc reuneix projectes seleccionats, articles i les eines que construeixo. Els casos d'estudi van més enllà d'una captura quan vols els detalls."
-    ],
-    "valuesTitle": "Com treballo",
-    "values": [
-      {
-        "title": "Claredat primer",
-        "text": "La primera versió hauria de ser òbvia d'usar i fàcil de canviar."
-      },
-      {
-        "title": "Llançar la versió petita",
-        "text": "Respondre la pregunta real abans d’afegir la següent funció."
-      },
-      {
-        "title": "Cuidar els detalls",
-        "text": "Accessibilitat, rendiment i textos són part del producte, no un polit final."
-      }
-    ]
+    "title": "Sergio Jurado",
+    "intro": "Dissenyador de producte i enginyer front-end. Construeixo coses útils per a la web, del primer flux al desplegament en producció.",
+    "profile": {
+      "name": "Sergio Jurado",
+      "alias": "@senseikatana",
+      "role": "Dissenyador de producte i enginyer front-end",
+      "summary": "Treballo entre disseny de producte, enginyeria front-end i eines per a developers. M'agraden els equips petits, les interfícies clares i els sistemes fàcils de canviar.",
+      "location": "Remot",
+      "availability": "Obert a projectes seleccionats"
+    },
+    "datos": {
+      "title": "Dades",
+      "items": [
+        {
+          "label": "Ubicació",
+          "value": "Remot"
+        },
+        {
+          "label": "Idiomes",
+          "value": "Espanyol · Català · Anglès · Francès"
+        },
+        {
+          "label": "Enfocament",
+          "value": "Disseny de producte · Front-end · Eines per a developers"
+        },
+        {
+          "label": "GitHub",
+          "value": "@senseikatana",
+          "href": "https://github.com/senseikatana"
+        }
+      ]
+    },
+    "experiencia-laboral": {
+      "title": "Experiència laboral",
+      "items": [
+        {
+          "role": "Dissenyador de producte i enginyer front-end",
+          "company": "Independent / Senseikatana",
+          "period": "2021 — Present",
+          "summary": "Dissenyo i construeixo productes web, sistemes de disseny i eines per a developers per a equips petits."
+        },
+        {
+          "role": "Mantenidor",
+          "company": "KatanaKit JS",
+          "period": "2024 — Present",
+          "summary": "Mantinc un toolkit open source de serveis en TypeScript i els seus adapters."
+        },
+        {
+          "role": "Enginyer front-end",
+          "company": "Equips de producte",
+          "period": "2018 — 2021",
+          "summary": "Construeixo interfícies, sistemes de components i la base front-end de productes en etapa primerenca."
+        }
+      ]
+    },
+    "formacion": {
+      "title": "Formació",
+      "items": [
+        {
+          "title": "Estudi continu i autodidacta",
+          "institution": "Disseny, software i web",
+          "period": "En curs",
+          "summary": "Disseny de producte, accessibilitat, TypeScript, pensament sistèmic i l’ofici de construir per a la web."
+        }
+      ]
+    },
+    "skills": {
+      "title": "Habilitats",
+      "groups": [
+        {
+          "title": "Producte",
+          "items": ["Disseny de producte", "Sistemes de disseny", "Prototipatge", "Accessibilitat"]
+        },
+        {
+          "title": "Front-end",
+          "items": ["TypeScript", "Astro", "React", "Tailwind CSS", "CSS", "i18n"]
+        },
+        {
+          "title": "Eines",
+          "items": ["Node.js", "Bun", "APIs", "Testing", "CI/CD"]
+        }
+      ]
+    }
   },
   "blog": {
     "title": "Articles",

@@ -259,27 +259,89 @@
   },
   "about": {
     "eyebrow": "Sobre mí",
-    "title": "Construir cosas útiles para la web",
-    "intro": "Soy senseikatana. Diseño y construyo productos web, herramientas para developers y alguna librería open source.",
-    "paragraphs": [
-      "Trabajo entre diseño de producto, ingeniería front-end y las decisiones pequeñas que hay en medio: la forma de un flujo, el texto de un estado vacío, la superficie de API con la que un equipo tiene que convivir.",
-      "Este sitio reúne proyectos seleccionados, artículos y las herramientas que construyo. Los casos de estudio van más allá de una captura cuando quieres los detalles."
-    ],
-    "valuesTitle": "Cómo trabajo",
-    "values": [
-      {
-        "title": "Claridad primero",
-        "text": "La primera versión debería ser obvia de usar y fácil de cambiar."
-      },
-      {
-        "title": "Lanzar la versión pequeña",
-        "text": "Responder la pregunta real antes de añadir la siguiente función."
-      },
-      {
-        "title": "Cuidar los detalles",
-        "text": "Accesibilidad, rendimiento y textos son parte del producto, no un pulido final."
-      }
-    ]
+    "title": "Sergio Jurado",
+    "intro": "Diseñador de producto e ingeniero front-end. Construyo cosas útiles para la web, del primer flujo al deploy en producción.",
+    "profile": {
+      "name": "Sergio Jurado",
+      "alias": "@senseikatana",
+      "role": "Diseñador de producto e ingeniero front-end",
+      "summary": "Trabajo entre diseño de producto, ingeniería front-end y herramientas para developers. Me gustan los equipos pequeños, las interfaces claras y los sistemas fáciles de cambiar.",
+      "location": "Remoto",
+      "availability": "Abierto a proyectos seleccionados"
+    },
+    "datos": {
+      "title": "Datos",
+      "items": [
+        {
+          "label": "Ubicación",
+          "value": "Remoto"
+        },
+        {
+          "label": "Idiomas",
+          "value": "Español · Catalán · Inglés · Francés"
+        },
+        {
+          "label": "Enfoque",
+          "value": "Diseño de producto · Front-end · Herramientas para developers"
+        },
+        {
+          "label": "GitHub",
+          "value": "@senseikatana",
+          "href": "https://github.com/senseikatana"
+        }
+      ]
+    },
+    "experiencia-laboral": {
+      "title": "Experiencia laboral",
+      "items": [
+        {
+          "role": "Diseñador de producto e ingeniero front-end",
+          "company": "Independiente / Senseikatana",
+          "period": "2021 — Presente",
+          "summary": "Diseño y construyo productos web, sistemas de diseño y herramientas para developers para equipos pequeños."
+        },
+        {
+          "role": "Mantenedor",
+          "company": "KatanaKit JS",
+          "period": "2024 — Presente",
+          "summary": "Mantengo un toolkit open source de servicios en TypeScript y sus adapters."
+        },
+        {
+          "role": "Ingeniero front-end",
+          "company": "Equipos de producto",
+          "period": "2018 — 2021",
+          "summary": "Construyo interfaces, sistemas de componentes y la base front-end de productos en etapa temprana."
+        }
+      ]
+    },
+    "formacion": {
+      "title": "Formación",
+      "items": [
+        {
+          "title": "Estudio continuo y autodidacta",
+          "institution": "Diseño, software y web",
+          "period": "En curso",
+          "summary": "Diseño de producto, accesibilidad, TypeScript, pensamiento sistémico y el oficio de construir para la web."
+        }
+      ]
+    },
+    "skills": {
+      "title": "Skills",
+      "groups": [
+        {
+          "title": "Producto",
+          "items": ["Diseño de producto", "Sistemas de diseño", "Prototipado", "Accesibilidad"]
+        },
+        {
+          "title": "Front-end",
+          "items": ["TypeScript", "Astro", "React", "Tailwind CSS", "CSS", "i18n"]
+        },
+        {
+          "title": "Herramientas",
+          "items": ["Node.js", "Bun", "APIs", "Testing", "CI/CD"]
+        }
+      ]
+    }
   },
   "blog": {
     "title": "Artículos",

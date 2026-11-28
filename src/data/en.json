@@ -259,27 +259,89 @@
   },
   "about": {
     "eyebrow": "About",
-    "title": "Building useful things for the web",
-    "intro": "I'm senseikatana. I design and build web products, developer tools and the occasional open-source library.",
-    "paragraphs": [
-      "I work across product design, front-end engineering and the small decisions in between: the shape of a flow, the wording of an empty state, the API surface a team has to live with.",
-      "This site collects selected projects, writing and the tools I build. The case studies go deeper than a screenshot when you want the details."
-    ],
-    "valuesTitle": "How I work",
-    "values": [
-      {
-        "title": "Clarity first",
-        "text": "The first version should be obvious to use and easy to change."
-      },
-      {
-        "title": "Ship the small version",
-        "text": "Answer the real question before adding the next feature."
-      },
-      {
-        "title": "Own the details",
-        "text": "Accessibility, performance and copy are part of the product, not polish."
-      }
-    ]
+    "title": "Sergio Jurado",
+    "intro": "Product designer and front-end engineer. I build useful things for the web, from the first flow to the production deploy.",
+    "profile": {
+      "name": "Sergio Jurado",
+      "alias": "@senseikatana",
+      "role": "Product designer & front-end engineer",
+      "summary": "I work across product design, front-end engineering and developer tooling. I like small teams, clear interfaces and systems that stay easy to change.",
+      "location": "Remote",
+      "availability": "Open to selected projects"
+    },
+    "datos": {
+      "title": "Details",
+      "items": [
+        {
+          "label": "Location",
+          "value": "Remote"
+        },
+        {
+          "label": "Languages",
+          "value": "Spanish · Catalan · English · French"
+        },
+        {
+          "label": "Focus",
+          "value": "Product design · Front-end · Developer tools"
+        },
+        {
+          "label": "GitHub",
+          "value": "@senseikatana",
+          "href": "https://github.com/senseikatana"
+        }
+      ]
+    },
+    "experiencia-laboral": {
+      "title": "Work experience",
+      "items": [
+        {
+          "role": "Product designer & front-end engineer",
+          "company": "Independent / Senseikatana",
+          "period": "2021 — Present",
+          "summary": "Designing and building web products, design systems and developer tools for small teams."
+        },
+        {
+          "role": "Maintainer",
+          "company": "KatanaKit JS",
+          "period": "2024 — Present",
+          "summary": "Maintaining an open-source TypeScript service toolkit and its framework adapters."
+        },
+        {
+          "role": "Front-end engineer",
+          "company": "Product teams",
+          "period": "2018 — 2021",
+          "summary": "Building interfaces, component systems and the front-end foundation for early-stage products."
+        }
+      ]
+    },
+    "formacion": {
+      "title": "Education",
+      "items": [
+        {
+          "title": "Continuous, self-directed study",
+          "institution": "Design, software and the web",
+          "period": "Ongoing",
+          "summary": "Product design, accessibility, TypeScript, systems thinking and the craft of building for the web."
+        }
+      ]
+    },
+    "skills": {
+      "title": "Skills",
+      "groups": [
+        {
+          "title": "Product",
+          "items": ["Product design", "Design systems", "Prototyping", "Accessibility"]
+        },
+        {
+          "title": "Front-end",
+          "items": ["TypeScript", "Astro", "React", "Tailwind CSS", "CSS", "i18n"]
+        },
+        {
+          "title": "Tooling",
+          "items": ["Node.js", "Bun", "APIs", "Testing", "CI/CD"]
+        }
+      ]
+    }
   },
   "blog": {
     "title": "Writing",
