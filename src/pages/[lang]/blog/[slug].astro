@@ -1,0 +1,44 @@
+---
+import { z } from 'zod';
+import BlogPostPage from '@/blog/BlogPostPage.astro';
+import { entrySlug, getPosts, type BlogEntry } from '@/blog/posts';
+import { defaultLang, getLang, isLang, locales, type Lang } from '@/i18n';
+
+interface Props {
+  entry: BlogEntry;
+}
+
+type PostPath = {
+  params: { lang: Lang; slug: string };
+  props: { entry: BlogEntry };
+};
+
+export async function getStaticPaths() {
+  const paths: PostPath[] = [];
+
+  for (const lang of locales.filter((locale) => locale !== defaultLang)) {
+    const posts = await getPosts(lang);
+
+    posts.forEach((entry) => {
+      paths.push({ params: { lang, slug: entrySlug(entry) }, props: { entry } });
+    });
+  }
+
+  return paths;
+}
+
+const params = z
+  .object({
+    lang: z.string().refine(isLang, { message: 'Invalid locale' }),
+    slug: z.string().min(1),
+  })
+  .parse(Astro.params);
+
+const { entry } = Astro.props as Props;
+
+if (entrySlug(entry) !== params.slug || !entry.id.startsWith(`${getLang(params.lang)}/`)) {
+  throw new Error(`Unknown post: ${params.slug}`);
+}
+---
+
+<BlogPostPage entry={entry} />

@@ -1,22 +1,17 @@
 ---
-const customers = [
-  'Ledgerline',
-  'Parcelbird',
-  'Shiftboard',
-  'Northwind Pay',
-  'Quillstack',
-  'Brightdesk',
-];
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section aria-labelledby="used-by-title">
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-[90rem] px-4 py-12 sm:px-6 lg:px-8">
     <h2 id="used-by-title" class="text-center text-sm font-medium text-gray-600">
-      Used by engineering teams at
+      {t.logoCloud.title}
     </h2>
 
     <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-      {customers.map((name) => (
+      {t.logoCloud.customers.map((name) => (
         <li class="text-lg font-semibold tracking-tight text-gray-500">{name}</li>
       ))}
     </ul>
