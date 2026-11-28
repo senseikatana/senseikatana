@@ -1,6 +1,5 @@
 ---
 import { getLang } from '@/i18n';
-import CaseStudyPage from './CaseStudyPage.astro';
 import DocsPage from './DocsPage.astro';
 import { getProjectDocs } from './docs';
 import { entrySlug, type WorkEntry } from './works';
@@ -10,13 +9,13 @@ interface Props {
   next?: WorkEntry;
 }
 
-const { entry, next } = Astro.props;
+const { entry } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const { docs, fallback } = await getProjectDocs(entrySlug(entry), lang);
+
+if (docs.length === 0) {
+  throw new Error(`No documentation found for ${entry.id}`);
+}
 ---
 
-{docs.length > 0 ? (
-  <DocsPage project={entry} docs={docs} current={docs[0]} fallback={fallback} />
-) : (
-  <CaseStudyPage entry={entry} next={next} />
-)}
+<DocsPage project={entry} docs={docs} current={docs[0]} fallback={fallback} />

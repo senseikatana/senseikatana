@@ -31,7 +31,8 @@ export function useTranslations(locale: string | undefined) {
 }
 
 export function getLocalePath(locale: string | undefined, path = ''): string {
-  const url = getRelativeLocaleUrl(getLang(locale), path);
+  const normalized = path.replace(/^\/+/, '');
+  const url = getRelativeLocaleUrl(getLang(locale), normalized);
 
   return url === '/' ? url : url.replace(/\/+$/, '');
 }

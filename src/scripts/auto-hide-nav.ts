@@ -1,46 +1,59 @@
 const DIRECTION_THRESHOLD = 4;
 const TOP_OFFSET = 8;
 
-export function initAutoHideNav() {
-  const navbar = document.querySelector<HTMLElement>('[data-auto-hide-nav]');
+let activeNavbar: HTMLElement | null = null;
+let listening = false;
+let lastY = 0;
+let hidden = false;
+let ticking = false;
 
-  if (!navbar || navbar.dataset.autoHideReady === 'true') return;
+function setHidden(value: boolean) {
+  if (!activeNavbar || hidden === value) return;
 
-  navbar.dataset.autoHideReady = 'true';
+  hidden = value;
+  activeNavbar.classList.toggle('is-hidden', value);
+}
 
-  let lastY = window.scrollY;
-  let hidden = false;
-  let ticking = false;
-
-  const setHidden = (value: boolean) => {
-    if (hidden === value) return;
-
-    hidden = value;
-    navbar.classList.toggle('is-hidden', value);
-  };
-
-  const isMenuOpen = () =>
+function isMenuOpen() {
+  return (
     document
       .querySelector<HTMLButtonElement>('[data-nav-toggle]')
-      ?.getAttribute('aria-expanded') === 'true';
+      ?.getAttribute('aria-expanded') === 'true'
+  );
+}
 
-  const update = () => {
-    const y = window.scrollY;
-    const delta = y - lastY;
+function update() {
+  if (!activeNavbar) return;
 
-    lastY = y;
+  const y = window.scrollY;
+  const delta = y - lastY;
 
-    if (isMenuOpen()) {
-      setHidden(false);
-      return;
-    }
+  lastY = y;
 
-    if (y <= TOP_OFFSET || delta > DIRECTION_THRESHOLD) {
-      setHidden(false);
-    } else if (delta < -DIRECTION_THRESHOLD) {
-      setHidden(true);
-    }
-  };
+  if (isMenuOpen()) {
+    setHidden(false);
+    return;
+  }
+
+  if (y <= TOP_OFFSET || delta > DIRECTION_THRESHOLD) {
+    setHidden(false);
+  } else if (delta < -DIRECTION_THRESHOLD) {
+    setHidden(true);
+  }
+}
+
+export function initAutoHideNav() {
+  activeNavbar = document.querySelector<HTMLElement>('[data-auto-hide-nav]');
+
+  if (!activeNavbar) return;
+
+  lastY = window.scrollY;
+  hidden = false;
+  activeNavbar.classList.remove('is-hidden');
+
+  if (listening) return;
+
+  listening = true;
 
   window.addEventListener(
     'scroll',
