@@ -259,27 +259,89 @@
   },
   "about": {
     "eyebrow": "À propos",
-    "title": "Construire des choses utiles pour le web",
-    "intro": "Je suis senseikatana. Je conçois et construis des produits web, des outils pour développeurs et parfois une bibliothèque open source.",
-    "paragraphs": [
-      "Je travaille entre design produit, ingénierie front-end et les petites décisions qui se trouvent entre les deux : la forme d'un parcours, le texte d'un état vide, la surface d'API avec laquelle une équipe doit vivre.",
-      "Ce site rassemble des projets sélectionnés, des articles et les outils que je construis. Les études de cas vont plus loin qu'une capture d'écran quand vous voulez les détails."
-    ],
-    "valuesTitle": "Ma façon de travailler",
-    "values": [
-      {
-        "title": "La clarté d'abord",
-        "text": "La première version doit être évidente à utiliser et facile à modifier."
-      },
-      {
-        "title": "Livrer la petite version",
-        "text": "Répondre à la vraie question avant d’ajouter la fonctionnalité suivante."
-      },
-      {
-        "title": "Soigner les détails",
-        "text": "Accessibilité, performance et textes font partie du produit, pas d'une finition."
-      }
-    ]
+    "title": "Sergio Jurado",
+    "intro": "Designer produit et ingénieur front-end. Je construis des choses utiles pour le web, du premier parcours au déploiement en production.",
+    "profile": {
+      "name": "Sergio Jurado",
+      "alias": "@senseikatana",
+      "role": "Designer produit et ingénieur front-end",
+      "summary": "Je travaille entre design produit, ingénierie front-end et outils pour développeurs. J'aime les petites équipes, les interfaces claires et les systèmes faciles à faire évoluer.",
+      "location": "À distance",
+      "availability": "Ouvert à des projets sélectionnés"
+    },
+    "datos": {
+      "title": "Détails",
+      "items": [
+        {
+          "label": "Localisation",
+          "value": "À distance"
+        },
+        {
+          "label": "Langues",
+          "value": "Espagnol · Catalan · Anglais · Français"
+        },
+        {
+          "label": "Focus",
+          "value": "Design produit · Front-end · Outils pour développeurs"
+        },
+        {
+          "label": "GitHub",
+          "value": "@senseikatana",
+          "href": "https://github.com/senseikatana"
+        }
+      ]
+    },
+    "experiencia-laboral": {
+      "title": "Expérience professionnelle",
+      "items": [
+        {
+          "role": "Designer produit et ingénieur front-end",
+          "company": "Indépendant / Senseikatana",
+          "period": "2021 — Présent",
+          "summary": "Je conçois et construis des produits web, des design systems et des outils pour développeurs pour de petites équipes."
+        },
+        {
+          "role": "Mainteneur",
+          "company": "KatanaKit JS",
+          "period": "2024 — Présent",
+          "summary": "Je maintiens une boîte à outils open source de services TypeScript et ses adaptateurs."
+        },
+        {
+          "role": "Ingénieur front-end",
+          "company": "Équipes produit",
+          "period": "2018 — 2021",
+          "summary": "Je construis des interfaces, des systèmes de composants et la base front-end de produits en phase de démarrage."
+        }
+      ]
+    },
+    "formacion": {
+      "title": "Formation",
+      "items": [
+        {
+          "title": "Étude continue et autodidacte",
+          "institution": "Design, logiciel et web",
+          "period": "En cours",
+          "summary": "Design produit, accessibilité, TypeScript, pensée systémique et le métier de construire pour le web."
+        }
+      ]
+    },
+    "skills": {
+      "title": "Compétences",
+      "groups": [
+        {
+          "title": "Produit",
+          "items": ["Design produit", "Design systems", "Prototypage", "Accessibilité"]
+        },
+        {
+          "title": "Front-end",
+          "items": ["TypeScript", "Astro", "React", "Tailwind CSS", "CSS", "i18n"]
+        },
+        {
+          "title": "Outils",
+          "items": ["Node.js", "Bun", "APIs", "Testing", "CI/CD"]
+        }
+      ]
+    }
   },
   "blog": {
     "title": "Articles",
