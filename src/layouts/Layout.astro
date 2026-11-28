@@ -1,5 +1,6 @@
 ---
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
 import { getLang, getPathWithoutLocale, locales, useTranslations } from '@/i18n';
 
@@ -28,6 +29,7 @@ const alternates = locales.map((locale) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ClientRouter />
     <script is:inline>
       (() => {
         const stored = localStorage.getItem('theme');

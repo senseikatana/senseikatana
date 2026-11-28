@@ -1,3 +1,5 @@
+let keydownListening = false;
+
 export function initMobileNav() {
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const nav = document.querySelector<HTMLElement>('[data-mobile-nav]');
@@ -19,10 +21,20 @@ export function initMobileNav() {
     link.addEventListener('click', () => setOpen(false));
   });
 
+  if (keydownListening) return;
+
+  keydownListening = true;
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !nav.hidden) {
-      setOpen(false);
-      toggle.focus();
-    }
+    if (event.key !== 'Escape') return;
+
+    const currentToggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    const currentNav = document.querySelector<HTMLElement>('[data-mobile-nav]');
+
+    if (!currentToggle || !currentNav || currentNav.hidden) return;
+
+    currentToggle.setAttribute('aria-expanded', 'false');
+    currentNav.hidden = true;
+    currentToggle.focus();
   });
 }

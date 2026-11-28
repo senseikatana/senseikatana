@@ -31,16 +31,39 @@ const index = docs.findIndex((doc) => docSlug(doc) === docSlug(current));
 const previous = index > 0 ? docs[index - 1] : undefined;
 const next = index >= 0 && index < docs.length - 1 ? docs[index + 1] : undefined;
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const pageTitle =
+  current.data.title === project.data.title
+    ? `${project.data.title} — ${SITE.name}`
+    : `${current.data.title} — ${project.data.title} — ${SITE.name}`;
 ---
 
-<Layout
-  title={`${current.data.title} — ${project.data.title} — ${SITE.name}`}
-  description={current.data.description ?? project.data.description}
->
+<Layout title={pageTitle} description={current.data.description ?? project.data.description}>
   <Header slot="header" />
 
   <div class="mx-auto max-w-[90rem] px-4 py-12 sm:px-6 lg:px-8">
-    <nav aria-label="Breadcrumb" class="text-sm text-gray-500">
+    <a
+      href={worksHref}
+      class="inline-flex items-center gap-1 text-sm font-medium text-gray-600 transition hover:text-gray-900"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-4 rtl:rotate-180"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
+        />
+      </svg>
+      {t.portfolio.caseStudy.back}
+    </a>
+
+    <nav aria-label="Breadcrumb" class="mt-6 text-sm text-gray-500">
       <a href={worksHref} class="transition hover:text-gray-900">
         {t.nav.works}
       </a>
@@ -74,17 +97,83 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
             </p>
           )}
 
-          <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          <p class="text-xs font-medium tracking-wide text-teal-700 uppercase">
+            {project.data.client} &middot; {project.data.tags[0]} &middot; {project.data.year}
+          </p>
+
+          <h1 class="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
             {current.data.title}
           </h1>
 
           {current.data.description && (
-            <p class="mt-3 text-lg text-pretty text-gray-600">{current.data.description}</p>
+            <p class="mt-4 text-lg text-pretty text-gray-600">{current.data.description}</p>
+          )}
+
+          <dl class="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-y border-gray-200 py-6 text-sm">
+            <div>
+              <dt class="text-gray-500">{t.portfolio.caseStudy.role}</dt>
+              <dd class="mt-1 font-medium text-gray-900">{project.data.role}</dd>
+            </div>
+
+            <div>
+              <dt class="text-gray-500">{t.portfolio.caseStudy.timeline}</dt>
+              <dd class="mt-1 font-medium text-gray-900">{project.data.timeline}</dd>
+            </div>
+
+            <div>
+              <dt class="text-gray-500">{t.portfolio.caseStudy.team}</dt>
+              <dd class="mt-1 font-medium text-gray-900">{project.data.team}</dd>
+            </div>
+
+            <div>
+              <dt class="text-gray-500">{t.portfolio.caseStudy.readingTime}</dt>
+              <dd class="mt-1 font-medium text-gray-900">
+                {project.data.readingTime} {t.portfolio.caseStudy.minutes}
+              </dd>
+            </div>
+          </dl>
+
+          {project.data.cover && (
+            <img
+              alt={project.data.title}
+              src={project.data.cover}
+              loading="lazy"
+              class="mt-10 aspect-video w-full rounded-lg object-cover"
+            />
           )}
 
           <div class="case-study-body">
             <Content />
           </div>
+
+          {project.data.testimonial && (
+            <figure class="mt-10 border-s-2 border-teal-700 py-1 ps-6">
+              <blockquote>
+                <p class="text-lg font-medium text-pretty text-gray-900">
+                  {`“${project.data.testimonial.quote}”`}
+                </p>
+              </blockquote>
+
+              <figcaption class="mt-3 text-sm text-gray-500">
+                {project.data.testimonial.author}
+              </figcaption>
+            </figure>
+          )}
+
+          {project.data.results.length > 0 && (
+            <div class="mt-10">
+              <h2 class="sr-only">{t.portfolio.caseStudy.results}</h2>
+
+              <dl class="grid grid-cols-1 gap-6 rounded-lg bg-gray-50 p-8 text-center sm:grid-cols-3">
+                {project.data.results.map((result) => (
+                  <div>
+                    <dd class="text-3xl font-semibold text-gray-900">{result.value}</dd>
+                    <dt class="mt-1 text-sm text-gray-500">{result.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
 
           <nav class="mt-12 flex flex-col gap-4 border-t border-gray-200 pt-6 sm:flex-row sm:justify-between">
             {previous ? (

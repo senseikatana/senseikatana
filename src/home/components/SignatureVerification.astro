@@ -1,6 +1,6 @@
 ---
 import { Code } from 'astro:components';
-import { ROUTES } from '@/config/site';
+import { HOME_SECTIONS } from '@/config/site';
 import { useTranslations } from '@/i18n';
 
 const t = useTranslations(Astro.currentLocale);
@@ -29,7 +29,7 @@ app.post('/webhooks', express.raw({ type: '*/*' }), (req, res) => {
       <p class="mt-4 text-lg text-pretty text-gray-600">{t.signature.intro}</p>
 
       <a
-        href={ROUTES.features}
+        href={HOME_SECTIONS.features}
         class="mt-6 inline-block font-medium text-teal-700 hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
       >
         {t.signature.link}

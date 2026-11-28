@@ -1,6 +1,6 @@
 ---
 import CopyCommand from '@shared/components/CopyCommand.astro';
-import { ROUTES } from '@/config/site';
+import { HOME_SECTIONS } from '@/config/site';
 import { useTranslations } from '@/i18n';
 
 const t = useTranslations(Astro.currentLocale);
@@ -20,7 +20,7 @@ const installCommand = 'npm install @tidehook/node';
     </div>
 
     <a
-      href={ROUTES.pricing}
+      href={HOME_SECTIONS.pricing}
       class="mt-8 inline-block rounded-md bg-teal-400 px-6 py-3 text-sm font-medium text-gray-950 transition hover:bg-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       {t.cta.button}

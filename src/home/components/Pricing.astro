@@ -1,5 +1,5 @@
 ---
-import { ROUTES } from '@/config/site';
+import { HOME_SECTIONS } from '@/config/site';
 import { useTranslations } from '@/i18n';
 
 const t = useTranslations(Astro.currentLocale);
@@ -66,7 +66,7 @@ const plans = t.pricing.plans.map((plan) => ({
           </ul>
 
           <a
-            href={ROUTES.cta}
+            href={HOME_SECTIONS.cta}
             class:list={[
               'mt-8 block rounded-md px-5 py-3 text-center text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700',
               plan.featured

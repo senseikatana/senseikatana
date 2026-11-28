@@ -1,7 +1,7 @@
 ---
 import { Code } from 'astro:components';
 import CopyCommand from '@shared/components/CopyCommand.astro';
-import { ROUTES } from '@/config/site';
+import { HOME_SECTIONS } from '@/config/site';
 import { useTranslations } from '@/i18n';
 
 const t = useTranslations(Astro.currentLocale);
@@ -63,14 +63,14 @@ tidehook.events.send(
 
       <div class="mt-8 flex flex-wrap gap-4">
         <a
-          href={ROUTES.pricing}
+          href={HOME_SECTIONS.pricing}
           class="rounded-md bg-teal-700 px-6 py-3 text-sm font-medium text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
         >
           {t.hero.primaryCta}
         </a>
 
         <a
-          href={ROUTES.howItWorks}
+          href={HOME_SECTIONS.howItWorks}
           class="rounded-md border border-gray-300 bg-white px-6 py-3 text-sm font-medium text-gray-900 transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
         >
           {t.hero.secondaryCta}
@@ -129,5 +129,8 @@ tidehook.events.send(
 <script>
   import { initCodeTabs } from '@/scripts/tabs';
 
-  initCodeTabs();
+  const init = () => initCodeTabs();
+
+  init();
+  document.addEventListener('astro:page-load', init);
 </script>

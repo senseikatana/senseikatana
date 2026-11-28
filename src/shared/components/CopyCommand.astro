@@ -56,5 +56,8 @@ const t = useTranslations(Astro.currentLocale);
 <script>
   import { initCopyButtons } from '@/scripts/copy';
 
-  initCopyButtons();
+  const init = () => initCopyButtons();
+
+  init();
+  document.addEventListener('astro:page-load', init);
 </script>

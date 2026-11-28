@@ -1,11 +1,13 @@
 export function initContactMailto() {
   const form = document.querySelector<HTMLFormElement>('[data-contact-form][data-contact-email]');
 
-  if (!form) return;
+  if (!form || form.dataset.contactReady === 'true') return;
 
   const email = form.dataset.contactEmail;
 
   if (!email) return;
+
+  form.dataset.contactReady = 'true';
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();

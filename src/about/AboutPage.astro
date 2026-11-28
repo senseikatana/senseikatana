@@ -2,12 +2,12 @@
 import Layout from '@/layouts/Layout.astro';
 import Footer from '@shared/components/Footer.astro';
 import Header from '@shared/components/Header.astro';
-import { SITE } from '@/config/site';
+import { ROUTES, SITE } from '@/config/site';
 import { getLocalePath, useTranslations } from '@/i18n';
 
 const t = useTranslations(Astro.currentLocale);
-const worksHref = getLocalePath(Astro.currentLocale, 'works');
-const contactHref = getLocalePath(Astro.currentLocale, 'contact');
+const worksHref = getLocalePath(Astro.currentLocale, ROUTES.works);
+const contactHref = getLocalePath(Astro.currentLocale, ROUTES.contact);
 
 const { profile, datos, formacion, skills } = t.about;
 const experience = t.about['experiencia-laboral'];
