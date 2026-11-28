@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "hyperui": {
+      "source": "markmead/hyperui",
+      "commit": "751ca2ca0f86176c760affb2b5434f8854aea38e",
+      "sourceType": "github",
+      "skillPath": "skills/hyperui/SKILL.md",
+      "computedHash": "1eb45cca5426d1d609d99c3837aea428b846f6a652eb91d613faa72b83627dd6"
+    }
+  }
+}

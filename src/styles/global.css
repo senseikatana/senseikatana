@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.astro-code {
+  background-color: transparent !important;
+}
+
+.code-with-lines {
+  counter-reset: line;
+  padding-block: 1rem;
+}
+
+.code-with-lines code {
+  display: block;
+  min-width: max-content;
+  white-space: normal;
+}
+
+.code-with-lines .line {
+  counter-increment: line;
+  display: block;
+  padding-inline: 4rem 1rem;
+  position: relative;
+  white-space: pre;
+}
+
+.code-with-lines .line::before {
+  color: #9ca3af;
+  content: counter(line);
+  inset-inline-start: 1rem;
+  position: absolute;
+  text-align: end;
+  user-select: none;
+  width: 2rem;
+}
+
+.verify-code .line:nth-child(n + 4):nth-child(-n + 8) {
+  background-color: rgb(45 212 191 / 0.1);
+  box-shadow: inset 2px 0 0 rgb(45 212 191 / 0.7);
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "hyperui": {
+      "type": "remote",
+      "url": "https://hyperui.dev/mcp",
+      "enabled": true
+    }
+  }
+}

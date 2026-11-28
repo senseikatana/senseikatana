@@ -1,0 +1,24 @@
+---
+const customers = [
+  'Ledgerline',
+  'Parcelbird',
+  'Shiftboard',
+  'Northwind Pay',
+  'Quillstack',
+  'Brightdesk',
+];
+---
+
+<section aria-labelledby="used-by-title">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <h2 id="used-by-title" class="text-center text-sm font-medium text-gray-600">
+      Used by engineering teams at
+    </h2>
+
+    <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+      {customers.map((name) => (
+        <li class="text-lg font-semibold tracking-tight text-gray-500">{name}</li>
+      ))}
+    </ul>
+  </div>
+</section>
