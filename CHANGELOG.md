@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.4.0] - 2026-11-28
+
+Maintenance release with 1 change.
+
+- 📝 docs(README.md): update SenseiKatana, Installation and or sections `e8c280b`
+  - `README.md`
+- 🐛 fix(release): publish notes via file to avoid argument limit `6c2ded5`
+- ♻️ refactor: remove PortfolioCaseStudy and PortfolioHome components; streamline navigation and improve mobile responsiveness `eb30495`
+- 🚀 feat: add resume sections to about page `b216aa4`
+- 🚀 feat(services): add active, alternates and applyTheme `3d302b3`
+- 🚀 feat: add CopyCommand component for command copying functionality `69462fb`
+
 ## [3.2.1] - 2026-11-28
 
 Highlights: fix(release): publish notes via file to avoid argument limit.
