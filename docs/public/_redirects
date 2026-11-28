@@ -1,9 +1,0 @@
-# docs.senseikatana.com is the canonical docs host (served at the root).
-# These redirects only fix legacy paths of the old VitePress structure.
-# The apex URLs (`/en/docs/*`) redirect here from the main site, not from this file.
-
-# Narrative pages moved from /guides/ to /start/ (Docs section).
-/guides/getting-started    /start/getting-started    301
-/guides/errors             /start/errors             301
-/guides/roadmap            /start/roadmap            301
-/guides/architecture       /start/architecture       301
