@@ -2,7 +2,9 @@
 import { Code } from 'astro:components';
 import CopyCommand from '@shared/components/CopyCommand.astro';
 import { ROUTES } from '@/config/site';
+import { useTranslations } from '@/i18n';
 
+const t = useTranslations(Astro.currentLocale);
 const installCommand = 'npm install @tidehook/node';
 
 const tabs = [
@@ -49,37 +51,34 @@ tidehook.events.send(
 ---
 
 <section class="bg-gray-50">
-  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-24">
+  <div class="mx-auto grid max-w-[90rem] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-24">
     <div class="min-w-0">
-      <p class="text-sm font-semibold text-teal-700">Webhook delivery API</p>
+      <p class="text-sm font-semibold text-teal-700">{t.hero.eyebrow}</p>
 
       <h1 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-        Webhooks that arrive. Every time.
+        {t.hero.title}
       </h1>
 
-      <p class="mt-4 text-lg text-pretty text-gray-600">
-        Tidehook delivers your webhooks with retries, signing and a full delivery log, so you can
-        stop writing queue code.
-      </p>
+      <p class="mt-4 text-lg text-pretty text-gray-600">{t.hero.description}</p>
 
       <div class="mt-8 flex flex-wrap gap-4">
         <a
           href={ROUTES.pricing}
           class="rounded-md bg-teal-700 px-6 py-3 text-sm font-medium text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
         >
-          Get an API key
+          {t.hero.primaryCta}
         </a>
 
         <a
           href={ROUTES.howItWorks}
           class="rounded-md border border-gray-300 bg-white px-6 py-3 text-sm font-medium text-gray-900 transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
         >
-          See how it works
+          {t.hero.secondaryCta}
         </a>
       </div>
 
       <div class="mt-8 max-w-md">
-        <h2 class="sr-only">Install</h2>
+        <h2 class="sr-only">{t.common.install}</h2>
         <CopyCommand command={installCommand} />
       </div>
     </div>
@@ -119,7 +118,7 @@ tidehook.events.send(
             code={tab.code}
             lang={tab.lang}
             theme="github-dark"
-            class="font-mono text-sm leading-6"
+            class="code-panel font-mono text-sm leading-6"
           />
         </div>
       ))}

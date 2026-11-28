@@ -1,31 +1,5 @@
 ---
-import Layout from '@/layouts/Layout.astro';
-import Header from '@shared/components/Header.astro';
-import Footer from '@shared/components/Footer.astro';
-import Hero from '@/home/components/Hero.astro';
-import LogoCloud from '@/home/components/LogoCloud.astro';
-import HowItWorks from '@/home/components/HowItWorks.astro';
-import Features from '@/home/components/Features.astro';
-import SignatureVerification from '@/home/components/SignatureVerification.astro';
-import Stats from '@/home/components/Stats.astro';
-import Pricing from '@/home/components/Pricing.astro';
-import Testimonials from '@/home/components/Testimonials.astro';
-import Faq from '@/home/components/Faq.astro';
-import CallToAction from '@/home/components/CallToAction.astro';
-import { SITE } from '@/config/site';
+import HomePage from '@/home/HomePage.astro';
 ---
 
-<Layout title={SITE.title} description={SITE.description}>
-  <Header slot="header" />
-  <Hero />
-  <LogoCloud />
-  <HowItWorks />
-  <Features />
-  <SignatureVerification />
-  <Stats />
-  <Pricing />
-  <Testimonials />
-  <Faq />
-  <CallToAction />
-  <Footer slot="footer" />
-</Layout>
+<HomePage />

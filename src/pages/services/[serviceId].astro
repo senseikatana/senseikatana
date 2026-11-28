@@ -1,0 +1,30 @@
+---
+import { useAstroPathsFrom } from 'katanakit-js/adapters/astro';
+import { z } from 'zod';
+import ServicePage from '@/services/ServicePage.astro';
+import { entrySlug, getServices, type ServiceEntry } from '@/services/services';
+import { defaultLang } from '@/i18n';
+
+interface Props {
+  entry: ServiceEntry;
+}
+
+export async function getStaticPaths() {
+  const services = await getServices(defaultLang);
+
+  return useAstroPathsFrom(services, {
+    param: 'serviceId',
+    valueFrom: entrySlug,
+    propsFrom: (entry) => ({ entry }),
+  });
+}
+
+const { serviceId } = z.object({ serviceId: z.string().min(1) }).parse(Astro.params);
+const { entry } = Astro.props as Props;
+
+if (entrySlug(entry) !== serviceId) {
+  throw new Error(`Unknown service: ${serviceId}`);
+}
+---
+
+<ServicePage entry={entry} />

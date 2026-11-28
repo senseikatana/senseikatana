@@ -1,22 +1,36 @@
 ---
 import BrandLogo from './BrandLogo.astro';
-import { NAV_LINKS, ROUTES } from '@/config/site';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+import { getLocalePath, useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.currentLocale);
+const homeHref = getLocalePath(Astro.currentLocale);
+const contactHref = getLocalePath(Astro.currentLocale, 'contact');
+
+const navItems = [
+  { key: 'about', href: getLocalePath(Astro.currentLocale, 'about') },
+  { key: 'services', href: getLocalePath(Astro.currentLocale, 'services') },
+  { key: 'works', href: getLocalePath(Astro.currentLocale, 'works') },
+  { key: 'blog', href: getLocalePath(Astro.currentLocale, 'blog') },
+  { key: 'contact', href: contactHref },
+] as const;
 ---
 
-<div class="border-b border-gray-100">
-  <div class="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4 sm:px-6 lg:px-8">
-    <BrandLogo />
+<div class="border-b border-gray-100 bg-white">
+  <div class="mx-auto flex h-16 max-w-[90rem] items-center gap-8 px-4 sm:px-6 lg:px-8">
+    <BrandLogo href={homeHref} />
 
     <div class="flex flex-1 items-center justify-end md:justify-between">
       <nav aria-label="Global" class="hidden md:block">
         <ul class="flex items-center gap-6 text-sm">
-          {NAV_LINKS.map((link) => (
+          {navItems.map((item) => (
             <li>
               <a
                 class="text-gray-600 transition hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
-                href={link.href}
+                href={item.href}
               >
-                {link.label}
+                {t.nav[item.key]}
               </a>
             </li>
           ))}
@@ -24,11 +38,16 @@ import { NAV_LINKS, ROUTES } from '@/config/site';
       </nav>
 
       <div class="flex items-center gap-4">
+        <div class="hidden items-center gap-2 md:flex">
+          <LanguageSwitcher />
+          <ThemeSwitcher />
+        </div>
+
         <a
           class="rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
-          href={ROUTES.pricing}
+          href={contactHref}
         >
-          Get an API key
+          {t.common.getInTouch}
         </a>
 
         <button
@@ -38,7 +57,7 @@ import { NAV_LINKS, ROUTES } from '@/config/site';
           aria-controls="mobile-nav"
           class="block rounded-md bg-gray-100 p-2.5 text-gray-700 transition hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 md:hidden"
         >
-          <span class="sr-only">Toggle menu</span>
+          <span class="sr-only">{t.common.toggleMenu}</span>
           <svg
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
@@ -64,21 +83,34 @@ import { NAV_LINKS, ROUTES } from '@/config/site';
   class="border-b border-gray-100 bg-white md:hidden"
 >
   <ul class="space-y-1 px-4 py-4 text-sm">
-    {NAV_LINKS.map((link) => (
+    {navItems.map((item) => (
       <li>
         <a
-          href={link.href}
+          href={item.href}
           class="block rounded-lg px-3 py-2 text-gray-600 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
         >
-          {link.label}
+          {t.nav[item.key]}
         </a>
       </li>
     ))}
   </ul>
+
+  <div class="border-t border-gray-100 px-4 py-4">
+    <div class="flex items-center justify-between">
+      <LanguageSwitcher />
+      <ThemeSwitcher />
+    </div>
+  </div>
 </nav>
 
 <script>
+  import { initAutoHideNav } from '@/scripts/auto-hide-nav';
+  import { initDropdowns } from '@/scripts/dropdown';
   import { initMobileNav } from '@/scripts/nav';
+  import { initThemeSwitcher } from '@/scripts/theme';
 
+  initAutoHideNav();
+  initDropdowns();
   initMobileNav();
+  initThemeSwitcher();
 </script>

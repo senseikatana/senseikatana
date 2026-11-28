@@ -1,0 +1,78 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Footer from '@shared/components/Footer.astro';
+import Header from '@shared/components/Header.astro';
+import { SITE } from '@/config/site';
+import { getLang, getLocalePath, useTranslations } from '@/i18n';
+import { entrySlug, getServices } from './services';
+
+const t = useTranslations(Astro.currentLocale);
+const lang = getLang(Astro.currentLocale);
+const services = await getServices(lang);
+const servicesHref = getLocalePath(lang, 'services');
+const contactHref = getLocalePath(lang, 'contact');
+---
+
+<Layout title={`${t.services.title} — ${SITE.name}`} description={t.services.intro}>
+  <Header slot="header" />
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">{t.services.title}</h1>
+
+    <p class="mt-4 max-w-2xl text-lg text-pretty text-gray-600">{t.services.intro}</p>
+
+    {services.length === 0 ? (
+      <p class="mt-10 text-gray-600">{t.services.empty}</p>
+    ) : (
+      <ul class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {services.map((service) => (
+          <li>
+            <article class="flex h-full flex-col rounded-xl border border-gray-200 p-6">
+              <h2 class="text-xl font-semibold text-gray-900">
+                <a
+                  href={`${servicesHref}/${entrySlug(service)}`}
+                  class="transition hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                >
+                  {service.data.title}
+                </a>
+              </h2>
+
+              <p class="mt-2 flex-1 text-pretty text-gray-600">{service.data.summary}</p>
+
+              <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                {service.data.features.slice(0, 3).map((feature) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-0.5 text-teal-700" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={`${servicesHref}/${entrySlug(service)}`}
+                class="mt-4 text-sm font-medium text-teal-700 hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+              >
+                {t.services.learnMore} &rarr;
+              </a>
+            </article>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <div class="mt-12 rounded-xl bg-gray-50 p-8">
+      <h2 class="text-2xl font-bold text-gray-900">{t.services.ctaTitle}</h2>
+      <p class="mt-2 text-gray-600">{t.services.ctaText}</p>
+      <a
+        href={contactHref}
+        class="mt-6 inline-block rounded-md bg-teal-700 px-6 py-3 text-sm font-medium text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+      >
+        {t.services.ctaButton}
+      </a>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Layout>

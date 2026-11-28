@@ -1,0 +1,324 @@
+{
+  "site": {
+    "title": "Tidehook — Webhooks que arriben. Sempre.",
+    "description": "Tidehook lliura els teus webhooks amb reintents, signatura i un registre complet de lliuraments, perquè deixis d'escriure codi de cues."
+  },
+  "common": {
+    "skipToContent": "Salta al contingut",
+    "toggleMenu": "Alterna el menú",
+    "language": "Idioma",
+    "install": "Instal·la",
+    "command": "ordre",
+    "copy": "Copia",
+    "copied": "Copiat",
+    "copyFailed": "No s'ha pogut copiar. Selecciona l'ordre i copia-la manualment.",
+    "copiedStatus": "Copiat al porta-retalls.",
+    "getApiKey": "Obtén una API key",
+    "getInTouch": "Parlem",
+    "theme": "Tema",
+    "themeLight": "Clar",
+    "themeDark": "Fosc",
+    "themeSystem": "Sistema"
+  },
+  "nav": {
+    "howItWorks": "Com funciona",
+    "features": "Funcions",
+    "pricing": "Preus",
+    "github": "GitHub",
+    "about": "Sobre mi",
+    "services": "Serveis",
+    "works": "Projectes",
+    "blog": "Blog",
+    "contact": "Contacte"
+  },
+  "hero": {
+    "eyebrow": "API de lliurament de webhooks",
+    "title": "Webhooks que arriben. Sempre.",
+    "description": "Tidehook lliura els teus webhooks amb reintents, signatura i un registre complet de lliuraments, perquè deixis d'escriure codi de cues.",
+    "primaryCta": "Obtén una API key",
+    "secondaryCta": "Mira com funciona"
+  },
+  "logoCloud": {
+    "title": "Equips d'enginyeria que ja el fan servir",
+    "customers": [
+      "Ledgerline",
+      "Parcelbird",
+      "Shiftboard",
+      "Northwind Pay",
+      "Quillstack",
+      "Brightdesk"
+    ]
+  },
+  "howItWorks": {
+    "title": "Com funciona",
+    "intro": "Tres passos, i la part difícil és nostra.",
+    "steps": [
+      {
+        "title": "Envia un esdeveniment",
+        "description": "Crida l'API o el SDK una vegada. Tidehook desa l'esdeveniment i respon en mil·lisegons."
+      },
+      {
+        "title": "El reintentem i el signem",
+        "description": "Tidehook signa la petició i la lliura, reintentant amb backoff fins que l'endpoint digui que sí."
+      },
+      {
+        "title": "Tu revisa el registre",
+        "description": "Cada intent queda al registre de lliuraments, amb la resposta, perquè el suport respongui en un minut."
+      }
+    ]
+  },
+  "features": {
+    "title": "Tot el que passa entre enviar i rebre",
+    "intro": "Les parts del lliurament de webhooks que tots els equips escriuen, s'equivoquen una vegada i després mantenen per sempre.",
+    "items": [
+      {
+        "title": "Reintents amb backoff",
+        "description": "Els lliuraments fallits es reintenten fins a tres dies, amb backoff exponencial i jitter perquè un endpoint lent es pugui recuperar."
+      },
+      {
+        "title": "Signatura HMAC",
+        "description": "Cada petició porta una signatura SHA-256 i una marca de temps, perquè els receptors puguin rebutjar esdeveniments falsificats o repetits."
+      },
+      {
+        "title": "Replay",
+        "description": "Has arreglat un bug al teu handler? Repeteix un esdeveniment, o tots els de l'última hora, des del panell o l'API."
+      },
+      {
+        "title": "Registres de lliurament",
+        "description": "Consulta la petició, la resposta i el temps de cada intent, cercables durant 30 dies a tots els plans."
+      },
+      {
+        "title": "Fan-out",
+        "description": "Envia un esdeveniment a molts endpoints. Cada endpoint té els seus propis reintents, així un receptor lent mai bloqueja la resta."
+      },
+      {
+        "title": "Límits de taxa",
+        "description": "Defineix un límit per endpoint i Tidehook encua l'excedent en lloc d'ensorrar el servidor del teu client."
+      }
+    ]
+  },
+  "signature": {
+    "title": "Verifica una signatura en 5 línies",
+    "intro": "Cada petició se signa amb el secret del teu endpoint. El SDK comprova la signatura i la marca de temps, i retorna l'esdeveniment, o res si va ser falsificat o repetit.",
+    "link": "Mira com funciona la signatura",
+    "caption": "Les línies 4–8 verifiquen la petició",
+    "filename": "webhooks.js"
+  },
+  "stats": {
+    "title": "Dissenyat per ser avorrit",
+    "items": [
+      {
+        "value": "99,99%",
+        "label": "Disponibilitat durant els últims 12 mesos"
+      },
+      {
+        "value": "180ms",
+        "label": "p99 des de l'enviament fins al primer intent"
+      },
+      {
+        "value": "4.200 milions",
+        "label": "Esdeveniments lliurats cada mes"
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Paga pel que envies",
+    "intro": "Tots els plans inclouen reintents, signatura i replay. Els reintents mai compten com a esdeveniments.",
+    "perMonth": "/mes",
+    "plans": [
+      {
+        "name": "Free",
+        "tagline": "Per a projectes paral·lels i provar coses.",
+        "price": "$0",
+        "features": [
+          "100.000 esdeveniments al mes",
+          "3 endpoints",
+          "Registres de lliurament de 7 dies",
+          "Suport comunitari"
+        ],
+        "cta": "Obtén una API key",
+        "badge": ""
+      },
+      {
+        "name": "Pro",
+        "tagline": "Per a productes amb clients reals.",
+        "price": "$49",
+        "badge": "El més popular",
+        "features": [
+          "2 milions d'esdeveniments inclosos",
+          "10 $ per milió extra",
+          "Endpoints il·limitats",
+          "Registres de lliurament de 30 dies",
+          "Suport per email"
+        ],
+        "cta": "Comença amb Pro"
+      },
+      {
+        "name": "Scale",
+        "tagline": "Per a plataformes que envien webhooks a milers de clients.",
+        "price": "$399",
+        "features": [
+          "50 milions d'esdeveniments inclosos",
+          "6 $ per milió extra",
+          "Registres de lliurament de 90 dies",
+          "SSO i registres d'auditoria",
+          "SLA de disponibilitat del 99,99%"
+        ],
+        "cta": "Parla amb nosaltres",
+        "badge": ""
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Els developers dormen millor",
+    "items": [
+      {
+        "quote": "Vam esborrar unes dues mil línies de codi de cues i reintents la setmana que vam canviar. Ningú no les troba a faltar.",
+        "name": "Priya Raman",
+        "role": "Enginyera staff, Ledgerline"
+      },
+      {
+        "quote": "El registre de lliuraments és la funcionalitat. Quan un client diu que no va rebre mai un esdeveniment, suport respon sense despertar ningú.",
+        "name": "Tomás Ferreira",
+        "role": "Head of platform, Parcelbird"
+      },
+      {
+        "quote": "La verificació de signatura van ser cinc línies, i el replay ens va salvar durant el primer incident gran.",
+        "name": "Hana Okafor",
+        "role": "Fundadora, Shiftboard"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Preguntes",
+    "items": [
+      {
+        "question": "Què compta com a esdeveniment?",
+        "answer": "Una crida a send, independentment del nombre d'endpoints a què es distribueixi. Els reintents i els replays són gratis."
+      },
+      {
+        "question": "Quant de temps seguiu reintentant?",
+        "answer": "Fins a tres dies, amb backoff exponencial. Després l'esdeveniment es marca com a fallit, i el pots repetir en qualsevol moment mentre sigui al registre."
+      },
+      {
+        "question": "Puc fer servir el meu propi secret de signatura?",
+        "answer": "Sí. Cada endpoint té el seu propi secret, i el pots rotar amb un període de gràcia en què tant el secret antic com el nou són vàlids."
+      },
+      {
+        "question": "On s'emmagatzemen les meves dades?",
+        "answer": "A la UE o als EUA, tu tries, per projecte. Els payloads es xifren en repòs."
+      },
+      {
+        "question": "Què passa si supero el meu pla?",
+        "answer": "No es trenca res. A Free, els esdeveniments s'encuen fins al mes següent o fins que facis upgrade. A Pro i Scale, els esdeveniments extra es facturen per milió."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Envia el teu primer webhook en cinc minuts",
+    "intro": "Instal·la el SDK, afegeix la teva API key i envia un esdeveniment. El pla gratuït no necessita targeta.",
+    "button": "Obtén una API key"
+  },
+  "footer": {
+    "description": "Lliurament de webhooks amb reintents, signatura i registres, per a equips que prefereixen llançar funcions.",
+    "status": "Tots els sistemes funcionen correctament",
+    "productTitle": "Producte",
+    "developersTitle": "Desenvolupadors",
+    "features": "Funcions",
+    "howItWorks": "Com funciona",
+    "pricing": "Preus",
+    "faq": "Preguntes freqüents",
+    "docs": "Documentació",
+    "changelog": "Changelog",
+    "github": "GitHub",
+    "copyright": "© 2026 Tidehook. Tots els drets reservats.",
+    "siteTitle": "Lloc",
+    "about": "Sobre mi",
+    "services": "Serveis",
+    "works": "Projectes",
+    "blog": "Blog",
+    "contact": "Contacte"
+  },
+  "portfolio": {
+    "index": {
+      "title": "Treballs seleccionats",
+      "intro": "Casos d'estudi sobre disseny de producte, recerca i lliurament.",
+      "empty": "Encara no hi ha projectes.",
+      "view": "Llegeix el cas"
+    },
+    "caseStudy": {
+      "back": "Torna als treballs",
+      "role": "Rol",
+      "timeline": "Durada",
+      "team": "Equip",
+      "readingTime": "Temps de lectura",
+      "minutes": "min de lectura",
+      "next": "Següent",
+      "results": "Resultats"
+    }
+  },
+  "about": {
+    "eyebrow": "Sobre mi",
+    "title": "Construir coses útils per a la web",
+    "intro": "Sóc senseikatana. Disseny i construeixo productes web, eines per a developers i alguna llibreria open source.",
+    "paragraphs": [
+      "Treballo entre disseny de producte, enginyeria front-end i les decisions petites que hi ha al mig: la forma d'un flux, el text d'un estat buit, la superfície d'API amb què un equip ha de conviure.",
+      "Aquest lloc reuneix projectes seleccionats, articles i les eines que construeixo. Els casos d'estudi van més enllà d'una captura quan vols els detalls."
+    ],
+    "valuesTitle": "Com treballo",
+    "values": [
+      {
+        "title": "Claredat primer",
+        "text": "La primera versió hauria de ser òbvia d'usar i fàcil de canviar."
+      },
+      {
+        "title": "Llançar la versió petita",
+        "text": "Respondre la pregunta real abans d’afegir la següent funció."
+      },
+      {
+        "title": "Cuidar els detalls",
+        "text": "Accessibilitat, rendiment i textos són part del producte, no un polit final."
+      }
+    ]
+  },
+  "blog": {
+    "title": "Articles",
+    "intro": "Notes sobre producte, front-end i les eines que construeixo.",
+    "empty": "Encara no hi ha articles.",
+    "readMore": "Llegeix l'article",
+    "back": "Torna als articles",
+    "minRead": "min de lectura"
+  },
+  "services": {
+    "title": "Serveis",
+    "intro": "En què et puc ajudar.",
+    "empty": "Encara no hi ha serveis.",
+    "learnMore": "Veure servei",
+    "back": "Torna als serveis",
+    "featuresTitle": "Què inclou",
+    "ctaTitle": "Tens un projecte al cap?",
+    "ctaText": "Explica'm què estàs construint i et dic com puc ajudar.",
+    "ctaButton": "Parlem"
+  },
+  "contact": {
+    "title": "Contacte",
+    "intro": "Explica'm el teu projecte, o simplement saluda.",
+    "githubTitle": "GitHub",
+    "githubHint": "Obre un issue o segueix la feina al repositori.",
+    "emailTitle": "Email",
+    "emailHint": "Escriu-me un email.",
+    "formTitle": "Enviar un missatge",
+    "name": "Nom",
+    "email": "Email",
+    "message": "Missatge",
+    "send": "Enviar missatge",
+    "note": "El formulari encara no està configurat. Mentrestant, escriu-me per GitHub."
+  },
+  "docs": {
+    "sidebarTitle": "Documentació",
+    "onThisPage": "En aquesta pàgina",
+    "previous": "Anterior",
+    "next": "Següent",
+    "fallbackNotice": "Aquesta documentació està disponible actualment en anglès."
+  }
+}

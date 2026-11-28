@@ -1,0 +1,44 @@
+---
+import { z } from 'zod';
+import ServicePage from '@/services/ServicePage.astro';
+import { entrySlug, getServices, type ServiceEntry } from '@/services/services';
+import { defaultLang, getLang, isLang, locales, type Lang } from '@/i18n';
+
+interface Props {
+  entry: ServiceEntry;
+}
+
+type ServicePath = {
+  params: { lang: Lang; serviceId: string };
+  props: { entry: ServiceEntry };
+};
+
+export async function getStaticPaths() {
+  const paths: ServicePath[] = [];
+
+  for (const lang of locales.filter((locale) => locale !== defaultLang)) {
+    const services = await getServices(lang);
+
+    services.forEach((entry) => {
+      paths.push({ params: { lang, serviceId: entrySlug(entry) }, props: { entry } });
+    });
+  }
+
+  return paths;
+}
+
+const params = z
+  .object({
+    lang: z.string().refine(isLang, { message: 'Invalid locale' }),
+    serviceId: z.string().min(1),
+  })
+  .parse(Astro.params);
+
+const { entry } = Astro.props as Props;
+
+if (entrySlug(entry) !== params.serviceId || !entry.id.startsWith(`${getLang(params.lang)}/`)) {
+  throw new Error(`Unknown service: ${params.serviceId}`);
+}
+---
+
+<ServicePage entry={entry} />

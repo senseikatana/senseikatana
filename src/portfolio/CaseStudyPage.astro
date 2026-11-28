@@ -1,0 +1,153 @@
+---
+import { render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Footer from '@shared/components/Footer.astro';
+import Header from '@shared/components/Header.astro';
+import { SITE } from '@/config/site';
+import { getLocalePath, getLang, useTranslations } from '@/i18n';
+import { entrySlug, type WorkEntry } from './works';
+
+interface Props {
+  entry: WorkEntry;
+  next?: WorkEntry;
+}
+
+const { entry, next } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+const lang = getLang(Astro.currentLocale);
+const { Content } = await render(entry);
+const worksHref = getLocalePath(lang, 'works');
+const nextHref = next ? getLocalePath(lang, `works/${entrySlug(next)}`) : undefined;
+---
+
+<Layout title={`${entry.data.title} — ${SITE.name}`} description={entry.data.description}>
+  <Header slot="header" />
+
+  <article class="mx-auto max-w-3xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16">
+    <a
+      href={worksHref}
+      class="inline-flex items-center gap-1 text-sm font-medium text-gray-600 transition hover:text-gray-900"
+    >
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-4 rtl:rotate-180"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
+        />
+      </svg>
+      {t.portfolio.caseStudy.back}
+    </a>
+
+    <p class="mt-6 text-xs font-medium tracking-wide text-teal-700 uppercase">
+      {entry.data.client} &middot; {entry.data.tags[0]} &middot; {entry.data.year}
+    </p>
+
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+      {entry.data.title}
+    </h1>
+
+    <p class="mt-4 text-lg text-pretty text-gray-600">{entry.data.description}</p>
+
+    <dl class="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-y border-gray-200 py-6 text-sm">
+      <div>
+        <dt class="text-gray-500">{t.portfolio.caseStudy.role}</dt>
+        <dd class="mt-1 font-medium text-gray-900">{entry.data.role}</dd>
+      </div>
+
+      <div>
+        <dt class="text-gray-500">{t.portfolio.caseStudy.timeline}</dt>
+        <dd class="mt-1 font-medium text-gray-900">{entry.data.timeline}</dd>
+      </div>
+
+      <div>
+        <dt class="text-gray-500">{t.portfolio.caseStudy.team}</dt>
+        <dd class="mt-1 font-medium text-gray-900">{entry.data.team}</dd>
+      </div>
+
+      <div>
+        <dt class="text-gray-500">{t.portfolio.caseStudy.readingTime}</dt>
+        <dd class="mt-1 font-medium text-gray-900">
+          {entry.data.readingTime} {t.portfolio.caseStudy.minutes}
+        </dd>
+      </div>
+    </dl>
+
+    {entry.data.cover && (
+      <img
+        alt={entry.data.title}
+        src={entry.data.cover}
+        loading="lazy"
+        class="mt-10 aspect-video w-full rounded-lg object-cover"
+      />
+    )}
+
+    <div class="case-study-body">
+      <Content />
+    </div>
+
+    {entry.data.testimonial && (
+      <figure class="mt-10 border-s-2 border-teal-700 py-1 ps-6">
+        <blockquote>
+          <p class="text-lg font-medium text-pretty text-gray-900">
+            {`“${entry.data.testimonial.quote}”`}
+          </p>
+        </blockquote>
+
+        <figcaption class="mt-3 text-sm text-gray-500">{entry.data.testimonial.author}</figcaption>
+      </figure>
+    )}
+
+    {entry.data.results.length > 0 && (
+      <div class="mt-10">
+        <h2 class="sr-only">{t.portfolio.caseStudy.results}</h2>
+
+        <dl class="grid grid-cols-1 gap-6 rounded-lg bg-gray-50 p-8 text-center sm:grid-cols-3">
+          {entry.data.results.map((result) => (
+            <div>
+              <dd class="text-3xl font-semibold text-gray-900">{result.value}</dd>
+              <dt class="mt-1 text-sm text-gray-500">{result.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )}
+
+    {next && nextHref && (
+      <div class="mt-16 border-t border-gray-200 pt-10">
+        <p class="text-sm font-medium text-teal-700">{t.portfolio.caseStudy.next}</p>
+
+        <a href={nextHref} class="group mt-2 flex items-center justify-between gap-4">
+          <h2 class="text-xl font-semibold text-gray-900 group-hover:text-teal-700">
+            {next.data.title}
+          </h2>
+
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="size-5 shrink-0 text-gray-400 transition group-hover:translate-x-1 group-hover:text-teal-700 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+            />
+          </svg>
+        </a>
+      </div>
+    )}
+  </article>
+
+  <Footer slot="footer" />
+</Layout>
