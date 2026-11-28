@@ -1,24 +1,47 @@
 ---
 import BrandLogo from './BrandLogo.astro';
-import { FOOTER_GROUPS, SITE } from '@/config/site';
+import { SITE } from '@/config/site';
+import { getLocalePath, useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.currentLocale);
+const homeHref = getLocalePath(Astro.currentLocale);
+
+const groups = [
+  {
+    title: t.footer.siteTitle,
+    links: [
+      { label: t.footer.about, href: getLocalePath(Astro.currentLocale, 'about') },
+      { label: t.footer.services, href: getLocalePath(Astro.currentLocale, 'services') },
+      { label: t.footer.works, href: getLocalePath(Astro.currentLocale, 'works') },
+      { label: t.footer.blog, href: getLocalePath(Astro.currentLocale, 'blog') },
+      { label: t.footer.contact, href: getLocalePath(Astro.currentLocale, 'contact') },
+    ],
+  },
+  {
+    title: t.footer.developersTitle,
+    links: [
+      { label: t.footer.docs, href: SITE.github },
+      { label: t.footer.changelog, href: SITE.releases },
+      { label: t.footer.github, href: SITE.github },
+    ],
+  },
+];
 ---
 
-<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+<div class="mx-auto max-w-[90rem] px-4 py-12 sm:px-6 lg:px-8">
   <div class="grid grid-cols-2 gap-8 lg:grid-cols-4">
     <div class="col-span-2">
-      <BrandLogo />
+      <BrandLogo href={homeHref} />
 
-      <p class="mt-4 max-w-xs text-sm text-gray-600">
-        Webhook delivery with retries, signing and logs, for teams who&apos;d rather ship features.
-      </p>
+      <p class="mt-4 max-w-xs text-sm text-gray-600">{t.footer.description}</p>
 
       <span class="mt-6 inline-flex items-center gap-2 rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-700">
         <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-        All systems operational
+        {t.footer.status}
       </span>
     </div>
 
-    {FOOTER_GROUPS.map((group, index) => (
+    {groups.map((group, index) => (
       <nav aria-labelledby={`footer-${index}`}>
         <h2 id={`footer-${index}`} class="text-sm font-semibold text-gray-900">
           {group.title}
@@ -41,6 +64,6 @@ import { FOOTER_GROUPS, SITE } from '@/config/site';
   </div>
 
   <div class="mt-12 border-t border-gray-100 pt-8">
-    <p class="text-sm text-gray-600">&copy; 2026 {SITE.name}. All rights reserved.</p>
+    <p class="text-sm text-gray-600">{t.footer.copyright}</p>
   </div>
 </div>

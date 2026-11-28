@@ -1,41 +1,17 @@
 ---
-const faqs = [
-  {
-    question: 'What counts as an event?',
-    answer:
-      'One call to send, whatever the number of endpoints it fans out to. Retries and replays are free.',
-  },
-  {
-    question: 'How long do you keep retrying?',
-    answer:
-      "Up to three days, with exponential backoff. After that the event is marked as failed, and you can replay it at any time while it's in the log.",
-  },
-  {
-    question: 'Can I bring my own signing secret?',
-    answer:
-      'Yes. Each endpoint has its own secret, and you can rotate it with a grace period where both the old and new secrets are valid.',
-  },
-  {
-    question: 'Where is my data stored?',
-    answer:
-      'In the EU or the US, your choice, set per project. Event payloads are encrypted at rest.',
-  },
-  {
-    question: 'What happens if I go over my plan?',
-    answer:
-      'Nothing breaks. On Free, events queue until the next month or until you upgrade. On Pro and Scale, extra events are billed per million.',
-  },
-];
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="faqs" aria-labelledby="faqs-title">
   <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
     <h2 id="faqs-title" class="text-center text-3xl font-bold text-gray-900 sm:text-4xl">
-      Questions
+      {t.faq.title}
     </h2>
 
     <div class="mt-10 space-y-4">
-      {faqs.map((faq, index) => (
+      {t.faq.items.map((faq, index) => (
         <details
           class="group rounded-lg border border-gray-200 p-4 [&_summary::-webkit-details-marker]:hidden"
           open={index === 0}

@@ -1,13 +1,20 @@
 ---
+import { useTranslations } from '@/i18n';
+
 interface Props {
   command: string;
 }
 
 const { command } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <div
   data-copy
+  data-copy-copied-label={t.common.copied}
+  data-copy-restore-label={t.common.copy}
+  data-copy-success={t.common.copiedStatus}
+  data-copy-error={t.common.copyFailed}
   dir="ltr"
   class="flex items-center gap-3 rounded-lg border border-gray-800 bg-gray-950 py-2 ps-4 pe-2"
 >
@@ -39,8 +46,8 @@ const { command } = Astro.props;
       ></path>
     </svg>
 
-    <span data-copy-label>Copy</span>
-    <span class="sr-only">command</span>
+    <span data-copy-label>{t.common.copy}</span>
+    <span class="sr-only">{t.common.command}</span>
   </button>
 
   <span data-copy-status class="sr-only" aria-live="polite"></span>

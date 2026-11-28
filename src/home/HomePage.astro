@@ -1,0 +1,33 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Header from '@shared/components/Header.astro';
+import Footer from '@shared/components/Footer.astro';
+import Hero from './components/Hero.astro';
+import LogoCloud from './components/LogoCloud.astro';
+import HowItWorks from './components/HowItWorks.astro';
+import Features from './components/Features.astro';
+import SignatureVerification from './components/SignatureVerification.astro';
+import Stats from './components/Stats.astro';
+import Pricing from './components/Pricing.astro';
+import Testimonials from './components/Testimonials.astro';
+import Faq from './components/Faq.astro';
+import CallToAction from './components/CallToAction.astro';
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<Layout title={t.site.title} description={t.site.description}>
+  <Header slot="header" />
+  <Hero />
+  <LogoCloud />
+  <HowItWorks />
+  <Features />
+  <SignatureVerification />
+  <Stats />
+  <Pricing />
+  <Testimonials />
+  <Faq />
+  <CallToAction />
+  <Footer slot="footer" />
+</Layout>

@@ -1,0 +1,324 @@
+{
+  "site": {
+    "title": "Tidehook — Webhooks that arrive. Every time.",
+    "description": "Tidehook delivers your webhooks with retries, signing and a full delivery log, so you can stop writing queue code."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "toggleMenu": "Toggle menu",
+    "language": "Language",
+    "install": "Install",
+    "command": "command",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed. Select the command and copy it manually.",
+    "copiedStatus": "Copied to clipboard.",
+    "getApiKey": "Get an API key",
+    "getInTouch": "Get in touch",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System"
+  },
+  "nav": {
+    "howItWorks": "How it works",
+    "features": "Features",
+    "pricing": "Pricing",
+    "github": "GitHub",
+    "about": "About",
+    "services": "Services",
+    "works": "Work",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Webhook delivery API",
+    "title": "Webhooks that arrive. Every time.",
+    "description": "Tidehook delivers your webhooks with retries, signing and a full delivery log, so you can stop writing queue code.",
+    "primaryCta": "Get an API key",
+    "secondaryCta": "See how it works"
+  },
+  "logoCloud": {
+    "title": "Used by engineering teams at",
+    "customers": [
+      "Ledgerline",
+      "Parcelbird",
+      "Shiftboard",
+      "Northwind Pay",
+      "Quillstack",
+      "Brightdesk"
+    ]
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "intro": "Three steps, and the hard part is ours.",
+    "steps": [
+      {
+        "title": "Send an event",
+        "description": "Call the API or the SDK once. Tidehook stores the event and answers in milliseconds."
+      },
+      {
+        "title": "We retry and sign it",
+        "description": "Tidehook signs the request and delivers it, retrying with backoff until the endpoint says yes."
+      },
+      {
+        "title": "You check the log",
+        "description": "Every attempt is in the delivery log, with the response, so support questions take a minute."
+      }
+    ]
+  },
+  "features": {
+    "title": "Everything between send and received",
+    "intro": "The parts of webhook delivery that every team writes, gets wrong once, and then maintains forever.",
+    "items": [
+      {
+        "title": "Retries with backoff",
+        "description": "Failed deliveries retry for up to three days, with exponential backoff and jitter so a slow endpoint can recover."
+      },
+      {
+        "title": "HMAC signing",
+        "description": "Every request carries a SHA-256 signature and a timestamp, so receivers can reject forged or replayed events."
+      },
+      {
+        "title": "Replay",
+        "description": "Fixed a bug in your handler? Replay one event, or every event from the last hour, from the dashboard or the API."
+      },
+      {
+        "title": "Delivery logs",
+        "description": "See the request, the response and the timing of every attempt, searchable for 30 days on every plan."
+      },
+      {
+        "title": "Fan-out",
+        "description": "Send one event to many endpoints. Each endpoint gets its own retries, so one slow receiver never blocks the rest."
+      },
+      {
+        "title": "Rate limits",
+        "description": "Set a per-endpoint limit, and Tidehook queues the overflow instead of knocking your customer's server over."
+      }
+    ]
+  },
+  "signature": {
+    "title": "Verify a signature in 5 lines",
+    "intro": "Every request is signed with your endpoint's secret. The SDK checks the signature and the timestamp, and returns the event, or nothing if it was forged or replayed.",
+    "link": "See how signing works",
+    "caption": "Lines 4–8 verify the request",
+    "filename": "webhooks.js"
+  },
+  "stats": {
+    "title": "Built to be boring",
+    "items": [
+      {
+        "value": "99.99%",
+        "label": "Uptime over the last 12 months"
+      },
+      {
+        "value": "180ms",
+        "label": "p99 time from send to first attempt"
+      },
+      {
+        "value": "4.2bn",
+        "label": "Events delivered every month"
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Pay for what you send",
+    "intro": "Every plan includes retries, signing and replay. Retries never count as events.",
+    "perMonth": "/month",
+    "plans": [
+      {
+        "name": "Free",
+        "tagline": "For side projects and trying things out.",
+        "price": "$0",
+        "features": [
+          "100,000 events a month",
+          "3 endpoints",
+          "7-day delivery logs",
+          "Community support"
+        ],
+        "cta": "Get an API key",
+        "badge": ""
+      },
+      {
+        "name": "Pro",
+        "tagline": "For products with real customers.",
+        "price": "$49",
+        "badge": "Most popular",
+        "features": [
+          "2 million events included",
+          "$10 per extra million",
+          "Unlimited endpoints",
+          "30-day delivery logs",
+          "Email support"
+        ],
+        "cta": "Start with Pro"
+      },
+      {
+        "name": "Scale",
+        "tagline": "For platforms sending webhooks to thousands of customers.",
+        "price": "$399",
+        "features": [
+          "50 million events included",
+          "$6 per extra million",
+          "90-day delivery logs",
+          "SSO and audit logs",
+          "A 99.99% uptime SLA"
+        ],
+        "cta": "Talk to us",
+        "badge": ""
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Developers sleep better",
+    "items": [
+      {
+        "quote": "We deleted about two thousand lines of queue and retry code the week we switched. Nobody misses it.",
+        "name": "Priya Raman",
+        "role": "Staff engineer, Ledgerline"
+      },
+      {
+        "quote": "The delivery log is the feature. When a customer says they never got an event, support can answer without paging anyone.",
+        "name": "Tomás Ferreira",
+        "role": "Head of platform, Parcelbird"
+      },
+      {
+        "quote": "Signature verification took five lines, and replay saved us during our first big incident.",
+        "name": "Hana Okafor",
+        "role": "Founder, Shiftboard"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "question": "What counts as an event?",
+        "answer": "One call to send, whatever the number of endpoints it fans out to. Retries and replays are free."
+      },
+      {
+        "question": "How long do you keep retrying?",
+        "answer": "Up to three days, with exponential backoff. After that the event is marked as failed, and you can replay it at any time while it's in the log."
+      },
+      {
+        "question": "Can I bring my own signing secret?",
+        "answer": "Yes. Each endpoint has its own secret, and you can rotate it with a grace period where both the old and new secrets are valid."
+      },
+      {
+        "question": "Where is my data stored?",
+        "answer": "In the EU or the US, your choice, set per project. Event payloads are encrypted at rest."
+      },
+      {
+        "question": "What happens if I go over my plan?",
+        "answer": "Nothing breaks. On Free, events queue until the next month or until you upgrade. On Pro and Scale, extra events are billed per million."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Send your first webhook in five minutes",
+    "intro": "Install the SDK, add your API key, and send an event. The free plan needs no card.",
+    "button": "Get an API key"
+  },
+  "footer": {
+    "description": "Webhook delivery with retries, signing and logs, for teams who'd rather ship features.",
+    "status": "All systems operational",
+    "productTitle": "Product",
+    "developersTitle": "Developers",
+    "features": "Features",
+    "howItWorks": "How it works",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "docs": "Docs",
+    "changelog": "Changelog",
+    "github": "GitHub",
+    "copyright": "© 2026 Tidehook. All rights reserved.",
+    "siteTitle": "Site",
+    "about": "About",
+    "services": "Services",
+    "works": "Work",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "portfolio": {
+    "index": {
+      "title": "Selected work",
+      "intro": "Case studies on product design, research and delivery.",
+      "empty": "No projects yet.",
+      "view": "Read case study"
+    },
+    "caseStudy": {
+      "back": "Back to work",
+      "role": "Role",
+      "timeline": "Timeline",
+      "team": "Team",
+      "readingTime": "Reading time",
+      "minutes": "min read",
+      "next": "Next up",
+      "results": "Results"
+    }
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Building useful things for the web",
+    "intro": "I'm senseikatana. I design and build web products, developer tools and the occasional open-source library.",
+    "paragraphs": [
+      "I work across product design, front-end engineering and the small decisions in between: the shape of a flow, the wording of an empty state, the API surface a team has to live with.",
+      "This site collects selected projects, writing and the tools I build. The case studies go deeper than a screenshot when you want the details."
+    ],
+    "valuesTitle": "How I work",
+    "values": [
+      {
+        "title": "Clarity first",
+        "text": "The first version should be obvious to use and easy to change."
+      },
+      {
+        "title": "Ship the small version",
+        "text": "Answer the real question before adding the next feature."
+      },
+      {
+        "title": "Own the details",
+        "text": "Accessibility, performance and copy are part of the product, not polish."
+      }
+    ]
+  },
+  "blog": {
+    "title": "Writing",
+    "intro": "Notes on product, front-end and the tools I build.",
+    "empty": "No posts yet.",
+    "readMore": "Read the post",
+    "back": "Back to writing",
+    "minRead": "min read"
+  },
+  "services": {
+    "title": "Services",
+    "intro": "How I can help.",
+    "empty": "No services yet.",
+    "learnMore": "View service",
+    "back": "Back to services",
+    "featuresTitle": "What's included",
+    "ctaTitle": "Have a project in mind?",
+    "ctaText": "Tell me what you're building and I'll tell you how I can help.",
+    "ctaButton": "Get in touch"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Tell me about your project, or just say hi.",
+    "githubTitle": "GitHub",
+    "githubHint": "Open an issue or follow the work in the repository.",
+    "emailTitle": "Email",
+    "emailHint": "Write me an email.",
+    "formTitle": "Send a message",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "note": "The form isn't configured yet. Reach out on GitHub in the meantime."
+  },
+  "docs": {
+    "sidebarTitle": "Documentation",
+    "onThisPage": "On this page",
+    "previous": "Previous",
+    "next": "Next",
+    "fallbackNotice": "This documentation is currently available in English."
+  }
+}

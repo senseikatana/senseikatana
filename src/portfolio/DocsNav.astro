@@ -1,0 +1,45 @@
+---
+import { getLocalePath, useTranslations } from '@/i18n';
+import { docSlug, type DocEntry } from './docs';
+
+interface Props {
+  groups: { title: string; docs: DocEntry[] }[];
+  projectId: string;
+  current: DocEntry;
+}
+
+const { groups, projectId, current } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+const base = getLocalePath(Astro.currentLocale, `works/${projectId}`);
+---
+
+<nav aria-label={t.docs.sidebarTitle} class="space-y-6">
+  {groups.map((group) => (
+    <div>
+      <p class="text-xs font-semibold tracking-wide text-gray-500 uppercase">{group.title}</p>
+
+      <ul class="mt-2 space-y-1 border-s border-gray-200 ps-3">
+        {group.docs.map((doc) => {
+          const active = docSlug(doc) === docSlug(current);
+
+          return (
+            <li>
+              <a
+                href={`${base}/${docSlug(doc)}`}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'block rounded-md px-2 py-1.5 text-sm transition',
+                  active
+                    ? 'bg-gray-100 font-medium text-gray-900'
+                    : 'text-gray-600 hover:text-gray-900',
+                ]}
+              >
+                {doc.data.title}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</nav>
