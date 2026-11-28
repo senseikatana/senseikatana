@@ -1,5 +1,8 @@
 ---
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import '@/styles/bulma.scss';
 import '@/styles/global.css';
+import { getLang, getPathWithoutLocale, locales, useTranslations } from '@/i18n';
 
 type Props = {
   title: string;
@@ -9,20 +12,47 @@ type Props = {
 
 const { title, description = '', image } = Astro.props;
 
+const t = useTranslations(Astro.currentLocale);
+const lang = getLang(Astro.currentLocale);
+const path = getPathWithoutLocale(Astro.url.pathname);
+
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const ogImage = image && Astro.site ? new URL(image, Astro.site) : undefined;
+const alternates = locales.map((locale) => ({
+  locale,
+  href: getAbsoluteLocaleUrl(locale, path),
+}));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const theme =
+          stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+        const dark =
+          theme === 'dark' ||
+          (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />
+    ))}
+    {Astro.site && (
+      <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('en', path)} />
+    )}
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -30,15 +60,15 @@ const ogImage = image && Astro.site ? new URL(image, Astro.site) : undefined;
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
   </head>
-  <body>
+  <body class="min-h-screen">
     <a
       href="#main"
-      class="sr-only rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:absolute focus:top-4 focus:z-50"
+      class="sr-only rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50"
     >
-      Skip to content
+      {t.common.skipToContent}
     </a>
 
-    <header>
+    <header class="sticky top-0 z-40" data-auto-hide-nav>
       <slot name="header" />
     </header>
 

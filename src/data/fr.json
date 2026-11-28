@@ -1,0 +1,324 @@
+{
+  "site": {
+    "title": "Tidehook — Des webhooks qui arrivent. À chaque fois.",
+    "description": "Tidehook livre vos webhooks avec des relances, une signature et un journal complet des livraisons, pour que vous arrêtiez d'écrire du code de file d'attente."
+  },
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "toggleMenu": "Ouvrir le menu",
+    "language": "Langue",
+    "install": "Installer",
+    "command": "commande",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyFailed": "Échec de la copie. Sélectionnez la commande et copiez-la manuellement.",
+    "copiedStatus": "Copié dans le presse-papiers.",
+    "getApiKey": "Obtenir une clé API",
+    "getInTouch": "Contactez-moi",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système"
+  },
+  "nav": {
+    "howItWorks": "Fonctionnement",
+    "features": "Fonctionnalités",
+    "pricing": "Tarifs",
+    "github": "GitHub",
+    "about": "À propos",
+    "services": "Services",
+    "works": "Projets",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "API de livraison de webhooks",
+    "title": "Des webhooks qui arrivent. À chaque fois.",
+    "description": "Tidehook livre vos webhooks avec des relances, une signature et un journal complet des livraisons, pour que vous arrêtiez d'écrire du code de file d'attente.",
+    "primaryCta": "Obtenir une clé API",
+    "secondaryCta": "Voir le fonctionnement"
+  },
+  "logoCloud": {
+    "title": "Utilisé par les équipes d'ingénierie chez",
+    "customers": [
+      "Ledgerline",
+      "Parcelbird",
+      "Shiftboard",
+      "Northwind Pay",
+      "Quillstack",
+      "Brightdesk"
+    ]
+  },
+  "howItWorks": {
+    "title": "Fonctionnement",
+    "intro": "Trois étapes, et la partie difficile est pour nous.",
+    "steps": [
+      {
+        "title": "Envoyer un événement",
+        "description": "Appelez l'API ou le SDK une fois. Tidehook stocke l'événement et répond en quelques millisecondes."
+      },
+      {
+        "title": "Nous réessayons et signons",
+        "description": "Tidehook signe la requête et la livre, en réessayant avec un backoff jusqu'à ce que l'endpoint accepte."
+      },
+      {
+        "title": "Vous consultez le journal",
+        "description": "Chaque tentative figure dans le journal des livraisons, avec la réponse, pour que le support réponde en une minute."
+      }
+    ]
+  },
+  "features": {
+    "title": "Tout ce qui se passe entre l'envoi et la réception",
+    "intro": "Les parties de la livraison de webhooks que chaque équipe écrit, rate une fois, puis maintient pour toujours.",
+    "items": [
+      {
+        "title": "Relances avec backoff",
+        "description": "Les livraisons échouées sont retentées jusqu'à trois jours, avec un backoff exponentiel et du jitter pour qu'un endpoint lent puisse se rétablir."
+      },
+      {
+        "title": "Signature HMAC",
+        "description": "Chaque requête porte une signature SHA-256 et un horodatage, pour que les destinataires puissent rejeter les événements falsifiés ou rejoués."
+      },
+      {
+        "title": "Replay",
+        "description": "Vous avez corrigé un bug dans votre handler ? Rejouez un événement, ou tous ceux de la dernière heure, depuis le dashboard ou l'API."
+      },
+      {
+        "title": "Journaux de livraison",
+        "description": "Consultez la requête, la réponse et le timing de chaque tentative, recherchables pendant 30 jours sur tous les forfaits."
+      },
+      {
+        "title": "Fan-out",
+        "description": "Envoyez un événement à de nombreux endpoints. Chaque endpoint a ses propres relances, afin qu'un destinataire lent ne bloque jamais les autres."
+      },
+      {
+        "title": "Limites de débit",
+        "description": "Définissez une limite par endpoint, et Tidehook met en file le surplus au lieu de faire tomber le serveur de votre client."
+      }
+    ]
+  },
+  "signature": {
+    "title": "Vérifiez une signature en 5 lignes",
+    "intro": "Chaque requête est signée avec le secret de votre endpoint. Le SDK vérifie la signature et l'horodatage, et renvoie l'événement, ou rien s'il a été falsifié ou rejoué.",
+    "link": "Voir comment fonctionne la signature",
+    "caption": "Les lignes 4 à 8 vérifient la requête",
+    "filename": "webhooks.js"
+  },
+  "stats": {
+    "title": "Conçu pour être ennuyeux",
+    "items": [
+      {
+        "value": "99,99 %",
+        "label": "Disponibilité sur les 12 derniers mois"
+      },
+      {
+        "value": "180ms",
+        "label": "p99 entre l'envoi et la première tentative"
+      },
+      {
+        "value": "4,2 Md",
+        "label": "Événements livrés chaque mois"
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Payez ce que vous envoyez",
+    "intro": "Chaque forfait inclut les relances, la signature et le replay. Les relances ne comptent jamais comme des événements.",
+    "perMonth": "/mois",
+    "plans": [
+      {
+        "name": "Free",
+        "tagline": "Pour les projets perso et les essais.",
+        "price": "$0",
+        "features": [
+          "100 000 événements par mois",
+          "3 endpoints",
+          "Journaux de livraison sur 7 jours",
+          "Support communautaire"
+        ],
+        "cta": "Obtenir une clé API",
+        "badge": ""
+      },
+      {
+        "name": "Pro",
+        "tagline": "Pour les produits avec de vrais clients.",
+        "price": "$49",
+        "badge": "Le plus populaire",
+        "features": [
+          "2 millions d'événements inclus",
+          "10 $ par million supplémentaire",
+          "Endpoints illimités",
+          "Journaux de livraison sur 30 jours",
+          "Support par email"
+        ],
+        "cta": "Commencer avec Pro"
+      },
+      {
+        "name": "Scale",
+        "tagline": "Pour les plateformes qui envoient des webhooks à des milliers de clients.",
+        "price": "$399",
+        "features": [
+          "50 millions d'événements inclus",
+          "6 $ par million supplémentaire",
+          "Journaux de livraison sur 90 jours",
+          "SSO et journaux d'audit",
+          "Un SLA de disponibilité de 99,99 %"
+        ],
+        "cta": "Parlez-nous",
+        "badge": ""
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "Les développeurs dorment mieux",
+    "items": [
+      {
+        "quote": "Nous avons supprimé environ deux mille lignes de code de file d'attente et de relance la semaine de notre migration. Personne ne les regrette.",
+        "name": "Priya Raman",
+        "role": "Ingénieure staff, Ledgerline"
+      },
+      {
+        "quote": "Le journal des livraisons est LA fonctionnalité. Quand un client dit qu'il n'a jamais reçu un événement, le support répond sans réveiller personne.",
+        "name": "Tomás Ferreira",
+        "role": "Head of platform, Parcelbird"
+      },
+      {
+        "quote": "La vérification de signature a pris cinq lignes, et le replay nous a sauvés lors de notre premier gros incident.",
+        "name": "Hana Okafor",
+        "role": "Fondatrice, Shiftboard"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "question": "Qu'est-ce qui compte comme un événement ?",
+        "answer": "Un seul appel à send, quel que soit le nombre d'endpoints vers lesquels il est distribué. Les relances et les replays sont gratuits."
+      },
+      {
+        "question": "Pendant combien de temps réessayez-vous ?",
+        "answer": "Jusqu'à trois jours, avec un backoff exponentiel. Ensuite, l'événement est marqué comme échoué, et vous pouvez le rejouer à tout moment tant qu'il est dans le journal."
+      },
+      {
+        "question": "Puis-je utiliser mon propre secret de signature ?",
+        "answer": "Oui. Chaque endpoint a son propre secret, et vous pouvez le faire tourner avec une période de grâce où l'ancien et le nouveau secret sont valides."
+      },
+      {
+        "question": "Où sont stockées mes données ?",
+        "answer": "Dans l'UE ou aux États-Unis, à votre choix, par projet. Les payloads sont chiffrés au repos."
+      },
+      {
+        "question": "Que se passe-t-il si je dépasse mon forfait ?",
+        "answer": "Rien ne casse. Sur Free, les événements sont mis en file jusqu'au mois suivant ou jusqu'à votre passage à un forfait supérieur. Sur Pro et Scale, les événements supplémentaires sont facturés par million."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Envoyez votre premier webhook en cinq minutes",
+    "intro": "Installez le SDK, ajoutez votre clé API et envoyez un événement. Le forfait gratuit ne demande pas de carte.",
+    "button": "Obtenir une clé API"
+  },
+  "footer": {
+    "description": "Livraison de webhooks avec relances, signature et journaux, pour les équipes qui préfèrent livrer des fonctionnalités.",
+    "status": "Tous les systèmes sont opérationnels",
+    "productTitle": "Produit",
+    "developersTitle": "Développeurs",
+    "features": "Fonctionnalités",
+    "howItWorks": "Fonctionnement",
+    "pricing": "Tarifs",
+    "faq": "FAQ",
+    "docs": "Documentation",
+    "changelog": "Changelog",
+    "github": "GitHub",
+    "copyright": "© 2026 Tidehook. Tous droits réservés.",
+    "siteTitle": "Site",
+    "about": "À propos",
+    "services": "Services",
+    "works": "Projets",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "portfolio": {
+    "index": {
+      "title": "Travaux sélectionnés",
+      "intro": "Études de cas sur le design produit, la recherche et la livraison.",
+      "empty": "Pas encore de projets.",
+      "view": "Lire l'étude de cas"
+    },
+    "caseStudy": {
+      "back": "Retour aux travaux",
+      "role": "Rôle",
+      "timeline": "Durée",
+      "team": "Équipe",
+      "readingTime": "Temps de lecture",
+      "minutes": "min de lecture",
+      "next": "Suivant",
+      "results": "Résultats"
+    }
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Construire des choses utiles pour le web",
+    "intro": "Je suis senseikatana. Je conçois et construis des produits web, des outils pour développeurs et parfois une bibliothèque open source.",
+    "paragraphs": [
+      "Je travaille entre design produit, ingénierie front-end et les petites décisions qui se trouvent entre les deux : la forme d'un parcours, le texte d'un état vide, la surface d'API avec laquelle une équipe doit vivre.",
+      "Ce site rassemble des projets sélectionnés, des articles et les outils que je construis. Les études de cas vont plus loin qu'une capture d'écran quand vous voulez les détails."
+    ],
+    "valuesTitle": "Ma façon de travailler",
+    "values": [
+      {
+        "title": "La clarté d'abord",
+        "text": "La première version doit être évidente à utiliser et facile à modifier."
+      },
+      {
+        "title": "Livrer la petite version",
+        "text": "Répondre à la vraie question avant d’ajouter la fonctionnalité suivante."
+      },
+      {
+        "title": "Soigner les détails",
+        "text": "Accessibilité, performance et textes font partie du produit, pas d'une finition."
+      }
+    ]
+  },
+  "blog": {
+    "title": "Articles",
+    "intro": "Notes sur le produit, le front-end et les outils que je construis.",
+    "empty": "Pas encore d'articles.",
+    "readMore": "Lire l'article",
+    "back": "Retour aux articles",
+    "minRead": "min de lecture"
+  },
+  "services": {
+    "title": "Services",
+    "intro": "Comment je peux aider.",
+    "empty": "Pas encore de services.",
+    "learnMore": "Voir le service",
+    "back": "Retour aux services",
+    "featuresTitle": "Ce qui est inclus",
+    "ctaTitle": "Un projet en tête ?",
+    "ctaText": "Dites-moi ce que vous construisez et je vous dirai comment je peux aider.",
+    "ctaButton": "Contactez-moi"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Parlez-moi de votre projet, ou dites simplement bonjour.",
+    "githubTitle": "GitHub",
+    "githubHint": "Ouvrez une issue ou suivez le travail dans le dépôt.",
+    "emailTitle": "Email",
+    "emailHint": "Écrivez-moi un email.",
+    "formTitle": "Envoyer un message",
+    "name": "Nom",
+    "email": "Email",
+    "message": "Message",
+    "send": "Envoyer le message",
+    "note": "Le formulaire n'est pas encore configuré. En attendant, écrivez-moi sur GitHub."
+  },
+  "docs": {
+    "sidebarTitle": "Documentation",
+    "onThisPage": "Sur cette page",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "fallbackNotice": "Cette documentation est actuellement disponible en anglais."
+  }
+}

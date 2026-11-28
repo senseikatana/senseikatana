@@ -1,0 +1,22 @@
+---
+import { getLang } from '@/i18n';
+import CaseStudyPage from './CaseStudyPage.astro';
+import DocsPage from './DocsPage.astro';
+import { getProjectDocs } from './docs';
+import { entrySlug, type WorkEntry } from './works';
+
+interface Props {
+  entry: WorkEntry;
+  next?: WorkEntry;
+}
+
+const { entry, next } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const { docs, fallback } = await getProjectDocs(entrySlug(entry), lang);
+---
+
+{docs.length > 0 ? (
+  <DocsPage project={entry} docs={docs} current={docs[0]} fallback={fallback} />
+) : (
+  <CaseStudyPage entry={entry} next={next} />
+)}

@@ -1,0 +1,71 @@
+---
+import { render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Footer from '@shared/components/Footer.astro';
+import Header from '@shared/components/Header.astro';
+import { SITE } from '@/config/site';
+import { getLang, getLocalePath, useTranslations } from '@/i18n';
+import type { ServiceEntry } from './services';
+
+interface Props {
+  entry: ServiceEntry;
+}
+
+const { entry } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+const lang = getLang(Astro.currentLocale);
+const { Content } = await render(entry);
+const servicesHref = getLocalePath(lang, 'services');
+const contactHref = getLocalePath(lang, 'contact');
+---
+
+<Layout title={`${entry.data.title} — ${SITE.name}`} description={entry.data.summary}>
+  <Header slot="header" />
+
+  <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+    <a
+      href={servicesHref}
+      class="inline-flex items-center gap-1 text-sm font-medium text-gray-600 transition hover:text-gray-900"
+    >
+      &larr; {t.services.back}
+    </a>
+
+    <h1 class="mt-6 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+      {entry.data.title}
+    </h1>
+
+    <p class="mt-4 text-lg text-pretty text-gray-600">{entry.data.summary}</p>
+
+    <div class="mt-8 rounded-xl border border-gray-200 p-6">
+      <h2 class="font-semibold text-gray-900">{t.services.featuresTitle}</h2>
+
+      <ul class="mt-3 grid grid-cols-1 gap-2 text-sm text-gray-600 sm:grid-cols-2">
+        {entry.data.features.map((feature) => (
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 text-teal-700" aria-hidden="true">
+              ✓
+            </span>
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="case-study-body">
+      <Content />
+    </div>
+
+    <div class="mt-12 rounded-xl bg-gray-50 p-8">
+      <h2 class="text-2xl font-bold text-gray-900">{t.services.ctaTitle}</h2>
+      <p class="mt-2 text-gray-600">{t.services.ctaText}</p>
+      <a
+        href={contactHref}
+        class="mt-6 inline-block rounded-md bg-teal-700 px-6 py-3 text-sm font-medium text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+      >
+        {t.services.ctaButton}
+      </a>
+    </div>
+  </article>
+
+  <Footer slot="footer" />
+</Layout>

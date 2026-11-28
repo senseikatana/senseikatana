@@ -1,0 +1,60 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Footer from '@shared/components/Footer.astro';
+import Header from '@shared/components/Header.astro';
+import { SITE } from '@/config/site';
+import { getLocalePath, useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.currentLocale);
+const worksHref = getLocalePath(Astro.currentLocale, 'works');
+const contactHref = getLocalePath(Astro.currentLocale, 'contact');
+---
+
+<Layout title={`${t.about.title} — ${SITE.name}`} description={t.about.intro}>
+  <Header slot="header" />
+
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+    <p class="text-sm font-semibold text-teal-700">{t.about.eyebrow}</p>
+
+    <h1 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+      {t.about.title}
+    </h1>
+
+    <p class="mt-4 text-lg text-pretty text-gray-600">{t.about.intro}</p>
+
+    <div class="mt-8 space-y-4 text-gray-600">
+      {t.about.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+
+    <h2 class="mt-12 text-2xl font-bold text-gray-900">{t.about.valuesTitle}</h2>
+
+    <dl class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+      {t.about.values.map((value) => (
+        <div class="rounded-lg border border-gray-200 p-6">
+          <dt class="font-semibold text-gray-900">{value.title}</dt>
+          <dd class="mt-2 text-sm text-gray-600">{value.text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a
+        href={worksHref}
+        class="rounded-md bg-teal-700 px-6 py-3 text-sm font-medium text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+      >
+        {t.nav.works}
+      </a>
+
+      <a
+        href={contactHref}
+        class="rounded-md border border-gray-300 bg-white px-6 py-3 text-sm font-medium text-gray-900 transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+      >
+        {t.common.getInTouch}
+      </a>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Layout>

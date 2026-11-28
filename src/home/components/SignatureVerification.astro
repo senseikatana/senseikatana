@@ -1,6 +1,9 @@
 ---
 import { Code } from 'astro:components';
 import { ROUTES } from '@/config/site';
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.currentLocale);
 
 const snippet = `import { verify } from '@tidehook/node'
 
@@ -17,22 +20,19 @@ app.post('/webhooks', express.raw({ type: '*/*' }), (req, res) => {
 ---
 
 <section id="verify" aria-labelledby="verify-title">
-  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-5 lg:items-center lg:px-8">
+  <div class="mx-auto grid max-w-[90rem] gap-12 px-4 py-16 sm:px-6 lg:grid-cols-5 lg:items-center lg:px-8">
     <div class="lg:col-span-2">
       <h2 id="verify-title" class="text-3xl font-bold text-gray-900 sm:text-4xl">
-        Verify a signature in 5 lines
+        {t.signature.title}
       </h2>
 
-      <p class="mt-4 text-lg text-pretty text-gray-600">
-        Every request is signed with your endpoint&apos;s secret. The SDK checks the signature and
-        the timestamp, and returns the event, or nothing if it was forged or replayed.
-      </p>
+      <p class="mt-4 text-lg text-pretty text-gray-600">{t.signature.intro}</p>
 
       <a
         href={ROUTES.features}
         class="mt-6 inline-block font-medium text-teal-700 hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
       >
-        See how signing works
+        {t.signature.link}
       </a>
     </div>
 
@@ -41,15 +41,15 @@ app.post('/webhooks', express.raw({ type: '*/*' }), (req, res) => {
       class="overflow-hidden rounded-lg border border-gray-800 bg-gray-950 lg:col-span-3"
     >
       <figcaption class="flex items-center justify-between gap-4 border-b border-gray-800 px-4 py-2.5 text-sm">
-        <span class="font-mono text-gray-100">webhooks.js</span>
-        <span class="text-gray-400">Lines 4&ndash;8 verify the request</span>
+        <span class="font-mono text-gray-100">{t.signature.filename}</span>
+        <span class="text-gray-400">{t.signature.caption}</span>
       </figcaption>
 
       <Code
         code={snippet}
         lang="js"
         theme="github-dark"
-        class="verify-code code-with-lines font-mono text-sm leading-6"
+        class="code-panel verify-code code-with-lines font-mono text-sm leading-6"
       />
     </figure>
   </div>
