@@ -3,6 +3,12 @@ dist/
 
 # generated types
 .astro/
+.kode/
+.minimax/
+.vibe/
+.vscode/
+.codestudio/
+
 
 # dependencies
 node_modules/
@@ -16,6 +22,9 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+!.env.example 
+
+
 
 # macOS-specific files
 .DS_Store

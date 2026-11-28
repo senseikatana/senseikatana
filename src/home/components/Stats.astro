@@ -1,0 +1,24 @@
+---
+const stats = [
+  { value: '99.99%', label: 'Uptime over the last 12 months' },
+  { value: '180ms', label: 'p99 time from send to first attempt' },
+  { value: '4.2bn', label: 'Events delivered every month' },
+];
+---
+
+<section aria-labelledby="stats-title" class="bg-gray-50">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <h2 id="stats-title" class="text-center text-3xl font-bold text-gray-900 sm:text-4xl">
+      Built to be boring
+    </h2>
+
+    <dl class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+      {stats.map((stat) => (
+        <div class="flex flex-col rounded-lg border border-gray-200 bg-white p-6 text-center">
+          <dt class="order-last mt-2 text-gray-600">{stat.label}</dt>
+          <dd class="text-4xl font-bold text-gray-900">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
