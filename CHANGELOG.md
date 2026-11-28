@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.2.1] - 2026-11-28
+
+Highlights: fix(release): publish notes via file to avoid argument limit.
+
+- 🐛 fix(release): publish notes via file to avoid argument limit `6c2ded5`
+  - `package.json`
+  - `scripts/release.mjs`
+
 ## [3.2.0] - 2026-11-28
 
 Highlights: feat: add resume sections to about page and fix(infra): do not detach showcase in the same run that attaches it, plus 27 more changes.
