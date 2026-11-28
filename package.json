@@ -1,38 +1,13 @@
 {
   "name": "senseikatana",
   "version": "3.1.9",
-  "description": "Personal site and digital CV — senseikatana.com",
-  "private": true,
+  "description": "Official creative personal website by @senseikatana - Sergio Jurado",
   "type": "module",
-  "packageManager": "bun@1.4.4",
-  "workspaces": [
-    "web"
-  ],
-  "trustedDependencies": [
-    "better-sqlite3",
-    "sharp",
-    "esbuild"
-  ],
   "scripts": {
     "prepare": "husky",
-    "dev": "bun run --filter @senseikatana/web dev",
-    "build": "bun run --filter @senseikatana/web build",
-    "build:all": "node scripts/build-all.mjs",
-    "preview": "bun run --filter @senseikatana/web preview",
-    "check": "prettier --check . && eslint . && bun run --filter @senseikatana/web check",
-    "format": "prettier --write .",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "deploy": "bun run build && bunx wrangler@4.162.0 pages deploy web/dist --project-name senseikatana-web --branch main",
-    "deploy:preview": "bun run build && bunx wrangler@4.162.0 pages deploy web/dist --project-name senseikatana-web --branch dev",
-    "tunnel": "cloudflared tunnel --url http://localhost:4321 --no-autoupdate",
-    "docs:dev": "node scripts/docs.mjs dev",
-    "docs:build": "node scripts/docs.mjs build",
-    "docs:preview": "node scripts/docs.mjs preview",
-    "docs:deploy": "node scripts/docs.mjs deploy",
-    "docs:gh": "node scripts/docs.mjs gh",
-    "docs:clean": "node scripts/docs.mjs clean",
-    "deploy:proxy": "bunx wrangler@4.162.0 deploy -c workers/docs-proxy/wrangler.jsonc"
+    "dev": "bun run dev",
+    "build": "bun run build",
+    "preview": "bun run preview"
   },
   "author": "Sergio Jurado",
   "license": "MIT",
@@ -49,20 +24,16 @@
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.3",
     "eslint": "^10.14.0",
-    "eslint-plugin-astro": "^1.6.0",
+    "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.13.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prettier": "^3.9.10",
-    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-astro": "^1.1.2",
     "rimraf": "^6.1.4",
     "tailwindcss": "^4.3.3",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.13.1",
-    "typedoc-vitepress-theme": "^1.1.4",
-    "typescript-eslint": "^8.71.0",
-    "vitepress": "^1.6.4",
-    "vitest": "5.0.3"
-  },
-  "overrides": {}
+    "typescript-eslint": "^8.71.0"
+  }
 }
