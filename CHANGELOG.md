@@ -7,6 +7,96 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.4.1] - 2026-12-08
+
+Highlights: feat(components): add active, activeBar and bar.
+
+- 🚀 feat(components): add active, activeBar and bar `b65f580`
+  - `src/about/AboutPage.astro`
+  - `src/assets/astro.svg`
+  - `src/assets/background.svg`
+  - `src/avatars/components/Avatar.astro`
+  - `src/blog/BlogIndexPage.astro`
+  - `src/blog/BlogPostPage.astro`
+  - `src/blog/posts.ts`
+  - `src/contact/ContactPage.astro`
+  - `src/home/HomePage.astro`
+  - `src/home/components/CallToAction.astro`
+  - `src/home/components/Faq.astro`
+  - `src/home/components/Features.astro`
+  - `src/home/components/Hero.astro`
+  - `src/home/components/HowItWorks.astro`
+  - `src/home/components/LogoCloud.astro`
+  - `src/home/components/Pricing.astro`
+  - `src/home/components/SignatureVerification.astro`
+  - `src/home/components/Stats.astro`
+  - `src/home/components/Testimonials.astro`
+  - `src/layouts/Layout.astro`
+  - `src/pages/[lang]/about.astro`
+  - `src/pages/[lang]/blog/[slug].astro`
+  - `src/pages/[lang]/blog/index.astro`
+  - `src/pages/[lang]/contact.astro`
+  - `src/pages/[lang]/index.astro`
+  - `src/pages/[lang]/services/[serviceId].astro`
+  - `src/pages/[lang]/services/index.astro`
+  - `src/pages/[lang]/works/[projectId].astro`
+  - `src/pages/[lang]/works/[projectId]/[...doc].astro`
+  - `src/pages/[lang]/works/index.astro`
+  - `src/pages/_pages/about/AboutPage.astro`
+  - `src/pages/_pages/blog/BlogIndexPage.astro`
+  - `src/pages/_pages/blog/BlogPostPage.astro`
+  - `src/pages/_pages/blog/posts.ts`
+  - `src/pages/_pages/contact/ContactPage.astro`
+  - `src/pages/_pages/home/HomePage.astro`
+  - `src/pages/_pages/home/components/CallToAction.astro`
+  - `src/pages/_pages/home/components/Faq.astro`
+  - `src/pages/_pages/home/components/Features.astro`
+  - `src/pages/_pages/home/components/Hero.astro`
+  - `src/pages/_pages/home/components/HowItWorks.astro`
+  - `src/pages/_pages/home/components/LogoCloud.astro`
+  - `src/pages/_pages/home/components/Pricing.astro`
+  - `src/pages/_pages/home/components/SignatureVerification.astro`
+  - `src/pages/_pages/home/components/Stats.astro`
+  - `src/pages/_pages/home/components/Testimonials.astro`
+  - `src/pages/_pages/portfolio/DocsNav.astro`
+  - `src/pages/_pages/portfolio/DocsPage.astro`
+  - `src/pages/_pages/portfolio/WorkPage.astro`
+  - `src/pages/_pages/portfolio/WorksIndexPage.astro`
+  - `src/pages/_pages/portfolio/docs.ts`
+  - `src/pages/_pages/portfolio/works.ts`
+  - `src/pages/_pages/services/ServicePage.astro`
+  - `src/pages/_pages/services/ServicesIndexPage.astro`
+  - `src/pages/_pages/services/services.ts`
+  - `src/pages/about.astro`
+  - `src/pages/blog/[slug].astro`
+  - `src/pages/blog/index.astro`
+  - `src/pages/contact.astro`
+  - `src/pages/index.astro`
+  - `src/pages/services/[serviceId].astro`
+  - `src/pages/services/index.astro`
+  - `src/pages/works/[projectId].astro`
+  - `src/pages/works/[projectId]/[...doc].astro`
+  - `src/pages/works/index.astro`
+  - `src/portfolio/DocsNav.astro`
+  - `src/portfolio/DocsPage.astro`
+  - `src/portfolio/WorkPage.astro`
+  - `src/portfolio/WorksIndexPage.astro`
+  - `src/portfolio/docs.ts`
+  - `src/portfolio/works.ts`
+  - `src/scripts/auto-hide-nav.ts`
+  - `src/scripts/nav.ts`
+  - `src/scripts/site-bar.ts`
+  - `src/services/ServicePage.astro`
+  - `src/services/ServicesIndexPage.astro`
+  - `src/services/services.ts`
+  - `src/shared/components/Header.astro`
+  - `src/styles/global.css`
+- 📝 docs(README.md): update SenseiKatana, Installation and or sections `e8c280b`
+- 🐛 fix(release): publish notes via file to avoid argument limit `6c2ded5`
+- ♻️ refactor: remove PortfolioCaseStudy and PortfolioHome components; streamline navigation and improve mobile responsiveness `eb30495`
+- 🚀 feat: add resume sections to about page `b216aa4`
+- 🚀 feat(services): add active, alternates and applyTheme `3d302b3`
+
 ## [3.4.0] - 2026-11-28
 
 Maintenance release with 1 change.
