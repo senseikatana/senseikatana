@@ -1,7 +1,7 @@
 ---
 import { z } from 'zod';
-import BlogPostPage from '@/blog/BlogPostPage.astro';
-import { entrySlug, getPosts, type BlogEntry } from '@/blog/posts';
+import BlogPostPage from '@/pages/_pages/blog/BlogPostPage.astro';
+import { entrySlug, getPosts, type BlogEntry } from '@/pages/_pages/blog/posts';
 import { defaultLang, getLang, isLang, locales, type Lang } from '@/i18n';
 
 interface Props {
