@@ -1,8 +1,13 @@
 ---
 import { z } from 'zod';
-import DocsPage from '@/portfolio/DocsPage.astro';
-import { docSlug, getDocProjectIds, getProjectDocs, type DocEntry } from '@/portfolio/docs';
-import { entrySlug, getWork, type WorkEntry } from '@/portfolio/works';
+import DocsPage from '@/pages/_pages/portfolio/DocsPage.astro';
+import {
+  docSlug,
+  getDocProjectIds,
+  getProjectDocs,
+  type DocEntry,
+} from '@/pages/_pages/portfolio/docs';
+import { entrySlug, getWork, type WorkEntry } from '@/pages/_pages/portfolio/works';
 import { defaultLang } from '@/i18n';
 
 interface Props {

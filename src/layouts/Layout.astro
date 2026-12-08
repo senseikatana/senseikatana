@@ -69,9 +69,7 @@ const alternates = locales.map((locale) => ({
       {t.common.skipToContent}
     </a>
 
-    <header class="sticky top-0 z-40" data-auto-hide-nav>
-      <slot name="header" />
-    </header>
+    <slot name="header" />
 
     <main id="main">
       <slot />
