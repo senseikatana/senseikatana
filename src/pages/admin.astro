@@ -1,0 +1,10 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Admin from '@/islands/admin';
+import { profile } from '@/lib/portfolio-data';
+---
+
+<BaseLayout title={`Admin — ${profile.name}`} noindex>
+  <!-- Rendered in the browser only: access is decided by the session and the database policies. -->
+  <Admin client:only="react" />
+</BaseLayout>

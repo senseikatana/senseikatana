@@ -1,0 +1,107 @@
+---
+import '@/styles/global.css';
+import { profile } from '@/lib/portfolio-data';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const defaultTitle = `${profile.name} — ${profile.role}, Lisbon`;
+const defaultDescription = `${profile.name} is a design engineer in Lisbon building calm, durable interfaces for product teams: design systems, front-end craft and selected work.`;
+const defaultShareDescription =
+  'Design systems, product work and hand-built front ends from a design engineer in Lisbon. Twelve years of shipping calm, durable interfaces.';
+
+const {
+  title = defaultTitle,
+  description = defaultDescription,
+  image = '/og-image.png',
+  imageAlt = `${profile.name} — ${profile.role}. A dark card with the words ${profile.role} set in large type.`,
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const isHome = Astro.url.pathname === '/';
+const shareTitle = isHome ? `${profile.name} — ${profile.role}` : title;
+const shareDescription = isHome ? defaultShareDescription : description;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#141110" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <script is:inline>
+      /* Apply the saved or system theme before the page paints. Keep in sync with src/lib/theme.ts. */
+      (function () {
+        var key = 'mara-theme';
+        var stored = null;
+        try {
+          stored = localStorage.getItem(key);
+        } catch (error) {
+          stored = null;
+        }
+        var prefersLight =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme =
+          stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark';
+        var root = document.documentElement;
+        root.classList.toggle('dark', theme === 'dark');
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#141110' : '#f9f6f1');
+      })();
+    </script>
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={shareDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={shareDescription} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+  </head>
+  <body>
+    <div class="relative min-h-screen">
+      <div
+        aria-hidden="true"
+        class="grain pointer-events-none fixed inset-0 z-50 opacity-[0.035]"
+      ></div>
+      <slot />
+    </div>
+  </body>
+</html>

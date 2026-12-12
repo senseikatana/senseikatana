@@ -1,0 +1,287 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-surface-2: hsl(var(--surface-2));
+  --color-surface: hsl(var(--surface));
+
+  --color-muted: hsl(var(--surface-2));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-ring: hsl(var(--ring));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --font-display: Syne, ui-sans-serif, sans-serif;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --container-page: 78rem;
+
+  --tracking-tightest: -0.045em;
+
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-rise-in: rise-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-dialog-in: dialog-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+}
+
+@utility page-shell {
+  @apply mx-auto w-full max-w-page px-5 sm:px-8;
+}
+
+@utility section {
+  @apply relative py-16 sm:py-20 md:py-28;
+}
+
+@utility kicker {
+  @apply font-mono text-[0.72rem] leading-none text-muted-foreground;
+  letter-spacing: 0.16em;
+}
+
+@utility kicker-mark {
+  @apply mr-2 text-primary;
+}
+
+@utility text-sweep {
+  background-image: var(--brand-sweep);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility hero-grid {
+  background-image: linear-gradient(to right, hsl(var(--border) / 0.55) 1px, transparent 1px);
+  background-size: 6rem 100%;
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 88%);
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+@utility grain {
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  html:not(.dark) & {
+    mix-blend-mode: multiply;
+  }
+}
+
+/* Plain classes (not utilities) so `chip chip-code` keeps its source order. */
+@layer components {
+  .chip {
+    @apply inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 text-[0.78rem] leading-5 text-foreground/80;
+  }
+
+  .chip-code {
+    @apply font-mono text-[0.72rem] tracking-tight text-foreground/70;
+  }
+
+  .chip-craft {
+    @apply border-accent/30 bg-accent/6 text-accent;
+  }
+
+  /* Markdown bodies from src/content/blog. */
+  .post-body > p,
+  .post-body > ul > li > p {
+    @apply mt-4 text-[0.95rem] leading-relaxed text-muted-foreground;
+  }
+
+  .post-body > h2 {
+    @apply mt-10 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl;
+  }
+
+  .post-body > h3 {
+    @apply mt-8 font-display text-lg font-bold tracking-tight text-foreground;
+  }
+
+  .post-body > blockquote {
+    @apply mt-6 border-l-2 border-primary/60 pl-5 font-display text-[1.05rem] italic leading-relaxed text-foreground/90;
+  }
+
+  .post-body > blockquote > p {
+    @apply m-0 text-inherit;
+  }
+
+  .post-body > ul,
+  .post-body > ol {
+    @apply mt-4 space-y-2 pl-5 text-[0.95rem] leading-relaxed text-muted-foreground;
+  }
+
+  .post-body > ul {
+    @apply list-disc;
+  }
+
+  .post-body > ol {
+    @apply list-decimal;
+  }
+
+  .post-body a {
+    @apply text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary;
+  }
+
+  .post-body code {
+    @apply rounded-xs bg-surface-2 px-1 py-0.5 font-mono text-[0.85em] text-foreground;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 39 38% 96%;
+    --surface: 40 50% 99%;
+    --surface-2: 36 26% 92%;
+    --foreground: 26 22% 11%;
+    --muted-foreground: 28 10% 37%;
+    --border: 32 16% 82%;
+    --input: 32 12% 54%;
+    --primary: 20 86% 38%;
+    --primary-foreground: 36 45% 98%;
+    --accent: 159 36% 29%;
+    --accent-foreground: 0 0% 100%;
+    --ring: 20 86% 38%;
+    --destructive: 0 70% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --brand-sweep: linear-gradient(
+      100deg,
+      hsl(34 88% 34%) 0%,
+      hsl(20 88% 38%) 52%,
+      hsl(8 78% 36%) 100%
+    );
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 24 12% 7%;
+    --surface: 24 10% 10%;
+    --surface-2: 24 9% 15%;
+    --foreground: 38 24% 92%;
+    --muted-foreground: 32 9% 62%;
+    --border: 30 8% 21%;
+    --input: 30 10% 40%;
+    --primary: 24 91% 64%;
+    --primary-foreground: 24 45% 9%;
+    --accent: 158 38% 60%;
+    --accent-foreground: 160 42% 9%;
+    --ring: 24 91% 64%;
+    --destructive: 0 78% 68%;
+    --destructive-foreground: 0 60% 8%;
+    --brand-sweep: linear-gradient(
+      100deg,
+      hsl(43 96% 74%) 0%,
+      hsl(24 91% 64%) 52%,
+      hsl(10 78% 62%) 100%
+    );
+  }
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+
+  /* Tailwind v4 leaves buttons on the default cursor; the design expects a pointer. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  /* One restrained colour crossfade while a theme change lands. */
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition-property:
+      background-color, border-color, color, fill, stroke, outline-color, transform !important;
+    transition-duration: 220ms !important;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition-delay: 0s !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .theme-transition,
+    .theme-transition *,
+    .theme-transition *::before,
+    .theme-transition *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

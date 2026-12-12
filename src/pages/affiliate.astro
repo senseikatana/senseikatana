@@ -1,0 +1,249 @@
+---
+import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import { profile } from '@/lib/portfolio-data';
+
+const HOTMART_URL = 'https://hotmart.com/en/marketplace';
+
+interface Pillar {
+  title: string;
+  body: string;
+}
+
+const pillars: Pillar[] = [
+  {
+    title: 'One platform, many product types',
+    body: 'Hotmart hosts courses, ebooks, memberships, templates and live events. As an affiliate you can promote almost any of them from a single catalog, with checkout and delivery handled for you.',
+  },
+  {
+    title: 'Commissions set by the producer',
+    body: 'Each product lists its own rate and terms. Typical info-product rates sit somewhere between 10% and 80% of the price, but the only number that matters is the one printed on the product page you are actually approved for.',
+  },
+  {
+    title: 'Trust decides conversions',
+    body: 'Nobody spends money on an info product from a stranger. Your job is not traffic alone — it is proving you have used the thing you are recommending.',
+  },
+];
+
+interface Step {
+  n: string;
+  title: string;
+  body: string;
+}
+
+const steps: Step[] = [
+  {
+    n: '01',
+    title: 'Pick a problem, not a product',
+    body: 'Write down the audience you already speak to and the one specific problem they would pay to remove. Then search the marketplace for products that solve exactly that. A list of twenty random offers converts worse than one relevant one.',
+  },
+  {
+    n: '02',
+    title: 'Read the terms before you buy',
+    body: 'Commission rate, approval rules, cookie window (commonly 60 days, but per product), whether first or last click wins, refund clawbacks and any restriction on paid ads or brand bidding. If brand bidding is forbidden, your whole traffic plan changes.',
+  },
+  {
+    n: '03',
+    title: 'Buy and finish the product',
+    body: 'This is the step most affiliates skip and the reason their reviews read like marketing. Take the course, do the exercises, note what worked and where it fell short. Those notes are your content.',
+  },
+  {
+    n: '04',
+    title: 'Publish proof, then the link',
+    body: 'One honest walkthrough — what you built with it, screenshots, the parts that disappointed you — converts better than ten hype posts. Disclose the affiliate relationship plainly at the top, not in grey text at the bottom.',
+  },
+  {
+    n: '05',
+    title: 'Track and prune',
+    body: 'Tag each link or use the platform reporting to see clicks, approval rate, conversions and refunds per product. Keep the two or three that actually pay and retire the rest. A page with dead offers costs trust.',
+  },
+];
+
+interface Faq {
+  q: string;
+  a: string;
+}
+
+const faqs: Faq[] = [
+  {
+    q: 'Do I need an audience to start?',
+    a: 'No, but you need somewhere the right people already gather: a newsletter, a niche community, a search-driven blog or a channel. Affiliate income is the second step — distribution is the first.',
+  },
+  {
+    q: 'How and when do affiliates get paid?',
+    a: 'Hotmart pays out through the platform wallet after a holding period that covers the refund window. Check the current minimum balance, payout methods and tax forms for your country before you count on the money.',
+  },
+  {
+    q: 'Can I promote in several languages?',
+    a: 'Yes. The marketplace spans many languages, and the same product is often sold in more than one. Match the language of the offer to the language of the content you are writing.',
+  },
+  {
+    q: 'What kills an affiliate page?',
+    a: 'Three things: a promise the product cannot keep, an undisclosed link, and no evidence you used it. Any of them will cost you the reader permanently.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Affiliate marketing for info products — Hotmart — ${profile.name}`}
+  description="A working method for recommending courses, ebooks and memberships you have actually used, on the Hotmart marketplace."
+  type="article"
+>
+  <div id="top">
+    <SiteHeader client:load pathname={Astro.url.pathname} />
+
+    <main id="content" tabindex="-1" class="page-shell section focus:outline-hidden">
+      <a
+        href="/"
+        data-testid="affiliate-back-home"
+        class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-3.5" aria-hidden="true" />
+        portfolio
+      </a>
+
+      <div class="mt-8 max-w-2xl">
+        <p class="kicker">
+          <span class="kicker-mark">//</span>
+          guide · affiliate marketing
+        </p>
+        <h1
+          data-testid="affiliate-title"
+          class="mt-4 font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl md:text-[2.9rem]"
+        >
+          Affiliate marketing for info products on Hotmart
+        </h1>
+        <p class="mt-4 text-[1rem] leading-relaxed text-foreground/80">
+          A working method for recommending courses, ebooks and memberships you have actually used —
+          written for people who would rather earn slowly and keep their name than earn fast and
+          lose it.
+        </p>
+      </div>
+
+      <p
+        data-testid="affiliate-disclosure"
+        class="mt-6 max-w-2xl rounded-xs border border-border bg-surface px-4 py-3 text-[0.82rem] leading-relaxed text-muted-foreground"
+      >
+        <span class="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-foreground">
+          disclosure
+        </span>
+        <br />
+        Some links on this page are affiliate links. If you buy through them I may earn a commission
+        at no extra cost to you. I only recommend products I have used myself.
+      </p>
+
+      <section aria-labelledby="affiliate-why" class="mt-12 max-w-2xl border-t border-border pt-8">
+        <h2
+          id="affiliate-why"
+          class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+        >
+          Why Hotmart for info products
+        </h2>
+        <div class="mt-6 space-y-6">
+          {pillars.map((pillar) => (
+            <div>
+              <h3 class="font-display text-[1.05rem] font-bold tracking-tight text-foreground">
+                {pillar.title}
+              </h3>
+              <p class="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{pillar.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="affiliate-method"
+        class="mt-12 max-w-2xl border-t border-border pt-8"
+      >
+        <h2
+          id="affiliate-method"
+          class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+        >
+          The five steps, in order
+        </h2>
+        <ol class="mt-6 space-y-6">
+          {steps.map((step) => (
+            <li class="flex gap-4">
+              <span class="mt-0.5 shrink-0 font-mono text-[0.7rem] tracking-[0.12em] text-primary">
+                {step.n}
+              </span>
+              <div>
+                <h3 class="font-display text-[1.05rem] font-bold tracking-tight text-foreground">
+                  {step.title}
+                </h3>
+                <p class="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">
+                  {step.body}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section
+        aria-labelledby="affiliate-checklist"
+        class="mt-12 max-w-2xl border-t border-border pt-8"
+      >
+        <h2
+          id="affiliate-checklist"
+          class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+        >
+          Before you hit publish
+        </h2>
+        <ul class="mt-5 space-y-3">
+          {[
+            'The affiliate relationship is disclosed above the first link.',
+            'Every claim can be traced to something you experienced or verified.',
+            'The offer is genuinely the best fit you found, not the highest commission.',
+            'There is one clear next step, not five competing buttons.',
+            'Refund terms — and the audience the product is not for — are stated plainly.',
+          ].map((item) => (
+            <li class="flex gap-3 text-[0.95rem] leading-relaxed text-muted-foreground">
+              <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="affiliate-faq" class="mt-12 max-w-2xl border-t border-border pt-8">
+        <h2
+          id="affiliate-faq"
+          class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+        >
+          Questions people actually ask
+        </h2>
+        <dl class="mt-6 space-y-6">
+          {faqs.map((faq) => (
+            <div>
+              <dt class="font-display text-[1.02rem] font-bold tracking-tight text-foreground">
+                {faq.q}
+              </dt>
+              <dd class="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">{faq.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <div class="mt-12 max-w-2xl border-t border-border pt-8">
+        <a
+          href={HOTMART_URL}
+          target="_blank"
+          rel="noreferrer noopener sponsored"
+          data-testid="affiliate-cta"
+          class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          Browse the Hotmart marketplace
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </a>
+        <p class="mt-3 text-[0.82rem] leading-relaxed text-muted-foreground">
+          Commission rates, cookie windows and payout rules are set by each producer and can change
+          — always read the product's affiliate terms before you promote it.
+        </p>
+      </div>
+    </main>
+    <SiteFooter client:visible />
+  </div>
+</BaseLayout>

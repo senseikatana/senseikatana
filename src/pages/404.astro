@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import NotFound from '@/islands/not-found';
+import { getProjects } from '@/lib/content';
+import { profile } from '@/lib/portfolio-data';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title={`Not found — ${profile.name}`} noindex>
+  <NotFound client:only="react" initialProjects={projects} />
+</BaseLayout>

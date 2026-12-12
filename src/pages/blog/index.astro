@@ -1,0 +1,75 @@
+---
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import { getPosts, isoDate, postDate } from '@/lib/content';
+import { profile } from '@/lib/portfolio-data';
+
+const posts = await getPosts();
+---
+
+<BaseLayout
+  title={`Writing — ${profile.name}`}
+  description={`Notes on interface craft from ${profile.name}: process, design systems and accessibility.`}
+>
+  <div id="top">
+    <SiteHeader client:load pathname={Astro.url.pathname} />
+
+    <main id="content" tabindex="-1" class="page-shell section focus:outline-hidden">
+      <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b border-border pb-6">
+        <div>
+          <p class="kicker">
+            <span class="kicker-mark">//</span>
+            writing
+          </p>
+          <h1 class="mt-4 max-w-2xl font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl md:text-[2.9rem]">
+            Notes on interface craft
+          </h1>
+        </div>
+        <a
+          href="/"
+          data-testid="blog-back-home"
+          class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          portfolio
+        </a>
+      </div>
+
+      {posts.length === 0 ? (
+        <p class="mt-10 text-[0.95rem] leading-relaxed text-muted-foreground">
+          Nothing published yet. Check back soon.
+        </p>
+      ) : (
+        <ul class="mt-10 flex flex-col">
+          {posts.map((post) => (
+            <li class="border-b border-border/60">
+              <a
+                href={`/blog/${post.id}`}
+                data-testid={`blog-card-${post.id}`}
+                class="group flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+              >
+                <span class="min-w-0">
+                  <span class="block font-display text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+                    {post.data.title}
+                  </span>
+                  <span class="mt-2 block max-w-2xl text-[0.9rem] leading-relaxed text-muted-foreground">
+                    {post.data.excerpt}
+                  </span>
+                </span>
+                <span class="flex shrink-0 items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground">
+                  <time datetime={isoDate(post.data.date)}>{postDate(post.data.date)}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.data.readingTime}</span>
+                  <ArrowUpRight className="size-3.5 text-primary" aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+    <SiteFooter client:visible />
+  </div>
+</BaseLayout>

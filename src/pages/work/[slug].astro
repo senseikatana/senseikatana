@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CaseStudy from '@/islands/case-study';
+import { getProjects } from '@/lib/content';
+import { profile } from '@/lib/portfolio-data';
+import type { Project } from '@/lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project, projects },
+  }));
+}
+
+interface Props {
+  project: Project;
+  projects: Project[];
+}
+
+const { project, projects } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} — ${profile.name}`}
+  description={project.summary}
+  image={project.image || undefined}
+  imageAlt={project.imageAlt}
+  type="article"
+>
+  <CaseStudy client:load slug={project.slug} initialProjects={projects} />
+</BaseLayout>
