@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { About } from '@/components/about';
+import { Experience } from '@/components/experience';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import Hero from '@/islands/hero';
+import Work from '@/islands/work';
+import Stack from '@/islands/stack';
+import Contact from '@/islands/contact';
+import { getProjects, getServices } from '@/lib/content';
+
+const [projects, services] = await Promise.all([getProjects(), getServices()]);
+---
+
+<BaseLayout>
+  <a
+    href="#content"
+    data-testid="skip-to-content"
+    class="sr-only rounded-xs bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+  >
+    Skip to content
+  </a>
+
+  <SiteHeader client:load pathname={Astro.url.pathname} />
+
+  <main id="content" tabindex="-1" class="focus:outline-hidden">
+    <Hero client:load />
+    <Work client:load initialProjects={projects} />
+    <About services={services} />
+    <Stack client:visible />
+    <Experience />
+    <Contact client:visible />
+  </main>
+
+  <SiteFooter client:visible />
+</BaseLayout>

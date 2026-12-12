@@ -1,0 +1,71 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import { getPosts, isoDate, postDate } from '@/lib/content';
+import { profile } from '@/lib/portfolio-data';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={`${post.data.title} — ${profile.name}`}
+  description={post.data.excerpt}
+  type="article"
+>
+  <div id="top">
+    <SiteHeader client:load pathname={Astro.url.pathname} />
+
+    <main id="content" tabindex="-1" class="page-shell section focus:outline-hidden">
+      <a
+        href="/blog"
+        data-testid="blog-post-back"
+        class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-3.5" aria-hidden="true" />
+        all writing
+      </a>
+
+      <article data-testid="blog-post" class="mt-8 max-w-2xl border-b border-border pb-10">
+        <header>
+          <p class="flex flex-wrap items-center gap-3 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground">
+            <time datetime={isoDate(post.data.date)}>{postDate(post.data.date)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{post.data.readingTime}</span>
+          </p>
+          <h1
+            data-testid="blog-post-title"
+            class="mt-4 font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl md:text-[2.9rem]"
+          >
+            {post.data.title}
+          </h1>
+          <p class="mt-4 text-[1rem] leading-relaxed text-foreground/80">{post.data.excerpt}</p>
+          {post.data.tags.length > 0 && (
+            <ul class="mt-5 flex flex-wrap gap-1.5">
+              {post.data.tags.map((tag) => (
+                <li class="chip chip-code">{tag}</li>
+              ))}
+            </ul>
+          )}
+        </header>
+
+        <div class="post-body mt-8">
+          <Content />
+        </div>
+      </article>
+    </main>
+    <SiteFooter client:visible />
+  </div>
+</BaseLayout>
