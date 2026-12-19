@@ -640,9 +640,11 @@ The same links live in the docs sidebar under **Boilerplates**.
 
 ## Website routes
 
-The portfolio in `src/` builds to static pages on Cloudflare Pages with
-`build.format: 'file'`, so every route is served at its clean canonical URL:
-no trailing slash, no `.html`. The CV link on business cards is
+The portfolio in `src/` builds to static assets served by the `senseikatana-web`
+Cloudflare Worker (`wrangler.jsonc`) with `build.format: 'file'`, so every route
+is served at its clean canonical URL: no trailing slash, no `.html`. The only
+canonical origin is **`https://senseikatana.com`**; `http`, `www` and preview
+hosts redirect there. The CV link on business cards is
 **`https://senseikatana.com/cv`**.
 
 | Route                 | Page               | Source / notes                                                                                                                                                                                     |

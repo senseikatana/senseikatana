@@ -8,6 +8,7 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const target = `/works/${slug}`;
+const canonical = new URL(target, 'https://senseikatana.com').href;
 ---
 
 <!doctype html>
@@ -17,7 +18,7 @@ const target = `/works/${slug}`;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project moved — Works</title>
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="canonical" href={target} />
+    <link rel="canonical" href={canonical} />
     <meta http-equiv="refresh" content={`0;url=${target}`} />
     <script is:inline define:vars={{ target }}>
       window.location.replace(target);
