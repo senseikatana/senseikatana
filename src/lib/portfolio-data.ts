@@ -14,14 +14,12 @@ import {
 
 export const profile = {
   name: 'Sergio Jurado',
-  legalName: 'Sergio Jurado Casado',
   brand: 'SenseiKatana',
   role: 'Fullstack Developer · Logistics · Content Creator',
   location: 'Cambrils · Tarragona',
   monogram: 'SK',
   availability: 'available for projects & collaborations',
   email: 'contacto.sergiojurado@protonmail.com',
-  phone: '+34 637 723 747',
   intro:
     'Analytical, detail-oriented professional bridging hands-on warehouse logistics with fullstack development and digital content creation. I build practical web tools, keep operations and inventory under control, and create visual content with structured problem-solving and reliability.',
 };

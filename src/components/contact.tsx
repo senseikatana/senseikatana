@@ -47,17 +47,6 @@ export function Contact() {
                   <dd>{profile.location}</dd>
                 </div>
                 <div className="flex gap-3">
-                  <dt className="w-24 shrink-0 text-muted-foreground">phone</dt>
-                  <dd>
-                    <a
-                      href={`tel:${profile.phone.replace(/\s+/g, '')}`}
-                      className="hover:text-primary"
-                    >
-                      {profile.phone}
-                    </a>
-                  </dd>
-                </div>
-                <div className="flex gap-3">
                   <dt className="w-24 shrink-0 text-muted-foreground">languages</dt>
                   <dd>Spanish · Catalan · English</dd>
                 </div>
