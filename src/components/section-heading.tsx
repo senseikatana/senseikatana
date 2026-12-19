@@ -1,11 +1,14 @@
+import type { ReactNode } from 'react';
+
 interface SectionHeadingProps {
   id: string;
   kicker: string;
   title: string;
   note?: string;
+  action?: ReactNode;
 }
 
-export function SectionHeading({ id, kicker, title, note }: SectionHeadingProps) {
+export function SectionHeading({ id, kicker, title, note, action }: SectionHeadingProps) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b border-border pb-6">
       <div>
@@ -20,8 +23,13 @@ export function SectionHeading({ id, kicker, title, note }: SectionHeadingProps)
           {title}
         </h2>
       </div>
-      {note ? (
-        <p className="font-mono text-[0.7rem] leading-relaxed text-muted-foreground">{note}</p>
+      {note || action ? (
+        <div className="flex flex-col items-start gap-3 sm:items-end">
+          {note ? (
+            <p className="font-mono text-[0.7rem] leading-relaxed text-muted-foreground">{note}</p>
+          ) : null}
+          {action}
+        </div>
       ) : null}
     </div>
   );

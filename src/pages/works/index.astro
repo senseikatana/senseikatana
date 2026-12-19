@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Works from '@/islands/works';
+import { getProjects } from '@/lib/content';
+import { profile } from '@/lib/portfolio-data';
+
+const projects = await getProjects();
+---
+
+<BaseLayout
+  title={`Works — ${profile.name}`}
+  description="Project pages for selected work by Sergio Jurado: the brief, the decisions, the stack and the result, with live sites and source code."
+>
+  <Works client:load initialProjects={projects} />
+</BaseLayout>

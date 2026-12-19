@@ -1,7 +1,8 @@
+import { ArrowRight, RefreshCw } from 'lucide-react';
 import { Link } from '@/components/link';
-import { ArrowRight, ImageOff, RefreshCw } from 'lucide-react';
-import { usePublicProjects, type Project } from '@/lib/projects';
+import { ProjectCard, ProjectCardSkeleton } from '@/components/project-card';
 import { SectionHeading } from '@/components/section-heading';
+import { usePublicProjects, type Project } from '@/lib/projects';
 
 const COUNT_WORDS = [
   'No',
@@ -23,17 +24,6 @@ function workTitle(count: number): string {
   return count === 1
     ? 'One thing I made, and what it changed.'
     : `${number} things I made, and what they changed.`;
-}
-
-function ProjectCardSkeleton() {
-  return (
-    <div aria-hidden="true">
-      <div className="aspect-4/3 w-full animate-pulse rounded-md border border-border bg-surface-2" />
-      <div className="mt-5 h-5 w-2/3 animate-pulse rounded-xs bg-surface-2" />
-      <div className="mt-3 h-3.5 w-full animate-pulse rounded-xs bg-surface-2" />
-      <div className="mt-2 h-3.5 w-4/5 animate-pulse rounded-xs bg-surface-2" />
-    </div>
-  );
 }
 
 interface WorkProps {
@@ -60,6 +50,16 @@ export function Work({ initialProjects }: WorkProps) {
           kicker="selected work"
           title={title}
           note="2021 — 2026 · software for operations"
+          action={
+            <Link
+              to="/works"
+              data-testid="work-all-link"
+              className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-primary transition-colors hover:text-foreground"
+            >
+              all works · project pages
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          }
         />
 
         {isPending ? (
@@ -117,61 +117,7 @@ export function Work({ initialProjects }: WorkProps) {
         ) : (
           <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
-              <article
-                key={project.id}
-                data-testid={`work-card-${project.slug}`}
-                className="group relative flex flex-col"
-              >
-                <div className="relative overflow-hidden rounded-md border border-border bg-surface-2">
-                  {project.image ? (
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      loading="lazy"
-                      className="aspect-4/3 w-full object-cover saturate-[0.8] transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                    />
-                  ) : (
-                    <div className="grid aspect-4/3 w-full place-items-center bg-surface-2 text-muted-foreground">
-                      <ImageOff className="size-6" aria-hidden="true" />
-                      <span className="sr-only">No cover image</span>
-                    </div>
-                  )}
-                  <span className="absolute left-3 top-3 rounded-full border border-border/80 bg-background/80 px-2 py-0.5 font-mono text-[0.6rem] tracking-[0.12em] text-muted-foreground backdrop-blur-xs">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                </div>
-
-                <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
-                  {project.title}
-                </h3>
-                <p className="mt-2 flex-1 text-[0.9rem] leading-relaxed text-muted-foreground">
-                  {project.summary}
-                </p>
-                {project.tags.length > 0 ? (
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <li key={tag} className="chip chip-code">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-
-                <span
-                  aria-hidden="true"
-                  className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted-foreground transition-colors group-hover:text-primary"
-                >
-                  read the case study
-                  <ArrowRight className="size-3" aria-hidden="true" />
-                </span>
-
-                <Link
-                  to={`/work/${project.slug}`}
-                  data-testid={`work-card-${project.slug}-open`}
-                  aria-label={`Read the ${project.title} case study`}
-                  className="absolute inset-0 z-10 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-                />
-              </article>
+              <ProjectCard key={project.id} project={project} index={index} priority={index < 3} />
             ))}
           </div>
         )}

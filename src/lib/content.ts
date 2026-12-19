@@ -4,9 +4,17 @@ import { comparePublicProjects, splitDetails, type Project } from '@/lib/project
 
 /** Build-time only: maps the content collections onto the models the islands render. */
 
+/** Keep a usable brief for entries that have not been given a plain description yet. */
+function stripMarkdown(markdown: string): string {
+  return markdown
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^\s*[-*]\s+/gm, '')
+    .trim();
+}
+
 function toProject(entry: CollectionEntry<'works'>, index: number): Project {
   const data = entry.data;
-  const description = (entry.body ?? '').trim();
+  const description = data.description.trim() || stripMarkdown(entry.body ?? '');
 
   return {
     // Negative ids never collide with rows from the live table.

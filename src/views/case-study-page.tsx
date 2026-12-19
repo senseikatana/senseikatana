@@ -5,6 +5,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { profile } from '@/lib/portfolio-data';
 import { splitDetails, usePublicProjects, type Project } from '@/lib/projects';
 import { usePageMeta } from '@/lib/seo';
+import { projectPrimaryLink, workDetailPath } from '@/lib/works';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
@@ -24,24 +25,24 @@ export function CaseStudyPage({ slug, initialProjects }: CaseStudyPageProps) {
   usePageMeta(
     project
       ? {
-          title: `${project.title} — ${profile.name}`,
+          title: `${project.title} — Works — ${profile.name}`,
           description: project.summary,
-          path: `/work/${project.slug}`,
+          path: workDetailPath(project.slug),
           image: project.image,
           imageAlt: project.imageAlt,
         }
       : isPending
         ? {
-            title: `Case study — ${profile.name}`,
+            title: `Works — ${profile.name}`,
             description: `${profile.name}: selected work and the thinking behind it.`,
-            path: `/work/${slug}`,
+            path: workDetailPath(slug),
             type: 'website',
           }
         : {
-            title: `Case study not found — ${profile.name}`,
+            title: `Project not found — Works — ${profile.name}`,
             description:
-              'This case study is not on the site. Everything published is on the work page.',
-            path: `/work/${slug}`,
+              'This project is not on the site. Everything published is on the works page.',
+            path: workDetailPath(slug),
             type: 'website',
           },
   );
@@ -56,7 +57,7 @@ export function CaseStudyPage({ slug, initialProjects }: CaseStudyPageProps) {
         Skip to content
       </a>
 
-      <SiteHeader pathname={`/work/${slug}`} />
+      <SiteHeader pathname={workDetailPath(slug)} />
       <main id="content" tabIndex={-1} className="focus:outline-hidden">
         {isPending ? (
           <CaseStudyLoading />
@@ -104,18 +105,27 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
   return (
     <article data-testid="case-study" data-slug={project.slug}>
       <header className="page-shell pt-8 sm:pt-12">
-        <Link
-          to="/#work"
-          data-testid="case-study-back"
-          className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden="true" />
-          all work
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Link
+            to="/works"
+            data-testid="case-study-back"
+            className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="size-3.5" aria-hidden="true" />
+            all works
+          </Link>
+          <Link
+            to="/#work"
+            data-testid="case-study-home"
+            className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+          >
+            portfolio
+          </Link>
+        </div>
 
         <p className="kicker mt-8 sm:mt-12">
           <span className="kicker-mark">//</span>
-          case study · {pad(position)} / {pad(total)}
+          works · case study · {pad(position)} / {pad(total)}
         </p>
 
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-extrabold leading-[1.02] tracking-tightest text-foreground sm:text-6xl lg:text-7xl">
@@ -125,6 +135,8 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
           {project.summary}
         </p>
+
+        <CaseStudyActions project={project} className="mt-7" />
 
         <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-6 sm:grid-cols-4">
           {meta.map((item) => (
@@ -235,30 +247,7 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
 
       <section aria-label="Project links" className="mt-12 border-t border-border sm:mt-16">
         <div className="page-shell flex flex-wrap items-center gap-3 py-8">
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="case-study-live"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Visit live site
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
-          ) : null}
-          {project.sourceUrl ? (
-            <a
-              href={project.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="case-study-source"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
-            >
-              <Github className="size-4" aria-hidden="true" />
-              View source
-            </a>
-          ) : null}
+          <CaseStudyActions project={project} />
           <Link
             to="/#contact"
             className="ml-auto font-mono text-[0.64rem] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
@@ -273,7 +262,7 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
           <div className="page-shell grid sm:grid-cols-2">
             {previous ? (
               <Link
-                to={`/work/${previous.slug}`}
+                to={workDetailPath(previous.slug)}
                 data-testid="case-study-previous"
                 className="group flex flex-col gap-2 border-b border-border/70 py-8 sm:border-b-0 sm:border-r sm:pr-8"
               >
@@ -294,7 +283,7 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
 
             {next ? (
               <Link
-                to={`/work/${next.slug}`}
+                to={workDetailPath(next.slug)}
                 data-testid="case-study-next"
                 className="group flex flex-col gap-2 py-8 sm:items-end sm:pl-8 sm:text-right"
               >
@@ -314,6 +303,64 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
         </nav>
       ) : null}
     </article>
+  );
+}
+
+function CaseStudyActions({ project, className = '' }: { project: Project; className?: string }) {
+  const primary = projectPrimaryLink(project);
+  const showSourceSecond = project.liveUrl && project.sourceUrl;
+  const PrimaryIcon =
+    primary.kind === 'live' ? ArrowUpRight : primary.kind === 'source' ? Github : ArrowRight;
+
+  return (
+    <div
+      data-testid="case-study-actions"
+      className={`flex flex-wrap items-center gap-3 ${className}`.trim()}
+    >
+      {primary.external ? (
+        <a
+          href={primary.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid={`case-study-${primary.testId}`}
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          {primary.label}
+          <PrimaryIcon className="size-4" aria-hidden="true" />
+        </a>
+      ) : (
+        <Link
+          to={primary.href}
+          data-testid={`case-study-${primary.testId}`}
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          {primary.label}
+          <PrimaryIcon className="size-4" aria-hidden="true" />
+        </Link>
+      )}
+
+      {showSourceSecond ? (
+        <a
+          href={project.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="case-study-source"
+          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+        >
+          <Github className="size-4" aria-hidden="true" />
+          View source
+        </a>
+      ) : (
+        <Link
+          to="/works"
+          data-testid="case-study-all"
+          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          All works
+        </Link>
+      )}
+    </div>
   );
 }
 
@@ -346,7 +393,7 @@ function CaseStudyError({ isFetching, onRetry }: { isFetching: boolean; onRetry:
           offline
         </p>
         <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-foreground">
-          The case study couldn&apos;t load.
+          The project couldn&apos;t load.
         </h1>
         <p className="mt-3 text-[0.92rem] leading-relaxed text-muted-foreground">
           Something went wrong fetching the work. Your connection is probably fine — try once more.
@@ -371,21 +418,21 @@ function CaseStudyNotFound() {
       <div className="max-w-2xl">
         <p className="kicker">
           <span className="kicker-mark">//</span>
-          404 · case study
+          404 · project
         </p>
         <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tightest text-foreground sm:text-5xl">
-          That case study isn&apos;t here.
+          That project isn&apos;t here.
         </h1>
         <p className="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-muted-foreground">
-          It may have been renamed or taken down. Everything published is on the work page.
+          It may have been renamed or taken down. Everything published is on the works page.
         </p>
         <Link
-          to="/#work"
+          to="/works"
           data-testid="case-study-not-found"
           className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
-          Back to the work
+          Back to all works
         </Link>
       </div>
     </div>

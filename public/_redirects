@@ -1,0 +1,3 @@
+# Project case studies moved from /work/<slug> to /works/<slug>.
+/work /works 301
+/work/* /works/:splat 301

@@ -45,11 +45,12 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const detected = useActiveSection(sectionIds);
-  const active = pathname.startsWith('/work/')
-    ? 'work'
-    : pathname.startsWith('/services/')
-      ? 'services'
-      : detected;
+  const active =
+    pathname === '/works' || pathname.startsWith('/works/') || pathname.startsWith('/work/')
+      ? 'work'
+      : pathname.startsWith('/services/')
+        ? 'services'
+        : detected;
   const onAffiliate = pathname === '/affiliate' || pathname.startsWith('/affiliate/');
   const { theme, toggleTheme } = useTheme();
   const closeMenu = () => setMenuOpen(false);

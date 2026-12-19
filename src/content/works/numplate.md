@@ -1,6 +1,7 @@
 ---
 title: 'Plate Numerology'
 summary: 'Numerology plate generator, built as a side project.'
+description: 'A numerology plate generator built for the fun of shipping something small from start to finish.'
 tags: ['side project', 'typescript', 'open source']
 image: ''
 imageAlt: ''

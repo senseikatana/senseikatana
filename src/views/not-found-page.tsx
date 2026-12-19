@@ -9,11 +9,11 @@ interface NotFoundPageProps {
   initialProjects?: Project[];
 }
 
-const WORK_PATH = /^\/work\/([^/]+)\/?$/;
+const WORK_PATH = /^\/works?\/([^/]+)\/?$/;
 
 /**
- * The static 404. A case study added from the admin after the last build has
- * no page of its own yet, so `/work/<slug>` is rendered here from the live table.
+ * The static 404. A project added from the admin after the last build has no
+ * page of its own yet, so `/works/<slug>` is rendered here from the live table.
  */
 export function NotFoundPage({ initialProjects }: NotFoundPageProps) {
   const [pathname, setPathname] = useState<string | null>(null);

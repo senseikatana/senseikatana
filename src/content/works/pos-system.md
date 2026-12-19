@@ -1,6 +1,10 @@
 ---
 title: 'POS System'
 summary: 'Point of sale configurable per business domain, with a hexagonal core and atomic transactions.'
+description: |-
+  A point of sale that works equally well for hardware, retail and electronics without forking the codebase for every client.
+
+  A framework-agnostic domain core, ports and adapters, Prisma with atomic transactions, RBAC and domain events. Barcode scanner and customer account credit.
 tags: ['nuxt', 'vue', 'typescript', 'prisma', 'postgresql', 'tailwind']
 image: ''
 imageAlt: ''

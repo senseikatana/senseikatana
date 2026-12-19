@@ -1,6 +1,10 @@
 ---
 title: 'ERP-Lite'
 summary: 'Multi-company ERP with a FastAPI API and Nuxt front end: sales, purchasing, warehouse and transport in one system.'
+description: |-
+  Several companies, one ERP: sales, purchasing, warehouse and transport without mixing data between legal entities.
+
+  A FastAPI API with SQLAlchemy and JWT, a Nuxt front end with Pinia and i18n, Docker Compose for development and versioned migrations.
 tags: ['fastapi', 'python', 'nuxt', 'typescript', 'postgresql', 'docker']
 image: ''
 imageAlt: ''

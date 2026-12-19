@@ -1,32 +1,31 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import CaseStudy from '@/islands/case-study';
 import { getProjects } from '@/lib/content';
-import { profile } from '@/lib/portfolio-data';
-import type { Project } from '@/lib/projects';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((project) => ({
-    params: { slug: project.slug },
-    props: { project, projects },
-  }));
+  return projects.map((project) => ({ params: { slug: project.slug } }));
 }
 
-interface Props {
-  project: Project;
-  projects: Project[];
-}
-
-const { project, projects } = Astro.props;
+const { slug } = Astro.params;
+const target = `/works/${slug}`;
 ---
 
-<BaseLayout
-  title={`${project.title} — ${profile.name}`}
-  description={project.summary}
-  image={project.image || undefined}
-  imageAlt={project.imageAlt}
-  type="article"
->
-  <CaseStudy client:load slug={project.slug} initialProjects={projects} />
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project moved — Works</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p>
+      This project moved to <a href={target}>{target}</a>.
+    </p>
+  </body>
+</html>

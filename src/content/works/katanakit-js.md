@@ -1,6 +1,10 @@
 ---
 title: 'KatanaKit JS'
 summary: 'Framework-agnostic TypeScript service toolkit built on hexagonal architecture, with safe results and adapter subpath exports.'
+description: |-
+  KatanaKit JS is a framework-agnostic TypeScript service toolkit. It gives applications a small core with clear boundaries instead of another wrapper around a framework.
+
+  The core depends on nothing: domain rules and use cases expose ports, and adapters live behind subpath exports.
 tags: ['typescript', 'bun', 'architecture', 'open source']
 image: ''
 imageAlt: ''

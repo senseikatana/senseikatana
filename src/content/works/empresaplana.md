@@ -1,6 +1,10 @@
 ---
 title: 'Empresa Plana'
 summary: 'Public site and internal panel over one data model: the team publishes, the site serves static.'
+description: |-
+  The public site and internal content management lived in two worlds: duplicated content, hand-made changes and no single source of truth.
+
+  An Astro site with ES/CA i18n and a private panel over the same data model (Prisma + InsForge): server-side auth, content management and deployment on Cloudflare.
 tags: ['astro', 'typescript', 'prisma', 'insforge', 'cloudflare', 'tailwind']
 image: ''
 imageAlt: ''

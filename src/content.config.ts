@@ -12,6 +12,8 @@ const works = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    /** Plain-text brief shown at the top of the project page. Falls back to the Markdown body. */
+    description: z.string().default(''),
     tags: z.array(z.string()).default([]),
     image: z.string().default(''),
     imageAlt: z.string().default(''),
