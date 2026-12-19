@@ -1,10 +1,10 @@
-# Global security headers. The site is static and same-origin only; the default
+# Global security headers. The site is static; backend calls go only to the
+# Autobase production origin (REST/auth, storage and realtime). The default
 # Cloudflare wildcard CORS header is removed so other origins cannot fetch the
-# encrypted CV blob. If the Autobase backend is connected (VITE_AUTOBASE_URL),
-# add its origin to connect-src in the CSP below.
+# encrypted CV blob.
 /*
   ! Access-Control-Allow-Origin
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://p41e354a7e9804a15b815.base.automo.build; connect-src 'self' https://p41e354a7e9804a15b815.base.automo.build wss://p41e354a7e9804a15b815.base.automo.build; frame-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

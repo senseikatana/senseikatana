@@ -39,10 +39,16 @@ jobs:
             echo "::error::Missing CV_KEY repository secret (encryption key for the private CV)."
             exit 1
           fi
+          if [ -z "${VITE_AUTOBASE_URL}" ] || [ -z "${VITE_AUTOBASE_PUBLISHABLE_KEY}" ]; then
+            echo "::error::Missing VITE_AUTOBASE_URL or VITE_AUTOBASE_PUBLISHABLE_KEY repository variable (public Autobase production connection). Add them in Settings -> Secrets and variables -> Actions -> Variables."
+            exit 1
+          fi
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CV_KEY: ${{ secrets.CV_KEY }}
+          VITE_AUTOBASE_URL: ${{ vars.VITE_AUTOBASE_URL }}
+          VITE_AUTOBASE_PUBLISHABLE_KEY: ${{ vars.VITE_AUTOBASE_PUBLISHABLE_KEY }}
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -55,6 +61,8 @@ jobs:
         run: bun run build
         env:
           CV_KEY: ${{ secrets.CV_KEY }}
+          VITE_AUTOBASE_URL: ${{ vars.VITE_AUTOBASE_URL }}
+          VITE_AUTOBASE_PUBLISHABLE_KEY: ${{ vars.VITE_AUTOBASE_PUBLISHABLE_KEY }}
 
       # The Pages project is created on first deploy; `wrangler pages deploy`
       # fails if it does not exist yet. Idempotent: lists first, creates only
