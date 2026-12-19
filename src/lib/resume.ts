@@ -1,5 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { db, isBackendConfigured } from '@/integrations/autobase/client';
+import {
+  fetchResumeFile as fetchResumeFileApi,
+  fetchResumeStats,
+  isBackendConfigured,
+  recordResumeDownload as recordResumeDownloadApi,
+  uploadResumePdf,
+} from '@/integrations/neon/client';
 
 export type ResumeSource = 'hero' | 'contact' | 'footer' | 'admin';
 
@@ -7,12 +13,6 @@ export interface ResumeFile {
   url: string;
   name: string;
   updatedAt: string | null;
-}
-
-interface ResumeFileRow {
-  file_url: string;
-  file_name: string;
-  updated_at: string;
 }
 
 export interface ResumeStats {
@@ -50,17 +50,10 @@ export function formatResumeDate(
 async function fetchResumeFile(): Promise<ResumeFile> {
   if (!isBackendConfigured) return SEEDED_RESUME;
 
-  const { data, error } = await db
-    .from('resume_file')
-    .select('file_url, file_name, updated_at')
-    .eq('id', 1)
-    .maybeSingle();
+  const data = await fetchResumeFileApi();
+  if (!data.url) return SEEDED_RESUME;
 
-  if (error) throw new Error(error.message);
-  if (!data) return SEEDED_RESUME;
-
-  const row = data as ResumeFileRow;
-  return { url: row.file_url, name: row.file_name, updatedAt: row.updated_at };
+  return { url: data.url, name: data.name, updatedAt: data.updatedAt };
 }
 
 /**
@@ -88,22 +81,7 @@ export function useResumeStats(enabled: boolean) {
   return useQuery({
     queryKey: [...RESUME_KEY, 'stats'],
     enabled: enabled && isBackendConfigured,
-    queryFn: async (): Promise<ResumeStats> => {
-      const [countResult, latestResult] = await Promise.all([
-        db.from('resume_downloads').select('id', { count: 'exact', head: true }),
-        db
-          .from('resume_downloads')
-          .select('downloaded_at')
-          .order('downloaded_at', { ascending: false })
-          .limit(1),
-      ]);
-
-      if (countResult.error) throw new Error(countResult.error.message);
-      if (latestResult.error) throw new Error(latestResult.error.message);
-
-      const rows = (latestResult.data ?? []) as { downloaded_at: string }[];
-      return { count: countResult.count ?? 0, latestAt: rows[0]?.downloaded_at ?? null };
-    },
+    queryFn: (): Promise<ResumeStats> => fetchResumeStats(),
     refetchOnWindowFocus: true,
   });
 }
@@ -149,7 +127,7 @@ export async function downloadResume(resume: ResumeFile): Promise<void> {
 export function recordResumeDownload(source: ResumeSource): Promise<void> {
   if (!isBackendConfigured) return Promise.resolve();
 
-  return Promise.resolve(db.from('resume_downloads').insert({ source })).then(
+  return recordResumeDownloadApi(source).then(
     () => undefined,
     () => undefined,
   );
@@ -166,37 +144,12 @@ async function isRealPdf(file: File): Promise<boolean> {
   return (await file.slice(0, 5).text()).startsWith('%PDF-');
 }
 
-/** Uploads the replacement and points the single resume row at it. */
+/** Uploads the replacement to the private bucket and points the single resume row at it. */
 export async function uploadResume(file: File): Promise<ResumeFile> {
   const problem = validateResumeFile(file);
   if (problem) throw new Error(problem);
   if (!(await isRealPdf(file)))
     throw new Error('That file is not a PDF. Choose a real PDF export.');
 
-  const suffix =
-    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-      ? crypto.randomUUID().slice(0, 8)
-      : Math.random().toString(36).slice(2, 10);
-  const path = `cv/${Date.now()}-${suffix}.pdf`;
-
-  const { error: uploadError } = await db.storage
-    .from('resume-files')
-    .upload(path, file, { contentType: 'application/pdf', upsert: false });
-
-  if (uploadError) throw new Error(`The PDF could not be uploaded. ${uploadError.message}`);
-
-  const { data } = db.storage.from('resume-files').getPublicUrl(path);
-  const name = file.name.replace(/[^\w.\- ]+/g, '-').slice(0, 120) || 'Sergio-Jurado-CV-EN.pdf';
-  const updatedAt = new Date().toISOString();
-
-  const { error: rowError } = await db
-    .from('resume_file')
-    .upsert({ id: 1, file_url: data.publicUrl, file_name: name, updated_at: updatedAt });
-
-  if (rowError)
-    throw new Error(
-      `The PDF uploaded, but the site could not be pointed at it. ${rowError.message}`,
-    );
-
-  return { url: data.publicUrl, name, updatedAt };
+  return uploadResumePdf(file);
 }

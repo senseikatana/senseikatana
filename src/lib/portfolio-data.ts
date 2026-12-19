@@ -112,51 +112,10 @@ export interface TimelineEntry {
 
 export const timeline: TimelineEntry[] = [
   {
-    role: 'Independent fullstack developer & content creator',
-    org: 'SenseiKatana · KatanaKit',
-    years: '2021 — now',
-    description:
-      'Build web applications for operations and maintain the KatanaKit open-source family: a TypeScript toolkit, SCSS framework, systemd TUI and code-first WordPress setup. Create photography, video, 3D and digital content.',
-  },
-  {
-    role: 'Grounds & Gardening Worker',
-    org: 'Fundación Onada · Parque Torre en Dolça',
-    years: 'ongoing',
-    description:
-      'Brushcutter operation and gutter cleaning. General upkeep and maintenance of park grounds.',
-  },
-  {
-    role: 'Unpaid Warehouse Internship',
-    org: 'Esinsa Gaskets',
-    years: '2026',
-    description:
-      'Order picking of studs, washers, bolts, and nuts. Box handling and manual order preparation.',
-  },
-  {
-    role: 'Maintenance & Gardening Staff',
-    org: 'Salou City Council',
-    years: '2025',
-    description:
-      'Brushcutter operation for the upkeep of public gardens. Planting and phytosanitary floral maintenance across the municipality.',
-  },
-  {
-    role: 'Hospitality Assistant',
-    org: 'Bar Las Cadenas',
-    years: '2024',
-    description:
-      'High-standard bar service and direct table service. Supervision of order, thorough cleanliness, and proper venue readiness.',
-  },
-  {
-    role: 'Logistics Delivery Driver',
-    org: 'Passos de Cuinar · Cambrils',
-    years: '2024',
-    description: 'Logistics transport of goods ensuring on-time delivery for every shipment.',
-  },
-  {
-    role: 'Logistics Delivery Courier',
-    org: 'Uber Eats · Cambrils',
-    years: '2023',
-    description: 'Route planning and timely distribution of food orders.',
+    role: 'Front Desk & Reception Lead',
+    org: 'Municipal Sports Center · Valladolid',
+    years: '2020',
+    description: 'User registration management and efficient incident resolution.',
   },
   {
     role: 'Logistics Delivery Courier',
@@ -166,35 +125,76 @@ export const timeline: TimelineEntry[] = [
       'Home delivery focused on route efficiency. Operational delivery-chain support for restaurant partners.',
   },
   {
-    role: 'Front Desk & Reception Lead',
-    org: 'Municipal Sports Center · Valladolid',
-    years: '2020',
-    description: 'User registration management and efficient incident resolution.',
+    role: 'Logistics Delivery Courier',
+    org: 'Uber Eats · Cambrils',
+    years: '2023',
+    description: 'Route planning and timely distribution of food orders.',
+  },
+  {
+    role: 'Logistics Delivery Driver',
+    org: 'Passos de Cuinar · Cambrils',
+    years: '2024',
+    description: 'Logistics transport of goods ensuring on-time delivery for every shipment.',
+  },
+  {
+    role: 'Hospitality Assistant',
+    org: 'Bar Las Cadenas',
+    years: '2024',
+    description:
+      'High-standard bar service and direct table service. Supervision of order, thorough cleanliness, and proper venue readiness.',
+  },
+  {
+    role: 'Maintenance & Gardening Staff',
+    org: 'Salou City Council',
+    years: '2025',
+    description:
+      'Brushcutter operation for the upkeep of public gardens. Planting and phytosanitary floral maintenance across the municipality.',
+  },
+  {
+    role: 'Unpaid Warehouse Internship',
+    org: 'Esinsa Gaskets',
+    years: '2026',
+    description:
+      'Order picking of studs, washers, bolts, and nuts. Box handling and manual order preparation.',
+  },
+  {
+    role: 'Grounds & Gardening Worker',
+    org: 'Fundación Onada · Parque Torre en Dolça',
+    years: 'ongoing',
+    description:
+      'Brushcutter operation and gutter cleaning. General upkeep and maintenance of park grounds.',
+  },
+  {
+    role: 'Independent fullstack developer & content creator',
+    org: 'SenseiKatana · KatanaKit',
+    years: '2021 — now',
+    description:
+      'Build web applications for operations and maintain the KatanaKit open-source family: a TypeScript toolkit, SCSS framework, systemd TUI and code-first WordPress setup. Create photography, video, 3D and digital content.',
   },
 ];
 
 export const education = [
-  {
-    program: 'Professional Certificate in Commerce & Marketing Assistant (Forklifts & Sales)',
-    school: 'Novatecnica',
-    year: '2026',
-  },
-  {
-    program: 'Occupational Risk Prevention (PRL)',
-    school: 'Novatecnica · Vila-seca',
-    year: '2026',
-  },
-  { program: 'Certified Forklift Operator (Carretons Elevadors)', school: 'IDFO', year: '2024' },
-  { program: 'Multimedia & 3D Design Course', school: 'ESI Valladolid', year: '2020' },
-  {
-    program: 'Higher Vocational Training (CFGS) in ICTI',
-    school: 'I.E.S. Vega del Prado',
-    year: '2017 — 2019',
-  },
+  { program: 'Compulsory Secondary Education (E.S.O.)', school: 'Valladolid', year: '2005 — 2008' },
   {
     program: 'Intermediate Vocational Training (CFGM) in Image Laboratory',
     school: 'Vocational Education',
     year: '2008 — 2010',
   },
-  { program: 'Compulsory Secondary Education (E.S.O.)', school: 'Valladolid', year: '2005 — 2008' },
+  {
+    program: 'Higher Vocational Training (CFGS) in ICTI',
+    school: 'I.E.S. Vega del Prado',
+    year: '2017 — 2019',
+  },
+  { program: 'Multimedia & 3D Design Course', school: 'ESI Valladolid', year: '2020' },
+  { program: 'Certified Forklift Operator (Carretons Elevadors)', school: 'IDFO', year: '2024' },
+  {
+    program: 'Occupational Risk Prevention (PRL)',
+    school: 'Novatecnica · Vila-seca',
+    year: '2026',
+  },
+  {
+    program: 'Professional Certificate in Commerce & Marketing Assistant (Forklifts & Sales)',
+    school: 'Novatecnica',
+    year: '2026',
+  },
 ];

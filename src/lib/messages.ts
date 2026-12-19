@@ -1,6 +1,11 @@
 import { useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { db, isBackendConfigured } from '@/integrations/autobase/client';
+import {
+  fetchMessages as fetchMessagesApi,
+  isBackendConfigured,
+  subscribeEvents,
+  updateMessageRead,
+} from '@/integrations/neon/client';
 
 interface ContactMessageRow {
   id: number;
@@ -22,23 +27,12 @@ export interface ContactMessage {
 
 export const MESSAGES_KEY = ['messages'] as const;
 
-function uniqueId(): string {
-  return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-    ? crypto.randomUUID()
-    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
-}
-
 async function fetchMessages(): Promise<ContactMessage[]> {
   if (!isBackendConfigured) throw new Error('The inbox is not connected yet.');
 
-  const { data, error } = await db
-    .from('contact_messages')
-    .select('*')
-    .order('created_at', { ascending: false });
+  const { messages } = await fetchMessagesApi();
 
-  if (error) throw new Error(error.message);
-
-  return ((data ?? []) as ContactMessageRow[]).map((row) => ({
+  return (messages as ContactMessageRow[]).map((row) => ({
     id: row.id,
     name: row.name,
     email: row.email,
@@ -61,24 +55,16 @@ export function useContactMessages(enabled = true) {
   useEffect(() => {
     if (!enabled || !isBackendConfigured) return;
 
-    const channel = db
-      .channel(`messages-live-${uniqueId()}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'contact_messages' }, () => {
-        void queryClient.invalidateQueries({ queryKey: MESSAGES_KEY });
-      })
-      .subscribe();
-
-    return () => {
-      void db.removeChannel(channel);
-    };
+    return subscribeEvents(() => {
+      void queryClient.invalidateQueries({ queryKey: MESSAGES_KEY });
+    });
   }, [enabled, queryClient]);
 
   return query;
 }
 
 export async function setMessageRead(messageId: number, read: boolean): Promise<void> {
-  const { error } = await db.from('contact_messages').update({ is_read: read }).eq('id', messageId);
-  if (error) throw new Error(error.message);
+  await updateMessageRead(messageId, read);
 }
 
 export function formatMessageDate(value: string): string {

@@ -123,7 +123,7 @@ export function Hero() {
 
           <p
             aria-hidden="true"
-            className="mt-5 select-none font-display text-[clamp(2.35rem,13.5vw,5.1rem)] font-extrabold leading-[0.9] tracking-tightest text-ink lg:mt-4 lg:text-[clamp(3rem,6vw,5.4rem)]"
+            className="mt-5 select-none font-display text-[clamp(2.35rem,13.5vw,5.1rem)] font-extrabold leading-[0.9] tracking-tightest text-sweep-brand lg:mt-4 lg:text-[clamp(3rem,6vw,5.4rem)]"
           >
             Fullstack
           </p>
@@ -145,7 +145,7 @@ export function Hero() {
 
           <p
             aria-hidden="true"
-            className="mt-5 select-none font-display text-[clamp(2.35rem,13.5vw,5.1rem)] font-extrabold leading-[0.9] tracking-tightest text-paper lg:mt-4 lg:text-[clamp(3rem,6vw,5.4rem)]"
+            className="mt-5 select-none font-display text-[clamp(2.35rem,13.5vw,5.1rem)] font-extrabold leading-[0.9] tracking-tightest text-sweep-brand-soft lg:mt-4 lg:text-[clamp(3rem,6vw,5.4rem)]"
           >
             Developer<span className="text-terracotta-soft">.</span>
           </p>

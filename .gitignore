@@ -38,3 +38,4 @@ pnpm-debug.log*
 
 # Private CV: never commit the plaintext PDF
 public/cv/*.pdf
+.neon

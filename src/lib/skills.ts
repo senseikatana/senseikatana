@@ -1,6 +1,14 @@
 import { useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { db, isBackendConfigured } from '@/integrations/autobase/client';
+import {
+  createSkillRow,
+  deleteSkillRow,
+  fetchSkillsData,
+  isBackendConfigured,
+  persistSkillOrder as persistSkillOrderApi,
+  subscribeEvents,
+  updateSkillRow,
+} from '@/integrations/neon/client';
 
 export const SKILL_CATEGORIES = [
   { key: 'frontend', label: 'frontend', note: 'the interface, from markup to interaction' },
@@ -94,10 +102,9 @@ export function groupSkills(skills: Skill[]): SkillGroup[] {
 async function fetchSkills(): Promise<Skill[]> {
   if (!isBackendConfigured) return SEED_SKILLS;
 
-  const { data, error } = await db.from('skills').select('*').order('sort_order').order('id');
-  if (error) throw new Error(error.message);
+  const { skills } = await fetchSkillsData();
 
-  return ((data ?? []) as SkillRow[])
+  return (skills as SkillRow[])
     .filter((row) => isSkillCategory(row.category))
     .map((row) => ({
       id: row.id,
@@ -113,21 +120,9 @@ export function useSkills() {
   useEffect(() => {
     if (!isBackendConfigured) return;
 
-    const channelId =
-      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID()
-        : String(Date.now());
-
-    const channel = db
-      .channel(`skills-live-${channelId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'skills' }, () => {
-        void queryClient.invalidateQueries({ queryKey: SKILLS_KEY });
-      })
-      .subscribe();
-
-    return () => {
-      void db.removeChannel(channel);
-    };
+    return subscribeEvents(() => {
+      void queryClient.invalidateQueries({ queryKey: SKILLS_KEY });
+    });
   }, [queryClient]);
 
   const query = useQuery({
@@ -174,25 +169,15 @@ export async function createSkill(
   name: string,
   sortOrder: number,
 ): Promise<void> {
-  const { error } = await db
-    .from('skills')
-    .insert({ category, name: name.trim(), sort_order: sortOrder });
-
-  if (error) throw new Error(error.message);
+  await createSkillRow({ category, name: name.trim(), sort_order: sortOrder });
 }
 
 export async function renameSkill(id: number, name: string): Promise<void> {
-  const { error } = await db
-    .from('skills')
-    .update({ name: name.trim(), updated_at: new Date().toISOString() })
-    .eq('id', id);
-
-  if (error) throw new Error(error.message);
+  await updateSkillRow(id, { name: name.trim() });
 }
 
 export async function deleteSkill(id: number): Promise<void> {
-  const { error } = await db.from('skills').delete().eq('id', id);
-  if (error) throw new Error(error.message);
+  await deleteSkillRow(id);
 }
 
 /** Renumbers one category 1..n; the other categories keep their own order. */
@@ -201,15 +186,6 @@ export async function persistSkillOrder(items: Skill[]): Promise<void> {
     .map((item, index) => ({ id: item.id, sortOrder: index + 1 }))
     .filter((change, index) => items[index].sortOrder !== change.sortOrder);
 
-  const results = (await Promise.all(
-    changes.map(({ id, sortOrder }) =>
-      db
-        .from('skills')
-        .update({ sort_order: sortOrder, updated_at: new Date().toISOString() })
-        .eq('id', id),
-    ),
-  )) as { error: { message: string } | null }[];
-
-  const failure = results.find((result) => result.error);
-  if (failure?.error) throw new Error(failure.error.message);
+  if (changes.length === 0) return;
+  await persistSkillOrderApi(changes);
 }

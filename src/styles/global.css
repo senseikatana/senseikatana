@@ -40,12 +40,49 @@
   --color-stone: oklch(0.74 0.018 200);
   --color-sand: oklch(0.88 0.03 82);
   --color-paper: oklch(0.965 0.012 88);
-  --color-petrol: oklch(0.43 0.078 195);
-  --color-petrol-soft: oklch(0.7 0.085 192);
-  --color-blue: oklch(0.48 0.095 252);
-  --color-blue-soft: oklch(0.72 0.085 250);
-  --color-terracotta: oklch(0.52 0.148 40);
-  --color-terracotta-soft: oklch(0.68 0.135 45);
+  --color-petrol: oklch(0.45 0.1 195);
+  --color-petrol-soft: oklch(0.728 0.11 195);
+  --color-blue: oklch(0.44 0.12 252);
+  --color-blue-soft: oklch(0.722 0.14 250);
+  --color-terracotta: oklch(0.54 0.21 38);
+  --color-terracotta-soft: oklch(0.725 0.19 40);
+
+  /* Brand shade scales (Tailwind-style, 50–950). */
+  --color-petrol-50: oklch(0.975 0.012 195);
+  --color-petrol-100: oklch(0.94 0.032 195);
+  --color-petrol-200: oklch(0.89 0.06 195);
+  --color-petrol-300: oklch(0.822 0.09 195);
+  --color-petrol-400: oklch(0.728 0.11 195);
+  --color-petrol-500: oklch(0.638 0.12 195);
+  --color-petrol-600: oklch(0.54 0.11 195);
+  --color-petrol-700: oklch(0.45 0.1 195);
+  --color-petrol-800: oklch(0.382 0.08 195);
+  --color-petrol-900: oklch(0.321 0.06 195);
+  --color-petrol-950: oklch(0.212 0.035 195);
+
+  --color-blue-50: oklch(0.976 0.014 250);
+  --color-blue-100: oklch(0.94 0.04 252);
+  --color-blue-200: oklch(0.886 0.08 252);
+  --color-blue-300: oklch(0.812 0.12 252);
+  --color-blue-400: oklch(0.722 0.14 250);
+  --color-blue-500: oklch(0.63 0.15 252);
+  --color-blue-600: oklch(0.525 0.14 252);
+  --color-blue-700: oklch(0.44 0.12 252);
+  --color-blue-800: oklch(0.372 0.1 252);
+  --color-blue-900: oklch(0.313 0.07 252);
+  --color-blue-950: oklch(0.203 0.045 252);
+
+  --color-terracotta-50: oklch(0.972 0.02 44);
+  --color-terracotta-100: oklch(0.94 0.05 42);
+  --color-terracotta-200: oklch(0.882 0.09 40);
+  --color-terracotta-300: oklch(0.812 0.14 40);
+  --color-terracotta-400: oklch(0.725 0.19 40);
+  --color-terracotta-500: oklch(0.63 0.22 40);
+  --color-terracotta-600: oklch(0.54 0.21 38);
+  --color-terracotta-700: oklch(0.472 0.185 36);
+  --color-terracotta-800: oklch(0.41 0.15 34);
+  --color-terracotta-900: oklch(0.352 0.115 32);
+  --color-terracotta-950: oklch(0.236 0.07 30);
 
   --font-display: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
@@ -108,6 +145,32 @@
 
 @utility text-sweep {
   background-image: var(--brand-sweep);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Brand gradient text, fixed per surface (the hero halves use fixed paper/ink
+   backgrounds, so these do NOT follow the page theme). */
+@utility text-sweep-brand {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-petrol-600) 0%,
+    var(--color-blue-600) 55%,
+    var(--color-terracotta-500) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-sweep-brand-soft {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-petrol-400) 0%,
+    var(--color-blue-400) 50%,
+    var(--color-terracotta-400) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -289,21 +352,21 @@
     --muted-foreground: oklch(0.36 0.02 225);
     --border: oklch(0.84 0.032 82);
     --input: oklch(0.74 0.018 200);
-    --primary: oklch(0.43 0.078 195);
+    --primary: oklch(0.45 0.1 195);
     --primary-foreground: oklch(0.965 0.012 88);
-    --secondary: oklch(0.48 0.095 252);
+    --secondary: oklch(0.44 0.12 252);
     --secondary-foreground: oklch(0.965 0.012 88);
-    --accent: oklch(0.52 0.148 40);
+    --accent: oklch(0.54 0.21 38);
     --accent-foreground: oklch(0.965 0.012 88);
-    --brand: oklch(0.43 0.078 195);
-    --ring: oklch(0.43 0.078 195);
+    --brand: oklch(0.45 0.1 195);
+    --ring: oklch(0.45 0.1 195);
     --destructive: oklch(0.55 0.19 25);
     --destructive-foreground: oklch(0.965 0.012 88);
     --brand-sweep: linear-gradient(
       100deg,
-      oklch(0.43 0.078 195) 0%,
-      oklch(0.48 0.095 252) 55%,
-      oklch(0.52 0.148 40) 100%
+      oklch(0.54 0.11 195) 0%,
+      oklch(0.525 0.14 252) 55%,
+      oklch(0.63 0.22 40) 100%
     );
   }
 
@@ -316,21 +379,21 @@
     --muted-foreground: oklch(0.74 0.018 200);
     --border: oklch(0.28 0.02 220);
     --input: oklch(0.4 0.022 220);
-    --primary: oklch(0.7 0.085 192);
+    --primary: oklch(0.728 0.11 195);
     --primary-foreground: oklch(0.16 0.014 225);
-    --secondary: oklch(0.72 0.085 250);
+    --secondary: oklch(0.722 0.14 250);
     --secondary-foreground: oklch(0.16 0.014 225);
-    --accent: oklch(0.68 0.135 45);
+    --accent: oklch(0.725 0.19 40);
     --accent-foreground: oklch(0.16 0.014 225);
-    --brand: oklch(0.7 0.085 192);
-    --ring: oklch(0.72 0.085 250);
+    --brand: oklch(0.728 0.11 195);
+    --ring: oklch(0.722 0.14 250);
     --destructive: oklch(0.7 0.17 25);
     --destructive-foreground: oklch(0.16 0.014 225);
     --brand-sweep: linear-gradient(
       100deg,
-      oklch(0.7 0.085 192) 0%,
-      oklch(0.72 0.085 250) 50%,
-      oklch(0.68 0.135 45) 100%
+      oklch(0.728 0.11 195) 0%,
+      oklch(0.722 0.14 250) 50%,
+      oklch(0.725 0.19 40) 100%
     );
   }
 

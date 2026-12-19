@@ -1,6 +1,17 @@
 import { useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { db, isBackendConfigured } from '@/integrations/autobase/client';
+import {
+  createProject,
+  deleteProjectById,
+  fetchProjectsBySlug,
+  fetchProjectsData,
+  isBackendConfigured,
+  persistProjectOrder as persistProjectOrderApi,
+  saveProjectShots,
+  subscribeEvents,
+  updateProject,
+  uploadCoverImage,
+} from '@/integrations/neon/client';
 
 export interface ProjectRow {
   id: number;
@@ -97,12 +108,6 @@ export const PROJECTS_KEY = ['projects'] as const;
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-function uniqueId(): string {
-  return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-    ? crypto.randomUUID()
-    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
-}
-
 export function splitDetails(description: string): string[] {
   return description
     .split(/\n\s*\n/)
@@ -186,32 +191,16 @@ export function sortForAdmin(projects: Project[]): Project[] {
 async function fetchProjects(): Promise<Project[]> {
   if (!isBackendConfigured) throw new Error('The gallery is not connected yet.');
 
-  const [projectsResult, shotsResult] = await Promise.all([
-    db
-      .from('projects')
-      .select('*')
-      .order('sort_order', { ascending: true })
-      .order('created_at', { ascending: true }),
-    db
-      .from('project_shots')
-      .select('*')
-      .order('sort_order', { ascending: true })
-      .order('id', { ascending: true }),
-  ]);
+  const { projects: projectRows, shots: shotRows } = await fetchProjectsData();
 
-  if (projectsResult.error) throw new Error(projectsResult.error.message);
-
-  // The gallery must survive even if the screenshots table is unreachable.
   const shotsByProject = new Map<number, ProjectShot[]>();
-  for (const row of (shotsResult.error ? [] : (shotsResult.data ?? [])) as ProjectShotRow[]) {
+  for (const row of shotRows ?? []) {
     const list = shotsByProject.get(row.project_id) ?? [];
     list.push(toShot(row));
     shotsByProject.set(row.project_id, list);
   }
 
-  return ((projectsResult.data ?? []) as ProjectRow[]).map((row) =>
-    toProject(row, shotsByProject.get(row.id) ?? []),
-  );
+  return (projectRows ?? []).map((row) => toProject(row, shotsByProject.get(row.id) ?? []));
 }
 
 /** Refetch open tabs when the owner adds, edits, reorders or removes a project. */
@@ -225,15 +214,7 @@ export function useProjectsRealtime() {
       void queryClient.invalidateQueries({ queryKey: PROJECTS_KEY });
     };
 
-    const channel = db
-      .channel(`projects-live-${uniqueId()}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'projects' }, invalidate)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'project_shots' }, invalidate)
-      .subscribe();
-
-    return () => {
-      void db.removeChannel(channel);
-    };
+    return subscribeEvents(invalidate);
   }, [queryClient]);
 }
 
@@ -286,27 +267,16 @@ export function slugify(value: string): string {
 }
 
 export async function slugIsTaken(slug: string, projectId?: number): Promise<boolean> {
-  const { data, error } = await db.from('projects').select('id').eq('slug', slug);
-  if (error) throw new Error(error.message);
-
-  return ((data ?? []) as { id: number }[]).some((row) => row.id !== projectId);
+  const { projects } = await fetchProjectsBySlug(slug);
+  return projects.some((row) => row.id !== projectId);
 }
 
-async function uploadCover(file: File, slug: string, folder: string): Promise<string> {
+async function uploadCover(file: File, slug: string, folder: 'covers' | 'shots'): Promise<string> {
   const problem = imageProblem(file);
   if (problem) throw new Error(problem);
 
-  const extension = file.type === 'image/jpeg' ? 'jpg' : (file.type.split('/')[1] ?? 'jpg');
-  const path = `${folder}/${Date.now()}-${uniqueId().slice(0, 8)}-${slug || 'project'}.${extension}`;
-
-  const { error } = await db.storage
-    .from('project-covers')
-    .upload(path, file, { contentType: file.type, upsert: false });
-
-  if (error) throw new Error(`The image could not be uploaded. ${error.message}`);
-
-  const { data } = db.storage.from('project-covers').getPublicUrl(path);
-  return data.publicUrl;
+  const { url } = await uploadCoverImage(file, slug, folder);
+  return url;
 }
 
 export function uploadProjectCover(file: File, slug: string): Promise<string> {
@@ -315,39 +285,6 @@ export function uploadProjectCover(file: File, slug: string): Promise<string> {
 
 export function uploadProjectShot(file: File, slug: string): Promise<string> {
   return uploadCover(file, slug, 'shots');
-}
-
-/** Replaces the screenshot rows for one project: removes, updates, inserts. */
-async function syncProjectShots(projectId: number, shots: ProjectShotInput[]): Promise<void> {
-  const { data, error } = await db.from('project_shots').select('id').eq('project_id', projectId);
-  if (error) throw new Error(error.message);
-
-  const keep = new Set(
-    shots.map((shot) => shot.id).filter((id): id is number => typeof id === 'number'),
-  );
-  const removed = ((data ?? []) as { id: number }[])
-    .filter((row) => !keep.has(row.id))
-    .map((row) => row.id);
-
-  if (removed.length > 0) {
-    const { error: deleteError } = await db.from('project_shots').delete().in('id', removed);
-    if (deleteError) throw new Error(deleteError.message);
-  }
-
-  for (const [index, shot] of shots.entries()) {
-    const payload = {
-      image_url: shot.imageUrl,
-      caption: shot.caption.trim(),
-      sort_order: index + 1,
-      updated_at: new Date().toISOString(),
-    };
-
-    const { error: writeError } = shot.id
-      ? await db.from('project_shots').update(payload).eq('id', shot.id)
-      : await db.from('project_shots').insert({ project_id: projectId, ...payload });
-
-    if (writeError) throw new Error(writeError.message);
-  }
 }
 
 export async function saveProject(input: ProjectInput, projectId?: number): Promise<number> {
@@ -375,26 +312,21 @@ export async function saveProject(input: ProjectInput, projectId?: number): Prom
   let id = projectId;
 
   if (id) {
-    const { error } = await db.from('projects').update(payload).eq('id', id);
-    if (error) throw new Error(error.message);
+    await updateProject(id, payload);
   } else {
-    const { data, error } = await db.from('projects').insert(payload).select('id').single();
-    if (error) throw new Error(error.message);
-
-    id = (data as { id: number } | null)?.id;
-    if (!id) {
-      const { data: row, error: lookupError } = await db
-        .from('projects')
-        .select('id')
-        .eq('slug', input.slug)
-        .single();
-      if (lookupError) throw new Error(lookupError.message);
-      id = (row as { id: number }).id;
-    }
+    const created = await createProject(payload);
+    id = created.id;
   }
 
   try {
-    await syncProjectShots(id, input.shots);
+    await saveProjectShots(
+      id,
+      input.shots.map((shot) => ({
+        ...(typeof shot.id === 'number' ? { id: shot.id } : {}),
+        imageUrl: shot.imageUrl,
+        caption: shot.caption.trim(),
+      })),
+    );
   } catch (error) {
     const message = error instanceof Error ? error.message : 'the screenshots could not be saved';
     throw new Error(
@@ -407,11 +339,7 @@ export async function saveProject(input: ProjectInput, projectId?: number): Prom
 }
 
 export async function deleteProject(projectId: number): Promise<void> {
-  const { error: shotsError } = await db.from('project_shots').delete().eq('project_id', projectId);
-  if (shotsError) throw new Error(shotsError.message);
-
-  const { error } = await db.from('projects').delete().eq('id', projectId);
-  if (error) throw new Error(error.message);
+  await deleteProjectById(projectId);
 }
 
 /** Renumbers the list 1..n so the arrows always leave a clean order behind. */
@@ -420,15 +348,6 @@ export async function persistProjectOrder(projects: Project[]): Promise<void> {
     .map((project, index) => ({ id: project.id, sortOrder: index + 1 }))
     .filter((change, index) => projects[index].sortOrder !== change.sortOrder);
 
-  const results = (await Promise.all(
-    updates.map(({ id, sortOrder }) =>
-      db
-        .from('projects')
-        .update({ sort_order: sortOrder, updated_at: new Date().toISOString() })
-        .eq('id', id),
-    ),
-  )) as { error: { message: string } | null }[];
-
-  const failure = results.find((result) => result.error);
-  if (failure?.error) throw new Error(failure.error.message);
+  if (updates.length === 0) return;
+  await persistProjectOrderApi(updates);
 }
