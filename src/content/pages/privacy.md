@@ -13,7 +13,7 @@ When you send a message I receive your name, email address and the message itsel
 
 ## CV
 
-The CV is not published or linked from the site. I share it privately with companies through an encrypted link, and the key stays in the link fragment, which browsers never send to the server. Old links can be revoked by rotating the key.
+The CV is not linked from the Hero or any public page and is excluded from search engines. It is available at the direct canonical URL `/cv` for recruiters and companies. The PDF stays encrypted in the repository and is decrypted in the browser; replacing the PDF requires re-encrypting it and redeploying.
 
 ## Local preferences
 

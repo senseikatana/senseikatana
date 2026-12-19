@@ -50,7 +50,7 @@ export function ResumeManager() {
       await queryClient.invalidateQueries({ queryKey: RESUME_KEY });
       setFeedback({
         tone: 'success',
-        text: `“${saved.name}” uploaded to admin storage. Rotate the private /cv link when you publish a new version.`,
+        text: `“${saved.name}” uploaded to admin storage. Re-encrypt and redeploy /cv when you publish a new version.`,
       });
     } catch (error) {
       setFeedback({
@@ -83,8 +83,8 @@ export function ResumeManager() {
             Resume
           </h2>
           <p className="mt-1.5 max-w-xl text-[0.88rem] leading-relaxed text-muted-foreground">
-            CV storage for the admin. The CV is no longer linked from the public pages; share the
-            private encrypted link instead.
+            CV storage for the admin. The CV is not linked from the public pages; it opens directly
+            at /cv as an unlisted page excluded from search engines.
           </p>
         </div>
       </div>
@@ -134,7 +134,7 @@ export function ResumeManager() {
                   <span aria-hidden="true"> · </span>
                   {!seeded && current.updatedAt
                     ? `uploaded ${formatResumeDate(current.updatedAt, DATE_TIME)}`
-                    : 'not published — shared privately at /cv'}
+                    : 'not published — available at /cv'}
                 </p>
               </div>
             </div>
@@ -179,7 +179,8 @@ export function ResumeManager() {
 
           {seeded && !fileQuery.isPending && !fileQuery.isError ? (
             <p className="mt-3 font-mono text-[0.6rem] leading-relaxed uppercase tracking-[0.12em] text-muted-foreground/80">
-              The CV is private: rotate the encrypted link at /cv when the PDF changes.
+              The CV is stored encrypted: re-encrypt /cv/cv.enc and redeploy with the CV_KEY secret
+              when the PDF changes.
             </p>
           ) : null}
         </div>

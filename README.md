@@ -645,23 +645,24 @@ The portfolio in `src/` builds to static pages on Cloudflare Pages with
 no trailing slash, no `.html`. The CV link on business cards is
 **`https://senseikatana.com/cv`**.
 
-| Route               | Page               | Source / notes                                                                                                                                                                   |
-| ------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                 | Home               | Hero, works, services, about and contact sections                                                                                                                                |
-| `/work/[slug]`      | Work case study    | `src/content/works`: `empresaplana`, `erp-lite`, `hueplay`, `katanakit-js`, `numplate`, `pos-system`                                                                             |
-| `/services/[slug]`  | Service detail     | `src/content/services`: `content-and-visual-production`, `integrations-and-automation`, `internal-tools`, `operations-and-inventory`, `performance-and-seo`, `web-and-ecommerce` |
-| `/affiliate`        | Affiliate overview | Products, selection criteria and FAQ                                                                                                                                             |
-| `/affiliate/[slug]` | Affiliate product  | `src/content/affiliate`; draft entries (for example `hotmart-template.md`) generate no page                                                                                      |
-| `/blog`             | Blog index         | Published posts from `src/content/blog`                                                                                                                                          |
-| `/blog/[slug]`      | Blog post          | `deploying-nuxt-4-to-production`, `hexagonal-architecture-with-nuxt-4`, `testing-with-vitest-in-nuxt-4`, `welcome-to-my-blog`                                                    |
-| `/p/[slug]`         | Content page       | `src/content/pages`, including `/p/privacy`                                                                                                                                      |
-| `/cv`               | Private CV         | AES-256-GCM encrypted PDF viewer (`public/cv/cv.enc`); requires the complete private link with its `#key` fragment; `noindex` and `no-store`                                     |
-| `/admin`            | Admin              | Content and CV management; `noindex` and `no-store`                                                                                                                              |
-| `404`               | Not found          | `src/pages/404.astro`, served as `404.html` for unknown paths                                                                                                                    |
+| Route               | Page               | Source / notes                                                                                                                                                                                     |
+| ------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                 | Home               | Hero, works, services, about and contact sections                                                                                                                                                  |
+| `/work/[slug]`      | Work case study    | `src/content/works`: `empresaplana`, `erp-lite`, `hueplay`, `katanakit-js`, `numplate`, `pos-system`                                                                                               |
+| `/services/[slug]`  | Service detail     | `src/content/services`: `content-and-visual-production`, `integrations-and-automation`, `internal-tools`, `operations-and-inventory`, `performance-and-seo`, `web-and-ecommerce`                   |
+| `/affiliate`        | Affiliate overview | Products, selection criteria and FAQ                                                                                                                                                               |
+| `/affiliate/[slug]` | Affiliate product  | `src/content/affiliate`; draft entries (for example `hotmart-template.md`) generate no page                                                                                                        |
+| `/blog`             | Blog index         | Published posts from `src/content/blog`                                                                                                                                                            |
+| `/blog/[slug]`      | Blog post          | `deploying-nuxt-4-to-production`, `hexagonal-architecture-with-nuxt-4`, `testing-with-vitest-in-nuxt-4`, `welcome-to-my-blog`                                                                      |
+| `/p/[slug]`         | Content page       | `src/content/pages`, including `/p/privacy`                                                                                                                                                        |
+| `/cv`               | CV (unlisted)      | AES-256-GCM encrypted PDF viewer (`public/cv/cv.enc`); opens directly at the canonical URL; key injected at build from the `CV_KEY` secret; `noindex` and `no-store`; not linked from public pages |
+| `/admin`            | Admin              | Content and CV management; `noindex` and `no-store`                                                                                                                                                |
+| `404`               | Not found          | `src/pages/404.astro`, served as `404.html` for unknown paths                                                                                                                                      |
 
 Dynamic routes are generated by `getStaticPaths`; add a Markdown file to the
-matching collection in `src/content/` to add a page. The `/cv` key lives only in
-the shared link fragment and is never committed to the repository.
+matching collection in `src/content/` to add a page. `/cv` is unlisted (not
+linked from the Hero or public pages) and the CV key is injected at build time
+from the `CV_KEY` repository secret, never committed to the repository.
 
 ---
 
