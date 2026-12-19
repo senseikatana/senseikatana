@@ -88,12 +88,26 @@ interface CaseStudyArticleProps {
   total: number;
 }
 
+function normalizeParagraph(value: string): string {
+  return value.replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
 function CaseStudyArticle({ project, previous, next, position, total }: CaseStudyArticleProps) {
+  const narrative = {
+    challenge: splitDetails(project.challenge),
+    approach: splitDetails(project.approach),
+    outcome: splitDetails(project.outcome),
+  };
+  const repeated = new Set(Object.values(narrative).flat().map(normalizeParagraph));
+  // Older seeds repeated the challenge and approach inside the description;
+  // keep the brief only when it adds something the sections below do not say.
+  const brief = project.details.filter((paragraph) => !repeated.has(normalizeParagraph(paragraph)));
+
   const sections = [
-    { label: 'the brief', paragraphs: project.details },
-    { label: 'the challenge', paragraphs: splitDetails(project.challenge) },
-    { label: 'the approach', paragraphs: splitDetails(project.approach) },
-    { label: 'the outcome', paragraphs: splitDetails(project.outcome) },
+    { label: 'the brief', paragraphs: brief },
+    { label: 'the challenge', paragraphs: narrative.challenge },
+    { label: 'the approach', paragraphs: narrative.approach },
+    { label: 'the outcome', paragraphs: narrative.outcome },
   ].filter((section) => section.paragraphs.length > 0);
 
   const meta = [
