@@ -1,0 +1,62 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import { Services } from '@/components/services';
+import { Link } from '@/components/link';
+import { getServices } from '@/lib/content';
+import { profile } from '@/lib/portfolio-data';
+
+const services = await getServices();
+---
+
+<BaseLayout
+  title={`Services — ${profile.name}`}
+  description="Fullstack development services for operations: web and e-commerce, internal tools, integrations, inventory, performance and visual content."
+>
+  <div id="top">
+    <a
+      href="#content"
+      data-testid="skip-to-content"
+      class="sr-only rounded-xs bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+    >
+      Skip to content
+    </a>
+
+    <SiteHeader client:load pathname={Astro.url.pathname} />
+
+    <main id="content" tabindex="-1" class="focus:outline-hidden">
+      <header class="page-shell pt-8 sm:pt-12">
+        <Link
+          to="/"
+          data-testid="services-back-home"
+          className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          portfolio
+        </Link>
+
+        <p class="kicker mt-8 sm:mt-12">
+          <span class="kicker-mark">//</span>
+          services
+        </p>
+        <h1
+          data-testid="services-title"
+          class="mt-4 max-w-4xl font-display text-4xl font-extrabold leading-[1.02] tracking-tightest text-foreground sm:text-6xl lg:text-7xl"
+        >
+          Services built for real operations.
+        </h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          From the warehouse floor to the front end: websites, internal tools, integrations and
+          visual content, delivered end to end. Open a service for what it includes and how it
+          works.
+        </p>
+      </header>
+
+      <Services services={services} />
+    </main>
+
+    <SiteFooter client:visible />
+  </div>
+</BaseLayout>

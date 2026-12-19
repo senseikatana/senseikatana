@@ -1,0 +1,71 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import { profile } from '@/lib/portfolio-data';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  kicker?: string;
+  type?: 'website' | 'article';
+}
+
+const {
+  title,
+  description,
+  heading,
+  kicker = 'affiliate · tools & resources',
+  type = 'website',
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} type={type}>
+  <div id="top">
+    <SiteHeader client:load pathname={Astro.url.pathname} />
+
+    <main id="content" tabindex="-1" class="page-shell section focus:outline-hidden">
+      <a
+        href="/affiliate"
+        data-testid="affiliate-back"
+        class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-3.5" aria-hidden="true" />
+        affiliate
+      </a>
+
+      <div class="mt-8 max-w-2xl">
+        <p class="kicker">
+          <span class="kicker-mark">//</span>
+          {kicker}
+        </p>
+        <h1
+          data-testid="affiliate-title"
+          class="mt-4 font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl md:text-[2.9rem]"
+        >
+          {heading}
+        </h1>
+        <slot name="intro" />
+      </div>
+
+      <slot />
+
+      <div class="mt-12 max-w-2xl border-t border-border pt-8">
+        <a
+          href="/contact"
+          data-testid="affiliate-cta"
+          class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          Suggest a tool or ask a question
+        </a>
+        <p class="mt-3 text-[0.82rem] leading-relaxed text-muted-foreground">
+          {profile.name} · {profile.location} · recommendations are revisited when products, prices
+          or terms change.
+        </p>
+      </div>
+    </main>
+    <SiteFooter client:visible />
+  </div>
+</BaseLayout>

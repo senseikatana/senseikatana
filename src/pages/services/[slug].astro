@@ -34,7 +34,8 @@ const hasBody = Boolean(service.body?.trim());
 
     <main id="content" tabindex="-1" class="page-shell section focus:outline-hidden">
       <a
-        href="/#services"
+        href="/services"
+        data-testid="service-back"
         class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-3.5" aria-hidden="true" />
@@ -68,7 +69,7 @@ const hasBody = Boolean(service.body?.trim());
 
       <div class="mt-12 max-w-2xl border-t border-border pt-8">
         <a
-          href="/#contact"
+          href="/contact"
           class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           Talk about a project

@@ -108,7 +108,7 @@ export function Work({ initialProjects }: WorkProps) {
               directly.
             </p>
             <a
-              href="#contact"
+              href="/contact"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               Say hello

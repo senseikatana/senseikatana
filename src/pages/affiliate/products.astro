@@ -1,0 +1,76 @@
+---
+import AffiliatePage from '@/components/affiliate-page.astro';
+import { getAffiliateEntries } from '@/lib/content';
+import { profile } from '@/lib/portfolio-data';
+
+const products = await getAffiliateEntries();
+---
+
+<AffiliatePage
+  title={`Recommended products — Affiliate — ${profile.name}`}
+  description="Courses and infoproducts tested in real fullstack, logistics and visual content work, with prices, trade-offs and clear affiliate disclosure."
+  heading="Recommended courses & infoproducts"
+  kicker="affiliate · recommended products"
+>
+  <p slot="intro" class="mt-4 text-[1rem] leading-relaxed text-foreground/80">
+    Only products that survived a real project make this list. Each entry states its price,
+    trade-offs and who it is not for.
+  </p>
+
+  <p
+    data-testid="affiliate-disclosure"
+    class="mt-6 max-w-2xl rounded-xs border border-border bg-surface px-4 py-3 text-[0.82rem] leading-relaxed text-muted-foreground"
+  >
+    <span class="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-foreground">
+      disclosure
+    </span>
+    <br />
+    Some links on this page are affiliate links. If you buy through them I may earn a commission at
+    no extra cost to you. I only recommend products I have used myself.
+  </p>
+
+  <section
+    id="affiliate-products"
+    data-testid="affiliate-products"
+    aria-labelledby="affiliate-products-title"
+    class="mt-12 max-w-2xl border-t border-border pt-8"
+  >
+    <h2
+      id="affiliate-products-title"
+      class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+    >
+      Courses &amp; infoproducts
+    </h2>
+    {products.length > 0 ? (
+      <ul class="mt-6 space-y-4">
+        {products.map((product) => (
+          <li class="group relative rounded-lg border border-border bg-surface/60 p-5 transition-colors hover:border-brand/40 hover:bg-surface">
+            <p class="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">
+              {product.data.category}
+            </p>
+            <h3 class="mt-2 font-display text-[1.05rem] font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+              {product.data.title}
+            </h3>
+            <p class="mt-1.5 text-[0.9rem] leading-relaxed text-muted-foreground">
+              {product.data.summary}
+            </p>
+            <a
+              href={`/affiliate/${product.id}`}
+              data-testid={`affiliate-product-${product.id}-open`}
+              aria-label={`Read more about ${product.data.title}`}
+              class="absolute inset-0 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p
+        data-testid="affiliate-products-empty"
+        class="mt-5 text-[0.92rem] leading-relaxed text-muted-foreground"
+      >
+        The first courses and tools are being tested. When one survives a real project it will be
+        listed here with its price, trade-offs and Hotmart link.
+      </p>
+    )}
+  </section>
+</AffiliatePage>

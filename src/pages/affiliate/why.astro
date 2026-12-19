@@ -1,0 +1,99 @@
+---
+import { Check } from 'lucide-react';
+import AffiliatePage from '@/components/affiliate-page.astro';
+import { pillars, steps } from '@/lib/affiliate-data';
+import { profile } from '@/lib/portfolio-data';
+---
+
+<AffiliatePage
+  title={`How I choose — Affiliate — ${profile.name}`}
+  description="The criteria and testing method behind every affiliate recommendation: real projects, clear trade-offs and disclosure before the first link."
+  heading="What earns a recommendation"
+  kicker="affiliate · how I choose"
+>
+  <p slot="intro" class="mt-4 text-[1rem] leading-relaxed text-foreground/80">
+    A recommendation has to survive a real project and a clear explanation of where it falls short.
+    These are the rules I apply before a link goes live.
+  </p>
+
+  <section
+    id="affiliate-why"
+    data-testid="affiliate-why"
+    aria-labelledby="affiliate-why-title"
+    class="mt-12 max-w-2xl border-t border-border pt-8"
+  >
+    <h2
+      id="affiliate-why-title"
+      class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+    >
+      The three filters
+    </h2>
+    <div class="mt-6 space-y-6">
+      {pillars.map((pillar) => (
+        <div>
+          <h3 class="font-display text-[1.05rem] font-bold tracking-tight text-foreground">
+            {pillar.title}
+          </h3>
+          <p class="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{pillar.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section
+    id="affiliate-method"
+    data-testid="affiliate-method"
+    aria-labelledby="affiliate-method-title"
+    class="mt-12 max-w-2xl border-t border-border pt-8"
+  >
+    <h2
+      id="affiliate-method-title"
+      class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+    >
+      How I test before recommending
+    </h2>
+    <ol class="mt-6 space-y-6">
+      {steps.map((step) => (
+        <li class="flex gap-4">
+          <span class="mt-0.5 shrink-0 font-mono text-[0.7rem] tracking-[0.12em] text-primary">
+            {step.n}
+          </span>
+          <div>
+            <h3 class="font-display text-[1.05rem] font-bold tracking-tight text-foreground">
+              {step.title}
+            </h3>
+            <p class="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">{step.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section
+    id="affiliate-checklist"
+    data-testid="affiliate-checklist"
+    aria-labelledby="affiliate-checklist-title"
+    class="mt-12 max-w-2xl border-t border-border pt-8"
+  >
+    <h2
+      id="affiliate-checklist-title"
+      class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+    >
+      Before a link goes live
+    </h2>
+    <ul class="mt-5 space-y-3">
+      {[
+        'The affiliate relationship is disclosed above the first link.',
+        'Every claim traces back to something I used or verified myself.',
+        'The recommendation fits the reader’s problem, not the highest commission.',
+        'Price, licence and refund terms are stated plainly.',
+        'Who the product is not for is written down too.',
+      ].map((item) => (
+        <li class="flex gap-3 text-[0.95rem] leading-relaxed text-muted-foreground">
+          <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</AffiliatePage>

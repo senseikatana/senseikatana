@@ -1,0 +1,141 @@
+---
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import AffiliatePage from '@/components/affiliate-page.astro';
+import { getAffiliateEntries } from '@/lib/content';
+import { profile } from '@/lib/portfolio-data';
+
+const products = await getAffiliateEntries();
+
+const sections = [
+  {
+    href: '/affiliate/products',
+    title: 'Recommended courses & infoproducts',
+    body: 'The products that survived a real project, with their price, trade-offs and Hotmart link.',
+    meta: products.length > 0 ? `${String(products.length).padStart(2, '0')} listed` : 'in testing',
+    testId: 'affiliate-section-products',
+  },
+  {
+    href: '/affiliate/why',
+    title: 'What earns a recommendation',
+    body: 'How I filter tools, test them on real work and decide where a product does not fit.',
+    meta: 'criteria & method',
+    testId: 'affiliate-section-why',
+  },
+  {
+    href: '/affiliate/faq',
+    title: 'Questions people actually ask',
+    body: 'Disclosure, commissions, topics and how to suggest a tool or course.',
+    meta: 'faq',
+    testId: 'affiliate-section-faq',
+  },
+];
+---
+
+<AffiliatePage
+  title={`Affiliate picks — tools & resources — ${profile.name}`}
+  description="Tools, courses and resources for fullstack development, logistics operations and visual content production — tested in real work and disclosed clearly."
+  heading="Tools I recommend for code, operations and visual content"
+>
+  <p slot="intro" class="mt-4 text-[1rem] leading-relaxed text-foreground/80">
+    I&apos;m Sergio Jurado — fullstack developer, logistics operator and content creator from
+    Cambrils. This is where I keep the tools, courses and resources that survived real work,
+    explained with their trade-offs instead of hype.
+  </p>
+
+  <p
+    data-testid="affiliate-disclosure"
+    class="mt-6 max-w-2xl rounded-xs border border-border bg-surface px-4 py-3 text-[0.82rem] leading-relaxed text-muted-foreground"
+  >
+    <span class="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-foreground">
+      disclosure
+    </span>
+    <br />
+    Some links on this page are affiliate links. If you buy through them I may earn a commission at
+    no extra cost to you. I only recommend products I have used myself.
+  </p>
+
+  <section
+    data-testid="affiliate-products"
+    aria-labelledby="affiliate-products-title"
+    class="mt-12 max-w-2xl border-t border-border pt-8"
+  >
+    <h2
+      id="affiliate-products-title"
+      class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+    >
+      Recommended courses &amp; infoproducts
+    </h2>
+    {products.length > 0 ? (
+      <ul class="mt-6 space-y-4">
+        {products.map((product) => (
+          <li class="group relative rounded-lg border border-border bg-surface/60 p-5 transition-colors hover:border-brand/40 hover:bg-surface">
+            <p class="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">
+              {product.data.category}
+            </p>
+            <h3 class="mt-2 font-display text-[1.05rem] font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+              {product.data.title}
+            </h3>
+            <p class="mt-1.5 text-[0.9rem] leading-relaxed text-muted-foreground">
+              {product.data.summary}
+            </p>
+            <a
+              href={`/affiliate/${product.id}`}
+              data-testid={`affiliate-product-${product.id}-open`}
+              aria-label={`Read more about ${product.data.title}`}
+              class="absolute inset-0 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p
+        data-testid="affiliate-products-empty"
+        class="mt-5 text-[0.92rem] leading-relaxed text-muted-foreground"
+      >
+        The first courses and tools are being tested. When one survives a real project it will be
+        listed here with its price, trade-offs and Hotmart link.
+      </p>
+    )}
+    <a
+      href="/affiliate/products"
+      class="mt-6 inline-flex items-center gap-1.5 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-primary transition-colors hover:text-foreground"
+    >
+      all recommended products
+      <ArrowRight className="size-3.5" aria-hidden="true" />
+    </a>
+  </section>
+
+  <section
+    aria-labelledby="affiliate-overview-title"
+    class="mt-12 max-w-2xl border-t border-border pt-8"
+  >
+    <h2
+      id="affiliate-overview-title"
+      class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+    >
+      More about how this page works
+    </h2>
+    <ul class="mt-6 space-y-4">
+      {sections.map((section) => (
+        <li class="group relative rounded-lg border border-border bg-surface/60 p-5 transition-colors hover:border-brand/40 hover:bg-surface">
+          <p class="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">
+            {section.meta}
+          </p>
+          <h3 class="mt-2 font-display text-[1.05rem] font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+            {section.title}
+          </h3>
+          <p class="mt-1.5 text-[0.9rem] leading-relaxed text-muted-foreground">{section.body}</p>
+          <a
+            href={section.href}
+            data-testid={section.testId}
+            aria-label={`Open ${section.title}`}
+            class="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-primary transition-colors hover:text-foreground"
+          >
+            open page
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</AffiliatePage>

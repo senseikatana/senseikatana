@@ -129,7 +129,7 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
             all works
           </Link>
           <Link
-            to="/#work"
+            to="/"
             data-testid="case-study-home"
             className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
           >
@@ -263,7 +263,7 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
         <div className="page-shell flex flex-wrap items-center gap-3 py-8">
           <CaseStudyActions project={project} />
           <Link
-            to="/#contact"
+            to="/contact"
             className="ml-auto font-mono text-[0.64rem] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
           >
             talk about a project like this

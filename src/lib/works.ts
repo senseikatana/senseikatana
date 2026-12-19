@@ -44,7 +44,7 @@ export function projectPrimaryLink(project: Project): ProjectPrimaryLink {
   }
 
   return {
-    href: '/#contact',
+    href: '/contact',
     label: 'Start a project',
     external: false,
     kind: 'contact',

@@ -1,0 +1,44 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import Contact from '@/islands/contact';
+import { Link } from '@/components/link';
+import { profile } from '@/lib/portfolio-data';
+---
+
+<BaseLayout
+  title={`Contact — ${profile.name}`}
+  description="Contact Sergio Jurado for web applications, internal tools, logistics software, integrations and visual content projects."
+>
+  <div id="top">
+    <a
+      href="#content"
+      data-testid="skip-to-content"
+      class="sr-only rounded-xs bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+    >
+      Skip to content
+    </a>
+
+    <SiteHeader client:load pathname={Astro.url.pathname} />
+
+    <main id="content" tabindex="-1" class="focus:outline-hidden">
+      <header class="page-shell pt-8 sm:pt-12">
+        <Link
+          to="/"
+          data-testid="contact-back-home"
+          className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          portfolio
+        </Link>
+        <h1 class="sr-only">Contact {profile.name}</h1>
+      </header>
+
+      <Contact client:load />
+    </main>
+
+    <SiteFooter client:visible />
+  </div>
+</BaseLayout>

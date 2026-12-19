@@ -39,7 +39,7 @@ export function WorksPage({ initialProjects }: WorksPageProps) {
       <main id="content" tabIndex={-1} className="focus:outline-hidden">
         <header className="page-shell pt-8 sm:pt-12">
           <Link
-            to="/#work"
+            to="/"
             data-testid="works-back-home"
             className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
           >
@@ -64,7 +64,7 @@ export function WorksPage({ initialProjects }: WorksPageProps) {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              to="/#contact"
+              to="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               Start a project
@@ -138,7 +138,7 @@ export function WorksPage({ initialProjects }: WorksPageProps) {
                 directly.
               </p>
               <Link
-                to="/#contact"
+                to="/contact"
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 Say hello

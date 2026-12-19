@@ -4,18 +4,15 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { SkMark } from '@/components/sk-mark';
 import { SocialLinks } from '@/components/social-links';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { useActiveSection } from '@/hooks/use-active-section';
 import { useTheme } from '@/hooks/use-theme';
 import { profile } from '@/lib/portfolio-data';
 
 const links = [
-  { label: 'Works', id: 'work' },
-  { label: 'Services', id: 'services' },
-  { label: 'About', id: 'about' },
-  { label: 'Contact', id: 'contact' },
+  { label: 'Works', href: '/works', id: 'work' },
+  { label: 'Services', href: '/services', id: 'services' },
+  { label: 'About', href: '/about', id: 'about' },
+  { label: 'Contact', href: '/contact', id: 'contact' },
 ];
-
-const sectionIds = links.map((link) => link.id);
 
 interface NavChild {
   label: string;
@@ -44,13 +41,16 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
       .replace(/\/+$/, '') || '/';
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const detected = useActiveSection(sectionIds);
   const active =
     pathname === '/works' || pathname.startsWith('/works/') || pathname.startsWith('/work/')
       ? 'work'
-      : pathname.startsWith('/services/')
+      : pathname === '/services' || pathname.startsWith('/services/')
         ? 'services'
-        : detected;
+        : pathname === '/about'
+          ? 'about'
+          : pathname === '/contact'
+            ? 'contact'
+            : '';
   const onAffiliate = pathname === '/affiliate' || pathname.startsWith('/affiliate/');
   const { theme, toggleTheme } = useTheme();
   const closeMenu = () => setMenuOpen(false);
@@ -58,10 +58,10 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
   const navItems: NavItem[] = [
     ...links.map((link) => ({
       label: link.label,
-      href: `/#${link.id}`,
+      href: link.href,
       testId: `nav-link-${link.label.toLowerCase()}`,
       mobileTestId: `mobile-nav-link-${link.label.toLowerCase()}`,
-      current: active === link.id ? ('location' as const) : undefined,
+      current: active === link.id ? ('page' as const) : undefined,
     })),
     {
       label: 'Affiliate',
@@ -71,9 +71,9 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
       current: onAffiliate ? ('page' as const) : undefined,
       children: [
         { label: 'Overview', href: '/affiliate' },
-        { label: 'Recommended products', href: '/affiliate#affiliate-products' },
-        { label: 'How I choose', href: '/affiliate#affiliate-why' },
-        { label: 'FAQ', href: '/affiliate#affiliate-faq' },
+        { label: 'Recommended products', href: '/affiliate/products' },
+        { label: 'How I choose', href: '/affiliate/why' },
+        { label: 'FAQ', href: '/affiliate/faq' },
       ],
     },
   ];
@@ -103,7 +103,7 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
     <header className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background/90 backdrop-blur-md lg:sticky lg:inset-x-auto lg:bottom-auto lg:top-0 lg:border-b lg:border-t-0 lg:bg-background/85">
       <div className="page-shell flex h-16 items-center justify-between gap-3 lg:grid lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]">
         <a
-          href="#top"
+          href="/"
           data-testid="nav-logo"
           aria-label={`${profile.name} — ${profile.brand}, home`}
           className="flex shrink-0 items-center gap-2.5 justify-self-start"

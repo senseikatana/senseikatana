@@ -111,6 +111,31 @@ const imageUrl = new URL(image, Astro.site).href;
         };
       })();
     </script>
+    <script is:inline>
+      /* Old hash-based section links resolve to their own pages. */
+      (function () {
+        const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+        const hash = location.hash;
+        if (!hash) return;
+        const routes = {
+          '/': {
+            '#work': '/works',
+            '#services': '/services',
+            '#about': '/about',
+            '#stack': '/about',
+            '#experience': '/about',
+            '#contact': '/contact',
+          },
+          '/affiliate': {
+            '#affiliate-products': '/affiliate/products',
+            '#affiliate-why': '/affiliate/why',
+            '#affiliate-faq': '/affiliate/faq',
+          },
+        };
+        const target = routes[path] && routes[path][hash];
+        if (target) location.replace(target);
+      })();
+    </script>
     <link rel="canonical" href={canonical} />
 
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />

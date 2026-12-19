@@ -1,0 +1,40 @@
+---
+import AffiliatePage from '@/components/affiliate-page.astro';
+import { faqs } from '@/lib/affiliate-data';
+import { profile } from '@/lib/portfolio-data';
+---
+
+<AffiliatePage
+  title={`FAQ — Affiliate — ${profile.name}`}
+  description="Common questions about affiliate links, commissions, topics covered and how to suggest a tool or course."
+  heading="Questions people actually ask"
+  kicker="affiliate · faq"
+>
+  <p slot="intro" class="mt-4 text-[1rem] leading-relaxed text-foreground/80">
+    Straight answers about disclosure, commissions and how tools get on the list.
+  </p>
+
+  <section
+    id="affiliate-faq"
+    data-testid="affiliate-faq"
+    aria-labelledby="affiliate-faq-title"
+    class="mt-12 max-w-2xl border-t border-border pt-8"
+  >
+    <h2
+      id="affiliate-faq-title"
+      class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+    >
+      Frequently asked questions
+    </h2>
+    <dl class="mt-6 space-y-6">
+      {faqs.map((faq) => (
+        <div>
+          <dt class="font-display text-[1.02rem] font-bold tracking-tight text-foreground">
+            {faq.q}
+          </dt>
+          <dd class="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">{faq.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</AffiliatePage>
