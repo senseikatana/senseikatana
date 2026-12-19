@@ -2,11 +2,11 @@ export type Theme = 'light' | 'dark';
 
 /** Keep the key, class name and colors in sync with the boot script in index.html. */
 
-export const THEME_STORAGE_KEY = 'mara-theme';
+export const THEME_STORAGE_KEY = 'sk-theme';
 
 const THEME_COLORS: Record<Theme, string> = {
-  light: '#f9f6f1',
-  dark: '#141110',
+  light: 'oklch(0.965 0.012 88)',
+  dark: 'oklch(0.16 0.014 225)',
 };
 
 /** The choice the visitor made, if any. Invalid or unavailable storage is ignored. */
@@ -47,7 +47,7 @@ export function storeTheme(theme: Theme): void {
 }
 
 const TRANSITION_MS = 220;
-let transitionTimer: ReturnType<typeof setTimeout> | undefined;
+let transitionTimer: number | undefined;
 
 function prefersReducedMotion(): boolean {
   return (

@@ -4,7 +4,7 @@ import { comparePublicProjects, splitDetails, type Project } from '@/lib/project
 
 /** Build-time only: maps the content collections onto the models the islands render. */
 
-function toProject(entry: CollectionEntry<'projects'>, index: number): Project {
+function toProject(entry: CollectionEntry<'works'>, index: number): Project {
   const data = entry.data;
   const description = (entry.body ?? '').trim();
 
@@ -41,18 +41,42 @@ function toProject(entry: CollectionEntry<'projects'>, index: number): Project {
 }
 
 export async function getProjects(): Promise<Project[]> {
-  const entries = await getCollection('projects');
+  const entries = await getCollection('works');
   return entries
     .sort((a, b) => a.id.localeCompare(b.id))
     .map(toProject)
     .sort(comparePublicProjects);
 }
 
-export async function getServices(): Promise<Service[]> {
+export type ServiceEntry = CollectionEntry<'services'>;
+
+export async function getServiceEntries(): Promise<ServiceEntry[]> {
   const entries = await getCollection('services');
-  return entries
-    .sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id))
-    .map(({ data }) => ({ title: data.title, description: data.description, icon: data.icon }));
+  return entries.sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+}
+
+export async function getServices(): Promise<Service[]> {
+  const entries = await getServiceEntries();
+  return entries.map(({ id, data }) => ({
+    slug: id,
+    title: data.title,
+    description: data.description,
+    icon: data.icon,
+  }));
+}
+
+export type AffiliateEntry = CollectionEntry<'affiliate'>;
+
+export async function getAffiliateEntries(): Promise<AffiliateEntry[]> {
+  const entries = await getCollection('affiliate', ({ data }) => !data.draft);
+  return entries.sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+}
+
+export type PageEntry = CollectionEntry<'pages'>;
+
+export async function getPageEntries(): Promise<PageEntry[]> {
+  const entries = await getCollection('pages', ({ data }) => !data.draft);
+  return entries.sort((a, b) => a.data.title.localeCompare(b.data.title));
 }
 
 export async function getPosts(): Promise<CollectionEntry<'blog'>[]> {

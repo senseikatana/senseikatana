@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { About } from '@/components/about';
+import { Services } from '@/components/services';
 import { Experience } from '@/components/experience';
 import SiteHeader from '@/islands/site-header';
 import SiteFooter from '@/islands/site-footer';
@@ -27,7 +28,8 @@ const [projects, services] = await Promise.all([getProjects(), getServices()]);
   <main id="content" tabindex="-1" class="focus:outline-hidden">
     <Hero client:load />
     <Work client:load initialProjects={projects} />
-    <About services={services} />
+    <Services services={services} />
+    <About />
     <Stack client:visible />
     <Experience />
     <Contact client:visible />

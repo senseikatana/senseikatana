@@ -1,0 +1,69 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import { getPageEntries, isoDate } from '@/lib/content';
+import { profile } from '@/lib/portfolio-data';
+
+export async function getStaticPaths() {
+  const pages = await getPageEntries();
+  return pages.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: CollectionEntry<'pages'>;
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<BaseLayout title={`${page.data.title} — ${profile.name}`} description={page.data.description}>
+  <div id="top">
+    <SiteHeader client:load pathname={Astro.url.pathname} />
+
+    <main id="content" tabindex="-1" class="page-shell section focus:outline-hidden">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-3.5" aria-hidden="true" />
+        portfolio
+      </a>
+
+      <article class="mt-8 max-w-2xl">
+        <header class="border-b border-border pb-8">
+          <p class="kicker">
+            <span class="kicker-mark">//</span>
+            {page.data.kicker}
+          </p>
+          <h1
+            data-testid="page-title"
+            class="mt-4 font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl md:text-[2.9rem]"
+          >
+            {page.data.title}
+          </h1>
+          {page.data.description ? (
+            <p class="mt-4 text-[1rem] leading-relaxed text-foreground/80">
+              {page.data.description}
+            </p>
+          ) : null}
+          {page.data.updated ? (
+            <p class="mt-4 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-muted-foreground">
+              updated {isoDate(page.data.updated)}
+            </p>
+          ) : null}
+        </header>
+        <div data-testid="page-body" class="post-body mt-8">
+          <Content />
+        </div>
+      </article>
+    </main>
+    <SiteFooter client:visible />
+  </div>
+</BaseLayout>

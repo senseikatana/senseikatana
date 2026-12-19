@@ -11,7 +11,7 @@ const posts = await getPosts();
 
 <BaseLayout
   title={`Writing — ${profile.name}`}
-  description={`Notes on interface craft from ${profile.name}: process, design systems and accessibility.`}
+  description={`Field notes from ${profile.name}: architecture, testing, deployment and building software for operations.`}
 >
   <div id="top">
     <SiteHeader client:load pathname={Astro.url.pathname} />
@@ -24,7 +24,7 @@ const posts = await getPosts();
             writing
           </p>
           <h1 class="mt-4 max-w-2xl font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl md:text-[2.9rem]">
-            Notes on interface craft
+            Field notes on web engineering
           </h1>
         </div>
         <a

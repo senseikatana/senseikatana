@@ -3,35 +3,52 @@ import {
   Blocks,
   Code2,
   Compass,
+  Gauge,
   LineChart,
+  Monitor,
+  PanelsTopLeft,
   PenLine,
+  PlugZap,
   type LucideIcon,
 } from 'lucide-react';
 
 export const profile = {
-  name: 'Mara Okafor',
-  role: 'Design Engineer',
-  location: 'Lisbon, Portugal',
-  monogram: 'MO',
-  availability: 'open for select work · Q1 2027',
-  email: 'hello@maraokafor.com',
+  name: 'Sergio Jurado',
+  legalName: 'Sergio Jurado Casado',
+  brand: 'SenseiKatana',
+  role: 'Fullstack Developer · Logistics · Content Creator',
+  location: 'Cambrils · Tarragona',
+  monogram: 'SK',
+  availability: 'available for projects & collaborations',
+  email: 'contacto.sergiojurado@protonmail.com',
+  phone: '+34 637 723 747',
   intro:
-    'I design and build interfaces that feel inevitable — systems-minded, hand-finished, and small enough to last. Twelve years in product, currently leading design systems at Northwind.',
+    'Analytical, detail-oriented professional bridging hands-on warehouse logistics with fullstack development and digital content creation. I build practical web tools, keep operations and inventory under control, and create visual content with structured problem-solving and reliability.',
 };
 
 export const techChips = [
-  'html',
-  'css {}',
-  'js ()',
-  'ts <>',
-  'react ()',
+  'typescript',
+  'bun',
   'node',
-  'sql',
-  'git',
-  'ai',
+  'astro',
+  'nuxt',
+  'vue',
+  'react',
+  'python',
+  'fastapi',
+  'postgresql',
+  'prisma',
+  'docker',
 ];
 
-export const craftChips = ['UX', 'UI', 'A11Y', 'design systems', 'motion'];
+export const craftChips = [
+  'fullstack development',
+  'warehouse logistics',
+  'inventory control',
+  'content creation',
+  'photography & video',
+  '3D & multimedia',
+];
 
 export interface Stat {
   value: string;
@@ -40,17 +57,27 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { value: '12', suffix: '+', label: 'years shipping software' },
-  { value: '40', suffix: '+', label: 'products in production' },
-  { value: '9', label: 'teams coached on systems' },
-  { value: '2', label: 'open-source libraries' },
+  { value: '6', label: 'years across operations, logistics & code' },
+  { value: '4', label: 'KatanaKit open-source libraries' },
+  { value: '3', label: 'languages: Spanish · Catalan · English' },
+  { value: '2', label: 'core stacks: TypeScript & Python' },
 ];
 
 export const manifesto = [
-  'Most products fail from too much, not too little. The work is subtraction: fewer states, plainer words, one honest default.',
-  'I write the front end I design — the actual components, with the spacing, focus states and empty cases still intact when it ships.',
-  'I am a generalist by temperament: research, interface, code, and the design system that keeps all three from drifting apart.',
-  'Twelve years in, I still open the browser at eight in the morning to see how yesterday’s work feels with real data inside it.',
+  'Operations come first. Hands-on work in warehouses, deliveries and customer service taught me how software actually gets used: under time pressure, with real stock and real people.',
+  'Fullstack, with clear boundaries. I build with TypeScript, Python, SQL and boring, dependable tooling; domain rules stay readable and the interface stays honest.',
+  'Content is part of the product. From photography and video to 3D and digital content, visual craft and clear communication help people understand what they are looking at.',
+  'Reliability in dynamic environments. I stay analytical, adaptable and committed to continuous learning; I document what matters and finish what I start.',
+];
+
+export const facts = [
+  { label: 'based in', value: 'Cambrils · Tarragona' },
+  { label: 'languages', value: 'Spanish (native) · Catalan (comprehension) · English (A2)' },
+  {
+    label: 'certifications',
+    value: 'Forklift operator (counterbalance, reach truck, stackers) · PRL',
+  },
+  { label: 'also', value: 'Category B driving licence · warehouse logistics · customer service' },
 ];
 
 /** Icons a service in src/content/services can name in its `icon` field. */
@@ -61,9 +88,14 @@ export const SERVICE_ICONS: Record<string, LucideIcon> = {
   accessibility: Accessibility,
   'line-chart': LineChart,
   'pen-line': PenLine,
+  monitor: Monitor,
+  'panels-top-left': PanelsTopLeft,
+  'plug-zap': PlugZap,
+  gauge: Gauge,
 };
 
 export interface Service {
+  slug: string;
   title: string;
   description: string;
   icon: string;
@@ -82,30 +114,89 @@ export interface TimelineEntry {
 
 export const timeline: TimelineEntry[] = [
   {
-    role: 'Lead Design Engineer',
-    org: 'Northwind Labs',
+    role: 'Independent fullstack developer & content creator',
+    org: 'SenseiKatana · KatanaKit',
     years: '2021 — now',
     description:
-      'Run the design system and the design-engineering practice across four product teams. Led the rebuild of the payments surface used by 40,000 businesses.',
+      'Build web applications for operations and maintain the KatanaKit open-source family: a TypeScript toolkit, SCSS framework, systemd TUI and code-first WordPress setup. Create photography, video, 3D and digital content.',
   },
   {
-    role: 'Senior Product Designer',
-    org: 'Halcyon Travel',
-    years: '2017 — 2021',
+    role: 'Grounds & Gardening Worker',
+    org: 'Fundación Onada · Parque Torre en Dolça',
+    years: 'ongoing',
     description:
-      'Owned search and booking end to end, from field research to the React implementation. Cut time-to-book by 38% and halved support tickets about fares.',
+      'Brushcutter operation and gutter cleaning. General upkeep and maintenance of park grounds.',
   },
   {
-    role: 'Front-end Designer',
-    org: 'Studio Meridian',
-    years: '2013 — 2017',
+    role: 'Unpaid Warehouse Internship',
+    org: 'Esinsa Gaskets',
+    years: '2026',
     description:
-      'Designed and built sites and small applications for cultural institutions and research groups, mostly alone, always with the developer in the room.',
+      'Order picking of studs, washers, bolts, and nuts. Box handling and manual order preparation.',
+  },
+  {
+    role: 'Maintenance & Gardening Staff',
+    org: 'Salou City Council',
+    years: '2025',
+    description:
+      'Brushcutter operation for the upkeep of public gardens. Planting and phytosanitary floral maintenance across the municipality.',
+  },
+  {
+    role: 'Hospitality Assistant',
+    org: 'Bar Las Cadenas',
+    years: '2024',
+    description:
+      'High-standard bar service and direct table service. Supervision of order, thorough cleanliness, and proper venue readiness.',
+  },
+  {
+    role: 'Logistics Delivery Driver',
+    org: 'Passos de Cuinar · Cambrils',
+    years: '2024',
+    description: 'Logistics transport of goods ensuring on-time delivery for every shipment.',
+  },
+  {
+    role: 'Logistics Delivery Courier',
+    org: 'Uber Eats · Cambrils',
+    years: '2023',
+    description: 'Route planning and timely distribution of food orders.',
+  },
+  {
+    role: 'Logistics Delivery Courier',
+    org: 'GlovoApp S.L. · Cambrils',
+    years: '2021 — 2023',
+    description:
+      'Home delivery focused on route efficiency. Operational delivery-chain support for restaurant partners.',
+  },
+  {
+    role: 'Front Desk & Reception Lead',
+    org: 'Municipal Sports Center · Valladolid',
+    years: '2020',
+    description: 'User registration management and efficient incident resolution.',
   },
 ];
 
 export const education = [
-  { program: 'BSc, Computer Science', school: 'University of Lisbon', year: '2012' },
-  { program: 'Interaction Design Programme', school: 'Umeå Institute of Design', year: '2016' },
-  { program: 'Certificate, Accessible Interface Design', school: 'WebAIM', year: '2019' },
+  {
+    program: 'Professional Certificate in Commerce & Marketing Assistant (Forklifts & Sales)',
+    school: 'Novatecnica',
+    year: '2026',
+  },
+  {
+    program: 'Occupational Risk Prevention (PRL)',
+    school: 'Novatecnica · Vila-seca',
+    year: '2026',
+  },
+  { program: 'Certified Forklift Operator (Carretons Elevadors)', school: 'IDFO', year: '2024' },
+  { program: 'Multimedia & 3D Design Course', school: 'ESI Valladolid', year: '2020' },
+  {
+    program: 'Higher Vocational Training (CFGS) in ICTI',
+    school: 'I.E.S. Vega del Prado',
+    year: '2017 — 2019',
+  },
+  {
+    program: 'Intermediate Vocational Training (CFGM) in Image Laboratory',
+    school: 'Vocational Education',
+    year: '2008 — 2010',
+  },
+  { program: 'Compulsory Secondary Education (E.S.O.)', school: 'Valladolid', year: '2005 — 2008' },
 ];

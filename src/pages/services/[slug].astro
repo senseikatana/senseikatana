@@ -1,0 +1,81 @@
+---
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import { getServiceEntries } from '@/lib/content';
+import { profile, serviceIcon } from '@/lib/portfolio-data';
+
+export async function getStaticPaths() {
+  const services = await getServiceEntries();
+  return services.map((service) => ({
+    params: { slug: service.id },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const Icon = serviceIcon(service.data.icon);
+const { Content } = await render(service);
+const hasBody = Boolean(service.body?.trim());
+---
+
+<BaseLayout
+  title={`${service.data.title} — Services — ${profile.name}`}
+  description={service.data.description}
+>
+  <div id="top">
+    <SiteHeader client:load pathname={Astro.url.pathname} />
+
+    <main id="content" tabindex="-1" class="page-shell section focus:outline-hidden">
+      <a
+        href="/#services"
+        class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-3.5" aria-hidden="true" />
+        all services
+      </a>
+
+      <div class="mt-8 max-w-2xl">
+        <p class="kicker">
+          <span class="kicker-mark">//</span>
+          services
+        </p>
+        <span class="mt-5 grid size-11 place-items-center rounded-lg border border-border bg-surface text-accent">
+          <Icon className="size-5" aria-hidden="true" />
+        </span>
+        <h1
+          data-testid="service-title"
+          class="mt-5 font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl md:text-[2.9rem]"
+        >
+          {service.data.title}
+        </h1>
+        <p class="mt-4 text-[1rem] leading-relaxed text-foreground/80">
+          {service.data.description}
+        </p>
+      </div>
+
+      {hasBody ? (
+        <div class="post-body mt-10 max-w-2xl border-t border-border pt-8">
+          <Content />
+        </div>
+      ) : null}
+
+      <div class="mt-12 max-w-2xl border-t border-border pt-8">
+        <a
+          href="/#contact"
+          class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          Talk about a project
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </main>
+    <SiteFooter client:visible />
+  </div>
+</BaseLayout>

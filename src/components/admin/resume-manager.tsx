@@ -50,7 +50,7 @@ export function ResumeManager() {
       await queryClient.invalidateQueries({ queryKey: RESUME_KEY });
       setFeedback({
         tone: 'success',
-        text: `“${saved.name}” is live — every Download CV button on the site serves it now.`,
+        text: `“${saved.name}” uploaded to admin storage. Rotate the private /cv link when you publish a new version.`,
       });
     } catch (error) {
       setFeedback({
@@ -83,8 +83,8 @@ export function ResumeManager() {
             Resume
           </h2>
           <p className="mt-1.5 max-w-xl text-[0.88rem] leading-relaxed text-muted-foreground">
-            The PDF every Download CV button serves, on the hero, in the contact section and in the
-            footer.
+            CV storage for the admin. The CV is no longer linked from the public pages; share the
+            private encrypted link instead.
           </p>
         </div>
       </div>
@@ -134,7 +134,7 @@ export function ResumeManager() {
                   <span aria-hidden="true"> · </span>
                   {!seeded && current.updatedAt
                     ? `uploaded ${formatResumeDate(current.updatedAt, DATE_TIME)}`
-                    : 'placeholder — replace it with yours'}
+                    : 'not published — shared privately at /cv'}
                 </p>
               </div>
             </div>
@@ -143,7 +143,7 @@ export function ResumeManager() {
           <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-border/70 pt-5">
             <label
               htmlFor="admin-resume-upload"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-within:outline-solid focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[hsl(var(--ring))]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-within:outline-solid focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring"
             >
               {busy ? (
                 <Spinner className="size-4" />
@@ -163,7 +163,7 @@ export function ResumeManager() {
               />
             </label>
 
-            <DownloadCvButton source="admin" variant="admin" />
+            {current.url ? <DownloadCvButton source="admin" variant="admin" /> : null}
           </div>
 
           <p className="mt-3 text-[0.74rem] leading-relaxed text-muted-foreground">
@@ -179,7 +179,7 @@ export function ResumeManager() {
 
           {seeded && !fileQuery.isPending && !fileQuery.isError ? (
             <p className="mt-3 font-mono text-[0.6rem] leading-relaxed uppercase tracking-[0.12em] text-muted-foreground/80">
-              This is the sample CV shipped with the site. Your real one goes here.
+              The CV is private: rotate the encrypted link at /cv when the PDF changes.
             </p>
           ) : null}
         </div>

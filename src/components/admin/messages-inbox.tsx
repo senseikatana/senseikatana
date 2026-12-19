@@ -245,7 +245,7 @@ export function MessagesInbox({ query, onNotice }: MessagesInboxProps) {
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     <a
-                      href={`mailto:${encodeURIComponent(selected.email)}?subject=${encodeURIComponent('Re: your message to Mara Okafor')}`}
+                      href={`mailto:${encodeURIComponent(selected.email)}?subject=${encodeURIComponent('Re: your message to Sergio Jurado')}`}
                       data-testid="message-reply"
                       className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                     >

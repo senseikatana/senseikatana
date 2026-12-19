@@ -1,7 +1,6 @@
 import { Mail } from 'lucide-react';
 import { profile } from '@/lib/portfolio-data';
 import { ContactForm } from '@/components/contact-form';
-import { DownloadCvButton } from '@/components/download-cv-button';
 
 export function Contact() {
   return (
@@ -26,12 +25,11 @@ export function Contact() {
                 id="contact-title"
                 className="mt-4 max-w-md font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl"
               >
-                Tell me about the thing you keep postponing.
+                Let&apos;s build something useful.
               </h2>
               <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-muted-foreground">
-                Two or three projects a year, taken on properly. If it&apos;s a system, a rebuild,
-                or an interface nobody can quite get right, that&apos;s usually my favourite kind of
-                note.
+                From an operations tool or internal dashboard to a website or visual content, tell
+                me what you need and I&apos;ll answer with a clear plan.
               </p>
 
               <a
@@ -43,22 +41,29 @@ export function Contact() {
                 {profile.email}
               </a>
 
-              <div className="mt-5">
-                <DownloadCvButton source="contact" variant="outline" />
-              </div>
-
               <dl className="mt-10 space-y-3 border-t border-border/70 pt-6 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-foreground">
                 <div className="flex gap-3">
                   <dt className="w-24 shrink-0 text-muted-foreground">based in</dt>
                   <dd>{profile.location}</dd>
                 </div>
                 <div className="flex gap-3">
-                  <dt className="w-24 shrink-0 text-muted-foreground">replies</dt>
-                  <dd>2 working days</dd>
+                  <dt className="w-24 shrink-0 text-muted-foreground">phone</dt>
+                  <dd>
+                    <a
+                      href={`tel:${profile.phone.replace(/\s+/g, '')}`}
+                      className="hover:text-primary"
+                    >
+                      {profile.phone}
+                    </a>
+                  </dd>
                 </div>
                 <div className="flex gap-3">
-                  <dt className="w-24 shrink-0 text-muted-foreground">next opening</dt>
-                  <dd>Q1 2027</dd>
+                  <dt className="w-24 shrink-0 text-muted-foreground">languages</dt>
+                  <dd>Spanish · Catalan · English</dd>
+                </div>
+                <div className="flex gap-3">
+                  <dt className="w-24 shrink-0 text-muted-foreground">availability</dt>
+                  <dd>projects &amp; collaborations</dd>
                 </div>
               </dl>
             </div>

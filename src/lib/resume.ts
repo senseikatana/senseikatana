@@ -20,10 +20,10 @@ export interface ResumeStats {
   latestAt: string | null;
 }
 
-/** Shipped with the site, so every button works before the owner uploads a real CV. */
+/** Fallback while no CV has been uploaded through the backend. The CV is not published on the site. */
 export const SEEDED_RESUME: ResumeFile = {
-  url: '/cv/mara-okafor-cv.pdf',
-  name: 'Mara-Okafor-CV.pdf',
+  url: '',
+  name: 'Sergio-Jurado-CV.pdf',
   updatedAt: null,
 };
 
@@ -31,7 +31,7 @@ export const RESUME_KEY = ['resume'] as const;
 
 /** True while the site still serves the sample that ships with it. */
 export function isSeededResume(resume: ResumeFile): boolean {
-  return resume.url === SEEDED_RESUME.url;
+  return !resume.url;
 }
 export const MAX_RESUME_BYTES = 10 * 1024 * 1024;
 
@@ -125,6 +125,7 @@ function triggerLink(href: string, name: string, openInTab: boolean) {
  * same code works when the file sits on the site or in storage.
  */
 export async function downloadResume(resume: ResumeFile): Promise<void> {
+  if (!resume.url) throw new Error('The CV is shared privately.');
   const name = /\.pdf$/i.test(resume.name) ? resume.name : `${resume.name || 'CV'}.pdf`;
 
   try {
@@ -185,7 +186,7 @@ export async function uploadResume(file: File): Promise<ResumeFile> {
   if (uploadError) throw new Error(`The PDF could not be uploaded. ${uploadError.message}`);
 
   const { data } = db.storage.from('resume-files').getPublicUrl(path);
-  const name = file.name.replace(/[^\w.\- ]+/g, '-').slice(0, 120) || 'Mara-Okafor-CV.pdf';
+  const name = file.name.replace(/[^\w.\- ]+/g, '-').slice(0, 120) || 'Sergio-Jurado-CV-EN.pdf';
   const updatedAt = new Date().toISOString();
 
   const { error: rowError } = await db

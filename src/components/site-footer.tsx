@@ -1,8 +1,8 @@
 import { ArrowUp } from 'lucide-react';
 import { profile } from '@/lib/portfolio-data';
 import { photoCredits } from '@/lib/photo-credits';
+import { SkMark } from '@/components/sk-mark';
 import { SocialLinks } from '@/components/social-links';
-import { DownloadCvButton } from '@/components/download-cv-button';
 
 export function SiteFooter() {
   const credits = photoCredits.filter((credit) => credit.photographer);
@@ -13,14 +13,21 @@ export function SiteFooter() {
       <div className="page-shell flex flex-col gap-8 py-10">
         <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-8">
           <div>
-            <p className="font-display text-sm font-bold tracking-tight text-foreground">
+            <p className="flex items-center gap-2.5 font-display text-sm font-bold tracking-tight text-foreground">
+              <SkMark className="h-5 w-auto shrink-0" />
               {profile.name}
             </p>
             <p className="mt-1.5 font-mono text-[0.65rem] tracking-widest text-muted-foreground">
-              © {new Date().getFullYear()} · designed and built in lisbon
+              © {new Date().getFullYear()} · designed and built in Cambrils · Tarragona
             </p>
-            <div className="mt-3">
-              <DownloadCvButton source="footer" variant="quiet" />
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a
+                href="/p/privacy"
+                data-testid="footer-privacy"
+                className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-primary hover:underline hover:underline-offset-4"
+              >
+                privacy
+              </a>
             </div>
           </div>
 

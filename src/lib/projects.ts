@@ -238,7 +238,7 @@ export function useProjectsRealtime() {
 }
 
 /**
- * The public gallery. `fallback` is the build-time list from src/content/projects:
+ * The public gallery. `fallback` is the build-time list from src/content/works:
  * it renders immediately (and in the static HTML), then the live table replaces it
  * whenever it has rows. An empty or unreachable backend keeps the fallback.
  */

@@ -430,7 +430,7 @@ export function ProjectFormDialog({
                     maxLength={120}
                     value={values.client}
                     onChange={(event) => setField('client', event.target.value)}
-                    placeholder="Ledgerline · in-house product team"
+                    placeholder="Empresa Plana · transport and logistics"
                     aria-invalid={Boolean(errors.client)}
                     aria-describedby={errors.client ? 'project-client-error' : undefined}
                     data-testid="project-form-client"
@@ -513,7 +513,7 @@ export function ProjectFormDialog({
                   type="text"
                   value={values.tags}
                   onChange={(event) => setField('tags', event.target.value)}
-                  placeholder="design systems, react, accessibility"
+                  placeholder="astro, typescript, prisma, postgresql"
                   aria-invalid={Boolean(errors.tags)}
                   aria-describedby={errors.tags ? 'project-tags-error' : undefined}
                   data-testid="project-form-tags"
@@ -554,7 +554,7 @@ export function ProjectFormDialog({
                   <div className="flex min-w-0 flex-col items-start gap-2">
                     <label
                       htmlFor="project-cover"
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-within:outline-solid focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[hsl(var(--ring))]"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-within:outline-solid focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring"
                     >
                       <ImagePlus className="size-4" aria-hidden="true" />
                       {preview ? 'Replace image' : 'Choose image'}
@@ -698,7 +698,7 @@ export function ProjectFormDialog({
                   checked={values.featured}
                   onChange={(event) => setField('featured', event.target.checked)}
                   data-testid="project-form-featured"
-                  className="mt-0.5 size-4 shrink-0 accent-[hsl(var(--primary))]"
+                  className="mt-0.5 size-4 shrink-0 accent-primary"
                 />
                 <span>
                   <span className="block text-sm font-medium text-foreground">

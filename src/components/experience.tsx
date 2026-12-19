@@ -12,7 +12,7 @@ export function Experience() {
         <SectionHeading
           id="experience-title"
           kicker="trajectory"
-          title="Twelve years, mostly in the details."
+          title="Operations come first."
           note="roles, teams, and what i studied"
         />
 
@@ -64,7 +64,7 @@ export function Experience() {
               ))}
             </ul>
             <p className="mt-5 border-t border-border/70 pt-4 font-mono text-[0.65rem] leading-relaxed text-muted-foreground">
-              still reading one WCAG technique a week — currently 3.3.7
+              continuous learning in code, logistics, content & visual craft
             </p>
           </div>
         </div>

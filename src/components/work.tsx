@@ -37,7 +37,7 @@ function ProjectCardSkeleton() {
 }
 
 interface WorkProps {
-  /** The case studies in src/content/projects, shown until (and unless) the live table answers. */
+  /** The case studies in src/content/works, shown until (and unless) the live table answers. */
   initialProjects?: Project[];
 }
 
@@ -59,7 +59,7 @@ export function Work({ initialProjects }: WorkProps) {
           id="work-title"
           kicker="selected work"
           title={title}
-          note="2021 — 2026 · product, systems, tooling"
+          note="2021 — 2026 · software for operations"
         />
 
         {isPending ? (

@@ -3,10 +3,10 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { db, isBackendConfigured } from '@/integrations/autobase/client';
 
 export const SKILL_CATEGORIES = [
-  { key: 'frontend', label: 'frontend', note: 'the part a visitor actually touches' },
-  { key: 'backend', label: 'backend', note: 'small services, boring on purpose' },
-  { key: 'design', label: 'design', note: 'research, systems, and the last five percent' },
-  { key: 'tooling', label: 'tooling', note: 'what keeps the repo honest' },
+  { key: 'frontend', label: 'frontend', note: 'the interface, from markup to interaction' },
+  { key: 'backend', label: 'backend', note: 'APIs, data and integrations' },
+  { key: 'design', label: 'design', note: 'interface, content and visual craft' },
+  { key: 'tooling', label: 'tooling', note: 'what keeps the operation and the repo honest' },
 ] as const;
 
 export type SkillCategory = (typeof SKILL_CATEGORIES)[number]['key'];
@@ -36,33 +36,36 @@ export const SKILLS_KEY = ['skills'] as const;
 
 /** Mirrors the seeded rows, so the section still renders if the list cannot load. */
 const SEED: Array<[SkillCategory, string]> = [
-  ['frontend', 'html (semantic)'],
-  ['frontend', 'css (layers)'],
-  ['frontend', 'typescript'],
+  ['frontend', 'astro'],
+  ['frontend', 'nuxt 4'],
+  ['frontend', 'vue'],
   ['frontend', 'react'],
-  ['frontend', 'next.js'],
-  ['frontend', 'tailwind'],
-  ['frontend', 'framer motion'],
-  ['backend', 'node'],
-  ['backend', 'postgres'],
-  ['backend', 'sql'],
-  ['backend', 'supabase'],
-  ['backend', 'edge functions'],
-  ['backend', 'auth + rls'],
-  ['backend', 'zod'],
-  ['design', 'figma'],
+  ['frontend', 'typescript'],
+  ['frontend', 'tailwind css'],
+  ['frontend', 'scss'],
+  ['backend', 'node.js'],
+  ['backend', 'bun'],
+  ['backend', 'python'],
+  ['backend', 'fastapi'],
+  ['backend', 'postgresql'],
+  ['backend', 'prisma'],
+  ['backend', 'sqlalchemy'],
   ['design', 'design tokens'],
-  ['design', 'type & grid'],
-  ['design', 'wcag 2.2'],
-  ['design', 'prototyping'],
-  ['design', 'usability testing'],
+  ['design', 'data modelling'],
+  ['design', 'accessibility'],
+  ['design', 'technical seo'],
+  ['design', 'photography & audiovisual'],
+  ['design', 'multimedia & 3D'],
+  ['design', 'i18n (es · ca · en)'],
   ['tooling', 'git'],
-  ['tooling', 'vite'],
+  ['tooling', 'docker'],
   ['tooling', 'vitest'],
-  ['tooling', 'playwright'],
-  ['tooling', 'storybook'],
-  ['tooling', 'eslint + prettier'],
+  ['tooling', 'cloudflare'],
   ['tooling', 'github actions'],
+  ['tooling', 'inventory control'],
+  ['tooling', 'forklift operation'],
+  ['tooling', 'office software'],
+  ['tooling', 'maintenance & gardening'],
 ];
 
 export const SEED_SKILLS: Skill[] = SEED.map(([category, name], index) => ({

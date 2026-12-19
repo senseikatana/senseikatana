@@ -1,0 +1,109 @@
+---
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import { getAffiliateEntries } from '@/lib/content';
+import { profile } from '@/lib/portfolio-data';
+
+export async function getStaticPaths() {
+  const items = await getAffiliateEntries();
+  return items.map((item) => ({
+    params: { slug: item.id },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: CollectionEntry<'affiliate'>;
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const data = item.data;
+---
+
+<BaseLayout
+  title={`${data.title} — Affiliate — ${profile.name}`}
+  description={data.summary}
+  image={data.image || undefined}
+  imageAlt={data.imageAlt || undefined}
+  type="article"
+>
+  <div id="top">
+    <SiteHeader client:load pathname={Astro.url.pathname} />
+
+    <main id="content" tabindex="-1" class="page-shell section focus:outline-hidden">
+      <a
+        href="/affiliate"
+        class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-3.5" aria-hidden="true" />
+        affiliate
+      </a>
+
+      <div class="mt-8 max-w-2xl">
+        <p class="kicker">
+          <span class="kicker-mark">//</span>
+          affiliate · {data.category}
+        </p>
+        <h1
+          data-testid="affiliate-product-title"
+          class="mt-4 font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl md:text-[2.9rem]"
+        >
+          {data.title}
+        </h1>
+        <p class="mt-4 text-[1rem] leading-relaxed text-foreground/80">{data.summary}</p>
+        {data.price || data.commission ? (
+          <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground">
+            {data.price ? <span>price: {data.price}</span> : null}
+            {data.commission ? <span>commission: {data.commission}</span> : null}
+          </p>
+        ) : null}
+      </div>
+
+      <p class="mt-6 max-w-2xl rounded-xs border border-border bg-surface px-4 py-3 text-[0.82rem] leading-relaxed text-muted-foreground">
+        <span class="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-foreground">
+          disclosure
+        </span>
+        <br />
+        This page contains an affiliate link. If you buy through it I may earn a commission at no
+        extra cost to you. I only recommend products I have used myself.
+      </p>
+
+      {data.image ? (
+        <img
+          src={data.image}
+          alt={data.imageAlt || data.title}
+          loading="lazy"
+          class="mt-8 aspect-video w-full max-w-2xl rounded-lg border border-border object-cover"
+        />
+      ) : null}
+
+      <div class="post-body mt-8 max-w-2xl border-t border-border pt-8">
+        <Content />
+      </div>
+
+      <div class="mt-12 max-w-2xl border-t border-border pt-8">
+        {data.hotmartUrl ? (
+          <a
+            href={data.hotmartUrl}
+            target="_blank"
+            rel="noreferrer noopener sponsored"
+            data-testid="affiliate-product-cta"
+            class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            View on Hotmart
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        ) : null}
+        <p class="mt-3 text-[0.82rem] leading-relaxed text-muted-foreground">
+          Price, commission and terms are set by the producer and can change — check the product
+          page before buying.
+        </p>
+      </div>
+    </main>
+    <SiteFooter client:visible />
+  </div>
+</BaseLayout>

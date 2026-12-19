@@ -8,34 +8,35 @@
  * screen — the message is already persisted.
  */
 
-const EMAIL_ENDPOINT = Deno.env.get("AUTOMO_BUILD_EMAIL_URL");
-const EMAIL_KEY = Deno.env.get("AUTOMO_BUILD_EMAIL_KEY");
-const OWNER_EMAIL = Deno.env.get("CONTACT_NOTIFICATION_EMAIL") ?? "hello@maraokafor.com";
+const EMAIL_ENDPOINT = Deno.env.get('AUTOMO_BUILD_EMAIL_URL');
+const EMAIL_KEY = Deno.env.get('AUTOMO_BUILD_EMAIL_KEY');
+const OWNER_EMAIL =
+  Deno.env.get('CONTACT_NOTIFICATION_EMAIL') ?? 'contacto.sergiojurado@protonmail.com';
 const INBOX_URL =
-  Deno.env.get("CONTACT_INBOX_URL") ??
-  "https://app.automo.build/w/senseikatana-s-workspace-e62y72/projects/aed63446-cefc-406f-a8c7-8a347fff2209/builder";
+  Deno.env.get('CONTACT_INBOX_URL') ??
+  'https://app.automo.build/w/senseikatana-s-workspace-e62y72/projects/aed63446-cefc-406f-a8c7-8a347fff2209/builder';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
 function json(body: Record<string, unknown>, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
 }
 
 const HTML_ENTITIES: Record<string, string> = {
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;",
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
 };
 
 function escapeHtml(value: string) {
@@ -43,7 +44,11 @@ function escapeHtml(value: string) {
 }
 
 function oneLine(value: string) {
-  return value.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+  const clean = Array.from(value, (character) => {
+    const code = character.charCodeAt(0);
+    return code <= 0x1f || code === 0x7f ? ' ' : character;
+  }).join('');
+  return clean.replace(/\s+/g, ' ').trim();
 }
 
 function buildEmail(name: string, email: string, message: string) {
@@ -53,21 +58,21 @@ function buildEmail(name: string, email: string, message: string) {
   const received = new Date().toUTCString();
   const subject = `New message from ${oneLine(name).slice(0, 60)} — portfolio`;
   const replyHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(
-    `Re: your message to Mara Okafor`,
+    `Re: your message to Sergio Jurado`,
   )}`;
 
   const text = [
     `New message from ${oneLine(name)}`,
-    "",
+    '',
     `Name: ${oneLine(name)}`,
     `Email: ${email}`,
     `Received: ${received}`,
-    "",
+    '',
     message,
-    "",
+    '',
     `Reply: ${replyHref}`,
     `Open the inbox: ${INBOX_URL}`,
-  ].join("\n");
+  ].join('\n');
 
   const html = `<!doctype html>
 <html lang="en">
@@ -105,31 +110,33 @@ function buildEmail(name: string, email: string, message: string) {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
   try {
     const body = await req.json().catch(() => null);
-    const name = oneLine(String(body?.name ?? "")).slice(0, 120);
-    const email = oneLine(String(body?.email ?? "")).slice(0, 254);
-    const message = String(body?.message ?? "").trim().slice(0, 4000);
+    const name = oneLine(String(body?.name ?? '')).slice(0, 120);
+    const email = oneLine(String(body?.email ?? '')).slice(0, 254);
+    const message = String(body?.message ?? '')
+      .trim()
+      .slice(0, 4000);
 
     if (name.length < 2 || !EMAIL_PATTERN.test(email) || message.length < 20) {
-      return json({ error: "Invalid message" }, 400);
+      return json({ error: 'Invalid message' }, 400);
     }
 
     if (!EMAIL_ENDPOINT || !EMAIL_KEY) {
-      console.error("notify-contact: email gateway is not configured");
-      return json({ error: "Email is not configured" }, 500);
+      console.error('notify-contact: email gateway is not configured');
+      return json({ error: 'Email is not configured' }, 500);
     }
 
     const { subject, html, text } = buildEmail(name, email, message);
 
     const response = await fetch(EMAIL_ENDPOINT, {
-      method: "POST",
+      method: 'POST',
       headers: {
         Authorization: `Bearer ${EMAIL_KEY}`,
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         to: OWNER_EMAIL,
@@ -137,18 +144,21 @@ Deno.serve(async (req) => {
         html,
         text,
         replyTo: email,
-        purpose: "transactional",
+        purpose: 'transactional',
       }),
     });
 
     if (!response.ok) {
-      console.error("notify-contact: gateway responded", response.status);
-      return json({ error: "Email request failed" }, 502);
+      console.error('notify-contact: gateway responded', response.status);
+      return json({ error: 'Email request failed' }, 502);
     }
 
     return json({ ok: true });
   } catch (error) {
-    console.error("notify-contact failed:", error instanceof Error ? error.message : "unknown error");
-    return json({ error: "Something went wrong" }, 500);
+    console.error(
+      'notify-contact failed:',
+      error instanceof Error ? error.message : 'unknown error',
+    );
+    return json({ error: 'Something went wrong' }, 500);
   }
 });

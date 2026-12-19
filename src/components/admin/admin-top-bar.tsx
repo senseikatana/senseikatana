@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link } from '@/components/link';
+import { SkMark } from '@/components/sk-mark';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { useTheme } from '@/hooks/use-theme';
+import { profile } from '@/lib/portfolio-data';
 
 /** The private shell's header. It never links to another admin screen. */
 export function AdminTopBar({ children }: { children?: ReactNode }) {
@@ -10,10 +12,12 @@ export function AdminTopBar({ children }: { children?: ReactNode }) {
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
       <div className="page-shell flex h-16 items-center justify-between gap-3">
-        <Link to="/" aria-label="Mara Okafor, home" className="flex shrink-0 items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-xs border border-primary/35 bg-primary/10 font-display text-[0.7rem] font-extrabold tracking-tight text-primary">
-            MO
-          </span>
+        <Link
+          to="/"
+          aria-label={`${profile.name}, home`}
+          className="flex shrink-0 items-center gap-3"
+        >
+          <SkMark className="h-7 w-auto shrink-0" />
           <span className="hidden font-mono text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground sm:inline">
             admin
           </span>

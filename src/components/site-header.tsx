@@ -1,21 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/components/link';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { SkMark } from '@/components/sk-mark';
 import { SocialLinks } from '@/components/social-links';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { useActiveSection } from '@/hooks/use-active-section';
 import { useTheme } from '@/hooks/use-theme';
-import { cn } from '@/lib/utils';
+import { profile } from '@/lib/portfolio-data';
 
 const links = [
-  { label: 'Work', id: 'work' },
+  { label: 'Works', id: 'work' },
+  { label: 'Services', id: 'services' },
   { label: 'About', id: 'about' },
-  { label: 'Stack', id: 'stack' },
-  { label: 'Experience', id: 'experience' },
   { label: 'Contact', id: 'contact' },
 ];
 
 const sectionIds = links.map((link) => link.id);
+
+interface NavChild {
+  label: string;
+  href: string;
+}
+
+interface NavItem {
+  label: string;
+  href: string;
+  testId: string;
+  mobileTestId: string;
+  current?: 'location' | 'page';
+  children?: NavChild[];
+}
 
 interface SiteHeaderProps {
   /** The current route, passed from the Astro page (`Astro.url.pathname`). */
@@ -27,11 +41,37 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const detected = useActiveSection(sectionIds);
-  const active = pathname.startsWith('/work/') ? 'work' : detected;
-  const onBlog = pathname === '/blog' || pathname.startsWith('/blog/');
-  const onAffiliate = pathname === '/affiliate';
+  const active = pathname.startsWith('/work/')
+    ? 'work'
+    : pathname.startsWith('/services/')
+      ? 'services'
+      : detected;
+  const onAffiliate = pathname === '/affiliate' || pathname.startsWith('/affiliate/');
   const { theme, toggleTheme } = useTheme();
   const closeMenu = () => setMenuOpen(false);
+
+  const navItems: NavItem[] = [
+    ...links.map((link) => ({
+      label: link.label,
+      href: `/#${link.id}`,
+      testId: `nav-link-${link.label.toLowerCase()}`,
+      mobileTestId: `mobile-nav-link-${link.label.toLowerCase()}`,
+      current: active === link.id ? ('location' as const) : undefined,
+    })),
+    {
+      label: 'Affiliate',
+      href: '/affiliate',
+      testId: 'nav-link-affiliate',
+      mobileTestId: 'mobile-nav-link-affiliate',
+      current: onAffiliate ? ('page' as const) : undefined,
+      children: [
+        { label: 'Overview', href: '/affiliate' },
+        { label: 'Recommended products', href: '/affiliate#affiliate-products' },
+        { label: 'How I choose', href: '/affiliate#affiliate-why' },
+        { label: 'FAQ', href: '/affiliate#affiliate-faq' },
+      ],
+    },
+  ];
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -43,7 +83,7 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
       }
     };
     const onResize = () => {
-      if (window.innerWidth >= 768) setMenuOpen(false);
+      if (window.innerWidth >= 1024) setMenuOpen(false);
     };
 
     document.addEventListener('keydown', onKeyDown);
@@ -55,73 +95,66 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
-      <div className="page-shell flex h-16 items-center justify-between gap-3">
-        <a href="#top" data-testid="nav-logo" className="flex shrink-0 items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-xs border border-primary/35 bg-primary/10 font-display text-[0.7rem] font-extrabold tracking-tight text-primary">
-            MO
-          </span>
-          <span className="hidden font-mono text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground lg:inline">
-            mara okafor
+    <header className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background/90 backdrop-blur-md lg:sticky lg:inset-x-auto lg:bottom-auto lg:top-0 lg:border-b lg:border-t-0 lg:bg-background/85">
+      <div className="page-shell flex h-16 items-center justify-between gap-3 lg:grid lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]">
+        <a
+          href="#top"
+          data-testid="nav-logo"
+          aria-label={`${profile.name} — ${profile.brand}, home`}
+          className="flex shrink-0 items-center gap-2.5 justify-self-start"
+        >
+          <SkMark className="h-7 w-auto shrink-0" />
+          <span className="font-mono text-[0.7rem] font-medium lowercase tracking-[0.18em] text-foreground">
+            {profile.brand.toLowerCase()}
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden min-w-0 md:block">
-          <ul className="flex items-center gap-1">
-            {links.map((link) => {
-              const isActive = active === link.id;
-              return (
-                <li key={link.id}>
-                  <Link
-                    to={`/#${link.id}`}
-                    data-testid={`nav-link-${link.label.toLowerCase()}`}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={cn(
-                      'block whitespace-nowrap rounded-full px-3 py-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] transition-colors',
-                      isActive
-                        ? 'bg-surface-2 text-foreground'
-                        : 'text-muted-foreground hover:bg-surface-2/60 hover:text-foreground',
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-            <li>
-              <Link
-                to="/blog"
-                data-testid="nav-link-writing"
-                aria-current={onBlog ? 'page' : undefined}
-                className={cn(
-                  'block whitespace-nowrap rounded-full px-3 py-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] transition-colors',
-                  onBlog
-                    ? 'bg-surface-2 text-foreground'
-                    : 'text-muted-foreground hover:bg-surface-2/60 hover:text-foreground',
-                )}
-              >
-                Writing
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/affiliate"
-                data-testid="nav-link-affiliate"
-                aria-current={onAffiliate ? 'page' : undefined}
-                className={cn(
-                  'block whitespace-nowrap rounded-full px-3 py-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] transition-colors',
-                  onAffiliate
-                    ? 'bg-surface-2 text-foreground'
-                    : 'text-muted-foreground hover:bg-surface-2/60 hover:text-foreground',
-                )}
-              >
-                Affiliate
-              </Link>
-            </li>
+        <nav aria-label="Primary" className="hidden justify-self-center lg:block">
+          <ul className="code-nav">
+            {navItems.map((item) => (
+              <li key={item.label} className={item.children ? 'group relative' : undefined}>
+                <Link
+                  to={item.href}
+                  data-testid={item.testId}
+                  aria-current={item.current}
+                  aria-haspopup={item.children ? 'menu' : undefined}
+                  className="inline-flex items-center gap-1 py-1"
+                >
+                  <span>{item.label}</span>
+                  {item.children ? (
+                    <ChevronDown
+                      className="size-3 text-muted-foreground transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </Link>
+                {item.children ? (
+                  <div className="invisible pointer-events-none absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2 opacity-0 transition duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+                    <ul
+                      role="menu"
+                      className="min-w-56 rounded-lg border border-border bg-background p-1.5 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]"
+                    >
+                      {item.children.map((child) => (
+                        <li key={child.href} role="none">
+                          <Link
+                            to={child.href}
+                            role="menuitem"
+                            data-testid={`nav-affiliate-${child.label.toLowerCase().replace(/[^a-z]+/g, '-')}`}
+                            className="block rounded-md px-3 py-2 text-[0.68rem] font-medium uppercase tracking-[0.08em] text-foreground transition-colors hover:bg-surface-2 hover:text-primary"
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </li>
+            ))}
           </ul>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 md:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 justify-self-end md:gap-2">
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
           <div className="hidden md:block">
             <SocialLinks />
@@ -134,7 +167,7 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             data-testid="nav-menu-toggle"
-            className="grid size-10 shrink-0 place-items-center rounded-full border border-border text-foreground transition-colors hover:bg-surface-2 md:hidden"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-border text-foreground transition-colors hover:bg-surface-2 lg:hidden"
           >
             {menuOpen ? (
               <X className="size-4" aria-hidden="true" />
@@ -152,67 +185,23 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
       {menuOpen ? (
         <div
           id="mobile-menu"
-          className="animate-fade-in border-t border-border/80 bg-background/95 backdrop-blur-md md:hidden"
+          className="animate-rise-in absolute inset-x-0 bottom-full max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-border/80 bg-background shadow-[0_-24px_50px_-35px_rgba(0,0,0,0.6)] lg:hidden"
         >
-          <div className="page-shell py-2">
+          <div className="page-shell py-4">
             <nav aria-label="Mobile">
-              <ul>
-                {links.map((link) => {
-                  const isActive = active === link.id;
-                  return (
-                    <li key={link.id}>
-                      <Link
-                        to={`/#${link.id}`}
-                        onClick={closeMenu}
-                        data-testid={`mobile-nav-link-${link.label.toLowerCase()}`}
-                        aria-current={isActive ? 'location' : undefined}
-                        className={cn(
-                          'flex items-center justify-between border-b border-border/60 py-3.5 font-mono text-[0.7rem] uppercase tracking-[0.16em]',
-                          isActive ? 'text-foreground' : 'text-muted-foreground',
-                        )}
-                      >
-                        {link.label}
-                        <span aria-hidden="true" className="text-primary">
-                          {isActive ? '●' : '○'}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-                <li>
-                  <Link
-                    to="/blog"
-                    onClick={closeMenu}
-                    data-testid="mobile-nav-link-writing"
-                    aria-current={onBlog ? 'page' : undefined}
-                    className={cn(
-                      'flex items-center justify-between border-b border-border/60 py-3.5 font-mono text-[0.7rem] uppercase tracking-[0.16em]',
-                      onBlog ? 'text-foreground' : 'text-muted-foreground',
-                    )}
-                  >
-                    Writing
-                    <span aria-hidden="true" className="text-primary">
-                      {onBlog ? '●' : '○'}
-                    </span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/affiliate"
-                    onClick={closeMenu}
-                    data-testid="mobile-nav-link-affiliate"
-                    aria-current={onAffiliate ? 'page' : undefined}
-                    className={cn(
-                      'flex items-center justify-between border-b border-border/60 py-3.5 font-mono text-[0.7rem] uppercase tracking-[0.16em]',
-                      onAffiliate ? 'text-foreground' : 'text-muted-foreground',
-                    )}
-                  >
-                    Affiliate
-                    <span aria-hidden="true" className="text-primary">
-                      {onAffiliate ? '●' : '○'}
-                    </span>
-                  </Link>
-                </li>
+              <ul className="code-nav code-nav--stack">
+                {navItems.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.href}
+                      onClick={closeMenu}
+                      data-testid={item.mobileTestId}
+                      aria-current={item.current}
+                    >
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </nav>
             <ThemeToggle
@@ -221,7 +210,7 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
               onToggle={toggleTheme}
               testId="theme-toggle-menu"
             />
-            <div className="flex items-center justify-between gap-4 py-4">
+            <div className="flex items-center justify-between gap-4 pt-4">
               <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
                 elsewhere
               </p>

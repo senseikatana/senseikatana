@@ -1,21 +1,101 @@
-import { StatCounter } from '@/components/stat-counter';
-import { DownloadCvButton } from '@/components/download-cv-button';
-import { craftChips, profile, stats, techChips } from '@/lib/portfolio-data';
+import { craftChips, profile, stats, techChips, type Stat } from '@/lib/portfolio-data';
 
-function ChipRow({ label, items, variant }: { label: string; items: string[]; variant?: 'craft' }) {
+function HeroStats({ items, tone }: { items: Stat[]; tone: 'light' | 'dark' }) {
+  const isLight = tone === 'light';
+
   return (
-    <div className="grid gap-2.5 sm:grid-cols-[5.5rem_1fr] sm:items-baseline sm:gap-6">
-      <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
-        {label}
-      </p>
-      <ul className="flex flex-wrap gap-1.5">
-        {items.map((item) => (
-          <li key={item} className={variant === 'craft' ? 'chip chip-craft' : 'chip chip-code'}>
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <dl
+      className={
+        isLight
+          ? 'grid grid-cols-2 gap-x-5 gap-y-5 border-t border-ink/15 pt-5'
+          : 'grid grid-cols-2 gap-x-5 gap-y-5 border-t border-paper/15 pt-5'
+      }
+    >
+      {items.map((stat) => (
+        <div key={stat.label} className="flex min-w-0 flex-col">
+          <dt
+            className={
+              isLight
+                ? 'order-2 mt-2 text-[0.74rem] leading-snug text-ash'
+                : 'order-2 mt-2 text-[0.74rem] leading-snug text-stone'
+            }
+          >
+            {stat.label}
+          </dt>
+          <dd
+            className={
+              isLight
+                ? 'order-1 font-display text-[2.15rem] font-extrabold leading-none tracking-tight text-ink sm:text-[2.5rem]'
+                : 'order-1 font-display text-[2.15rem] font-extrabold leading-none tracking-tight text-paper sm:text-[2.5rem]'
+            }
+          >
+            {stat.value}
+            <span
+              aria-hidden="true"
+              className={isLight ? 'text-terracotta' : 'text-terracotta-soft'}
+            >
+              .
+            </span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function HeroPortrait() {
+  return (
+    <figure className="relative mx-auto w-full max-w-[248px] sm:max-w-[292px] lg:max-w-[326px] xl:max-w-[372px]">
+      <div className="relative aspect-square">
+        <div
+          aria-hidden="true"
+          className="absolute -inset-3 rounded-full border border-dashed border-ink/20"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 rounded-full border border-ink/15 bg-sand/25"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute left-1/2 top-0 h-4 w-px -translate-x-1/2 -translate-y-1/2 bg-petrol"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 left-1/2 h-4 w-px -translate-x-1/2 translate-y-1/2 bg-petrol"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute left-0 top-1/2 h-px w-4 -translate-x-1/2 -translate-y-1/2 bg-petrol"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute right-0 top-1/2 h-px w-4 translate-x-1/2 -translate-y-1/2 bg-petrol"
+        />
+        <picture>
+          <source type="image/avif" srcSet="/img/portrait-circle-720.avif" />
+          <source type="image/webp" srcSet="/img/portrait-circle-720.webp" />
+          <img
+            src="/img/portrait-circle.png"
+            alt="Black-and-white portrait of Sergio Jurado"
+            width="720"
+            height="720"
+            fetchPriority="high"
+            decoding="async"
+            className="relative h-full w-full object-contain"
+          />
+        </picture>
+        <span
+          aria-hidden="true"
+          className="absolute right-0 top-5 translate-x-4 rounded-full border border-blue/20 bg-paper px-2.5 py-1 font-mono text-[0.56rem] uppercase tracking-[0.16em] text-blue sm:translate-x-6"
+        >
+          dev
+        </span>
+      </div>
+      <figcaption className="mt-5 flex items-center justify-between gap-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ash">
+        <span>// Sergio Jurado</span>
+        <span className="text-terracotta">Cambrils</span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -24,76 +104,98 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden border-b border-border"
+      className="relative isolate overflow-hidden border-b border-border bg-background"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="hero-grid absolute inset-0 opacity-50" />
-        <div className="absolute -left-40 -top-56 size-144 rounded-full bg-primary/10 blur-[130px]" />
-        <div className="absolute -right-32 top-24 size-112 rounded-full bg-accent/8 blur-[120px]" />
-      </div>
+      <h1 id="hero-title" className="sr-only">
+        {profile.name} — Fullstack Developer, Logistics &amp; Content Creator.
+      </h1>
 
-      <div className="page-shell pb-16 pt-12 sm:pb-20 sm:pt-16 md:pb-24 md:pt-20">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <p className="flex items-center gap-2.5 font-mono text-[0.66rem] uppercase tracking-[0.18em] text-muted-foreground">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-            {profile.availability}
+      <div className="grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
+        {/* Half A: paper, ink type, black-and-white portrait. */}
+        <div className="flex flex-col bg-paper px-5 pb-8 pt-6 text-ink sm:px-8 lg:px-10 lg:pb-6 lg:pt-8 xl:px-14">
+          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-ash">
+            <p className="flex items-center gap-2">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-petrol" />
+              {profile.availability}
+            </p>
+            <p>{profile.location}</p>
+          </div>
+
+          <p
+            aria-hidden="true"
+            className="mt-5 select-none font-display text-[clamp(2.35rem,13.5vw,5.1rem)] font-extrabold leading-[0.9] tracking-tightest text-ink lg:mt-4 lg:text-[clamp(3rem,6vw,5.4rem)]"
+          >
+            Fullstack
           </p>
-          <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground">
-            {profile.location}
+
+          <div className="flex flex-1 items-center justify-center py-6 lg:py-5">
+            <HeroPortrait />
+          </div>
+
+          <HeroStats items={stats.slice(0, 2)} tone="light" />
+        </div>
+
+        {/* Half B: ink, paper type, hero copy, stack and remaining numbers. */}
+        <div className="flex flex-col border-t border-petrol/70 bg-ink px-5 pb-8 pt-8 text-paper sm:px-8 lg:border-l lg:border-t-0 lg:px-10 lg:pb-6 lg:pt-8 xl:px-14">
+          <div className="flex justify-end font-mono text-[0.62rem] uppercase tracking-[0.16em] text-sand">
+            <p>
+              <span className="text-blue-soft">(SK:)</span> · @{profile.brand.toLowerCase()}
+            </p>
+          </div>
+
+          <p
+            aria-hidden="true"
+            className="mt-5 select-none font-display text-[clamp(2.35rem,13.5vw,5.1rem)] font-extrabold leading-[0.9] tracking-tightest text-paper lg:mt-4 lg:text-[clamp(3rem,6vw,5.4rem)]"
+          >
+            Developer<span className="text-terracotta-soft">.</span>
           </p>
-        </div>
 
-        <p className="mt-9 font-mono text-[0.78rem] tracking-[0.06em] text-muted-foreground">
-          <span className="text-primary">~/hello</span> <span className="text-border">—</span>{' '}
-          i&apos;m {profile.name}, {profile.role.toLowerCase()}
-        </p>
+          <div className="flex flex-1 flex-col justify-center py-8 lg:py-10">
+            <div className="max-w-[34rem]">
+              <p className="font-display text-[1.5rem] font-bold leading-tight tracking-tight text-paper sm:text-[1.85rem]">
+                Hello, I&apos;m <span className="text-petrol-soft">{profile.name}</span>.
+              </p>
+              <p className="mt-4 text-[0.98rem] leading-relaxed text-stone sm:text-[1.04rem]">
+                {profile.intro} I&apos;m also known as{' '}
+                <span className="font-mono text-sand">@{profile.brand.toLowerCase()}</span>.
+              </p>
 
-        <h1
-          id="hero-title"
-          className="mt-3 font-display text-[clamp(2.9rem,11.5vw,8.25rem)] font-extrabold leading-[0.88] tracking-tightest"
-        >
-          <span className="block text-foreground">Design</span>
-          <span className="text-sweep">Engineer</span>
-          <span className="text-primary">.</span>
-        </h1>
-
-        <p className="mt-8 max-w-2xl text-[1.02rem] leading-relaxed text-muted-foreground sm:text-lg">
-          I design and build interfaces that feel inevitable — systems-minded, hand-finished, and
-          small enough to last. I&apos;m{' '}
-          <strong className="font-semibold text-foreground">{profile.name}</strong>. Twelve years in
-          product, currently leading design systems at Northwind.
-        </p>
-
-        <div className="mt-8 sm:mt-9">
-          <DownloadCvButton source="hero" variant="hero" />
-        </div>
-
-        <div className="mt-10 space-y-4 border-y border-border/70 py-6 sm:mt-12">
-          <ChipRow label="stack" items={techChips} />
-          <ChipRow label="craft" items={craftChips} variant="craft" />
-        </div>
-
-        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-col-reverse gap-2 border-l border-border pl-4"
-            >
-              <dt className="max-w-48 text-[0.78rem] leading-snug text-muted-foreground">
-                {stat.label}
-              </dt>
-              <dd className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                <span className="sr-only">
-                  {stat.value}
-                  {stat.suffix}
-                </span>
-                <span aria-hidden="true">
-                  <StatCounter value={Number(stat.value)} suffix={stat.suffix} />
-                </span>
-              </dd>
+              <div className="mt-8 space-y-2.5 border-t border-paper/15 pt-6">
+                <ul
+                  aria-label="Stack"
+                  className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 font-mono text-[0.71rem] leading-relaxed text-sand"
+                >
+                  <li aria-hidden="true" className="text-blue-soft">
+                    [
+                  </li>
+                  {techChips.map((item, index) => (
+                    <li key={item}>
+                      <span>{item}</span>
+                      {index < techChips.length - 1 ? (
+                        <span aria-hidden="true" className="text-blue-soft/80">
+                          ,
+                        </span>
+                      ) : null}
+                    </li>
+                  ))}
+                  <li aria-hidden="true" className="text-blue-soft">
+                    ]
+                  </li>
+                </ul>
+                <ul
+                  aria-label="Craft"
+                  className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.64rem] uppercase leading-relaxed tracking-[0.14em] text-stone"
+                >
+                  {craftChips.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          ))}
-        </dl>
+          </div>
+
+          <HeroStats items={stats.slice(2, 4)} tone="dark" />
+        </div>
       </div>
     </section>
   );

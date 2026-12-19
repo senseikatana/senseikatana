@@ -20,11 +20,7 @@ create policy "owner writes the cv file" on resume_file
   using (is_owner())
   with check (is_owner());
 
--- The seeded placeholder CV lives with the site, so the buttons work before
--- the owner uploads anything.
-insert into resume_file (id, file_url, file_name)
-  values (1, '/cv/mara-okafor-cv.pdf', 'Mara-Okafor-CV.pdf')
-  on conflict (id) do nothing;
+-- No seeded public CV: the CV is shared privately through an encrypted link.
 
 -- One row per grab: anyone may add a row, only the owner may read them back.
 -- The count and the latest timestamp both come from these rows.

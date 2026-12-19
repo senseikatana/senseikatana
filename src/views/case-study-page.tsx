@@ -10,7 +10,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
 
 interface CaseStudyPageProps {
   slug: string;
-  /** The case studies in src/content/projects, shown until (and unless) the live table answers. */
+  /** The case studies in src/content/works, shown until (and unless) the live table answers. */
   initialProjects?: Project[];
 }
 

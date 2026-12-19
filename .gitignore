@@ -35,3 +35,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Private CV: never commit the plaintext PDF
+public/cv/*.pdf

@@ -1,0 +1,7 @@
+/cv
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/cv/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store

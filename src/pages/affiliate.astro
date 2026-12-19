@@ -3,9 +3,11 @@ import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/islands/site-header';
 import SiteFooter from '@/islands/site-footer';
+import { Link } from '@/components/link';
+import { getAffiliateEntries } from '@/lib/content';
 import { profile } from '@/lib/portfolio-data';
 
-const HOTMART_URL = 'https://hotmart.com/en/marketplace';
+const products = await getAffiliateEntries();
 
 interface Pillar {
   title: string;
@@ -14,16 +16,16 @@ interface Pillar {
 
 const pillars: Pillar[] = [
   {
-    title: 'One platform, many product types',
-    body: 'Hotmart hosts courses, ebooks, memberships, templates and live events. As an affiliate you can promote almost any of them from a single catalog, with checkout and delivery handled for you.',
+    title: 'Tested in real work',
+    body: 'Every recommendation has to survive a real project — an ERP build, a warehouse shift or a video edit. If it only looks good in a demo, it does not make the list.',
   },
   {
-    title: 'Commissions set by the producer',
-    body: 'Each product lists its own rate and terms. Typical info-product rates sit somewhere between 10% and 80% of the price, but the only number that matters is the one printed on the product page you are actually approved for.',
+    title: 'Three lenses, one page',
+    body: 'I work across fullstack development, logistics operations and visual content creation. That mix shapes the categories I follow: developer tooling, inventory and commerce software, and production resources.',
   },
   {
-    title: 'Trust decides conversions',
-    body: 'Nobody spends money on an info product from a stranger. Your job is not traffic alone — it is proving you have used the thing you are recommending.',
+    title: 'The reader comes before the commission',
+    body: 'No commission is worth recommending something that does not fit. If a better free option exists, I will say so before mentioning a paid one.',
   },
 ];
 
@@ -36,28 +38,28 @@ interface Step {
 const steps: Step[] = [
   {
     n: '01',
-    title: 'Pick a problem, not a product',
-    body: 'Write down the audience you already speak to and the one specific problem they would pay to remove. Then search the marketplace for products that solve exactly that. A list of twenty random offers converts worse than one relevant one.',
+    title: 'Start from a real problem',
+    body: 'A tool earns a place only when it removes a specific friction: a manual stock count, a repeated deployment or a slow edit. Start with the workflow, not the catalogue.',
   },
   {
     n: '02',
-    title: 'Read the terms before you buy',
-    body: 'Commission rate, approval rules, cookie window (commonly 60 days, but per product), whether first or last click wins, refund clawbacks and any restriction on paid ads or brand bidding. If brand bidding is forbidden, your whole traffic plan changes.',
+    title: 'Read the price, licence and limits',
+    body: 'Check renewals, seats, export options, data handling and the refund window before spending time on it. A cheap tool that traps your data is expensive.',
   },
   {
     n: '03',
-    title: 'Buy and finish the product',
-    body: 'This is the step most affiliates skip and the reason their reviews read like marketing. Take the course, do the exercises, note what worked and where it fell short. Those notes are your content.',
+    title: 'Use it on a real project',
+    body: 'Build the feature, run the inventory or finish the edit. Keep notes on setup time, rough edges and the things the documentation hides.',
   },
   {
     n: '04',
-    title: 'Publish proof, then the link',
-    body: 'One honest walkthrough — what you built with it, screenshots, the parts that disappointed you — converts better than ten hype posts. Disclose the affiliate relationship plainly at the top, not in grey text at the bottom.',
+    title: 'Write the trade-offs, then the link',
+    body: 'Publish what it solved and where it fell short, including who should not buy it. Disclose the affiliate relationship clearly above the first link.',
   },
   {
     n: '05',
-    title: 'Track and prune',
-    body: 'Tag each link or use the platform reporting to see clicks, approval rate, conversions and refunds per product. Keep the two or three that actually pay and retire the rest. A page with dead offers costs trust.',
+    title: 'Review and retire',
+    body: 'Recheck prices and features on a schedule. When a product changes terms or stops being worth it, remove it. A stale recommendation costs trust.',
   },
 ];
 
@@ -68,27 +70,27 @@ interface Faq {
 
 const faqs: Faq[] = [
   {
-    q: 'Do I need an audience to start?',
-    a: 'No, but you need somewhere the right people already gather: a newsletter, a niche community, a search-driven blog or a channel. Affiliate income is the second step — distribution is the first.',
+    q: 'Do affiliate links cost me more?',
+    a: 'No. The price is set by the seller and is the same whether you use my link or not. If a link is an affiliate link, it is labelled.',
   },
   {
-    q: 'How and when do affiliates get paid?',
-    a: 'Hotmart pays out through the platform wallet after a holding period that covers the refund window. Check the current minimum balance, payout methods and tax forms for your country before you count on the money.',
+    q: 'Do you only recommend what pays?',
+    a: 'No. Plenty of tools I use daily have no affiliate programme at all, and they can be mentioned just as easily. Commission never decides whether something is worth writing about.',
   },
   {
-    q: 'Can I promote in several languages?',
-    a: 'Yes. The marketplace spans many languages, and the same product is often sold in more than one. Match the language of the offer to the language of the content you are writing.',
+    q: 'What topics do you cover?',
+    a: 'Fullstack development, logistics and inventory operations, and visual content production — the three areas in my CV. If I have not used a tool in one of those areas, I do not review it.',
   },
   {
-    q: 'What kills an affiliate page?',
-    a: 'Three things: a promise the product cannot keep, an undisclosed link, and no evidence you used it. Any of them will cost you the reader permanently.',
+    q: 'Can I suggest a tool or course?',
+    a: 'Yes. Send it through the contact page with what problem it solves and what you liked or disliked. I test suggestions the same way as everything else.',
   },
 ];
 ---
 
 <BaseLayout
-  title={`Affiliate marketing for info products — Hotmart — ${profile.name}`}
-  description="A working method for recommending courses, ebooks and memberships you have actually used, on the Hotmart marketplace."
+  title={`Affiliate picks — tools & resources — ${profile.name}`}
+  description="Tools, courses and resources for fullstack development, logistics operations and visual content production — tested in real work and disclosed clearly."
   type="article"
 >
   <div id="top">
@@ -107,18 +109,18 @@ const faqs: Faq[] = [
       <div class="mt-8 max-w-2xl">
         <p class="kicker">
           <span class="kicker-mark">//</span>
-          guide · affiliate marketing
+          affiliate · tools &amp; resources
         </p>
         <h1
           data-testid="affiliate-title"
           class="mt-4 font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl md:text-[2.9rem]"
         >
-          Affiliate marketing for info products on Hotmart
+          Tools I recommend for code, operations and visual content
         </h1>
         <p class="mt-4 text-[1rem] leading-relaxed text-foreground/80">
-          A working method for recommending courses, ebooks and memberships you have actually used —
-          written for people who would rather earn slowly and keep their name than earn fast and
-          lose it.
+          I&apos;m Sergio Jurado — fullstack developer, logistics operator and content creator from
+          Cambrils. This is where I keep the tools, courses and resources that survived real work,
+          explained with their trade-offs instead of hype.
         </p>
       </div>
 
@@ -134,12 +136,57 @@ const faqs: Faq[] = [
         at no extra cost to you. I only recommend products I have used myself.
       </p>
 
+      <section
+        id="affiliate-products"
+        data-testid="affiliate-products"
+        aria-labelledby="affiliate-products-title"
+        class="mt-12 max-w-2xl border-t border-border pt-8"
+      >
+        <h2
+          id="affiliate-products-title"
+          class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+        >
+          Recommended courses &amp; infoproducts
+        </h2>
+        {products.length > 0 ? (
+          <ul class="mt-6 space-y-4">
+            {products.map((product) => (
+              <li class="group relative rounded-lg border border-border bg-surface/60 p-5 transition-colors hover:border-brand/40 hover:bg-surface">
+                <p class="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">
+                  {product.data.category}
+                </p>
+                <h3 class="mt-2 font-display text-[1.05rem] font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+                  {product.data.title}
+                </h3>
+                <p class="mt-1.5 text-[0.9rem] leading-relaxed text-muted-foreground">
+                  {product.data.summary}
+                </p>
+                <Link
+                  to={`/affiliate/${product.id}`}
+                  data-testid={`affiliate-product-${product.id}-open`}
+                  aria-label={`Read more about ${product.data.title}`}
+                  className="absolute inset-0 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p
+            data-testid="affiliate-products-empty"
+            class="mt-5 text-[0.92rem] leading-relaxed text-muted-foreground"
+          >
+            The first courses and tools are being tested. When one survives a real project it will
+            be listed here with its price, trade-offs and Hotmart link.
+          </p>
+        )}
+      </section>
+
       <section aria-labelledby="affiliate-why" class="mt-12 max-w-2xl border-t border-border pt-8">
         <h2
           id="affiliate-why"
           class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
         >
-          Why Hotmart for info products
+          What earns a recommendation
         </h2>
         <div class="mt-6 space-y-6">
           {pillars.map((pillar) => (
@@ -161,7 +208,7 @@ const faqs: Faq[] = [
           id="affiliate-method"
           class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
         >
-          The five steps, in order
+          How I test before recommending
         </h2>
         <ol class="mt-6 space-y-6">
           {steps.map((step) => (
@@ -190,15 +237,15 @@ const faqs: Faq[] = [
           id="affiliate-checklist"
           class="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl"
         >
-          Before you hit publish
+          Before a link goes live
         </h2>
         <ul class="mt-5 space-y-3">
           {[
             'The affiliate relationship is disclosed above the first link.',
-            'Every claim can be traced to something you experienced or verified.',
-            'The offer is genuinely the best fit you found, not the highest commission.',
-            'There is one clear next step, not five competing buttons.',
-            'Refund terms — and the audience the product is not for — are stated plainly.',
+            'Every claim traces back to something I used or verified myself.',
+            'The recommendation fits the reader’s problem, not the highest commission.',
+            'Price, licence and refund terms are stated plainly.',
+            'Who the product is not for is written down too.',
           ].map((item) => (
             <li class="flex gap-3 text-[0.95rem] leading-relaxed text-muted-foreground">
               <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
@@ -229,18 +276,16 @@ const faqs: Faq[] = [
 
       <div class="mt-12 max-w-2xl border-t border-border pt-8">
         <a
-          href={HOTMART_URL}
-          target="_blank"
-          rel="noreferrer noopener sponsored"
+          href="/#contact"
           data-testid="affiliate-cta"
           class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
-          Browse the Hotmart marketplace
+          Suggest a tool or ask a question
           <ArrowUpRight className="size-4" aria-hidden="true" />
         </a>
         <p class="mt-3 text-[0.82rem] leading-relaxed text-muted-foreground">
-          Commission rates, cookie windows and payout rules are set by each producer and can change
-          — always read the product's affiliate terms before you promote it.
+          Recommendations are revisited when products, prices or terms change. If a tool stops being
+          worth it, it comes off this page.
         </p>
       </div>
     </main>

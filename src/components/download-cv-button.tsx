@@ -10,7 +10,7 @@ import {
 } from '@/lib/resume';
 import { cn } from '@/lib/utils';
 
-type Variant = 'hero' | 'outline-solid' | 'quiet' | 'admin';
+type Variant = 'hero' | 'outline' | 'quiet' | 'admin';
 
 interface DownloadCvButtonProps {
   source: ResumeSource;
@@ -19,7 +19,7 @@ interface DownloadCvButtonProps {
 }
 
 const VARIANTS: Record<Variant, string> = {
-  hero: 'inline-flex items-center gap-3 rounded-full bg-primary px-5 py-3 text-[0.92rem] font-semibold text-primary-foreground shadow-[0_14px_34px_-22px_hsl(var(--primary))] transition-[background-color,box-shadow,transform] hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_18px_40px_-22px_hsl(var(--primary))] active:translate-y-0',
+  hero: 'inline-flex items-center gap-3 rounded-full bg-petrol-soft px-5 py-3 text-[0.92rem] font-semibold text-ink shadow-[0_14px_34px_-22px_var(--color-black)] transition-[background-color,box-shadow,transform] hover:-translate-y-0.5 hover:bg-petrol-soft/90 hover:shadow-[0_18px_40px_-22px_var(--color-black)] active:translate-y-0',
   outline:
     'inline-flex items-center gap-2.5 rounded-full border border-border px-4 py-2 text-[0.84rem] font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-primary/4 hover:text-primary',
   quiet:
@@ -44,6 +44,8 @@ export function DownloadCvButton({
     try {
       await downloadResume(resume);
       void recordResumeDownload(source);
+    } catch {
+      // No public file: the CV is shared privately through /cv.
     } finally {
       window.setTimeout(() => setBusy(false), 600);
     }
@@ -55,7 +57,7 @@ export function DownloadCvButton({
     <button
       type="button"
       onClick={() => void handleClick()}
-      disabled={busy}
+      disabled={busy || !resume.url}
       aria-label="Download CV (PDF)"
       data-testid={`${source}-download-cv`}
       className={cn(
@@ -67,7 +69,7 @@ export function DownloadCvButton({
       {isHero ? (
         <span
           aria-hidden="true"
-          className="grid size-6 shrink-0 place-items-center rounded-full bg-primary-foreground/15"
+          className="grid size-6 shrink-0 place-items-center rounded-full bg-ink/10"
         >
           {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
         </span>
@@ -83,7 +85,7 @@ export function DownloadCvButton({
       <span>{busy ? 'Preparing…' : 'Download CV'}</span>
 
       {isHero ? (
-        <span className="rounded-full border border-primary-foreground/25 px-1.5 py-0.5 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-primary-foreground/80">
+        <span className="rounded-full border border-ink/25 px-1.5 py-0.5 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-ink/80">
           PDF
         </span>
       ) : null}
@@ -95,10 +97,10 @@ export function DownloadCvButton({
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
       {button}
-      <p className="max-w-[16rem] font-mono text-[0.63rem] leading-relaxed tracking-[0.04em] text-muted-foreground">
+      <p className="max-w-[16rem] font-mono text-[0.63rem] leading-relaxed tracking-[0.04em] text-stone">
         {resume.name}
         <span aria-hidden="true"> · </span>
-        {updated ? `updated ${updated}` : 'one page'}
+        {updated ? `updated ${updated}` : 'PDF'}
       </p>
     </div>
   );

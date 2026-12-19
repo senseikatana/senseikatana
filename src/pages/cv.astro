@@ -1,0 +1,161 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { profile } from '@/lib/portfolio-data';
+---
+
+<BaseLayout
+  title={`CV — ${profile.name}`}
+  description="Private CV link. Ask Sergio Jurado for the complete link."
+  noindex
+>
+  <div id="top">
+    <main id="content" tabindex="-1" class="page-shell section focus:outline-hidden">
+      <div class="mx-auto max-w-2xl">
+        <p class="kicker">
+          <span class="kicker-mark">//</span>
+          private
+        </p>
+
+        <p class="mt-4 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-accent">
+          (SK:) · {profile.name}
+        </p>
+        <h1 class="mt-3 font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl">
+          Sergio Jurado · CV
+        </h1>
+
+        <p
+          id="cv-status"
+          data-testid="cv-status"
+          role="status"
+          aria-live="polite"
+          class="mt-5 text-[0.95rem] leading-relaxed text-muted-foreground"
+        >
+          Checking private link…
+        </p>
+
+        <div id="cv-error" hidden class="mt-6 rounded-lg border border-border bg-surface p-5">
+          <p class="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-accent">
+            private link required
+          </p>
+          <p class="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">
+            This CV is not public. If a company needs it, write to{' '}
+            <a
+              href={`mailto:${profile.email}`}
+              class="border-b border-primary/40 text-foreground hover:border-primary hover:text-primary"
+            >
+              {profile.email}
+            </a>{' '}
+            and I&apos;ll send the complete private link.
+          </p>
+        </div>
+
+        <div id="cv-ready" hidden data-testid="cv-ready" class="mt-6">
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              id="cv-open"
+              data-testid="cv-open"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Open PDF
+            </a>
+            <a
+              id="cv-download"
+              data-testid="cv-download"
+              download="Sergio-Jurado-CV.pdf"
+              class="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+            >
+              Download CV
+            </a>
+          </div>
+
+          <p class="mt-4 rounded-xs border border-border bg-surface px-4 py-3 text-[0.8rem] leading-relaxed text-muted-foreground">
+            The PDF was decrypted in this browser. The key in the link was never sent to the server,
+            and nothing was uploaded anywhere. You can close this tab when you are done.
+          </p>
+
+          <iframe
+            id="cv-frame"
+            title="Sergio Jurado — CV"
+            class="mt-6 h-[72vh] min-h-[28rem] w-full rounded-lg border border-border bg-background"
+          ></iframe>
+        </div>
+      </div>
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  function base64UrlToBytes(value: string): Uint8Array<ArrayBuffer> {
+    const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
+    const binary = atob(padded);
+    const bytes = new Uint8Array(new ArrayBuffer(binary.length));
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  function showError(message: string) {
+    const status = document.getElementById('cv-status');
+    const error = document.getElementById('cv-error');
+    if (status) status.textContent = message;
+    if (error) error.hidden = false;
+  }
+
+  async function unlockCv() {
+    const status = document.getElementById('cv-status');
+    const ready = document.getElementById('cv-ready');
+    const frame = document.getElementById('cv-frame') as HTMLIFrameElement | null;
+    const openLink = document.getElementById('cv-open') as HTMLAnchorElement | null;
+    const downloadLink = document.getElementById('cv-download') as HTMLAnchorElement | null;
+
+    const keyValue = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (!keyValue) {
+      showError('This private CV link is missing its key. Ask for the complete link.');
+      return;
+    }
+
+    if (!window.crypto?.subtle) {
+      showError(
+        'This browser cannot decrypt the CV here. Open the link over HTTPS in a modern browser.',
+      );
+      return;
+    }
+
+    try {
+      const keyBytes = base64UrlToBytes(keyValue);
+      if (keyBytes.length !== 32) throw new Error('invalid key');
+
+      const response = await fetch('/cv/cv.enc', { cache: 'no-store', credentials: 'omit' });
+      if (!response.ok) throw new Error('file unavailable');
+
+      const packed = new Uint8Array(await response.arrayBuffer());
+      if (packed.length < 29) throw new Error('corrupt file');
+
+      const iv = packed.slice(0, 12) as Uint8Array<ArrayBuffer>;
+      const ciphertext = packed.slice(12) as Uint8Array<ArrayBuffer>;
+      const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'AES-GCM' }, false, [
+        'decrypt',
+      ]);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
+      const header = new TextDecoder('latin1').decode(
+        new Uint8Array(plain, 0, 5) as Uint8Array<ArrayBuffer>,
+      );
+      if (header !== '%PDF-') throw new Error('not a pdf');
+
+      const blob = new Blob([plain], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+
+      if (frame) frame.src = `${url}#toolbar=1&view=FitH`;
+      if (openLink) openLink.href = url;
+      if (downloadLink) downloadLink.href = url;
+      if (status) status.textContent = 'CV unlocked for this session.';
+      if (ready) ready.hidden = false;
+    } catch {
+      showError('This private link is invalid or was rotated. Ask for a fresh link.');
+    }
+  }
+
+  void unlockCv();
+</script>

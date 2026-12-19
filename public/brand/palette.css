@@ -1,0 +1,25 @@
+/* SenseiKatana — paleta OKLCH
+   Primario verde petróleo + secundario azul + acento terracota.
+   Neutros derivados de los tres; blanco y negro puros. */
+:root {
+  --sk-white: oklch(1 0 0);
+  --sk-black: oklch(0 0 0);
+
+  --sk-ink: oklch(0.16 0.014 225);
+  --sk-ash: oklch(0.36 0.02 225);
+  --sk-stone: oklch(0.74 0.018 200);
+  --sk-sand: oklch(0.88 0.03 82);
+  --sk-paper: oklch(0.965 0.012 88);
+
+  --sk-primary: oklch(0.43 0.078 195);
+  --sk-primary-soft: oklch(0.7 0.085 192);
+  --sk-secondary: oklch(0.48 0.095 252);
+  --sk-secondary-soft: oklch(0.72 0.085 250);
+  --sk-accent: oklch(0.52 0.148 40);
+  --sk-accent-soft: oklch(0.68 0.135 45);
+
+  --sk-positive-bg: oklch(1 0 0);
+  --sk-positive-fg: oklch(0 0 0);
+  --sk-negative-bg: oklch(0 0 0);
+  --sk-negative-fg: oklch(1 0 0);
+}

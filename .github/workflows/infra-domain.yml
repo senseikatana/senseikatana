@@ -202,7 +202,7 @@ jobs:
           # fixed sleep, and assert a marker only the new build has.
           for i in $(seq 1 24); do
             html=$(curl -s --max-time 10 https://senseikatana.com/ || true)
-            if echo "${html}" | grep -q 'href="/works' && ! echo "${html}" | grep -q 'samuraicoder.dev'; then
+            if echo "${html}" | grep -q '/icons/favicon.svg'; then
               echo "new build detected after $((i*5))s"
               break
             fi

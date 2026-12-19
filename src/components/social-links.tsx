@@ -1,10 +1,9 @@
-import { ArrowUpRight, Dribbble, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { profile } from '@/lib/portfolio-data';
 
 const socials = [
-  { label: 'GitHub', href: 'https://github.com/', icon: Github },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: Linkedin },
-  { label: 'Dribbble', href: 'https://dribbble.com/', icon: Dribbble },
+  { label: 'GitHub', href: 'https://github.com/senseikatana', icon: Github },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/senseijurado/', icon: Linkedin },
   { label: 'Email', href: `mailto:${profile.email}`, icon: Mail },
 ];
 

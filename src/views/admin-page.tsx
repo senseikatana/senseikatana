@@ -70,7 +70,7 @@ export function AdminPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Admin — Mara Okafor';
+    document.title = 'Admin — Sergio Jurado';
     const robots = document.createElement('meta');
     robots.name = 'robots';
     robots.content = 'noindex, nofollow';
