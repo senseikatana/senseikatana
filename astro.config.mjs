@@ -15,6 +15,8 @@ const port = Number(env.NODE_PORT) || 4321;
 export default defineConfig({
   site: siteUrl,
   output: 'static',
+  trailingSlash: 'never',
+  build: { format: 'file' },
   server: { port },
   integrations: [react()],
   vite: {

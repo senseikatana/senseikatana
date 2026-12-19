@@ -25,10 +25,17 @@ const {
   noindex = false,
 } = Astro.props;
 
-const isHome = Astro.url.pathname === '/';
+// Static builds with `build.format: 'file'` expose `.html` paths at build time;
+// normalize them so canonicals and share URLs use the clean public routes.
+const routePath =
+  Astro.url.pathname
+    .replace(/\/index\.html$/, '/')
+    .replace(/\.html$/, '')
+    .replace(/\/+$/, '') || '/';
+const isHome = routePath === '/';
 const shareTitle = isHome ? `${profile.name} — ${profile.role}` : title;
 const shareDescription = isHome ? defaultShareDescription : description;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const canonical = new URL(routePath, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 ---
 

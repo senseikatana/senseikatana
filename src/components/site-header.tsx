@@ -37,7 +37,11 @@ interface SiteHeaderProps {
 }
 
 export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
-  const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : rawPathname;
+  const pathname =
+    rawPathname
+      .replace(/\/index\.html$/, '/')
+      .replace(/\.html$/, '')
+      .replace(/\/+$/, '') || '/';
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const detected = useActiveSection(sectionIds);

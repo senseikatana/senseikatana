@@ -5,3 +5,15 @@
 /cv/*
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-store
+
+/cv.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/admin
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
