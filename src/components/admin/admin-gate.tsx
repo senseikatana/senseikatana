@@ -419,6 +419,27 @@ export function AdminGate({
                 {setup ? 'Create owner account' : 'Sign in'}
               </AdminButton>
             </form>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4 text-[0.8rem] text-muted-foreground">
+              {!setup ? (
+                <Link
+                  to="/forgot-password?next=%2Fadmin"
+                  data-testid="admin-gate-forgot"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              ) : (
+                <span />
+              )}
+              <Link
+                to="/login?next=%2Fadmin"
+                data-testid="admin-gate-more-options"
+                className="font-medium text-primary underline-offset-4 hover:underline"
+              >
+                More sign-in options
+              </Link>
+            </div>
           </div>
 
           <p className="mt-4 text-center font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">

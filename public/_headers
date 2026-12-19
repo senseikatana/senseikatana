@@ -30,3 +30,51 @@
 /admin.html
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-store
+
+/login
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/login.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/register
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/register.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/forgot-password
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/forgot-password.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/reset-password
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/reset-password.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/verify-email
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/verify-email.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/account
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/account.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import VerifyEmail from '@/islands/verify-email';
+import { profile } from '@/lib/portfolio-data';
+---
+
+<BaseLayout
+  title={`Verify email — ${profile.name}`}
+  description="Private email verification for the SenseiKatana portfolio."
+  noindex
+>
+  <VerifyEmail client:only="react" />
+</BaseLayout>

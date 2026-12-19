@@ -3,6 +3,7 @@ import { Link } from '@/components/link';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { auth, db, isBackendConfigured } from '@/integrations/autobase/client';
+import { useSignInCompletion } from '@/lib/auth-flow';
 import { AdminGate } from '@/components/admin/admin-gate';
 import { AdminTopBar } from '@/components/admin/admin-top-bar';
 import { AdminDashboard } from '@/components/admin/admin-dashboard';
@@ -63,10 +64,13 @@ function AdminAccessError({ message, onRetry }: { message: string; onRetry: () =
 }
 
 export function AdminPage() {
-  const { data: session, isPending } = auth.useSession();
+  const completion = useSignInCompletion();
+  const { data: session, isPending, refetch } = auth.useSession();
   const [claiming, setClaiming] = useState(false);
   const [gateMessage, setGateMessage] = useState('');
+  const [completionTimedOut, setCompletionTimedOut] = useState(false);
   const userId = session?.user.id;
+  const justSignedIn = completion.status === 'done' && completion.result === 'signed-in';
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -82,6 +86,19 @@ export function AdminPage() {
     };
   }, []);
 
+  useEffect(() => {
+    if (completion.result === 'reset-password') {
+      window.location.replace('/reset-password?next=%2Fadmin');
+    }
+  }, [completion.result]);
+
+  useEffect(() => {
+    if (!justSignedIn || userId) return;
+    void refetch();
+    const timer = window.setTimeout(() => setCompletionTimedOut(true), 8000);
+    return () => window.clearTimeout(timer);
+  }, [justSignedIn, userId, refetch]);
+
   const ownerQuery = useQuery({
     queryKey: ['admin-owner', userId],
     enabled: Boolean(userId) && !claiming,
@@ -92,7 +109,26 @@ export function AdminPage() {
     },
   });
 
+  if (completion.result === 'reset-password') {
+    return <AdminLoading label="Opening password reset…" />;
+  }
+
+  if (completion.status === 'pending') {
+    return <AdminLoading label="Completing sign-in…" />;
+  }
+
+  if (justSignedIn && !userId && !completionTimedOut) {
+    return <AdminLoading label="Signing you in…" />;
+  }
+
   if (isPending) return <AdminLoading label="Checking your session…" />;
+
+  const callbackError =
+    completion.status === 'error'
+      ? (completion.error ?? '')
+      : completionTimedOut && justSignedIn && !userId
+        ? 'Your session did not load. Please try again.'
+        : '';
 
   if (!isBackendConfigured) {
     return <AdminGate onClaimingChange={setClaiming} />;
@@ -105,7 +141,7 @@ export function AdminPage() {
   if (!session) {
     return (
       <AdminGate
-        initialMessage={gateMessage}
+        initialMessage={gateMessage || callbackError}
         onMessage={setGateMessage}
         onClaimingChange={setClaiming}
       />
@@ -129,7 +165,7 @@ export function AdminPage() {
     return (
       <AdminGate
         signedInEmail={session.user.email ?? 'this account'}
-        initialMessage={gateMessage}
+        initialMessage={gateMessage || callbackError}
         onMessage={setGateMessage}
         onClaimingChange={setClaiming}
       />

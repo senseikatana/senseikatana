@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { completeSignIn } from '@/integrations/autobase/client';
+import { ensureSignInCompleted } from '@/lib/auth-flow';
 
 /*
  * React islands mounted by the Astro pages. Each island is its own React root,
@@ -27,14 +27,10 @@ function getQueryClient(): QueryClient {
   return browserQueryClient;
 }
 
-let signInChecked = false;
-
 /** Finishes confirmation and provider links that come back to the site, once per page load. */
 function useCompleteSignIn() {
   useEffect(() => {
-    if (signInChecked) return;
-    signInChecked = true;
-    completeSignIn().catch(() => undefined);
+    void ensureSignInCompleted();
   }, []);
 }
 

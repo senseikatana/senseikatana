@@ -59,28 +59,56 @@ const imageUrl = new URL(image, Astro.site).href;
     <script is:inline>
       /* Apply the saved or system theme before the page paints. Keep in sync with src/lib/theme.ts. */
       (function () {
-        var key = 'sk-theme';
-        var stored = null;
+        const key = 'sk-theme';
+        let stored = null;
         try {
           stored = localStorage.getItem(key);
-        } catch (error) {
-          stored = null;
+        } catch {
+          // Storage can be unavailable in private mode; keep the system default.
         }
-        var prefersLight =
+        const prefersLight =
           typeof window.matchMedia === 'function' &&
           window.matchMedia('(prefers-color-scheme: light)').matches;
-        var theme =
+        const theme =
           stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark';
-        var root = document.documentElement;
+        const root = document.documentElement;
         root.classList.toggle('dark', theme === 'dark');
         root.setAttribute('data-theme', theme);
         root.style.colorScheme = theme;
-        var meta = document.querySelector('meta[name="theme-color"]');
+        const meta = document.querySelector('meta[name="theme-color"]');
         if (meta)
           meta.setAttribute(
             'content',
             theme === 'dark' ? 'oklch(0.16 0.014 225)' : 'oklch(0.965 0.012 88)',
           );
+      })();
+    </script>
+    <script is:inline define:vars={{ autobaseUrl: import.meta.env.VITE_AUTOBASE_URL ?? '' }}>
+      /*
+       * The managed Autobase client authenticates with a bearer token in
+       * localStorage, not cookies, yet better-auth requests credentials with
+       * mode "include" by default. That makes browsers reject the backend's
+       * wildcard CORS response on preview/local origins. Omit credentials for
+       * our backend before the client module captures `fetch`.
+       */
+      (function () {
+        const backend = typeof autobaseUrl === 'string' ? autobaseUrl.replace(/\/$/, '') : '';
+        if (!backend || typeof window.fetch !== 'function') return;
+        const originalFetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          const url =
+            typeof input === 'string'
+              ? input
+              : input && typeof input.url === 'string'
+                ? input.url
+                : String(input);
+          if (url.indexOf(backend + '/') === 0) {
+            const nextInit = Object.assign({}, init || {});
+            nextInit.credentials = 'omit';
+            return originalFetch(input, nextInit);
+          }
+          return originalFetch(input, init);
+        };
       })();
     </script>
     <link rel="canonical" href={canonical} />

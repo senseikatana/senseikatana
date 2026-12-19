@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '@/components/link';
-import { ArrowUpRight, FolderOpen, FileText, Inbox, LogOut, Wrench } from 'lucide-react';
+import { ArrowUpRight, FolderOpen, FileText, Inbox, LogOut, User, Wrench } from 'lucide-react';
 import { auth } from '@/integrations/autobase/client';
 import { useAdminProjects } from '@/lib/projects';
 import { useContactMessages } from '@/lib/messages';
@@ -58,6 +58,15 @@ export function AdminDashboard({ ownerEmail }: AdminDashboardProps) {
           <ArrowUpRight className="size-4" aria-hidden="true" />
           <span className="hidden sm:inline">View site</span>
           <span className="sr-only sm:hidden">View site</span>
+        </Link>
+        <Link
+          to="/account"
+          data-testid="admin-account-link"
+          className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+        >
+          <User className="size-4" aria-hidden="true" />
+          <span className="hidden sm:inline">Account</span>
+          <span className="sr-only sm:hidden">Account</span>
         </Link>
         <AdminButton
           variant="secondary"
