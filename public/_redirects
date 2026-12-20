@@ -1,3 +1,6 @@
 # Project case studies moved from /work/<slug> to /works/<slug>.
 /work /works 301
 /work/* /works/:splat 301
+
+# Privacy page now lives in the content collection.
+/privacy /p/privacy 301
