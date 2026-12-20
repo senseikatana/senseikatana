@@ -1,17 +1,229 @@
-// The site bar yields to the hero on the home page. On mobile it is fixed at
-// the bottom and sits off-screen while the hero (`#top`) is in view, sliding in
-// once the visitor scrolls past (jonmircha.com pattern). `data-site-bar-hidden`
-// is toggled by `useHiddenBelowHero`. From `lg` up the bar is sticky at the top
-// and always visible — sticky already yields to the scroll, so there is nothing
-// to hide there.
+// The site bar (header): fixed at the bottom on mobile and sticky at the top
+// from `lg` up. On the home page it yields to the hero — while `#top` is in
+// view the mobile bar slides off-screen, returning once the visitor scrolls
+// past (`data-site-bar-hidden` toggled by `useHiddenBelowHero`).
+
 @use '../abstracts/breakpoints' as *;
 
 .site-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  border-top: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  background-color: color-mix(in oklab, var(--background) 90%, transparent);
+  backdrop-filter: blur(12px);
   transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @include bp(lg) {
+    position: sticky;
+    inset-inline: auto;
+    bottom: auto;
+    top: 0;
+    border-top: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+    background-color: color-mix(in oklab, var(--background) 85%, transparent);
+  }
 }
 
 @include below(lg) {
   .site-bar[data-site-bar-hidden] {
     transform: translateY(100%);
   }
+}
+
+.site-bar__inner {
+  display: flex;
+  height: 4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  @include bp(lg) {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  }
+}
+
+.site-bar__logo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.625rem;
+  justify-self: start;
+}
+
+.site-bar__wordmark {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: lowercase;
+  letter-spacing: 0.18em;
+  color: var(--foreground);
+}
+
+.site-bar__nav {
+  display: none;
+  justify-self: center;
+
+  @include bp(lg) {
+    display: block;
+  }
+}
+
+.site-bar__nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-block: 0.25rem;
+}
+
+// Dropdown affordance (the li wrapper keeps the menu anchored).
+.dropdown {
+  position: relative;
+}
+
+.site-bar__chevron {
+  color: var(--muted-foreground);
+  transition: transform 150ms ease;
+}
+
+.site-bar__dropdown {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  z-index: 50;
+  transform: translateX(-50%);
+  padding-top: 0.5rem;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 150ms ease,
+    visibility 150ms ease;
+}
+
+.dropdown:hover .site-bar__chevron,
+.dropdown:focus-within .site-bar__chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown:hover .site-bar__dropdown,
+.dropdown:focus-within .site-bar__dropdown {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.site-bar__menu {
+  min-width: 14rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  padding: 0.375rem;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.45);
+}
+
+.site-bar__menu-item {
+  display: block;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--foreground);
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    background-color: var(--surface-2);
+    color: var(--primary);
+  }
+}
+
+.site-bar__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  justify-self: end;
+
+  @include bp(md) {
+    gap: 0.5rem;
+  }
+}
+
+.site-bar__lang {
+  display: none;
+
+  @include bp(lg) {
+    display: block;
+  }
+}
+
+.site-bar__social {
+  display: none;
+
+  @include bp(md) {
+    display: block;
+  }
+}
+
+.site-bar__menu-toggle {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background-color: var(--surface-2);
+  }
+
+  @include bp(lg) {
+    display: none;
+  }
+}
+
+.site-bar__mobile {
+  animation: var(--animate-rise-in);
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  max-height: calc(100svh - 4rem);
+  overflow-y: auto;
+  border-top: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  background-color: var(--background);
+  box-shadow: 0 -24px 50px -35px rgba(0, 0, 0, 0.6);
+
+  @include bp(lg) {
+    display: none;
+  }
+}
+
+.site-bar__mobile-inner {
+  padding-block: 1rem;
+}
+
+.site-bar__elsewhere {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.site-bar__elsewhere-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted-foreground);
 }

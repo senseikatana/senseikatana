@@ -1,0 +1,309 @@
+// Homepage hero: two fixed-palette halves (paper on the left, ink on the
+// right) plus the stats strip under each.
+
+@use '../abstracts/breakpoints' as *;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.hero__grid {
+  display: grid;
+
+  @include bp(lg) {
+    min-height: calc(100svh - 4rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// ── Half A: paper, ink type, black-and-white portrait ──────────────────────
+.hero__half--light {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-paper);
+  padding: 1.5rem 1.25rem 2rem;
+  color: var(--color-ink);
+
+  @include bp(sm) {
+    padding-inline: 2rem;
+  }
+
+  @include bp(lg) {
+    padding: 2rem 2.5rem 1.5rem;
+  }
+
+  @include bp(xl) {
+    padding-inline: 3.5rem;
+  }
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-ash);
+}
+
+.hero__status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero__dot {
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-petrol);
+}
+
+// ── Half B: ink, paper type, hero copy, stack and remaining numbers ────────
+.hero__half--dark {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid color-mix(in oklab, var(--color-petrol) 70%, transparent);
+  background-color: var(--color-ink);
+  padding: 2rem 1.25rem;
+  color: var(--color-paper);
+
+  @include bp(sm) {
+    padding-inline: 2rem;
+  }
+
+  @include bp(lg) {
+    border-left: 1px solid color-mix(in oklab, var(--color-petrol) 70%, transparent);
+    border-top: 0;
+    padding: 2rem 2.5rem 1.5rem;
+  }
+
+  @include bp(xl) {
+    padding-inline: 3.5rem;
+  }
+}
+
+.hero__brand {
+  display: flex;
+  justify-content: flex-end;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-sand);
+}
+
+.hero__brand-mark {
+  color: var(--color-blue-soft);
+}
+
+// The oversized gradient word in each half.
+.hero__word {
+  margin-top: 1.25rem;
+  user-select: none;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 13.5vw, 5.1rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: var(--tracking-tightest);
+
+  @include bp(lg) {
+    margin-top: 1rem;
+    font-size: clamp(3rem, 6vw, 5.4rem);
+  }
+}
+
+.hero__word--soft {
+  @extend .hero__word;
+
+  .hero__word-dot {
+    color: var(--color-terracotta-soft);
+  }
+}
+
+.hero__portrait-wrap {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding-block: 1.5rem;
+
+  @include bp(lg) {
+    padding-block: 1.25rem;
+  }
+}
+
+.hero__copy-wrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 2rem;
+
+  @include bp(lg) {
+    padding-block: 2.5rem;
+  }
+}
+
+.hero__copy {
+  max-width: 34rem;
+}
+
+.hero__hello {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--color-paper);
+
+  @include bp(sm) {
+    font-size: 1.85rem;
+  }
+}
+
+.hero__hello-name {
+  color: var(--color-petrol-soft);
+}
+
+.hero__intro {
+  margin-top: 1rem;
+  font-size: 0.98rem;
+  line-height: 1.625;
+  color: var(--color-stone);
+
+  @include bp(sm) {
+    font-size: 1.04rem;
+  }
+}
+
+.hero__handle {
+  font-family: var(--font-mono);
+  color: var(--color-sand);
+}
+
+.hero__stack {
+  margin-top: 2rem;
+  border-top: 1px solid color-mix(in oklab, var(--color-paper) 15%, transparent);
+  padding-top: 1.5rem;
+
+  > * + * {
+    margin-top: 0.625rem;
+  }
+}
+
+.hero__tech {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  line-height: 1.625;
+  color: var(--color-sand);
+}
+
+.hero__punct {
+  color: var(--color-blue-soft);
+}
+
+.hero__punct--soft {
+  color: color-mix(in oklab, var(--color-blue-soft) 80%, transparent);
+}
+
+.hero__craft {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  line-height: 1.625;
+  letter-spacing: 0.14em;
+  color: var(--color-stone);
+}
+
+// ── Stats strip ─────────────────────────────────────────────────────────────
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
+  row-gap: 1.25rem;
+  border-top: 1px solid;
+  padding-top: 1.25rem;
+
+  &--light {
+    border-top-color: color-mix(in oklab, var(--color-ink) 15%, transparent);
+  }
+
+  &--dark {
+    border-top-color: color-mix(in oklab, var(--color-paper) 15%, transparent);
+  }
+}
+
+.hero-stats__item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.hero-stats__label {
+  order: 2;
+  margin-top: 0.5rem;
+  font-size: 0.74rem;
+  line-height: 1.375;
+}
+
+.hero-stats__value {
+  order: 1;
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+
+  @include bp(sm) {
+    font-size: 2.5rem;
+  }
+}
+
+.hero-stats--light .hero-stats__label {
+  color: var(--color-ash);
+}
+
+.hero-stats--light .hero-stats__value {
+  color: var(--color-ink);
+}
+
+.hero-stats--dark .hero-stats__label {
+  color: var(--color-stone);
+}
+
+.hero-stats--dark .hero-stats__value {
+  color: var(--color-paper);
+}
+
+.hero-stats__dot {
+  &--light {
+    color: var(--color-terracotta);
+  }
+
+  &--dark {
+    color: var(--color-terracotta-soft);
+  }
+}

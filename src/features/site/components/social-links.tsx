@@ -16,7 +16,7 @@ interface SocialLinksProps {
 export function SocialLinks({ variant = 'icon' }: SocialLinksProps) {
   if (variant === 'list') {
     return (
-      <ul className="flex flex-wrap gap-x-6 gap-y-2">
+      <ul className="social-list">
         {socials.map(({ label, href, icon: Icon }) => (
           <li key={label}>
             <a
@@ -24,14 +24,11 @@ export function SocialLinks({ variant = 'icon' }: SocialLinksProps) {
               target={href.startsWith('mailto:') ? undefined : '_blank'}
               rel="noopener noreferrer"
               data-testid={`footer-social-${label.toLowerCase()}`}
-              className="group inline-flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-foreground"
+              className="social-link"
             >
-              <Icon className="size-3.5" aria-hidden="true" />
+              <Icon className="icon--sm" aria-hidden="true" />
               {label}
-              <ArrowUpRight
-                className="size-3 opacity-0 group-hover:opacity-60"
-                aria-hidden="true"
-              />
+              <ArrowUpRight className="icon--xs social-link__arrow" aria-hidden="true" />
             </a>
           </li>
         ))}
@@ -40,7 +37,7 @@ export function SocialLinks({ variant = 'icon' }: SocialLinksProps) {
   }
 
   return (
-    <ul className="flex items-center gap-1">
+    <ul className="social-icons">
       {socials.map(({ label, href, icon: Icon }) => (
         <li key={label}>
           <a
@@ -49,9 +46,9 @@ export function SocialLinks({ variant = 'icon' }: SocialLinksProps) {
             rel="noopener noreferrer"
             aria-label={label}
             data-testid={`header-social-${label.toLowerCase()}`}
-            className="grid size-9 place-items-center rounded-full border border-transparent text-muted-foreground hover:border-border hover:text-foreground"
+            className="social-icon"
           >
-            <Icon className="size-4" aria-hidden="true" />
+            <Icon className="icon" aria-hidden="true" />
           </a>
         </li>
       ))}

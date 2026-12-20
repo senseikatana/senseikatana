@@ -1,0 +1,185 @@
+// About section: the framed profile sheet with palette bar, portrait and
+// facts grid.
+
+@use '../abstracts/breakpoints' as *;
+
+.sheet {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.sheet__palette {
+  display: flex;
+  height: 0.375rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet__swatch {
+  flex: 1;
+}
+
+.sheet__swatch--black {
+  background-color: var(--color-black);
+}
+.sheet__swatch--ink {
+  background-color: var(--color-ink);
+}
+.sheet__swatch--ash {
+  background-color: var(--color-ash);
+}
+.sheet__swatch--stone {
+  background-color: var(--color-stone);
+}
+.sheet__swatch--sand {
+  background-color: var(--color-sand);
+}
+.sheet__swatch--paper {
+  background-color: var(--color-paper);
+}
+.sheet__swatch--white {
+  background-color: var(--color-white);
+}
+.sheet__swatch--petrol {
+  background-color: var(--color-petrol);
+}
+.sheet__swatch--blue {
+  background-color: var(--color-blue);
+}
+.sheet__swatch--terracotta {
+  background-color: var(--color-terracotta);
+}
+
+.sheet__body {
+  padding: 1.25rem;
+
+  @include bp(sm) {
+    padding: 2rem;
+  }
+
+  @include bp(lg) {
+    padding: 2.5rem;
+  }
+}
+
+.about__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+}
+
+.about__intro {
+  min-width: 0;
+}
+
+.about__title {
+  margin-top: 0.75rem;
+  max-width: 48rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-tightest);
+  color: var(--foreground);
+}
+
+.about__tagline {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  line-height: 1.625;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.about__meta {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+
+  @include bp(sm) {
+    text-align: right;
+  }
+}
+
+.about__meta-name {
+  color: var(--foreground);
+}
+
+.about__grid {
+  margin-top: 2.25rem;
+  display: grid;
+  gap: 2.25rem;
+
+  @include bp(lg) {
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  @include bp(xl) {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  }
+}
+
+.about__lead {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.375;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+
+  @include bp(sm) {
+    font-size: 1.55rem;
+  }
+}
+
+.about__body {
+  margin-top: 1.25rem;
+  font-size: 0.97rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+
+  > * + * {
+    margin-top: 1rem;
+  }
+}
+
+.facts {
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--border);
+
+  @include bp(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.facts__item {
+  background-color: var(--background);
+  padding: 0.875rem 1rem;
+}
+
+.facts__label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.facts__value {
+  margin-top: 0.375rem;
+  font-size: 0.84rem;
+  line-height: 1.625;
+  color: color-mix(in oklab, var(--foreground) 90%, transparent);
+}

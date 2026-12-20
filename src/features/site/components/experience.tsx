@@ -14,7 +14,7 @@ export function Experience({ locale = 'en' }: ExperienceProps) {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="section border-t border-border"
+      className="section section--bordered"
     >
       <div className="page-shell">
         <SectionHeading
@@ -25,25 +25,18 @@ export function Experience({ locale = 'en' }: ExperienceProps) {
         />
 
         {/* Academic formation */}
-        <div className="mt-12">
+        <div className="experience__block">
           <h3 className="kicker">
             <span className="kicker-mark">//</span>
             {t.ui.education}
           </h3>
-          <ol className="mt-6 border-t border-border/70">
+          <ol className="experience__list">
             {education.map((item) => (
-              <li
-                key={item.program}
-                className="grid gap-2 border-b border-border/70 py-6 sm:grid-cols-[8rem_1fr] sm:gap-8"
-              >
-                <p className="pt-1 font-mono text-[0.7rem] tracking-[0.06em] text-muted-foreground">
-                  {item.year}
-                </p>
+              <li key={item.program} className="timeline-item">
+                <p className="timeline-item__period">{item.year}</p>
                 <div>
-                  <h4 className="font-display text-[1.05rem] font-bold leading-snug tracking-tight text-foreground">
-                    {item.program}
-                  </h4>
-                  <p className="mt-1 text-[0.86rem] text-muted-foreground">{item.school}</p>
+                  <h4 className="timeline-item__title">{item.program}</h4>
+                  <p className="timeline-item__sub">{item.school}</p>
                 </div>
               </li>
             ))}
@@ -51,32 +44,26 @@ export function Experience({ locale = 'en' }: ExperienceProps) {
         </div>
 
         {/* Experience */}
-        <div className="mt-14">
+        <div className="experience__block">
           <h3 className="kicker">
             <span className="kicker-mark">//</span>
             {t.ui.experience}
           </h3>
-          <ol className="mt-6 border-t border-border/70">
+          <ol className="experience__list">
             {timeline.map((entry) => (
               <li
                 key={entry.role}
                 data-testid={`timeline-entry-${entry.org.toLowerCase().replace(/[^a-z]+/g, '-')}`}
-                className="grid gap-2 border-b border-border/70 py-7 sm:grid-cols-[8rem_1fr] sm:gap-8"
+                className="timeline-item timeline-item--roomy"
               >
-                <p className="pt-1 font-mono text-[0.7rem] tracking-[0.06em] text-muted-foreground">
-                  {entry.years}
-                </p>
+                <p className="timeline-item__period">{entry.years}</p>
                 <div>
-                  <h4 className="font-display text-lg font-bold tracking-tight text-foreground">
-                    {entry.role}
-                  </h4>
-                  <p className="mt-1 flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-primary">
-                    <span aria-hidden="true" className="size-1 rounded-full bg-primary" />
+                  <h4 className="timeline-item__title timeline-item__title--lg">{entry.role}</h4>
+                  <p className="timeline-item__org">
+                    <span aria-hidden="true" className="timeline-item__org-dot" />
                     {entry.org}
                   </p>
-                  <p className="mt-3 max-w-xl text-[0.9rem] leading-relaxed text-muted-foreground">
-                    {entry.description}
-                  </p>
+                  <p className="timeline-item__desc">{entry.description}</p>
                 </div>
               </li>
             ))}

@@ -18,3 +18,11 @@
     padding-bottom: 7rem;
   }
 }
+
+.section--bordered {
+  border-top: 1px solid var(--border);
+}
+
+.section--surface {
+  background-color: color-mix(in oklab, var(--surface) 40%, transparent);
+}

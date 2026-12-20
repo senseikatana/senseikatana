@@ -44,13 +44,7 @@ async function sendMessage(payload: ContactPayload) {
   notifyOwner(payload);
 }
 
-const inputClass = (invalid: boolean) =>
-  cn(
-    'w-full rounded-xs border bg-background px-3.5 py-2.5 text-[0.92rem] text-foreground placeholder:text-muted-foreground/50',
-    invalid
-      ? 'border-destructive/60 focus:border-destructive'
-      : 'border-input focus:border-primary',
-  );
+const inputClass = (invalid: boolean) => cn('input', invalid && 'input--invalid');
 
 export function ContactForm() {
   const [values, setValues] = useState(emptyValues);
@@ -121,15 +115,13 @@ export function ContactForm() {
         role="status"
         tabIndex={-1}
         data-testid="contact-form-success"
-        className="flex h-full flex-col justify-center rounded-md border border-accent/30 bg-accent/5 p-7 focus:outline-hidden sm:p-8"
+        className="form-success focus-none"
       >
-        <span className="grid size-10 place-items-center rounded-full border border-accent/40 bg-accent/10 text-accent">
-          <Check className="size-5" aria-hidden="true" />
+        <span className="form-success__icon">
+          <Check className="icon--lg" aria-hidden="true" />
         </span>
-        <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-foreground">
-          Message sent{sentTo ? `, ${sentTo}` : ''}.
-        </h3>
-        <p className="mt-2 max-w-sm text-[0.9rem] leading-relaxed text-muted-foreground">
+        <h3 className="form-success__title">Message sent{sentTo ? `, ${sentTo}` : ''}.</h3>
+        <p className="form-success__desc">
           It&apos;s saved and on its way to me. I reply within two working days.
         </p>
         <button
@@ -139,7 +131,7 @@ export function ContactForm() {
             setSentTo(null);
           }}
           data-testid="contact-form-send-another"
-          className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-border px-4 py-2 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+          className="btn btn--mono form-success__action"
         >
           Send another message
         </button>
@@ -150,22 +142,14 @@ export function ContactForm() {
   const messageLength = values.message.trim().length;
 
   return (
-    <form
-      data-testid="contact-form"
-      onSubmit={handleSubmit}
-      noValidate
-      className="grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
-    >
-      <div>
-        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <label
-            htmlFor="contact-name"
-            className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground"
-          >
+    <form data-testid="contact-form" onSubmit={handleSubmit} noValidate className="contact-form">
+      <div className="field">
+        <div className="field__head">
+          <label htmlFor="contact-name" className="field__label">
             Name
           </label>
           {errors.name ? (
-            <span id="contact-name-error" className="font-mono text-[0.6rem] text-destructive">
+            <span id="contact-name-error" className="field__error">
               {errors.name}
             </span>
           ) : null}
@@ -186,16 +170,13 @@ export function ContactForm() {
         />
       </div>
 
-      <div>
-        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <label
-            htmlFor="contact-email"
-            className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground"
-          >
+      <div className="field">
+        <div className="field__head">
+          <label htmlFor="contact-email" className="field__label">
             Email
           </label>
           {errors.email ? (
-            <span id="contact-email-error" className="font-mono text-[0.6rem] text-destructive">
+            <span id="contact-email-error" className="field__error">
               {errors.email}
             </span>
           ) : null}
@@ -216,24 +197,17 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
-        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <label
-            htmlFor="contact-message"
-            className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground"
-          >
+      <div className="field contact-form__field--wide">
+        <div className="field__head">
+          <label htmlFor="contact-message" className="field__label">
             Message
           </label>
           {errors.message ? (
-            <span
-              id="contact-message-error"
-              role="alert"
-              className="font-mono text-[0.6rem] text-destructive"
-            >
+            <span id="contact-message-error" role="alert" className="field__error">
               {errors.message}
             </span>
           ) : (
-            <span className="font-mono text-[0.6rem] text-muted-foreground">
+            <span className="field__counter">
               {messageLength}/{minMessageLength} min
             </span>
           )}
@@ -249,11 +223,11 @@ export function ContactForm() {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
           data-testid="contact-form-message"
-          className={cn(inputClass(Boolean(errors.message)), 'resize-y')}
+          className={cn('input input--textarea', errors.message && 'input--invalid')}
         />
       </div>
 
-      <div className="hidden" aria-hidden="true">
+      <div className="form-honeypot" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
         <input
           id="contact-website"
@@ -267,12 +241,8 @@ export function ContactForm() {
       </div>
 
       {mutation.isError ? (
-        <div
-          role="alert"
-          data-testid="contact-form-error"
-          className="flex items-start gap-2.5 rounded-xs border border-destructive/40 bg-destructive/10 px-3.5 py-3 text-[0.82rem] leading-relaxed text-destructive sm:col-span-2 lg:col-span-1 xl:col-span-2"
-        >
-          <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <div role="alert" data-testid="contact-form-error" className="contact-form__error">
+          <AlertCircle className="icon contact-form__error-icon" aria-hidden="true" />
           <span>
             {isBackendConfigured
               ? 'That didn’t go through. Check your connection and try again — your message is still here.'
@@ -281,26 +251,24 @@ export function ContactForm() {
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-2 lg:col-span-1 xl:col-span-2">
-        <p className="font-mono text-[0.65rem] leading-relaxed text-muted-foreground">
-          no newsletter, no CRM — just me.
-        </p>
+      <div className="contact-form__footer">
+        <p className="contact-form__hint">no newsletter, no CRM — just me.</p>
         <button
           type="submit"
           disabled={mutation.isPending}
           aria-busy={mutation.isPending}
           data-testid="contact-form-submit"
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn btn--solid contact-form__submit"
         >
           {mutation.isPending ? (
             <>
               Sending
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              <Loader2 className="icon animate-spin" aria-hidden="true" />
             </>
           ) : (
             <>
               Send message
-              <Send className="size-4" aria-hidden="true" />
+              <Send className="icon" aria-hidden="true" />
             </>
           )}
         </button>

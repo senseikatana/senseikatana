@@ -15,23 +15,19 @@ export function SiteFooter({ locale = 'en' }: SiteFooterProps) {
   const source = photoCredits.find((credit) => credit.source);
 
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="page-shell flex flex-col gap-8 py-10">
-        <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-8">
+    <footer className="site-footer">
+      <div className="page-shell site-footer__inner">
+        <div className="site-footer__top">
           <div>
-            <p className="flex items-center gap-2.5 font-display text-sm font-bold tracking-tight text-foreground">
-              <SkMark className="h-5 w-auto shrink-0" />
+            <p className="site-footer__brand">
+              <SkMark className="sk-mark--sm" />
               {profile.name}
             </p>
-            <p className="mt-1.5 font-mono text-[0.65rem] tracking-widest text-muted-foreground">
+            <p className="site-footer__copyright">
               © {new Date().getFullYear()} · {t.ui.builtIn}
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <a
-                href="/p/privacy"
-                data-testid="footer-privacy"
-                className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-primary hover:underline hover:underline-offset-4"
-              >
+            <div className="site-footer__links">
+              <a href="/p/privacy" data-testid="footer-privacy" className="site-footer__privacy">
                 {t.ui.privacy}
               </a>
             </div>
@@ -45,15 +41,15 @@ export function SiteFooter({ locale = 'en' }: SiteFooterProps) {
             href="#top"
             data-testid="footer-back-to-top"
             aria-label={t.ui.backToTop}
-            className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground hover:border-primary/50 hover:text-foreground"
+            className="btn btn--mono"
           >
-            <ArrowUp className="size-3.5" aria-hidden="true" />
+            <ArrowUp className="icon--sm" aria-hidden="true" />
             {t.ui.backToTop}
           </a>
         </div>
 
         {credits.length > 0 ? (
-          <p className="border-t border-border/60 pt-5 font-mono text-[0.62rem] leading-relaxed text-muted-foreground">
+          <p className="site-footer__credits">
             {t.ui.photosBy}{' '}
             {credits.map((credit, index) => (
               <span key={`${credit.photographer}-${index}`}>
@@ -62,7 +58,7 @@ export function SiteFooter({ locale = 'en' }: SiteFooterProps) {
                   href={credit.photographer_url ?? undefined}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline decoration-border underline-offset-2 hover:text-foreground"
+                  className="site-footer__credit-link"
                 >
                   {credit.photographer}
                 </a>
@@ -76,7 +72,7 @@ export function SiteFooter({ locale = 'en' }: SiteFooterProps) {
                   href={source.source_url ?? undefined}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline decoration-border underline-offset-2 hover:text-foreground"
+                  className="site-footer__credit-link"
                 >
                   {source.source}
                 </a>

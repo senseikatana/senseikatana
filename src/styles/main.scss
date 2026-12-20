@@ -22,6 +22,15 @@
 @use 'components/post-body';
 @use 'components/buttons';
 @use 'components/theme-transition';
+@use 'components/primitives';
+@use 'components/section-heading';
+@use 'components/portrait';
+@use 'components/forms';
+@use 'components/hero';
+@use 'components/about';
+@use 'components/sections';
+@use 'components/skeleton';
+@use 'components/chrome';
 
 // Utilities (layout & spacing first, then colour/type/borders, then effects).
 @use 'utilities/layout';

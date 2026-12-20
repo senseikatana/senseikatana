@@ -1,0 +1,98 @@
+// Form primitives shared by the public contact form and the private auth
+// forms: field layout, labels, inputs, textareas and inline errors.
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.field__label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted-foreground);
+}
+
+.field__error {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--destructive);
+}
+
+.field__hint {
+  font-size: 0.72rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+
+.field__counter {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted-foreground);
+}
+
+// Text inputs and textareas.
+.input {
+  width: 100%;
+  border-radius: 0.125rem;
+  border: 1px solid var(--input);
+  background-color: var(--background);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.92rem;
+  color: var(--foreground);
+
+  &::placeholder {
+    color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+  }
+
+  &:focus {
+    border-color: var(--primary);
+  }
+}
+
+.input--invalid {
+  border-color: color-mix(in oklab, var(--destructive) 60%, transparent);
+
+  &:focus {
+    border-color: var(--destructive);
+  }
+}
+
+.input--textarea {
+  resize: vertical;
+}
+
+// Password input: reserved right padding for the reveal toggle.
+.input--password {
+  padding-right: 2.75rem;
+}
+
+// Show/hide password toggle pinned inside the field.
+.password-toggle {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  transform: translateY(-50%);
+  place-items: center;
+  border-radius: 9999px;
+  color: var(--muted-foreground);
+  transition: color 150ms ease;
+
+  &:hover {
+    color: var(--foreground);
+  }
+}

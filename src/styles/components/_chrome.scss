@@ -1,0 +1,418 @@
+// Site chrome: footer, theme toggle, language switcher, social links and the
+// SK mark. (The header lives in `_site-bar.scss`.)
+
+@use '../abstracts/breakpoints' as *;
+
+// ── Footer ──────────────────────────────────────────────────────────────────
+.site-footer {
+  border-top: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-block: 2.5rem;
+}
+
+.site-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem 2.5rem;
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.site-footer__copyright {
+  margin-top: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--muted-foreground);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.site-footer__privacy {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color 150ms ease;
+
+  &:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.site-footer__credits {
+  border-top: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  padding-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+
+.site-footer__credit-link {
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
+
+// ── Theme toggle ────────────────────────────────────────────────────────────
+.theme-toggle {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--muted-foreground);
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+    color: var(--foreground);
+  }
+}
+
+.theme-toggle__icon {
+  transition: transform 300ms ease;
+}
+
+.theme-toggle:hover .theme-toggle__icon {
+  transform: rotate(12deg);
+}
+
+.theme-toggle--row {
+  display: flex;
+  width: 100%;
+  height: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  border-radius: 0;
+  background: none;
+  padding-block: 1rem;
+  text-align: left;
+}
+
+.theme-toggle__label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted-foreground);
+}
+
+.theme-toggle__label-icon {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.theme-toggle__label-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-toggle__switch {
+  position: relative;
+  height: 1.5rem;
+  width: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid;
+  transition: border-color 150ms ease;
+}
+
+.theme-toggle__switch--on {
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+  background-color: color-mix(in oklab, var(--primary) 15%, transparent);
+}
+
+.theme-toggle__switch--off {
+  border-color: var(--border);
+  background-color: var(--surface-2);
+}
+
+.theme-toggle__knob {
+  position: absolute;
+  left: 0.25rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background-color: var(--primary);
+  transition: transform 200ms ease;
+}
+
+.theme-toggle__knob--on {
+  transform: translate(1.125rem, -50%);
+}
+
+// ── Language switcher ───────────────────────────────────────────────────────
+.lang-switcher {
+  position: relative;
+}
+
+.lang-switcher__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  padding: 0.375rem 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+    color: var(--foreground);
+  }
+}
+
+.lang-switcher__chevron {
+  transition: transform 150ms ease;
+}
+
+.lang-switcher__chevron--open {
+  transform: rotate(180deg);
+}
+
+.lang-switcher__menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 100%;
+  z-index: 50;
+  margin-top: 0.5rem;
+  min-width: 11rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  padding: 0.25rem;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.45);
+}
+
+.lang-switcher__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--foreground);
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    background-color: var(--surface-2);
+    color: var(--primary);
+  }
+}
+
+.lang-switcher__code {
+  width: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.lang-switcher__check {
+  margin-inline-start: auto;
+  color: var(--primary);
+}
+
+.lang-switcher--inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  padding-block: 1rem;
+}
+
+.lang-switcher__label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted-foreground);
+}
+
+.lang-switcher__label-icon {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.lang-switcher__options {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.lang-switcher__option {
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  transition: color 150ms ease;
+
+  &--active {
+    background-color: var(--surface-2);
+    color: var(--primary);
+  }
+
+  &:not(&--active) {
+    color: var(--muted-foreground);
+
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+}
+
+// ── Social links ────────────────────────────────────────────────────────────
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color 150ms ease;
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
+
+.social-link__arrow {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.social-link:hover .social-link__arrow {
+  opacity: 0.6;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  color: var(--muted-foreground);
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+}
+
+// ── SK mark ─────────────────────────────────────────────────────────────────
+.sk-mark {
+  display: block;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.sk-mark--sm {
+  height: 1.25rem;
+}
+
+.sk-mark--md {
+  height: 1.75rem;
+}
+
+.sk-mark__brand {
+  color: var(--brand);
+}
+
+.sk-mark__foreground {
+  color: var(--foreground);
+}
+
+.sk-mark__accent {
+  color: var(--accent);
+}

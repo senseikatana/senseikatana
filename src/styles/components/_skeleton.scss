@@ -1,0 +1,174 @@
+// Loading skeletons: the base shimmer plus the recurring shapes used by the
+// work gallery, the toolkit, the case-study loader and the admin managers.
+
+@use '../abstracts/breakpoints' as *;
+
+.skeleton {
+  display: block;
+  background-color: var(--surface-2);
+  animation: var(--animate-pulse);
+}
+
+// Surface-bordered boxes (inbox list, dashboard panels).
+.skeleton--panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+// Aspect-ratio media blocks.
+.skeleton--cover {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+}
+
+.skeleton--media {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.skeleton--media--wide {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border-radius: 0.125rem;
+  border: 1px solid var(--border);
+}
+
+// Heights (rounded-xs unless noted).
+.skeleton--text-xs {
+  height: 0.625rem;
+  border-radius: 0.125rem;
+}
+
+.skeleton--label {
+  height: 0.75rem;
+  border-radius: 0.125rem;
+}
+
+.skeleton--text {
+  height: 0.875rem;
+  border-radius: 0.125rem;
+}
+
+.skeleton--text-md {
+  height: 1rem;
+  border-radius: 0.125rem;
+}
+
+.skeleton--title {
+  height: 1.25rem;
+  border-radius: 0.125rem;
+}
+
+.skeleton--chip {
+  height: 1.5rem;
+  border-radius: 9999px;
+}
+
+.skeleton--pill {
+  height: 2.25rem;
+  border-radius: 9999px;
+}
+
+.skeleton--pill-square {
+  height: 2.25rem;
+  border-radius: 0.125rem;
+}
+
+.skeleton--row {
+  height: 5rem;
+  border-radius: 0.125rem;
+}
+
+.skeleton--box {
+  height: 7rem;
+  border-radius: 0.375rem;
+}
+
+.skeleton--heading {
+  height: 3rem;
+  border-radius: 0.125rem;
+
+  @include bp(sm) {
+    height: 4rem;
+  }
+}
+
+.skeleton--tall {
+  height: 16rem;
+  border-radius: 0.5rem;
+}
+
+.skeleton--thumb {
+  height: 6rem;
+  width: 100%;
+  border-radius: 0.125rem;
+  border: 1px solid var(--border);
+
+  @include bp(sm) {
+    height: 4rem;
+    width: 6rem;
+  }
+}
+
+// Widths (block elements are full-width by default).
+.skeleton--w-third {
+  width: 33.333%;
+}
+
+.skeleton--w-two-thirds {
+  width: 66.666%;
+}
+
+.skeleton--w-four-fifths {
+  width: 80%;
+}
+
+.skeleton--w-3 {
+  width: 3rem;
+}
+
+.skeleton--w-5 {
+  width: 5rem;
+}
+
+.skeleton--w-6 {
+  width: 6rem;
+}
+
+.skeleton--w-7 {
+  width: 7rem;
+}
+
+.skeleton--w-8 {
+  width: 8rem;
+}
+
+// Row of skeleton chips/pills.
+.skeleton__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skeleton__row--tight {
+  gap: 0.375rem;
+}
+
+// The work-gallery card skeleton (cover + lines + chips).
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .skeleton--cover {
+    margin-bottom: 0.75rem;
+  }
+
+  .skeleton__row {
+    margin-top: 0.75rem;
+  }
+}
