@@ -1,0 +1,169 @@
+{
+  "profile": {
+    "name": "Sergio Jurado",
+    "brand": "SenseiKatana",
+    "role": "Desarrollador Fullstack · Logística · Creador de Contenido",
+    "location": "Tarragona, España",
+    "monogram": "(sk):",
+    "availability": "disponible para proyectos y colaboraciones",
+    "email": "workjourney759@protonmail.com",
+    "intro": "Profesional analítico y orientado al detalle que une la logística de almacén con el desarrollo fullstack y la creación de contenido digital. Construyo herramientas web prácticas, mantengo las operaciones y el inventario bajo control y creo contenido visual con resolución estructurada de problemas y fiabilidad."
+  },
+  "techChips": [
+    "typescript",
+    "bun",
+    "node",
+    "astro",
+    "nuxt",
+    "vue",
+    "react",
+    "python",
+    "fastapi",
+    "postgresql",
+    "prisma",
+    "docker"
+  ],
+  "craftChips": [
+    "desarrollo fullstack",
+    "logística de almacén",
+    "control de inventario",
+    "creación de contenido",
+    "fotografía y vídeo",
+    "3D y multimedia"
+  ],
+  "stats": [
+    { "value": "6", "label": "años entre operaciones, logística y código" },
+    { "value": "4", "label": "librerías open-source de KatanaKit" },
+    { "value": "3", "label": "idiomas: castellano · catalán · inglés" },
+    { "value": "2", "label": "stacks principales: TypeScript y Python" }
+  ],
+  "manifesto": [
+    "Las operaciones van primero. El trabajo práctico en almacenes, repartos y atención al cliente me enseñó cómo se usa el software de verdad: bajo presión de tiempo, con stock real y personas reales.",
+    "Fullstack, con límites claros. Construyo con TypeScript, Python, SQL y herramientas sencillas y fiables; las reglas de dominio siguen siendo legibles y la interfaz sigue siendo honesta.",
+    "El contenido es parte del producto. De la fotografía y el vídeo al 3D y el contenido digital, el oficio visual y la comunicación clara ayudan a la gente a entender lo que está viendo.",
+    "Fiabilidad en entornos dinámicos. Me mantengo analítico, adaptable y comprometido con el aprendizaje continuo; documento lo que importa y termino lo que empiezo."
+  ],
+  "facts": [
+    { "label": "residencia", "value": "Cambrils · Tarragona" },
+    { "label": "idiomas", "value": "Castellano (nativo) · Catalán (comprensión) · Inglés (A2)" },
+    {
+      "label": "certificaciones",
+      "value": "Operador de carretillas elevadoras (contrapesada, retráctil, apiladores) · PRL"
+    },
+    {
+      "label": "también",
+      "value": "Carnet de conducir categoría B · logística de almacén · atención al cliente"
+    }
+  ],
+  "timeline": [
+    {
+      "role": "Responsable de Recepción y Front Desk",
+      "org": "Polideportivo Municipal · Valladolid",
+      "years": "2020",
+      "description": "Gestión de altas de usuarios y resolución eficaz de incidencias."
+    },
+    {
+      "role": "Repartidor de Logística",
+      "org": "GlovoApp S.L. · Cambrils",
+      "years": "2021 — 2023",
+      "description": "Reparto a domicilio centrado en la eficiencia de ruta. Soporte operativo a la cadena de reparto para restaurantes asociados."
+    },
+    {
+      "role": "Repartidor de Logística",
+      "org": "Uber Eats · Cambrils",
+      "years": "2023",
+      "description": "Planificación de rutas y distribución puntual de pedidos de comida."
+    },
+    {
+      "role": "Conductor de Reparto Logístico",
+      "org": "Passos de Cuinar · Cambrils",
+      "years": "2024",
+      "description": "Transporte logístico de mercancía garantizando la entrega a tiempo de cada envío."
+    },
+    {
+      "role": "Ayudante de Hostelería",
+      "org": "Bar Las Cadenas",
+      "years": "2024",
+      "description": "Servicio de barra de alto nivel y servicio directo en mesa. Supervisión del orden, limpieza minuciosa y correcta puesta a punto del local."
+    },
+    {
+      "role": "Personal de Mantenimiento y Jardinería",
+      "org": "Ayuntamiento de Salou",
+      "years": "2025",
+      "description": "Manejo de desbrozadora para el mantenimiento de jardines públicos. Plantación y mantenimiento fitosanitario floral en todo el municipio."
+    },
+    {
+      "role": "Prácticas de Almacén no remuneradas",
+      "org": "Esinsa Gaskets",
+      "years": "2026",
+      "description": "Preparación de pedidos de espárragos, arandelas, tornillos y tuercas. Manipulación de cajas y preparación manual de pedidos."
+    },
+    {
+      "role": "Trabajador de Jardinería y Terrenos",
+      "org": "Fundación Onada · Parque Torre en Dolça",
+      "years": "en curso",
+      "description": "Manejo de desbrozadora y limpieza de canalones. Mantenimiento general y conservación de los terrenos del parque."
+    },
+    {
+      "role": "Desarrollador fullstack independiente y creador de contenido",
+      "org": "SenseiKatana · KatanaKit",
+      "years": "2021 — actualidad",
+      "description": "Construyo aplicaciones web para operaciones y mantengo la familia open-source KatanaKit: un kit de TypeScript, framework SCSS, TUI para systemd y configuración de WordPress code-first. Creo contenido de fotografía, vídeo, 3D y digital."
+    }
+  ],
+  "education": [
+    {
+      "program": "Educación Secundaria Obligatoria (E.S.O.)",
+      "school": "Valladolid",
+      "year": "2005 — 2008"
+    },
+    {
+      "program": "Formación Profesional de Grado Medio (CFGM) en Laboratorio de Imagen",
+      "school": "Formación Profesional",
+      "year": "2008 — 2010"
+    },
+    {
+      "program": "Formación Profesional de Grado Superior (CFGS) en TIC",
+      "school": "I.E.S. Vega del Prado",
+      "year": "2017 — 2019"
+    },
+    { "program": "Curso de Multimedia y Diseño 3D", "school": "ESI Valladolid", "year": "2020" },
+    {
+      "program": "Operador Certificado de Carretillas Elevadoras",
+      "school": "IDFO",
+      "year": "2024"
+    },
+    {
+      "program": "Prevención de Riesgos Laborales (PRL)",
+      "school": "Novatecnica · Vila-seca",
+      "year": "2026"
+    },
+    {
+      "program": "Certificado de Profesionalidad en Auxiliar de Comercio y Marketing (Carretillas y Ventas)",
+      "school": "Novatecnica",
+      "year": "2026"
+    }
+  ],
+  "nav": {
+    "works": "Proyectos",
+    "services": "Servicios",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "affiliate": "Afiliados",
+    "affiliateOverview": "Resumen",
+    "affiliateProducts": "Productos recomendados",
+    "affiliateWhy": "Cómo elijo",
+    "affiliateFaq": "FAQ"
+  },
+  "ui": {
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma",
+    "themeSwitch": "Cambiar a tema {theme}",
+    "themeDark": "Tema oscuro aplicado",
+    "themeLight": "Tema claro aplicado",
+    "elsewhere": "en otros sitios",
+    "backToTop": "Volver arriba",
+    "privacy": "privacidad"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "profile": {
+    "name": "Sergio Jurado",
+    "brand": "SenseiKatana",
+    "role": "Desenvolupador Fullstack · Logística · Creador de Contingut",
+    "location": "Tarragona, Espanya",
+    "monogram": "(sk):",
+    "availability": "disponible per a projectes i col·laboracions",
+    "email": "workjourney759@protonmail.com",
+    "intro": "Professional analític i orientat al detall que uneix la logística d'emmagatzematge amb el desenvolupament fullstack i la creació de contingut digital. Construeixo eines web pràctiques, mantinc les operacions i l'inventari sota control i creo contingut visual amb resolució estructurada de problemes i fiabilitat."
+  },
+  "techChips": [
+    "typescript",
+    "bun",
+    "node",
+    "astro",
+    "nuxt",
+    "vue",
+    "react",
+    "python",
+    "fastapi",
+    "postgresql",
+    "prisma",
+    "docker"
+  ],
+  "craftChips": [
+    "desenvolupament fullstack",
+    "logística d'emmagatzematge",
+    "control d'inventari",
+    "creació de contingut",
+    "fotografia i vídeo",
+    "3D i multimèdia"
+  ],
+  "stats": [
+    { "value": "6", "label": "anys entre operacions, logística i codi" },
+    { "value": "4", "label": "llibreries open-source de KatanaKit" },
+    { "value": "3", "label": "idiomes: castellà · català · anglès" },
+    { "value": "2", "label": "stacks principals: TypeScript i Python" }
+  ],
+  "manifesto": [
+    "Les operacions van primer. El treball pràctic en magatzems, repartiments i atenció al client em va ensenyar com es fa servir el programari de veritat: sota pressió de temps, amb estoc real i persones reals.",
+    "Fullstack, amb límits clars. Construeixo amb TypeScript, Python, SQL i eines senzilles i fiables; les regles de domini segueixen sent llegibles i la interfície segueix sent honesta.",
+    "El contingut és part del producte. De la fotografia i el vídeo al 3D i el contingut digital, l'ofici visual i la comunicació clara ajuden la gent a entendre què està mirant.",
+    "Fiabilitat en entorns dinàmics. Em mantinc analític, adaptable i compromès amb l'aprenentatge continu; documento el que importa i acabo el que començo."
+  ],
+  "facts": [
+    { "label": "residència", "value": "Cambrils · Tarragona" },
+    { "label": "idiomes", "value": "Castellà (natiu) · Català (comprensió) · Anglès (A2)" },
+    {
+      "label": "certificacions",
+      "value": "Operador de carretons elevadors (contrapesada, retràctil, apiladors) · PRL"
+    },
+    {
+      "label": "també",
+      "value": "Carnet de conduir categoria B · logística d'emmagatzematge · atenció al client"
+    }
+  ],
+  "timeline": [
+    {
+      "role": "Responsable de Recepció i Front Desk",
+      "org": "Poliesportiu Municipal · Valladolid",
+      "years": "2020",
+      "description": "Gestió d'altes d'usuaris i resolució eficaç d'incidències."
+    },
+    {
+      "role": "Repartidor de Logística",
+      "org": "GlovoApp S.L. · Cambrils",
+      "years": "2021 — 2023",
+      "description": "Repartiment a domicili centrat en l'eficiència de ruta. Suport operatiu a la cadena de repartiment per a restaurants associats."
+    },
+    {
+      "role": "Repartidor de Logística",
+      "org": "Uber Eats · Cambrils",
+      "years": "2023",
+      "description": "Planificació de rutes i distribució puntual de comandes de menjar."
+    },
+    {
+      "role": "Conductor de Repartiment Logístic",
+      "org": "Passos de Cuinar · Cambrils",
+      "years": "2024",
+      "description": "Transport logístic de mercaderia garantint el lliurament a temps de cada enviament."
+    },
+    {
+      "role": "Ajudant d'Hostaleria",
+      "org": "Bar Las Cadenas",
+      "years": "2024",
+      "description": "Servei de barra d'alt nivell i servei directe a taula. Supervisió de l'ordre, neteja minuciosa i correcta posada a punt del local."
+    },
+    {
+      "role": "Personal de Manteniment i Jardineria",
+      "org": "Ajuntament de Salou",
+      "years": "2025",
+      "description": "Ús de desbrossadora per al manteniment de jardins públics. Plantació i manteniment fitosanitari floral a tot el municipi."
+    },
+    {
+      "role": "Pràctiques de Magatzem no remunerades",
+      "org": "Esinsa Gaskets",
+      "years": "2026",
+      "description": "Preparació de comandes d'espàrrecs, volanderes, cargols i femelles. Manipulació de caixes i preparació manual de comandes."
+    },
+    {
+      "role": "Treballador de Jardineria i Terrenys",
+      "org": "Fundació Onada · Parc Torre en Dolça",
+      "years": "en curs",
+      "description": "Ús de desbrossadora i neteja de canalons. Manteniment general i conservació dels terrenys del parc."
+    },
+    {
+      "role": "Desenvolupador fullstack independent i creador de contingut",
+      "org": "SenseiKatana · KatanaKit",
+      "years": "2021 — actualitat",
+      "description": "Construeixo aplicacions web per a operacions i mantinc la família open-source KatanaKit: un kit de TypeScript, framework SCSS, TUI per a systemd i configuració de WordPress code-first. Creo contingut de fotografia, vídeo, 3D i digital."
+    }
+  ],
+  "education": [
+    {
+      "program": "Educació Secundària Obligatòria (E.S.O.)",
+      "school": "Valladolid",
+      "year": "2005 — 2008"
+    },
+    {
+      "program": "Formació Professional de Grau Mitjà (CFGM) en Laboratori d'Imatge",
+      "school": "Formació Professional",
+      "year": "2008 — 2010"
+    },
+    {
+      "program": "Formació Professional de Grau Superior (CFGS) en TIC",
+      "school": "I.E.S. Vega del Prado",
+      "year": "2017 — 2019"
+    },
+    { "program": "Curs de Multimèdia i Disseny 3D", "school": "ESI Valladolid", "year": "2020" },
+    {
+      "program": "Operador Certificat de Carretons Elevadors",
+      "school": "IDFO",
+      "year": "2024"
+    },
+    {
+      "program": "Prevenció de Riscos Laborals (PRL)",
+      "school": "Novatecnica · Vila-seca",
+      "year": "2026"
+    },
+    {
+      "program": "Certificat de Professionalitat en Auxiliar de Comerç i Màrqueting (Carretons i Vendes)",
+      "school": "Novatecnica",
+      "year": "2026"
+    }
+  ],
+  "nav": {
+    "works": "Projectes",
+    "services": "Serveis",
+    "about": "Sobre mi",
+    "contact": "Contacte",
+    "affiliate": "Afiliats",
+    "affiliateOverview": "Resum",
+    "affiliateProducts": "Productes recomanats",
+    "affiliateWhy": "Com trio",
+    "affiliateFaq": "FAQ"
+  },
+  "ui": {
+    "openMenu": "Obrir menú",
+    "closeMenu": "Tancar menú",
+    "language": "Idioma",
+    "themeSwitch": "Canvia a tema {theme}",
+    "themeDark": "Tema fosc aplicat",
+    "themeLight": "Tema clar aplicat",
+    "elsewhere": "en altres llocs",
+    "backToTop": "Torna a dalt",
+    "privacy": "privadesa"
+  }
+}

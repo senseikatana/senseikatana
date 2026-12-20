@@ -1,0 +1,169 @@
+{
+  "profile": {
+    "name": "Sergio Jurado",
+    "brand": "SenseiKatana",
+    "role": "Fullstack Developer · Logistics · Content Creator",
+    "location": "Tarragona, Spain",
+    "monogram": "(sk):",
+    "availability": "available for projects & collaborations",
+    "email": "workjourney759@protonmail.com",
+    "intro": "Analytical, detail-oriented professional bridging hands-on warehouse logistics with fullstack development and digital content creation. I build practical web tools, keep operations and inventory under control, and create visual content with structured problem-solving and reliability."
+  },
+  "techChips": [
+    "typescript",
+    "bun",
+    "node",
+    "astro",
+    "nuxt",
+    "vue",
+    "react",
+    "python",
+    "fastapi",
+    "postgresql",
+    "prisma",
+    "docker"
+  ],
+  "craftChips": [
+    "fullstack development",
+    "warehouse logistics",
+    "inventory control",
+    "content creation",
+    "photography & video",
+    "3D & multimedia"
+  ],
+  "stats": [
+    { "value": "6", "label": "years across operations, logistics & code" },
+    { "value": "4", "label": "KatanaKit open-source libraries" },
+    { "value": "3", "label": "languages: Spanish · Catalan · English" },
+    { "value": "2", "label": "core stacks: TypeScript & Python" }
+  ],
+  "manifesto": [
+    "Operations come first. Hands-on work in warehouses, deliveries and customer service taught me how software actually gets used: under time pressure, with real stock and real people.",
+    "Fullstack, with clear boundaries. I build with TypeScript, Python, SQL and boring, dependable tooling; domain rules stay readable and the interface stays honest.",
+    "Content is part of the product. From photography and video to 3D and digital content, visual craft and clear communication help people understand what they are looking at.",
+    "Reliability in dynamic environments. I stay analytical, adaptable and committed to continuous learning; I document what matters and finish what I start."
+  ],
+  "facts": [
+    { "label": "based in", "value": "Cambrils · Tarragona" },
+    { "label": "languages", "value": "Spanish (native) · Catalan (comprehension) · English (A2)" },
+    {
+      "label": "certifications",
+      "value": "Forklift operator (counterbalance, reach truck, stackers) · PRL"
+    },
+    {
+      "label": "also",
+      "value": "Category B driving licence · warehouse logistics · customer service"
+    }
+  ],
+  "timeline": [
+    {
+      "role": "Front Desk & Reception Lead",
+      "org": "Municipal Sports Center · Valladolid",
+      "years": "2020",
+      "description": "User registration management and efficient incident resolution."
+    },
+    {
+      "role": "Logistics Delivery Courier",
+      "org": "GlovoApp S.L. · Cambrils",
+      "years": "2021 — 2023",
+      "description": "Home delivery focused on route efficiency. Operational delivery-chain support for restaurant partners."
+    },
+    {
+      "role": "Logistics Delivery Courier",
+      "org": "Uber Eats · Cambrils",
+      "years": "2023",
+      "description": "Route planning and timely distribution of food orders."
+    },
+    {
+      "role": "Logistics Delivery Driver",
+      "org": "Passos de Cuinar · Cambrils",
+      "years": "2024",
+      "description": "Logistics transport of goods ensuring on-time delivery for every shipment."
+    },
+    {
+      "role": "Hospitality Assistant",
+      "org": "Bar Las Cadenas",
+      "years": "2024",
+      "description": "High-standard bar service and direct table service. Supervision of order, thorough cleanliness, and proper venue readiness."
+    },
+    {
+      "role": "Maintenance & Gardening Staff",
+      "org": "Salou City Council",
+      "years": "2025",
+      "description": "Brushcutter operation for the upkeep of public gardens. Planting and phytosanitary floral maintenance across the municipality."
+    },
+    {
+      "role": "Unpaid Warehouse Internship",
+      "org": "Esinsa Gaskets",
+      "years": "2026",
+      "description": "Order picking of studs, washers, bolts, and nuts. Box handling and manual order preparation."
+    },
+    {
+      "role": "Grounds & Gardening Worker",
+      "org": "Fundación Onada · Parque Torre en Dolça",
+      "years": "ongoing",
+      "description": "Brushcutter operation and gutter cleaning. General upkeep and maintenance of park grounds."
+    },
+    {
+      "role": "Independent fullstack developer & content creator",
+      "org": "SenseiKatana · KatanaKit",
+      "years": "2021 — now",
+      "description": "Build web applications for operations and maintain the KatanaKit open-source family: a TypeScript toolkit, SCSS framework, systemd TUI and code-first WordPress setup. Create photography, video, 3D and digital content."
+    }
+  ],
+  "education": [
+    {
+      "program": "Compulsory Secondary Education (E.S.O.)",
+      "school": "Valladolid",
+      "year": "2005 — 2008"
+    },
+    {
+      "program": "Intermediate Vocational Training (CFGM) in Image Laboratory",
+      "school": "Vocational Education",
+      "year": "2008 — 2010"
+    },
+    {
+      "program": "Higher Vocational Training (CFGS) in ICT",
+      "school": "I.E.S. Vega del Prado",
+      "year": "2017 — 2019"
+    },
+    { "program": "Multimedia & 3D Design Course", "school": "ESI Valladolid", "year": "2020" },
+    {
+      "program": "Certified Forklift Operator (Carretons Elevadors)",
+      "school": "IDFO",
+      "year": "2024"
+    },
+    {
+      "program": "Occupational Risk Prevention (PRL)",
+      "school": "Novatecnica · Vila-seca",
+      "year": "2026"
+    },
+    {
+      "program": "Professional Certificate in Commerce & Marketing Assistant (Forklifts & Sales)",
+      "school": "Novatecnica",
+      "year": "2026"
+    }
+  ],
+  "nav": {
+    "works": "Works",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "affiliate": "Affiliate",
+    "affiliateOverview": "Overview",
+    "affiliateProducts": "Recommended products",
+    "affiliateWhy": "How I choose",
+    "affiliateFaq": "FAQ"
+  },
+  "ui": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "themeSwitch": "Switch to {theme} theme",
+    "themeDark": "Dark theme applied",
+    "themeLight": "Light theme applied",
+    "elsewhere": "elsewhere",
+    "backToTop": "Back to top",
+    "privacy": "privacy"
+  }
+}
