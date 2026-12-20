@@ -7,6 +7,91 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.6.0] - 2026-12-20
+
+Highlights: feat(components): add alpha, color and esc · feat(public): update 2 files (+3/-24) · feat: add utility styles for colors, effects, grain, hero grid, kicker, layout, page shell, section, spacing, text sweep, and typography and 1 more changes.
+
+- 🚀 feat(components): add alpha, color and esc `0ea7685`
+  - `astro.config.mts`
+  - `bun.lock`
+  - `eslint.config.mts`
+  - `public/brand/BRAND.md`
+  - `public/brand/palette.css`
+  - `public/brand/palette.json`
+  - `src/components/download-cv-button.tsx`
+  - `src/components/hero.tsx`
+  - `src/styles/abstracts/_breakpoints.scss`
+  - `src/styles/abstracts/_colors.scss`
+  - `src/styles/abstracts/_functions.scss`
+  - `src/styles/abstracts/_mixins.scss`
+  - `src/styles/abstracts/_variables.scss`
+  - `src/styles/base/_reset.scss`
+  - `src/styles/base/_root.scss`
+  - `src/styles/base/_typography.scss`
+  - `src/styles/components/_buttons.scss`
+  - `src/styles/components/_chips.scss`
+  - `src/styles/components/_code-nav.scss`
+  - `src/styles/components/_post-body.scss`
+  - `src/styles/components/_theme-transition.scss`
+  - `src/styles/global.css`
+  - `src/styles/main.scss`
+  - `src/styles/utilities/_layout.scss`
+  - `src/styles/utilities/_spacing.scss`
+  - `src/styles/utils/_grain.scss`
+  - `src/styles/utils/_hero-grid.scss`
+  - `src/styles/utils/_kicker.scss`
+  - `src/styles/utils/_page-shell.scss`
+  - `src/styles/utils/_section.scss`
+  - `src/styles/utils/_text-sweep.scss`
+  - `tsconfig.json`
+
+- 🚀 feat(public): update 2 files (+3/-24) `5499977`
+  - `public/_redirects`
+  - `src/pages/privacy.md`
+
+- 🚀 feat: add utility styles for colors, effects, grain, hero grid, kicker, layout, page shell, section, spacing, text sweep, and typography `ee87be9`
+  - `astro.config.mts`
+  - `backend/functions/notify-contact/index.ts`
+  - `backend/index.ts`
+  - `package.json`
+  - `src/components/download-cv-button.tsx`
+  - `src/components/hero.tsx`
+  - `src/layouts/BaseLayout.astro`
+  - `src/lib/portfolio-data.ts`
+  - `src/styles/abstracts/_breakpoints.scss`
+  - `src/styles/abstracts/_colors.scss`
+  - `src/styles/abstracts/_functions.scss`
+  - `src/styles/abstracts/_mixins.scss`
+  - `src/styles/abstracts/_variables.scss`
+  - `src/styles/base/_reset.scss`
+  - `src/styles/base/_root.scss`
+  - `src/styles/base/_typography.scss`
+  - `src/styles/components/_buttons.scss`
+  - `src/styles/components/_code-nav.scss`
+  - `src/styles/main.scss`
+  - `src/styles/utilities/_borders.scss`
+  - `src/styles/utilities/_colors.scss`
+  - `src/styles/utilities/_effects.scss`
+  - `src/styles/utilities/_grain.scss`
+  - `src/styles/utilities/_hero-grid.scss`
+  - `src/styles/utilities/_kicker.scss`
+  - `src/styles/utilities/_layout.scss`
+  - `src/styles/utilities/_page-shell.scss`
+  - `src/styles/utilities/_section.scss`
+  - `src/styles/utilities/_spacing.scss`
+  - `src/styles/utilities/_text-sweep.scss`
+  - `src/styles/utilities/_typography.scss`
+  - `src/styles/utils/_grain.scss`
+  - `src/styles/utils/_hero-grid.scss`
+  - `src/styles/utils/_kicker.scss`
+  - `src/styles/utils/_page-shell.scss`
+  - `src/styles/utils/_section.scss`
+  - `src/styles/utils/_text-sweep.scss`
+
+- 🚀 feat: actualizar colores en SCSS y eliminar scripts de construcción de CSS `eba0918`
+  - `.gitignore`
+  - `package.json`
+
 ## [3.5.2] - 2026-12-20
 
 Highlights: feat(components): add react-icons to package.json.
