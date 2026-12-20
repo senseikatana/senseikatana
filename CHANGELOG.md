@@ -7,6 +7,70 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.5.1] - 2026-12-20
+
+Highlights: feat(lib): add adminOwner, allowedOrigins and apiBaseUrl, plus 3 more changes.
+
+- 📦 build(scripts): add body, branch and command `31bb90e`
+  - `bun.lock`
+  - `package.json`
+  - `playwright.config.ts`
+  - `scripts/release.mjs`
+  - `scripts/release.mts`
+  - `scripts/release.test.mjs`
+  - `tests/e2e/homepage.spec.ts`
+- 🚀 feat(lib): add adminOwner, allowedOrigins and apiBaseUrl `a3d7bcd`
+  - `.gitignore`
+  - `backend/db/schema.ts`
+  - `backend/drizzle/0000_init_neon.sql`
+  - `backend/drizzle/meta/0000_snapshot.json`
+  - `backend/drizzle/meta/_journal.json`
+  - `backend/index.ts`
+  - `bun.lock`
+  - `drizzle.config.ts`
+  - `kilo.json`
+  - `neon.ts`
+  - `package.json`
+  - `src/components/experience.tsx`
+  - `src/components/hero.tsx`
+  - `src/integrations/neon/client.ts`
+  - `src/lib/messages.ts`
+  - `src/lib/portfolio-data.ts`
+  - `src/lib/projects.ts`
+  - `src/lib/resume.ts`
+  - `src/lib/skills.ts`
+  - `src/pages/privacy.md`
+  - `src/styles/global.css`
+- 🚀 feat(infra): serve senseikatana.com from a Worker with fixed canonical apex `e07e9ea`
+  - `.github/workflows/deploy.yml`
+  - `.github/workflows/infra-domain.yml`
+  - `README.md`
+  - `astro.config.mjs`
+  - `src/pages/work/[slug].astro`
+  - `src/worker.ts`
+  - `wrangler.jsonc`
+- 🚀 feat(web): move section navigation to standalone pages `91257e4`
+  - `README.md`
+  - `src/components/affiliate-page.astro`
+  - `src/components/site-header.tsx`
+  - `src/components/work.tsx`
+  - `src/layouts/BaseLayout.astro`
+  - `src/lib/affiliate-data.ts`
+  - `src/lib/works.ts`
+  - `src/pages/about.astro`
+  - `src/pages/affiliate.astro`
+  - `src/pages/affiliate/faq.astro`
+  - `src/pages/affiliate/index.astro`
+  - `src/pages/affiliate/products.astro`
+  - `src/pages/affiliate/why.astro`
+  - `src/pages/contact.astro`
+  - `src/pages/services/[slug].astro`
+  - `src/pages/services/index.astro`
+  - `src/views/case-study-page.tsx`
+  - `src/views/works-page.tsx`
+- 🚀 feat(works): dedupe brief against case study sections `12c1be8`
+- 🚀 feat(works): add active, CaseStudyActions and count `4f35eaa`
+
 ## [3.5.0] - 2026-12-19
 
 Highlights: feat(works): dedupe brief against case study sections and fix(security): drop unsupported Permissions-Policy feature, plus 11 more changes.
