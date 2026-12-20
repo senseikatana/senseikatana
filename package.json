@@ -14,7 +14,7 @@
   "scripts": {
     "dev": "astro dev",
     "css:check": "sass src/styles/main.scss /dev/null --style=expanded --no-source-map",
-    "build": "astro build",
+    "build": "rimraf ./dist && astro build",
     "preview": "astro preview",
     "deploy": "wrangler deploy",
     "check": "astro check",
