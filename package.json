@@ -2,7 +2,7 @@
   "name": "senseikatana",
   "description": "The official portfolio and creative website of Sergio Jurado, aka @senseikatana",
   "type": "module",
-  "version": "3.5.1",
+  "version": "3.5.2",
   "author": {
     "name": "Sergio Jurado",
     "email": "github.senseikatana@protonmail.com"
@@ -12,8 +12,11 @@
     "npm": ">=26.14.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "bun run css:build && astro dev",
+    "css:build": "sass src/styles/main.scss public/css/main.css --style=compressed --no-source-map",
+    "css:watch": "sass --watch src/styles/main.scss:public/css/main.css --style=expanded",
+    "css:check": "sass src/styles/main.scss /dev/null --style=expanded",
+    "build": "bun run css:build && astro build",
     "preview": "astro preview",
     "deploy": "wrangler deploy",
     "check": "astro check",
@@ -51,9 +54,11 @@
     "lucide-react": "^1.94.0",
     "lucide-vue-next": "^1.0.0",
     "pg": "8.23.1",
+    "postcss": "^8.5.35",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
+    "sass": "^2.2.0",
     "tailwind-merge": "^3.7.3",
     "vue": "^3.5.48",
     "zod": "^4.6.7"
@@ -89,5 +94,8 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.76.0",
     "wrangler": "4.176.0"
-  }
+  },
+  "trustedDependencies": [
+    "@parcel/watcher"
+  ]
 }

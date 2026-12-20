@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.5.2] - 2026-12-20
+
+Highlights: feat(components): add react-icons to package.json.
+
+- 🚀 feat(components): add react-icons to package.json `cde212f`
+  - `.gitignore`
+  - `bun.lock`
+  - `package.json`
+  - `src/components/project-card.tsx`
+  - `src/components/social-links.tsx`
+  - `src/views/case-study-page.tsx`
+- 📦 build(scripts): add body, branch and command `31bb90e`
+- 🚀 feat(lib): add adminOwner, allowedOrigins and apiBaseUrl `a3d7bcd`
+- 🚀 feat(infra): serve senseikatana.com from a Worker with fixed canonical apex `e07e9ea`
+- 🚀 feat(web): move section navigation to standalone pages `91257e4`
+- 🚀 feat(works): dedupe brief against case study sections `12c1be8`
+
 ## [3.5.1] - 2026-12-20
 
 Highlights: feat(lib): add adminOwner, allowedOrigins and apiBaseUrl, plus 3 more changes.
