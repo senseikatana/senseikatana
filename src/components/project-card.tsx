@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight, Github, ImageOff } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ImageOff } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
 import { Link } from '@/components/link';
 import type { Project } from '@/lib/projects';
 import { projectPrimaryLink, workDetailPath } from '@/lib/works';
@@ -29,7 +30,7 @@ export function ProjectCard({ project, index, priority = false }: ProjectCardPro
   const detailPath = workDetailPath(project.slug);
   const primary = projectPrimaryLink(project);
   const PrimaryIcon =
-    primary.kind === 'live' ? ArrowUpRight : primary.kind === 'source' ? Github : ArrowRight;
+    primary.kind === 'live' ? ArrowUpRight : primary.kind === 'source' ? SiGithub : ArrowRight;
 
   return (
     <article

@@ -1,5 +1,6 @@
 import { Link } from '@/components/link';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github, RefreshCw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, RefreshCw } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { profile } from '@/lib/portfolio-data';
@@ -324,7 +325,7 @@ function CaseStudyActions({ project, className = '' }: { project: Project; class
   const primary = projectPrimaryLink(project);
   const showSourceSecond = project.liveUrl && project.sourceUrl;
   const PrimaryIcon =
-    primary.kind === 'live' ? ArrowUpRight : primary.kind === 'source' ? Github : ArrowRight;
+    primary.kind === 'live' ? ArrowUpRight : primary.kind === 'source' ? SiGithub : ArrowRight;
 
   return (
     <div
@@ -361,7 +362,7 @@ function CaseStudyActions({ project, className = '' }: { project: Project; class
           data-testid="case-study-source"
           className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
         >
-          <Github className="size-4" aria-hidden="true" />
+          <SiGithub className="size-4" aria-hidden="true" />
           View source
         </a>
       ) : (

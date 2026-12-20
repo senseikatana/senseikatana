@@ -1,9 +1,11 @@
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
+import { FaLinkedin } from 'react-icons/fa6';
+import { SiGithub } from 'react-icons/si';
 import { profile } from '@/lib/portfolio-data';
 
 const socials = [
-  { label: 'GitHub', href: 'https://github.com/senseikatana', icon: Github },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/senseijurado/', icon: Linkedin },
+  { label: 'GitHub', href: 'https://github.com/senseikatana', icon: SiGithub },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/senseijurado/', icon: FaLinkedin },
   { label: 'Email', href: `mailto:${profile.email}`, icon: Mail },
 ];
 
