@@ -4,19 +4,16 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { SkMark } from '@/components/sk-mark';
 import { SocialLinks } from '@/components/social-links';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { LanguageSwitcher } from '@/components/language-switcher';
 import { useTheme } from '@/hooks/use-theme';
-import { profile } from '@/lib/portfolio-data';
+import { getPathWithoutLocale, resolveHref, useTranslations } from '@/i18n';
 
-const links = [
-  { label: 'Works', href: '/works', id: 'work' },
-  { label: 'Services', href: '/services', id: 'services' },
-  { label: 'About', href: '/about', id: 'about' },
-  { label: 'Contact', href: '/contact', id: 'contact' },
-];
+type TopNavSlug = 'works' | 'services' | 'about' | 'contact';
 
 interface NavChild {
   label: string;
   href: string;
+  slug: string;
 }
 
 interface NavItem {
@@ -31,19 +28,26 @@ interface NavItem {
 interface SiteHeaderProps {
   /** The current route, passed from the Astro page (`Astro.url.pathname`). */
   pathname?: string;
+  /** `Astro.currentLocale`, passed down so nav labels and links localize. */
+  locale?: string;
 }
 
-export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
-  const pathname =
+export function SiteHeader({ pathname: rawPathname = '/', locale = 'en' }: SiteHeaderProps) {
+  const t = useTranslations(locale);
+  const profile = t.profile;
+
+  const cleanPath =
     rawPathname
       .replace(/\/index\.html$/, '/')
       .replace(/\.html$/, '')
       .replace(/\/+$/, '') || '/';
+  const pathname = '/' + getPathWithoutLocale(cleanPath);
+
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const active =
     pathname === '/works' || pathname.startsWith('/works/') || pathname.startsWith('/work/')
-      ? 'work'
+      ? 'works'
       : pathname === '/services' || pathname.startsWith('/services/')
         ? 'services'
         : pathname === '/about'
@@ -55,25 +59,44 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
   const { theme, toggleTheme } = useTheme();
   const closeMenu = () => setMenuOpen(false);
 
+  const topNav: Array<{ slug: TopNavSlug; path: string }> = [
+    { slug: 'works', path: 'works' },
+    { slug: 'services', path: 'services' },
+    { slug: 'about', path: 'about' },
+    { slug: 'contact', path: 'contact' },
+  ];
+
   const navItems: NavItem[] = [
-    ...links.map((link) => ({
-      label: link.label,
-      href: link.href,
-      testId: `nav-link-${link.label.toLowerCase()}`,
-      mobileTestId: `mobile-nav-link-${link.label.toLowerCase()}`,
-      current: active === link.id ? ('page' as const) : undefined,
+    ...topNav.map((link) => ({
+      label: t.nav[link.slug],
+      href: resolveHref(locale, link.path),
+      testId: `nav-link-${link.slug}`,
+      mobileTestId: `mobile-nav-link-${link.slug}`,
+      current: active === link.slug ? ('page' as const) : undefined,
     })),
     {
-      label: 'Affiliate',
-      href: '/affiliate',
+      label: t.nav.affiliate,
+      href: resolveHref(locale, 'affiliate'),
       testId: 'nav-link-affiliate',
       mobileTestId: 'mobile-nav-link-affiliate',
       current: onAffiliate ? ('page' as const) : undefined,
       children: [
-        { label: 'Overview', href: '/affiliate' },
-        { label: 'Recommended products', href: '/affiliate/products' },
-        { label: 'How I choose', href: '/affiliate/why' },
-        { label: 'FAQ', href: '/affiliate/faq' },
+        {
+          label: t.nav.affiliateOverview,
+          href: resolveHref(locale, 'affiliate'),
+          slug: 'overview',
+        },
+        {
+          label: t.nav.affiliateProducts,
+          href: resolveHref(locale, 'affiliate/products'),
+          slug: 'recommended-products',
+        },
+        {
+          label: t.nav.affiliateWhy,
+          href: resolveHref(locale, 'affiliate/why'),
+          slug: 'how-i-choose',
+        },
+        { label: t.nav.affiliateFaq, href: resolveHref(locale, 'affiliate/faq'), slug: 'faq' },
       ],
     },
   ];
@@ -103,7 +126,7 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
     <header className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background/90 backdrop-blur-md lg:sticky lg:inset-x-auto lg:bottom-auto lg:top-0 lg:border-b lg:border-t-0 lg:bg-background/85">
       <div className="page-shell flex h-16 items-center justify-between gap-3 lg:grid lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]">
         <a
-          href="/"
+          href={resolveHref(locale, '')}
           data-testid="nav-logo"
           aria-label={`${profile.name} — ${profile.brand}, home`}
           className="flex shrink-0 items-center gap-2.5 justify-self-start"
@@ -114,7 +137,7 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden justify-self-center lg:block">
+        <nav aria-label={t.ui.navPrimary} className="hidden justify-self-center lg:block">
           <ul className="code-nav">
             {navItems.map((item) => (
               <li key={item.label} className={item.children ? 'group relative' : undefined}>
@@ -144,7 +167,7 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
                           <Link
                             to={child.href}
                             role="menuitem"
-                            data-testid={`nav-affiliate-${child.label.toLowerCase().replace(/[^a-z]+/g, '-')}`}
+                            data-testid={`nav-affiliate-${child.slug}`}
                             className="block rounded-md px-3 py-2 text-[0.68rem] font-medium uppercase tracking-[0.08em] text-foreground transition-colors hover:bg-surface-2 hover:text-primary"
                           >
                             {child.label}
@@ -160,7 +183,10 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 justify-self-end md:gap-2">
-          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          <ThemeToggle theme={theme} onToggle={toggleTheme} locale={locale} />
+          <div className="hidden lg:block">
+            <LanguageSwitcher locale={locale} pathname={rawPathname} />
+          </div>
           <div className="hidden md:block">
             <SocialLinks />
           </div>
@@ -170,7 +196,7 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? t.ui.closeMenu : t.ui.openMenu}
             data-testid="nav-menu-toggle"
             className="grid size-10 shrink-0 place-items-center rounded-full border border-border text-foreground transition-colors hover:bg-surface-2 lg:hidden"
           >
@@ -183,7 +209,7 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
         </div>
 
         <span className="sr-only" role="status" aria-live="polite">
-          {theme === 'dark' ? 'Dark theme applied' : 'Light theme applied'}
+          {theme === 'dark' ? t.ui.themeDark : t.ui.themeLight}
         </span>
       </div>
 
@@ -193,7 +219,7 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
           className="animate-rise-in absolute inset-x-0 bottom-full max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-border/80 bg-background shadow-[0_-24px_50px_-35px_rgba(0,0,0,0.6)] lg:hidden"
         >
           <div className="page-shell py-4">
-            <nav aria-label="Mobile">
+            <nav aria-label={t.ui.navMobile}>
               <ul className="code-nav code-nav--stack">
                 {navItems.map((item) => (
                   <li key={item.label}>
@@ -209,15 +235,17 @@ export function SiteHeader({ pathname: rawPathname = '/' }: SiteHeaderProps) {
                 ))}
               </ul>
             </nav>
+            <LanguageSwitcher locale={locale} pathname={rawPathname} variant="inline" />
             <ThemeToggle
               variant="row"
               theme={theme}
               onToggle={toggleTheme}
               testId="theme-toggle-menu"
+              locale={locale}
             />
             <div className="flex items-center justify-between gap-4 pt-4">
               <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
-                elsewhere
+                {t.ui.elsewhere}
               </p>
               <SocialLinks />
             </div>

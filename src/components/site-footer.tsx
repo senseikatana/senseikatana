@@ -1,10 +1,16 @@
 import { ArrowUp } from 'lucide-react';
-import { profile } from '@/lib/portfolio-data';
+import { useTranslations } from '@/i18n';
 import { photoCredits } from '@/lib/photo-credits';
 import { SkMark } from '@/components/sk-mark';
 import { SocialLinks } from '@/components/social-links';
 
-export function SiteFooter() {
+interface SiteFooterProps {
+  locale?: string;
+}
+
+export function SiteFooter({ locale = 'en' }: SiteFooterProps) {
+  const t = useTranslations(locale);
+  const profile = t.profile;
   const credits = photoCredits.filter((credit) => credit.photographer);
   const source = photoCredits.find((credit) => credit.source);
 
@@ -18,7 +24,7 @@ export function SiteFooter() {
               {profile.name}
             </p>
             <p className="mt-1.5 font-mono text-[0.65rem] tracking-widest text-muted-foreground">
-              © {new Date().getFullYear()} · designed and built in Cambrils · Tarragona
+              © {new Date().getFullYear()} · {t.ui.builtIn}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
               <a
@@ -26,29 +32,29 @@ export function SiteFooter() {
                 data-testid="footer-privacy"
                 className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-primary hover:underline hover:underline-offset-4"
               >
-                privacy
+                {t.ui.privacy}
               </a>
             </div>
           </div>
 
-          <nav aria-label="Elsewhere">
+          <nav aria-label={t.ui.elsewhereNav}>
             <SocialLinks variant="list" />
           </nav>
 
           <a
             href="#top"
             data-testid="footer-back-to-top"
-            aria-label="Back to top"
+            aria-label={t.ui.backToTop}
             className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground hover:border-primary/50 hover:text-foreground"
           >
             <ArrowUp className="size-3.5" aria-hidden="true" />
-            back to top
+            {t.ui.backToTop}
           </a>
         </div>
 
         {credits.length > 0 ? (
           <p className="border-t border-border/60 pt-5 font-mono text-[0.62rem] leading-relaxed text-muted-foreground">
-            Photos by{' '}
+            {t.ui.photosBy}{' '}
             {credits.map((credit, index) => (
               <span key={`${credit.photographer}-${index}`}>
                 {index > 0 ? ', ' : ''}
@@ -65,7 +71,7 @@ export function SiteFooter() {
             {source ? (
               <>
                 {' '}
-                on{' '}
+                {t.ui.on}{' '}
                 <a
                   href={source.source_url ?? undefined}
                   target="_blank"

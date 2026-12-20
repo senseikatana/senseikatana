@@ -1,3 +1,4 @@
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import ca from '@/data/ca.json';
 import en from '@/data/en.json';
 import es from '@/data/es.json';
@@ -39,4 +40,28 @@ export function useTranslations(locale: string | undefined): Translation {
 /** Interpolate `{token}` placeholders (e.g. `ui.themeSwitch`). */
 export function interpolate(template: string, values: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
+}
+
+/** Absolute path for a locale + path (default locale is unprefixed). */
+export function getLocalePath(locale: string | undefined, path = ''): string {
+  const url = getRelativeLocaleUrl(getLang(locale), path);
+  return url === '/' ? url : url.replace(/\/+$/, '');
+}
+
+/** Strip the leading locale segment from a pathname, if present. */
+export function getPathWithoutLocale(pathname: string): string {
+  const segments = pathname.split('/').filter(Boolean);
+  if (isLang(segments[0])) segments.shift();
+  return segments.join('/');
+}
+
+/** Routes that currently have a translated page (the rest fall back to English). */
+export const localizedPaths = new Set(['', 'about']);
+
+/**
+ * Resolve an internal link for the current language. Translated pages keep the
+ * current language; untranslated pages fall back to the default (English) route.
+ */
+export function resolveHref(locale: string | undefined, path: string): string {
+  return localizedPaths.has(path) ? getLocalePath(locale, path) : getLocalePath('en', path);
 }

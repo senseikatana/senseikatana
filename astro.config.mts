@@ -16,6 +16,13 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   server: { port },
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'es', 'ca'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   integrations: [react()],
   vite: {
     // Public runtime configuration is exposed via PUBLIC_* and VITE_*.

@@ -144,6 +144,10 @@
       "year": "2026"
     }
   ],
+  "seo": {
+    "defaultDescription": "Sergio Jurado (SenseiKatana) és desenvolupador fullstack, operador de logística i creador de contingut a Cambrils, Tarragona: aplicacions web, eines internes, integracions i contingut visual.",
+    "shareDescription": "Desenvolupador fullstack, operador de logística i creador de contingut a Cambrils, Tarragona. Aplicacions web, eines internes i contingut visual."
+  },
   "nav": {
     "works": "Projectes",
     "services": "Serveis",
@@ -160,10 +164,35 @@
     "closeMenu": "Tancar menú",
     "language": "Idioma",
     "themeSwitch": "Canvia a tema {theme}",
+    "light": "clar",
+    "dark": "fosc",
     "themeDark": "Tema fosc aplicat",
     "themeLight": "Tema clar aplicat",
     "elsewhere": "en altres llocs",
     "backToTop": "Torna a dalt",
-    "privacy": "privadesa"
+    "privacy": "privadesa",
+    "skipToContent": "Salta al contingut",
+    "navPrimary": "Principal",
+    "navMobile": "Mòbil",
+    "elsewhereNav": "En altres llocs",
+    "builtIn": "dissenyat i construït a Cambrils · Tarragona",
+    "photosBy": "Fotos de",
+    "on": "a",
+    "portraitAlt": "Retrat en blanc i negre de Sergio Jurado",
+    "hello": "Hola, soc",
+    "alsoKnownAs": "També em coneixen com a",
+    "stack": "Stack",
+    "craft": "Oficis",
+    "about": "sobre mi",
+    "aboutHeading": "De les operacions al codi.",
+    "aboutTagline": "desenvolupador fullstack · logística · creació de contingut",
+    "offTheClock": "Fora d'horari: fotografia, vídeo i producció audiovisual, experiments de 3D i multimèdia, i un flux constant de projectes paral·lels — d'eines de logística a llibreries open-source.",
+    "curriculum": "currículum",
+    "expTitle": "Formació i experiència.",
+    "expNote": "primer la formació, després els rols — del més antic al més recent",
+    "education": "formació",
+    "experience": "experiència",
+    "heroWordOne": "Fullstack",
+    "heroWordTwo": "Desenvolupador"
   }
 }

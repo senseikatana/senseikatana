@@ -1,4 +1,5 @@
-import { facts, manifesto } from '@/lib/portfolio-data';
+import { getPortfolioData } from '@/lib/portfolio-data';
+import { useTranslations } from '@/i18n';
 
 const paletteBar = [
   'bg-black',
@@ -13,7 +14,15 @@ const paletteBar = [
   'bg-terracotta',
 ];
 
-export function About() {
+interface AboutProps {
+  locale?: string;
+}
+
+export function About({ locale = 'en' }: AboutProps) {
+  const { facts, manifesto } = getPortfolioData(locale);
+  const t = useTranslations(locale);
+  const profile = t.profile;
+
   return (
     <section id="about" aria-labelledby="about-title" className="section border-t border-border">
       <div className="page-shell">
@@ -30,20 +39,20 @@ export function About() {
               <div className="min-w-0">
                 <p className="kicker">
                   <span className="kicker-mark">//</span>
-                  about
+                  {t.ui.about}
                 </p>
                 <h2
                   id="about-title"
                   className="mt-3 max-w-3xl font-display text-[clamp(1.9rem,4.2vw,3.35rem)] font-extrabold leading-[0.95] tracking-tightest text-foreground"
                 >
-                  From operations to code.
+                  {t.ui.aboutHeading}
                 </h2>
                 <p className="mt-3 font-mono text-[0.64rem] uppercase leading-relaxed tracking-[0.18em] text-accent">
-                  (SK:) · fullstack developer · logistics · content creation
+                  (SK:) · {t.ui.aboutTagline}
                 </p>
               </div>
               <div className="font-mono text-[0.62rem] leading-relaxed text-muted-foreground sm:text-right">
-                <p className="text-foreground">Sergio Jurado</p>
+                <p className="text-foreground">{profile.name}</p>
                 <p>Cambrils · Tarragona</p>
                 <p>senseikatana.com</p>
               </div>
@@ -65,7 +74,7 @@ export function About() {
                     <source type="image/webp" srcSet="/img/portrait-circle-720.webp" />
                     <img
                       src="/img/portrait-circle.png"
-                      alt="Black-and-white portrait of Sergio Jurado"
+                      alt={t.ui.portraitAlt}
                       width="720"
                       height="720"
                       loading="lazy"
@@ -75,7 +84,7 @@ export function About() {
                   </picture>
                 </div>
                 <figcaption className="mt-5 flex items-center justify-between gap-3 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
-                  <span>// Sergio Jurado</span>
+                  <span>// {profile.name}</span>
                   <span className="text-accent">Cambrils</span>
                 </figcaption>
               </figure>
@@ -88,11 +97,7 @@ export function About() {
                   {manifesto.slice(1).map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
-                  <p>
-                    Off the clock: photography, video and audiovisual production, 3D and multimedia
-                    experiments, and a steady stream of side projects — from logistics tools to
-                    open-source libraries.
-                  </p>
+                  <p>{t.ui.offTheClock}</p>
                 </div>
 
                 <dl className="mt-7 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">

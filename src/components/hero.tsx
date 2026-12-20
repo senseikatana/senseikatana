@@ -1,4 +1,5 @@
-import { craftChips, profile, stats, techChips, type Stat } from '@/lib/portfolio-data';
+import { getPortfolioData, type Stat } from '@/lib/portfolio-data';
+import { useTranslations } from '@/i18n';
 
 function HeroStats({ items, tone }: { items: Stat[]; tone: 'light' | 'dark' }) {
   const isLight = tone === 'light';
@@ -43,7 +44,7 @@ function HeroStats({ items, tone }: { items: Stat[]; tone: 'light' | 'dark' }) {
   );
 }
 
-function HeroPortrait() {
+function HeroPortrait({ alt, name }: { alt: string; name: string }) {
   return (
     <figure className="relative mx-auto w-full max-w-[248px] sm:max-w-[292px] lg:max-w-[326px] xl:max-w-[372px]">
       <div className="relative aspect-square">
@@ -76,7 +77,7 @@ function HeroPortrait() {
           <source type="image/webp" srcSet="/img/portrait-circle-720.webp" />
           <img
             src="/img/portrait-circle.png"
-            alt="Black-and-white portrait of Sergio Jurado"
+            alt={alt}
             width="720"
             height="720"
             fetchPriority="high"
@@ -92,14 +93,21 @@ function HeroPortrait() {
         </span>
       </div>
       <figcaption className="mt-5 flex items-center justify-between gap-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ash">
-        <span>// Sergio Jurado</span>
+        <span>// {name}</span>
         <span className="text-terracotta">Cambrils</span>
       </figcaption>
     </figure>
   );
 }
 
-export function Hero() {
+interface HeroProps {
+  locale?: string;
+}
+
+export function Hero({ locale = 'en' }: HeroProps) {
+  const { profile, techChips, craftChips, stats } = getPortfolioData(locale);
+  const t = useTranslations(locale);
+
   return (
     <section
       id="top"
@@ -107,7 +115,7 @@ export function Hero() {
       className="relative isolate overflow-hidden border-b border-border bg-background"
     >
       <h1 id="hero-title" className="sr-only">
-        {profile.name} — Fullstack Developer, Logistics &amp; Content Creator.
+        {profile.name} — {profile.role}.
       </h1>
 
       <div className="grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
@@ -125,11 +133,11 @@ export function Hero() {
             aria-hidden="true"
             className="mt-5 select-none font-display text-[clamp(2.35rem,13.5vw,5.1rem)] font-extrabold leading-[0.9] tracking-tightest text-sweep-brand lg:mt-4 lg:text-[clamp(3rem,6vw,5.4rem)]"
           >
-            Fullstack
+            {t.ui.heroWordOne}
           </p>
 
           <div className="flex flex-1 items-center justify-center py-6 lg:py-5">
-            <HeroPortrait />
+            <HeroPortrait alt={t.ui.portraitAlt} name={profile.name} />
           </div>
 
           <HeroStats items={stats.slice(0, 2)} tone="light" />
@@ -147,22 +155,23 @@ export function Hero() {
             aria-hidden="true"
             className="mt-5 select-none font-display text-[clamp(2.35rem,13.5vw,5.1rem)] font-extrabold leading-[0.9] tracking-tightest text-sweep-brand-soft lg:mt-4 lg:text-[clamp(3rem,6vw,5.4rem)]"
           >
-            Developer<span className="text-terracotta-soft">.</span>
+            {t.ui.heroWordTwo}
+            <span className="text-terracotta-soft">.</span>
           </p>
 
           <div className="flex flex-1 flex-col justify-center py-8 lg:py-10">
             <div className="max-w-[34rem]">
               <p className="font-display text-[1.5rem] font-bold leading-tight tracking-tight text-paper sm:text-[1.85rem]">
-                Hello, I&apos;m <span className="text-petrol-soft">{profile.name}</span>.
+                {t.ui.hello} <span className="text-petrol-soft">{profile.name}</span>.
               </p>
               <p className="mt-4 text-[0.98rem] leading-relaxed text-stone sm:text-[1.04rem]">
-                {profile.intro} I&apos;m also known as{' '}
+                {profile.intro} {t.ui.alsoKnownAs}{' '}
                 <span className="font-mono text-sand">@{profile.brand.toLowerCase()}</span>.
               </p>
 
               <div className="mt-8 space-y-2.5 border-t border-paper/15 pt-6">
                 <ul
-                  aria-label="Stack"
+                  aria-label={t.ui.stack}
                   className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 font-mono text-[0.71rem] leading-relaxed text-sand"
                 >
                   <li aria-hidden="true" className="text-blue-soft">
@@ -183,7 +192,7 @@ export function Hero() {
                   </li>
                 </ul>
                 <ul
-                  aria-label="Craft"
+                  aria-label={t.ui.craft}
                   className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.64rem] uppercase leading-relaxed tracking-[0.14em] text-stone"
                 >
                   {craftChips.map((item) => (

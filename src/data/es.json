@@ -144,6 +144,10 @@
       "year": "2026"
     }
   ],
+  "seo": {
+    "defaultDescription": "Sergio Jurado (SenseiKatana) es desarrollador fullstack, operador de logística y creador de contenido en Cambrils, Tarragona: aplicaciones web, herramientas internas, integraciones y contenido visual.",
+    "shareDescription": "Desarrollador fullstack, operador de logística y creador de contenido en Cambrils, Tarragona. Aplicaciones web, herramientas internas y contenido visual."
+  },
   "nav": {
     "works": "Proyectos",
     "services": "Servicios",
@@ -160,10 +164,35 @@
     "closeMenu": "Cerrar menú",
     "language": "Idioma",
     "themeSwitch": "Cambiar a tema {theme}",
+    "light": "claro",
+    "dark": "oscuro",
     "themeDark": "Tema oscuro aplicado",
     "themeLight": "Tema claro aplicado",
     "elsewhere": "en otros sitios",
     "backToTop": "Volver arriba",
-    "privacy": "privacidad"
+    "privacy": "privacidad",
+    "skipToContent": "Saltar al contenido",
+    "navPrimary": "Principal",
+    "navMobile": "Móvil",
+    "elsewhereNav": "En otros sitios",
+    "builtIn": "diseñado y construido en Cambrils · Tarragona",
+    "photosBy": "Fotos por",
+    "on": "en",
+    "portraitAlt": "Retrato en blanco y negro de Sergio Jurado",
+    "hello": "Hola, soy",
+    "alsoKnownAs": "También me conocen como",
+    "stack": "Stack",
+    "craft": "Oficios",
+    "about": "sobre mí",
+    "aboutHeading": "De las operaciones al código.",
+    "aboutTagline": "desarrollador fullstack · logística · creación de contenido",
+    "offTheClock": "Fuera de horario: fotografía, vídeo y producción audiovisual, experimentos de 3D y multimedia, y un flujo constante de proyectos paralelos — de herramientas de logística a librerías open-source.",
+    "curriculum": "currículum",
+    "expTitle": "Formación y experiencia.",
+    "expNote": "primero la formación, luego los roles — del más antiguo al más reciente",
+    "education": "formación",
+    "experience": "experiencia",
+    "heroWordOne": "Fullstack",
+    "heroWordTwo": "Desarrollador"
   }
 }

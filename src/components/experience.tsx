@@ -1,7 +1,15 @@
-import { education, timeline } from '@/lib/portfolio-data';
+import { getPortfolioData } from '@/lib/portfolio-data';
+import { useTranslations } from '@/i18n';
 import { SectionHeading } from '@/components/section-heading';
 
-export function Experience() {
+interface ExperienceProps {
+  locale?: string;
+}
+
+export function Experience({ locale = 'en' }: ExperienceProps) {
+  const { education, timeline } = getPortfolioData(locale);
+  const t = useTranslations(locale);
+
   return (
     <section
       id="experience"
@@ -11,16 +19,16 @@ export function Experience() {
       <div className="page-shell">
         <SectionHeading
           id="experience-title"
-          kicker="curriculum"
-          title="Education & experience."
-          note="formation first, then the roles — oldest to newest"
+          kicker={t.ui.curriculum}
+          title={t.ui.expTitle}
+          note={t.ui.expNote}
         />
 
         {/* Academic formation */}
         <div className="mt-12">
           <h3 className="kicker">
             <span className="kicker-mark">//</span>
-            education
+            {t.ui.education}
           </h3>
           <ol className="mt-6 border-t border-border/70">
             {education.map((item) => (
@@ -46,7 +54,7 @@ export function Experience() {
         <div className="mt-14">
           <h3 className="kicker">
             <span className="kicker-mark">//</span>
-            experience
+            {t.ui.experience}
           </h3>
           <ol className="mt-6 border-t border-border/70">
             {timeline.map((entry) => (

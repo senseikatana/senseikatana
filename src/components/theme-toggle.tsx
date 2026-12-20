@@ -1,5 +1,6 @@
 import { Moon, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { interpolate, useTranslations } from '@/i18n';
 import type { Theme } from '@/lib/theme';
 
 interface ThemeToggleProps {
@@ -7,6 +8,7 @@ interface ThemeToggleProps {
   onToggle: () => void;
   variant?: 'icon' | 'row';
   testId?: string;
+  locale?: string;
 }
 
 /**
@@ -18,9 +20,12 @@ export function ThemeToggle({
   onToggle,
   variant = 'icon',
   testId = 'theme-toggle',
+  locale = 'en',
 }: ThemeToggleProps) {
+  const t = useTranslations(locale);
   const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
-  const label = `Switch to ${nextTheme} theme`;
+  const nextThemeLabel = nextTheme === 'light' ? t.ui.light : t.ui.dark;
+  const label = interpolate(t.ui.themeSwitch, { theme: nextThemeLabel });
   const Icon = nextTheme === 'light' ? Sun : Moon;
 
   if (variant === 'row') {
@@ -34,7 +39,7 @@ export function ThemeToggle({
       >
         <span className="flex min-w-0 items-center gap-2.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted-foreground">
           <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
-          <span className="truncate">Switch to {nextTheme}</span>
+          <span className="truncate">{label}</span>
         </span>
         <span
           aria-hidden="true"

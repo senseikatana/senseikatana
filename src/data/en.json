@@ -144,6 +144,10 @@
       "year": "2026"
     }
   ],
+  "seo": {
+    "defaultDescription": "Sergio Jurado (SenseiKatana) is a fullstack developer, logistics operator and content creator based in Cambrils, Tarragona: web applications, internal tools, integrations and visual content.",
+    "shareDescription": "Fullstack developer, logistics operator and content creator in Cambrils, Tarragona. Web applications, internal tools and visual content."
+  },
   "nav": {
     "works": "Works",
     "services": "Services",
@@ -160,10 +164,35 @@
     "closeMenu": "Close menu",
     "language": "Language",
     "themeSwitch": "Switch to {theme} theme",
+    "light": "light",
+    "dark": "dark",
     "themeDark": "Dark theme applied",
     "themeLight": "Light theme applied",
     "elsewhere": "elsewhere",
     "backToTop": "Back to top",
-    "privacy": "privacy"
+    "privacy": "privacy",
+    "skipToContent": "Skip to content",
+    "navPrimary": "Primary",
+    "navMobile": "Mobile",
+    "elsewhereNav": "Elsewhere",
+    "builtIn": "designed and built in Cambrils · Tarragona",
+    "photosBy": "Photos by",
+    "on": "on",
+    "portraitAlt": "Black-and-white portrait of Sergio Jurado",
+    "hello": "Hello, I'm",
+    "alsoKnownAs": "I'm also known as",
+    "stack": "Stack",
+    "craft": "Craft",
+    "about": "about",
+    "aboutHeading": "From operations to code.",
+    "aboutTagline": "fullstack developer · logistics · content creation",
+    "offTheClock": "Off the clock: photography, video and audiovisual production, 3D and multimedia experiments, and a steady stream of side projects — from logistics tools to open-source libraries.",
+    "curriculum": "curriculum",
+    "expTitle": "Education & experience.",
+    "expNote": "formation first, then the roles — oldest to newest",
+    "education": "education",
+    "experience": "experience",
+    "heroWordOne": "Fullstack",
+    "heroWordTwo": "Developer"
   }
 }

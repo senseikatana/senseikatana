@@ -1,6 +1,6 @@
 ---
 import '@/styles/main.scss';
-import { profile } from '@/lib/portfolio-data';
+import { getLang, htmlLang, ogLocale, useTranslations } from '@/i18n';
 
 interface Props {
   title?: string;
@@ -11,10 +11,13 @@ interface Props {
   noindex?: boolean;
 }
 
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const profile = t.profile;
+
 const defaultTitle = `${profile.name} — ${profile.role}, Cambrils`;
-const defaultDescription = `${profile.name} (${profile.brand}) is a fullstack developer, logistics operator and content creator based in Cambrils, Tarragona: web applications, internal tools, integrations and visual content.`;
-const defaultShareDescription =
-  'Fullstack developer, logistics operator and content creator in Cambrils, Tarragona. Web applications, internal tools and visual content.';
+const defaultDescription = t.seo.defaultDescription;
+const defaultShareDescription = t.seo.shareDescription;
 
 const {
   title = defaultTitle,
@@ -40,7 +43,7 @@ const imageUrl = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang={htmlLang[lang]} class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -146,7 +149,7 @@ const imageUrl = new URL(image, Astro.site).href;
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={profile.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale[lang]} />
     <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={canonical} />
