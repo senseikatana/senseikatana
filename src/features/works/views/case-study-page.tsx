@@ -50,16 +50,12 @@ export function CaseStudyPage({ slug, initialProjects }: CaseStudyPageProps) {
 
   return (
     <div id="top">
-      <a
-        href="#content"
-        data-testid="skip-to-content"
-        className="sr-only rounded-xs bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
-      >
+      <a href="#content" data-testid="skip-to-content" className="skip-link">
         Skip to content
       </a>
 
       <SiteHeader pathname={workDetailPath(slug)} />
-      <main id="content" tabIndex={-1} className="focus:outline-hidden">
+      <main id="content" tabIndex={-1} className="focus-none">
         {isPending ? (
           <CaseStudyLoading />
         ) : isError ? (
@@ -119,55 +115,39 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
 
   return (
     <article data-testid="case-study" data-slug={project.slug}>
-      <header className="page-shell pt-8 sm:pt-12">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link
-            to="/works"
-            data-testid="case-study-back"
-            className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden="true" />
+      <header className="page-shell page-head">
+        <div className="case-nav">
+          <Link to="/works" data-testid="case-study-back" className="link-quiet">
+            <ArrowLeft className="icon--sm" aria-hidden="true" />
             all works
           </Link>
-          <Link
-            to="/"
-            data-testid="case-study-home"
-            className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
-          >
+          <Link to="/" data-testid="case-study-home" className="link-quiet">
             portfolio
           </Link>
         </div>
 
-        <p className="kicker mt-8 sm:mt-12">
+        <p className="kicker">
           <span className="kicker-mark">//</span>
           works · case study · {pad(position)} / {pad(total)}
         </p>
 
-        <h1 className="mt-4 max-w-4xl font-display text-4xl font-extrabold leading-[1.02] tracking-tightest text-foreground sm:text-6xl lg:text-7xl">
-          {project.title}
-        </h1>
+        <h1 className="page-title">{project.title}</h1>
 
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          {project.summary}
-        </p>
+        <p className="page-lede">{project.summary}</p>
 
-        <CaseStudyActions project={project} className="mt-7" />
+        <CaseStudyActions project={project} className="case-actions--lead" />
 
-        <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-6 sm:grid-cols-4">
+        <dl className="case-meta">
           {meta.map((item) => (
             <div key={item.label}>
-              <dt className="font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground">
-                {item.label}
-              </dt>
-              <dd className="mt-2 text-[0.9rem] leading-snug text-foreground">{item.value}</dd>
+              <dt className="case-meta__label">{item.label}</dt>
+              <dd className="case-meta__value">{item.value}</dd>
             </div>
           ))}
           {project.tags.length > 0 ? (
             <div>
-              <dt className="font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground">
-                stack
-              </dt>
-              <dd className="mt-2 flex flex-wrap gap-1.5">
+              <dt className="case-meta__label">stack</dt>
+              <dd className="case-meta__tags">
                 {project.tags.map((tag) => (
                   <span key={tag} className="chip chip-code">
                     {tag}
@@ -180,12 +160,12 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
       </header>
 
       {project.image ? (
-        <div className="page-shell mt-8 sm:mt-10">
+        <div className="page-shell case-cover">
           <img
             src={project.image}
             alt={project.imageAlt}
             data-testid="case-study-cover"
-            className="aspect-video w-full rounded-lg border border-border bg-surface-2 object-cover"
+            className="case-cover__image"
           />
         </div>
       ) : null}
@@ -194,21 +174,18 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
         <section
           key={section.label}
           aria-labelledby={`case-section-${sectionIndex}`}
-          className="mt-12 border-t border-border sm:mt-16"
+          className="case-section"
         >
-          <div className="page-shell grid gap-4 py-9 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16 lg:py-12">
-            <h2
-              id={`case-section-${sectionIndex}`}
-              className="font-mono text-[0.64rem] uppercase leading-relaxed tracking-[0.18em] text-foreground"
-            >
-              <span aria-hidden="true" className="mr-2 text-primary">
+          <div className="page-shell case-section__inner">
+            <h2 id={`case-section-${sectionIndex}`} className="case-section__label">
+              <span aria-hidden="true" className="case-section__mark">
                 {pad(sectionIndex + 1)}
               </span>
               {section.label}
             </h2>
-            <div className="max-w-2xl space-y-4">
+            <div className="case-section__body">
               {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-[0.98rem] leading-[1.75] text-foreground/85">
+                <p key={paragraph} className="case-section__text">
                   {paragraph}
                 </p>
               ))}
@@ -218,40 +195,35 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
       ))}
 
       {project.shots.length > 0 ? (
-        <section aria-labelledby="case-screens" className="mt-12 border-t border-border sm:mt-16">
-          <div className="page-shell py-10 lg:py-12">
-            <div className="flex items-baseline justify-between gap-4">
+        <section aria-labelledby="case-screens" className="case-screens">
+          <div className="page-shell case-screens__inner">
+            <div className="case-screens__bar">
               <h2 id="case-screens" className="kicker">
                 <span className="kicker-mark">//</span>
                 screens
               </h2>
-              <span
-                aria-hidden="true"
-                className="font-mono text-[0.58rem] tracking-[0.12em] text-muted-foreground/60"
-              >
+              <span aria-hidden="true" className="case-screens__count">
                 {pad(project.shots.length)}
               </span>
             </div>
 
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div className="case-screens__grid">
               {project.shots.map((shot, shotIndex) => (
                 <figure
                   key={shot.id}
                   data-testid={`case-shot-${shotIndex + 1}`}
-                  className={shotIndex === 0 ? 'sm:col-span-2' : undefined}
+                  className={shotIndex === 0 ? 'case-shot case-shot--wide' : 'case-shot'}
                 >
-                  <div className="overflow-hidden rounded-md border border-border bg-surface-2">
+                  <div className="case-shot__frame">
                     <img
                       src={shot.imageUrl}
                       alt={shot.caption || `${project.title} screenshot ${shotIndex + 1}`}
                       loading="lazy"
-                      className="w-full"
+                      className="case-shot__image"
                     />
                   </div>
                   {shot.caption ? (
-                    <figcaption className="mt-2.5 font-mono text-[0.62rem] leading-relaxed tracking-[0.02em] text-muted-foreground">
-                      {shot.caption}
-                    </figcaption>
+                    <figcaption className="case-shot__caption">{shot.caption}</figcaption>
                   ) : null}
                 </figure>
               ))}
@@ -260,58 +232,47 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
         </section>
       ) : null}
 
-      <section aria-label="Project links" className="mt-12 border-t border-border sm:mt-16">
-        <div className="page-shell flex flex-wrap items-center gap-3 py-8">
+      <section aria-label="Project links" className="case-links">
+        <div className="page-shell case-links__inner">
           <CaseStudyActions project={project} />
-          <Link
-            to="/contact"
-            className="ml-auto font-mono text-[0.64rem] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
-          >
+          <Link to="/contact" className="case-links__aside">
             talk about a project like this
           </Link>
         </div>
       </section>
 
       {previous || next ? (
-        <nav aria-label="More case studies" className="mt-12 border-t border-border sm:mt-16">
-          <div className="page-shell grid sm:grid-cols-2">
+        <nav aria-label="More case studies" className="case-pager">
+          <div className="page-shell case-pager__grid">
             {previous ? (
               <Link
                 to={workDetailPath(previous.slug)}
                 data-testid="case-study-previous"
-                className="group flex flex-col gap-2 border-b border-border/70 py-8 sm:border-b-0 sm:border-r sm:pr-8"
+                className="case-pager__card case-pager__card--prev"
               >
-                <span className="inline-flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
-                  <ArrowLeft className="size-3.5" aria-hidden="true" />
+                <span className="case-pager__direction">
+                  <ArrowLeft className="icon--sm" aria-hidden="true" />
                   previous
                 </span>
-                <span className="font-display text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
-                  {previous.title}
-                </span>
-                <span className="text-[0.82rem] leading-relaxed text-muted-foreground">
-                  {previous.summary}
-                </span>
+                <span className="case-pager__title">{previous.title}</span>
+                <span className="case-pager__summary">{previous.summary}</span>
               </Link>
             ) : (
-              <div className="hidden sm:block" />
+              <div className="case-pager__spacer" />
             )}
 
             {next ? (
               <Link
                 to={workDetailPath(next.slug)}
                 data-testid="case-study-next"
-                className="group flex flex-col gap-2 py-8 sm:items-end sm:pl-8 sm:text-right"
+                className="case-pager__card case-pager__card--next"
               >
-                <span className="inline-flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-muted-foreground">
+                <span className="case-pager__direction">
                   next
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                  <ArrowRight className="icon--sm" aria-hidden="true" />
                 </span>
-                <span className="font-display text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
-                  {next.title}
-                </span>
-                <span className="text-[0.82rem] leading-relaxed text-muted-foreground">
-                  {next.summary}
-                </span>
+                <span className="case-pager__title">{next.title}</span>
+                <span className="case-pager__summary">{next.summary}</span>
               </Link>
             ) : null}
           </div>
@@ -328,29 +289,26 @@ function CaseStudyActions({ project, className = '' }: { project: Project; class
     primary.kind === 'live' ? ArrowUpRight : primary.kind === 'source' ? SiGithub : ArrowRight;
 
   return (
-    <div
-      data-testid="case-study-actions"
-      className={`flex flex-wrap items-center gap-3 ${className}`.trim()}
-    >
+    <div data-testid="case-study-actions" className={`case-actions ${className}`.trim()}>
       {primary.external ? (
         <a
           href={primary.href}
           target="_blank"
           rel="noopener noreferrer"
           data-testid={`case-study-${primary.testId}`}
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          className="btn btn--solid"
         >
           {primary.label}
-          <PrimaryIcon className="size-4" aria-hidden="true" />
+          <PrimaryIcon className="icon" aria-hidden="true" />
         </a>
       ) : (
         <Link
           to={primary.href}
           data-testid={`case-study-${primary.testId}`}
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          className="btn btn--solid"
         >
           {primary.label}
-          <PrimaryIcon className="size-4" aria-hidden="true" />
+          <PrimaryIcon className="icon" aria-hidden="true" />
         </Link>
       )}
 
@@ -360,18 +318,14 @@ function CaseStudyActions({ project, className = '' }: { project: Project; class
           target="_blank"
           rel="noopener noreferrer"
           data-testid="case-study-source"
-          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+          className="btn btn--outline"
         >
-          <SiGithub className="size-4" aria-hidden="true" />
+          <SiGithub className="icon" aria-hidden="true" />
           View source
         </a>
       ) : (
-        <Link
-          to="/works"
-          data-testid="case-study-all"
-          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
+        <Link to="/works" data-testid="case-study-all" className="btn btn--outline">
+          <ArrowLeft className="icon" aria-hidden="true" />
           All works
         </Link>
       )}
@@ -381,19 +335,21 @@ function CaseStudyActions({ project, className = '' }: { project: Project; class
 
 function CaseStudyLoading() {
   return (
-    <div className="page-shell py-10 sm:py-14" aria-busy="true">
-      <div className="h-3 w-20 animate-pulse rounded-xs bg-surface-2" />
-      <div className="mt-8 h-12 w-4/5 animate-pulse rounded-xs bg-surface-2 sm:h-16" />
-      <div className="mt-4 h-4 w-2/3 animate-pulse rounded-xs bg-surface-2" />
-      <div className="mt-9 grid grid-cols-2 gap-5 border-y border-border py-6 sm:grid-cols-4">
+    <div className="page-shell case-loading" aria-busy="true">
+      <div className="case-loading__intro">
+        <div className="skeleton skeleton--label skeleton--w-5" />
+        <div className="skeleton skeleton--heading skeleton--w-four-fifths" />
+        <div className="skeleton skeleton--text-md skeleton--w-two-thirds" />
+      </div>
+      <div className="case-loading__meta">
         {Array.from({ length: 4 }, (_, index) => (
-          <div key={index} className="space-y-2">
-            <div className="h-2.5 w-12 animate-pulse rounded-xs bg-surface-2" />
-            <div className="h-3.5 w-24 animate-pulse rounded-xs bg-surface-2" />
+          <div key={index} className="case-loading__cell">
+            <div className="skeleton skeleton--text-xs skeleton--w-3" />
+            <div className="skeleton skeleton--text skeleton--w-6" />
           </div>
         ))}
       </div>
-      <div className="mt-8 aspect-video w-full animate-pulse rounded-lg bg-surface-2" />
+      <div className="skeleton skeleton--media" />
       <span className="sr-only">Loading the case study.</span>
     </div>
   );
@@ -401,25 +357,23 @@ function CaseStudyLoading() {
 
 function CaseStudyError({ isFetching, onRetry }: { isFetching: boolean; onRetry: () => void }) {
   return (
-    <div className="page-shell py-16 sm:py-24">
-      <div className="mx-auto max-w-md text-center">
+    <div className="page-shell case-state">
+      <div className="case-state__center">
         <p className="kicker">
           <span className="kicker-mark">//</span>
           offline
         </p>
-        <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-foreground">
-          The project couldn&apos;t load.
-        </h1>
-        <p className="mt-3 text-[0.92rem] leading-relaxed text-muted-foreground">
+        <h1 className="case-state__title">The project couldn&apos;t load.</h1>
+        <p className="case-state__desc">
           Something went wrong fetching the work. Your connection is probably fine — try once more.
         </p>
         <button
           type="button"
           onClick={onRetry}
           data-testid="case-study-retry"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+          className="btn btn--outline case-state__action"
         >
-          <RefreshCw className={isFetching ? 'size-4 animate-spin' : 'size-4'} aria-hidden="true" />
+          <RefreshCw className={isFetching ? 'icon animate-spin' : 'icon'} aria-hidden="true" />
           Try again
         </button>
       </div>
@@ -429,24 +383,22 @@ function CaseStudyError({ isFetching, onRetry }: { isFetching: boolean; onRetry:
 
 function CaseStudyNotFound() {
   return (
-    <div className="page-shell py-16 sm:py-24">
-      <div className="max-w-2xl">
+    <div className="page-shell case-state">
+      <div className="case-state__wide">
         <p className="kicker">
           <span className="kicker-mark">//</span>
           404 · project
         </p>
-        <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tightest text-foreground sm:text-5xl">
-          That project isn&apos;t here.
-        </h1>
-        <p className="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-muted-foreground">
+        <h1 className="case-state__title case-state__title--lg">That project isn&apos;t here.</h1>
+        <p className="case-state__desc case-state__desc--lg">
           It may have been renamed or taken down. Everything published is on the works page.
         </p>
         <Link
           to="/works"
           data-testid="case-study-not-found"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          className="btn btn--solid case-state__action--lg"
         >
-          <ArrowLeft className="size-4" aria-hidden="true" />
+          <ArrowLeft className="icon" aria-hidden="true" />
           Back to all works
         </Link>
       </div>

@@ -71,6 +71,13 @@
   }
 }
 
+// Smaller lede for the generic 404 / not-found page.
+.page-lede--sm {
+  margin-top: 1rem;
+  max-width: 36rem;
+  font-size: 0.95rem;
+}
+
 // A row of actions / meta under the lede.
 .page-toolbar {
   display: flex;

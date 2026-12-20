@@ -2,6 +2,8 @@
 // identically: zero margins/padding, a solid 0-width border on everything, and
 // media/form controls that inherit their font instead of using browser defaults.
 
+@use '../abstracts/variables';
+
 *,
 *::before,
 *::after {
@@ -29,6 +31,7 @@
 }
 
 html {
+  font-size: variables.$root-font-size;
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
   tab-size: 4;

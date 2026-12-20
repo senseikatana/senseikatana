@@ -32,31 +32,22 @@ export function NotFoundPage({ initialProjects }: NotFoundPageProps) {
   return (
     <>
       <SiteHeader pathname={pathname} />
-      <main id="content" tabIndex={-1} className="page-shell section focus:outline-hidden">
+      <main id="content" tabIndex={-1} className="page-shell section focus-none">
         <p className="kicker">
           <span className="kicker-mark">//</span>
           404
         </p>
-        <h1
-          data-testid="not-found-title"
-          className="mt-4 font-display text-[1.9rem] font-bold leading-[1.1] tracking-tightest text-foreground sm:text-4xl"
-        >
+        <h1 data-testid="not-found-title" className="page-title page-title--md">
           Nothing lives at this address
         </h1>
-        <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground">
+        <p className="page-lede page-lede--sm">
           It may have moved or never existed. The portfolio and the writing are one click away.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-          >
+        <div className="page-toolbar">
+          <Link to="/" className="btn btn--solid">
             Portfolio
           </Link>
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2"
-          >
+          <Link to="/blog" className="btn btn--outline">
             All writing
           </Link>
         </div>
