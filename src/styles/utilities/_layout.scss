@@ -1,0 +1,950 @@
+// Layout utilities: display, position, flex, grid, sizing, inset, overflow.
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Display.
+@include u(
+  'block',
+  (
+    display: block,
+  )
+);
+@include u(
+  'inline',
+  (
+    display: inline,
+  )
+);
+@include u(
+  'inline-block',
+  (
+    display: inline-block,
+  )
+);
+@include u(
+  'flex',
+  (
+    display: flex,
+  )
+);
+@include u(
+  'inline-flex',
+  (
+    display: inline-flex,
+  )
+);
+@include u(
+  'grid',
+  (
+    display: grid,
+  )
+);
+@include u(
+  'hidden',
+  (
+    display: none,
+  )
+);
+@include u(
+  'contents',
+  (
+    display: contents,
+  )
+);
+
+// Position.
+@include u(
+  'relative',
+  (
+    position: relative,
+  )
+);
+@include u(
+  'absolute',
+  (
+    position: absolute,
+  )
+);
+@include u(
+  'fixed',
+  (
+    position: fixed,
+  )
+);
+@include u(
+  'sticky',
+  (
+    position: sticky,
+  )
+);
+
+// Flex direction / wrap / grow.
+@include u(
+  'flex-col',
+  (
+    flex-direction: column,
+  )
+);
+@include u(
+  'flex-row',
+  (
+    flex-direction: row,
+  )
+);
+@include u(
+  'flex-wrap',
+  (
+    flex-wrap: wrap,
+  )
+);
+@include u(
+  'flex-nowrap',
+  (
+    flex-wrap: nowrap,
+  )
+);
+@include u(
+  'flex-1',
+  (
+    flex: 1 1 0%,
+  )
+);
+@include u(
+  'flex-none',
+  (
+    flex: none,
+  )
+);
+
+// Alignment.
+@include u(
+  'items-start',
+  (
+    align-items: flex-start,
+  )
+);
+@include u(
+  'items-end',
+  (
+    align-items: flex-end,
+  )
+);
+@include u(
+  'items-center',
+  (
+    align-items: center,
+  )
+);
+@include u(
+  'items-baseline',
+  (
+    align-items: baseline,
+  )
+);
+@include u(
+  'items-stretch',
+  (
+    align-items: stretch,
+  )
+);
+@include u(
+  'justify-start',
+  (
+    justify-content: flex-start,
+  )
+);
+@include u(
+  'justify-end',
+  (
+    justify-content: flex-end,
+  )
+);
+@include u(
+  'justify-center',
+  (
+    justify-content: center,
+  )
+);
+@include u(
+  'justify-between',
+  (
+    justify-content: space-between,
+  )
+);
+@include u(
+  'justify-around',
+  (
+    justify-content: space-around,
+  )
+);
+@include u(
+  'justify-self-start',
+  (
+    justify-self: start,
+  )
+);
+@include u(
+  'justify-self-end',
+  (
+    justify-self: end,
+  )
+);
+@include u(
+  'justify-self-center',
+  (
+    justify-self: center,
+  )
+);
+@include u(
+  'self-start',
+  (
+    align-self: flex-start,
+  )
+);
+@include u(
+  'self-center',
+  (
+    align-self: center,
+  )
+);
+@include u(
+  'place-items-center',
+  (
+    place-items: center,
+  )
+);
+@include u(
+  'place-content-center',
+  (
+    place-content: center,
+  )
+);
+@include u(
+  'content-start',
+  (
+    align-content: flex-start,
+  )
+);
+@include u(
+  'content-center',
+  (
+    align-content: center,
+  )
+);
+
+// Grid.
+@include u(
+  'grid-cols-1',
+  (
+    grid-template-columns: repeat(1, minmax(0, 1fr)),
+  )
+);
+@include u(
+  'grid-cols-2',
+  (
+    grid-template-columns: repeat(2, minmax(0, 1fr)),
+  )
+);
+@include u(
+  'grid-cols-3',
+  (
+    grid-template-columns: repeat(3, minmax(0, 1fr)),
+  )
+);
+@include u(
+  'grid-cols-4',
+  (
+    grid-template-columns: repeat(4, minmax(0, 1fr)),
+  )
+);
+@include u(
+  'col-span-1',
+  (
+    grid-column: span 1 / span 1,
+  )
+);
+@include u(
+  'col-span-2',
+  (
+    grid-column: span 2 / span 2,
+  )
+);
+@include u(
+  'col-span-3',
+  (
+    grid-column: span 3 / span 3,
+  )
+);
+
+// Stacking.
+@include u(
+  'z-0',
+  (
+    z-index: 0,
+  )
+);
+@include u(
+  'z-10',
+  (
+    z-index: 10,
+  )
+);
+@include u(
+  'z-40',
+  (
+    z-index: 40,
+  )
+);
+@include u(
+  'z-50',
+  (
+    z-index: 50,
+  )
+);
+
+// Overflow.
+@include u(
+  'overflow-hidden',
+  (
+    overflow: hidden,
+  )
+);
+@include u(
+  'overflow-auto',
+  (
+    overflow: auto,
+  )
+);
+@include u(
+  'overflow-y-auto',
+  (
+    overflow-y: auto,
+  )
+);
+@include u(
+  'overflow-x-auto',
+  (
+    overflow-x: auto,
+  )
+);
+
+// Object fit.
+@include u(
+  'object-cover',
+  (
+    object-fit: cover,
+  )
+);
+@include u(
+  'object-contain',
+  (
+    object-fit: contain,
+  )
+);
+
+// Aspect ratio.
+@include u(
+  'aspect-square',
+  (
+    aspect-ratio: 1 / 1,
+  )
+);
+@include u(
+  'aspect-video',
+  (
+    aspect-ratio: 16 / 9,
+  )
+);
+@include u(
+  'aspect-4/3',
+  (
+    aspect-ratio: 4 / 3,
+  )
+);
+@include u(
+  'aspect-16/10',
+  (
+    aspect-ratio: 16 / 10,
+  )
+);
+
+// Pointer events / visibility / isolation.
+@include u(
+  'pointer-events-none',
+  (
+    pointer-events: none,
+  )
+);
+@include u(
+  'pointer-events-auto',
+  (
+    pointer-events: auto,
+  )
+);
+@include u(
+  'visible',
+  (
+    visibility: visible,
+  )
+);
+@include u(
+  'invisible',
+  (
+    visibility: hidden,
+  )
+);
+@include u(
+  'isolate',
+  (
+    isolation: isolate,
+  )
+);
+
+// Sizing (width/height/size) from the spacing scale.
+@each $key, $value in $spacing {
+  @include u(
+    'size-#{$key}',
+    (
+      width: $value,
+      height: $value,
+    )
+  );
+  @include u(
+    'h-#{$key}',
+    (
+      height: $value,
+    )
+  );
+  @include u(
+    'w-#{$key}',
+    (
+      width: $value,
+    )
+  );
+  @include u(
+    'min-h-#{$key}',
+    (
+      min-height: $value,
+    )
+  );
+  @include u(
+    'min-w-#{$key}',
+    (
+      min-width: $value,
+    )
+  );
+}
+
+// Sizing specials.
+@include u(
+  'w-full',
+  (
+    width: 100%,
+  )
+);
+@include u(
+  'h-full',
+  (
+    height: 100%,
+  )
+);
+@include u(
+  'w-auto',
+  (
+    width: auto,
+  )
+);
+@include u(
+  'h-auto',
+  (
+    height: auto,
+  )
+);
+@include u(
+  'w-fit',
+  (
+    width: fit-content,
+  )
+);
+@include u(
+  'h-fit',
+  (
+    height: fit-content,
+  )
+);
+@include u(
+  'w-screen',
+  (
+    width: 100vw,
+  )
+);
+@include u(
+  'min-h-0',
+  (
+    min-height: 0,
+  )
+);
+@include u(
+  'min-w-0',
+  (
+    min-width: 0,
+  )
+);
+@include u(
+  'min-h-dvh',
+  (
+    min-height: 100dvh,
+  )
+);
+@include u(
+  'min-h-svh',
+  (
+    min-height: 100svh,
+  )
+);
+@include u(
+  'h-dvh',
+  (
+    height: 100dvh,
+  )
+);
+
+@include u(
+  'max-w-full',
+  (
+    max-width: 100%,
+  )
+);
+@include u(
+  'max-w-xs',
+  (
+    max-width: 20rem,
+  )
+);
+@include u(
+  'max-w-sm',
+  (
+    max-width: 24rem,
+  )
+);
+@include u(
+  'max-w-md',
+  (
+    max-width: 28rem,
+  )
+);
+@include u(
+  'max-w-lg',
+  (
+    max-width: 32rem,
+  )
+);
+@include u(
+  'max-w-xl',
+  (
+    max-width: 36rem,
+  )
+);
+@include u(
+  'max-w-2xl',
+  (
+    max-width: 42rem,
+  )
+);
+@include u(
+  'max-w-3xl',
+  (
+    max-width: 48rem,
+  )
+);
+@include u(
+  'max-w-4xl',
+  (
+    max-width: 56rem,
+  )
+);
+@include u(
+  'max-w-5xl',
+  (
+    max-width: 64rem,
+  )
+);
+
+@include u(
+  'w-1/2',
+  (
+    width: 50%,
+  )
+);
+@include u(
+  'w-1/3',
+  (
+    width: 33.3333%,
+  )
+);
+@include u(
+  'w-2/3',
+  (
+    width: 66.6667%,
+  )
+);
+@include u(
+  'w-4/5',
+  (
+    width: 80%,
+  )
+);
+
+// Translate (single axis).
+@include u(
+  'translate-x-0',
+  (
+    transform: translateX(0),
+  )
+);
+@include u(
+  'translate-x-4',
+  (
+    transform: translateX(1rem),
+  )
+);
+@include u(
+  'translate-x-4.5',
+  (
+    transform: translateX(1.125rem),
+  )
+);
+@include u(
+  'translate-x-6',
+  (
+    transform: translateX(1.5rem),
+  )
+);
+@include u(
+  'translate-x-1/2',
+  (
+    transform: translateX(50%),
+  )
+);
+@include u(
+  '-translate-x-1/2',
+  (
+    transform: translateX(-50%),
+  )
+);
+@include u(
+  'translate-y-1/2',
+  (
+    transform: translateY(50%),
+  )
+);
+@include u(
+  '-translate-y-1/2',
+  (
+    transform: translateY(-50%),
+  )
+);
+
+// Inset / offsets.
+@include u(
+  'inset-0',
+  (
+    inset: 0,
+  )
+);
+@include u(
+  'inset-x-0',
+  (
+    inset-inline: 0,
+  )
+);
+@include u(
+  'inset-y-0',
+  (
+    inset-block: 0,
+  )
+);
+@include u(
+  '-inset-3',
+  (
+    inset: -0.75rem,
+  )
+);
+@include u(
+  '-inset-2.5',
+  (
+    inset: -0.625rem,
+  )
+);
+
+@include u(
+  'top-0',
+  (
+    top: 0,
+  )
+);
+@include u(
+  'top-1.5',
+  (
+    top: 0.375rem,
+  )
+);
+@include u(
+  'top-3',
+  (
+    top: 0.75rem,
+  )
+);
+@include u(
+  'top-5',
+  (
+    top: 1.25rem,
+  )
+);
+@include u(
+  'top-1/2',
+  (
+    top: 50%,
+  )
+);
+@include u(
+  'top-full',
+  (
+    top: 100%,
+  )
+);
+@include u(
+  '-top-32',
+  (
+    top: -8rem,
+  )
+);
+
+@include u(
+  'left-0',
+  (
+    left: 0,
+  )
+);
+@include u(
+  'left-1.5',
+  (
+    left: 0.375rem,
+  )
+);
+@include u(
+  'left-3',
+  (
+    left: 0.75rem,
+  )
+);
+@include u(
+  'left-1/2',
+  (
+    left: 50%,
+  )
+);
+
+@include u(
+  'right-0',
+  (
+    right: 0,
+  )
+);
+@include u(
+  'right-2',
+  (
+    right: 0.5rem,
+  )
+);
+@include u(
+  'right-3',
+  (
+    right: 0.75rem,
+  )
+);
+@include u(
+  '-right-32',
+  (
+    right: -8rem,
+  )
+);
+
+@include u(
+  'bottom-0',
+  (
+    bottom: 0,
+  )
+);
+@include u(
+  'bottom-full',
+  (
+    bottom: 100%,
+  )
+);
+
+// Arbitrary grid-template-columns used in the layout.
+@include u(
+  'grid-cols-[8rem_1fr]',
+  (
+    grid-template-columns: 8rem 1fr,
+  ),
+  false
+);
+@include u(
+  'grid-cols-[8.5rem_1fr]',
+  (
+    grid-template-columns: 8.5rem 1fr,
+  ),
+  false
+);
+@include u(
+  'grid-cols-[12rem_minmax(0,1fr)]',
+  (
+    grid-template-columns: 12rem minmax(0, 1fr),
+  ),
+  false
+);
+@include u(
+  'grid-cols-[minmax(0,280px)_minmax(0,1fr)]',
+  (
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr),
+  ),
+  false
+);
+@include u(
+  'grid-cols-[minmax(0,320px)_minmax(0,1fr)]',
+  (
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr),
+  ),
+  false
+);
+@include u(
+  'grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]',
+  (
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr),
+  ),
+  false
+);
+@include u(
+  'grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)]',
+  (
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr),
+  ),
+  false
+);
+@include u(
+  'grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]',
+  (
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr),
+  ),
+  false
+);
+@include u(
+  'grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]',
+  (
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr),
+  ),
+  false
+);
+
+// Arbitrary sizing.
+@include u(
+  'max-w-[248px]',
+  (
+    max-width: 248px,
+  ),
+  false
+);
+@include u(
+  'max-w-[250px]',
+  (
+    max-width: 250px,
+  ),
+  false
+);
+@include u(
+  'max-w-[292px]',
+  (
+    max-width: 292px,
+  ),
+  false
+);
+@include u(
+  'max-w-[300px]',
+  (
+    max-width: 300px,
+  ),
+  false
+);
+@include u(
+  'max-w-[326px]',
+  (
+    max-width: 326px,
+  ),
+  false
+);
+@include u(
+  'max-w-[330px]',
+  (
+    max-width: 330px,
+  ),
+  false
+);
+@include u(
+  'max-w-[372px]',
+  (
+    max-width: 372px,
+  ),
+  false
+);
+@include u(
+  'max-w-[16rem]',
+  (
+    max-width: 16rem,
+  ),
+  false
+);
+@include u(
+  'max-w-[34rem]',
+  (
+    max-width: 34rem,
+  ),
+  false
+);
+@include u(
+  'w-[calc(100vw-1.5rem)]',
+  (
+    width: calc(100vw - 1.5rem),
+  ),
+  false
+);
+@include u(
+  'min-h-[calc(100dvh-4rem)]',
+  (
+    min-height: calc(100dvh - 4rem),
+  ),
+  false
+);
+@include u(
+  'max-h-[calc(100svh-4rem)]',
+  (
+    max-height: calc(100svh - 4rem),
+  ),
+  false
+);
+@include u(
+  'max-h-[92dvh]',
+  (
+    max-height: 92dvh,
+  ),
+  false
+);
+@include u(
+  'max-h-[65dvh]',
+  (
+    max-height: 65dvh,
+  ),
+  false
+);

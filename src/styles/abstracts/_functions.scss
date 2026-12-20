@@ -1,0 +1,35 @@
+// Pure helpers.
+
+@use 'sass:string';
+
+/// Convert a px value to rem (16px base).
+@function rem($px) {
+  @return calc($px / 16) * 1rem;
+}
+
+/// Wrap a colour in a `color-mix` call at a given alpha percentage, for the
+/// opacity-modifier utilities (`border-primary/40` → 40%).
+@function alpha($color, $amount) {
+  @return color-mix(in oklab, #{$color} #{$amount}, transparent);
+}
+
+/// Escape characters that are legal in class names but need escaping inside a
+/// selector (`.`, `/`, `[`, `]`, `(`, `)`, `%`).
+@function esc($name) {
+  $result: '';
+  @for $i from 1 through string.length($name) {
+    $char: string.slice($name, $i, $i);
+    @if $char == '.' or
+      $char == '/' or
+      $char == '[' or
+      $char == ']' or
+      $char == '(' or
+      $char == ')' or
+      $char == '%'
+    {
+      $char: '\\' + $char;
+    }
+    $result: $result + $char;
+  }
+  @return $result;
+}

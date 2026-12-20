@@ -1,0 +1,30 @@
+// ─────────────────────────────────────────────────────────────
+// _partials.scss — re-exporta todos los partials del proyecto
+// Orden: abstracts → base → components → utilities
+// ─────────────────────────────────────────────────────────────
+
+// Abstractos (solo variables, mixins, funciones — no generan CSS)
+@use 'abstracts/colors';
+@use 'abstracts/variables';
+@use 'abstracts/breakpoints';
+@use 'abstracts/mixins';
+
+// Base
+@use 'base/root';
+@use 'base/reset';
+@use 'base/typography';
+
+// Componentes
+@use 'components/chips';
+@use 'components/code-nav';
+@use 'components/post-body';
+@use 'components/buttons';
+@use 'components/theme-transition';
+
+// Utilidades
+@use 'utilities/page-shell';
+@use 'utilities/section';
+@use 'utilities/kicker';
+@use 'utilities/text-sweep';
+@use 'utilities/hero-grid';
+@use 'utilities/grain';

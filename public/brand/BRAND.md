@@ -1,14 +1,14 @@
 # SenseiKatana — identidad visual
 
 Marca personal de **Sergio Jurado** (SenseiKatana). Sistema sobrio, con lectura de código
-y definido íntegramente en **OKLCH**: anagrama **`(SK:)`**, primario **verde petróleo**,
+y definido íntegramente en **OKLCH** y **HSLA**: anagrama **`(SK:)`**, primario **verde petróleo**,
 secundario **azul** complementario, acento **terracota** y neutros derivados de esos tres
 tonos (más blanco y negro puros). Tipografía monoespaciada de desarrollador y versiones
 positivas/negativas de todo el arte gráfico.
 
 ## Logotipo
 
-- **Anagrama:** `SK` de SenseiKatana entre paréntesis balanceados `( )`, con los dos
+- **Anagrama:** `(.sk)` de SenseiKatana entre paréntesis balanceados `( )`, con los dos
   puntos `:` alineados a la derecha del monograma. La lectura es la de una anotación de
   tipo de TypeScript: `(SK:)`.
 - **Construcción:** las letras, los paréntesis y los dos puntos salen de **Lato Black**
@@ -32,39 +32,6 @@ positivas/negativas de todo el arte gráfico.
   variantes positive/negative que incluyen su fondo opaco.
 
 ## Paleta — OKLCH
-
-El primario es **verde petróleo** (`petrol`), el secundario es un **azul pizarra**
-complementario (`blue`) y el acento es **terracota** (`terracotta`). Los neutros se
-derivan de esos tres tonos: `ink`, `ash` y `stone` comparten el eje frío petróleo/azul;
-`sand` y `paper` comparten el eje cálido del acento terracota. Blanco y negro quedan
-puros (`oklch(1 0 0)` y `oklch(0 0 0)`). El naranja/terracota ya no es color primario.
-
-| Nombre              | OKLCH                   | Hex       | Rol                                                     |
-| ------------------- | ----------------------- | --------- | ------------------------------------------------------- |
-| **black**           | `oklch(0 0 0)`          | `#000000` | Negro puro. Fondo negativo.                             |
-| **white**           | `oklch(1 0 0)`          | `#FFFFFF` | Blanco puro. Fondo positivo.                            |
-| **ink**             | `oklch(0.16 0.014 225)` | `#070F12` | Tinta azulada derivada. Texto y fondos oscuros.         |
-| **ash**             | `oklch(0.36 0.02 225)`  | `#324045` | Carbón azulado derivado. Texto secundario.              |
-| **stone**           | `oklch(0.74 0.018 200)` | `#9EAEAF` | Gris petróleo derivado. Texto apagado sobre oscuro.     |
-| **sand**            | `oklch(0.88 0.03 82)`   | `#E1D6C2` | Arena derivada del acento. Bordes y superficies suaves. |
-| **paper**           | `oklch(0.965 0.012 88)` | `#F7F3EB` | Papel cálido derivado. Fondo claro y texto oscuro.      |
-| **petrol**          | `oklch(0.43 0.078 195)` | `#005D5D` | Primario. Verde petróleo en tema claro.                 |
-| **petrol-soft**     | `oklch(0.7 0.085 192)`  | `#57AFAC` | Primario brillante para tema oscuro.                    |
-| **blue**            | `oklch(0.48 0.095 252)` | `#326091` | Secundario. Azul complementario en tema claro.          |
-| **blue-soft**       | `oklch(0.72 0.085 250)` | `#7BA9D8` | Secundario brillante para tema oscuro.                  |
-| **terracotta**      | `oklch(0.52 0.148 40)`  | `#AC4318` | Acento. Terracota en tema claro.                        |
-| **terracotta-soft** | `oklch(0.68 0.135 45)`  | `#DB7B4D` | Acento brillante para tema oscuro.                      |
-
-Contraste (WCAG): `ink` sobre `paper` **17.5:1**, `ash` sobre `paper` **9.8:1**,
-`petrol` sobre `paper` **7.0:1**, `blue` sobre `paper` **5.9:1**, `terracotta` sobre
-`paper` **5.3:1**. En oscuro: `paper` sobre `ink` **17.5:1**, `stone` sobre `ink`
-**8.5:1**, `petrol-soft` sobre `ink` **7.5:1**, `blue-soft` sobre `ink` **7.9:1**,
-`terracotta-soft` sobre `ink` **6.4:1**. Los roles `*-soft` se usan sobre fondos oscuros
-y el texto oscuro sobre ellos (`ink` sobre `terracotta-soft` **6.4:1**).
-
-Los tokens de la web están en `src/styles/global.css` (notación `oklch()` en todo el
-sistema) y los colores de tema en `src/lib/theme.ts` y `src/layouts/BaseLayout.astro`.
-La paleta también está en `public/brand/palette.json` y `public/brand/palette.css`.
 
 ## Tipografía
 

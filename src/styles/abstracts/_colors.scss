@@ -1,0 +1,49 @@
+// SenseiKatana brand palette — single source of truth.
+// Keep in sync with `public/brand/palette.json`, `public/brand/palette.css`
+// and the Colors section of `AGENTS.md`.
+
+// Ten consolidated tones. Roles:
+//   orange  — primary (rose)
+//   apricot — secondary (warm sand)
+//   skyblue — tertiary (teal)
+//   green   — accent-1 (deep forest; dark background)
+//   violet  — accent-2 (blue)
+//   white/silver/gray/zinc/black — neutral ramp.
+$colors: (
+  'orange': hsl(346, 75%, 60%),
+  'apricot': hsl(34, 90%, 80%),
+  'skyblue': hsl(188, 90%, 35%),
+  'green': hsl(104, 90%, 12%),
+  'violet': hsl(240, 90%, 50%),
+  'white': hsla(0, 0%, 95%),
+  'silver': hsla(0, 0%, 75%),
+  'gray': hsla(0, 0%, 50%),
+  'zinc': hsla(0, 0%, 25%),
+  'black': hsla(0, 0%, 5%),
+);
+
+// Theme-aware semantic roles (light/dark values live in `base/_root.scss`).
+$semantic-colors: (
+  'background',
+  'foreground',
+  'surface',
+  'surface-2',
+  'muted',
+  'muted-foreground',
+  'border',
+  'input',
+  'primary',
+  'primary-foreground',
+  'secondary',
+  'secondary-foreground',
+  'accent',
+  'accent-foreground',
+  'brand',
+  'ring',
+  'destructive',
+  'destructive-foreground'
+);
+
+@function color($name) {
+  @return map-get($colors, $name);
+}

@@ -1,0 +1,91 @@
+// Markdown bodies from src/content/blog.
+
+@use '../abstracts/breakpoints' as *;
+
+.post-body > p,
+.post-body > ul > li > p {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+
+.post-body > h2 {
+  margin-top: 2.5rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+
+  @include bp(sm) {
+    font-size: 1.5rem;
+  }
+}
+
+.post-body > h3 {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.post-body > blockquote {
+  margin-top: 1.5rem;
+  border-left: 2px solid color-mix(in oklab, var(--primary) 60%, transparent);
+  padding-left: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.625;
+  color: color-mix(in oklab, var(--foreground) 90%, transparent);
+}
+
+.post-body > blockquote > p {
+  margin: 0;
+  color: inherit;
+}
+
+.post-body > ul,
+.post-body > ol {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+
+.post-body > ul > li + li,
+.post-body > ol > li + li {
+  margin-top: 0.5rem;
+}
+
+.post-body > ul {
+  list-style: disc;
+}
+
+.post-body > ol {
+  list-style: decimal;
+}
+
+.post-body a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary) 40%, transparent);
+  text-underline-offset: 2px;
+
+  &:hover {
+    text-decoration-color: var(--primary);
+  }
+}
+
+.post-body code {
+  border-radius: 0.125rem;
+  background-color: var(--surface-2);
+  padding: 0.125rem 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--foreground);
+}

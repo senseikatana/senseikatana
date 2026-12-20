@@ -1,0 +1,97 @@
+// Theme custom properties (light/dark) and base element rules.
+
+@use '../abstracts/colors' as *;
+@use '../abstracts/breakpoints' as *;
+@use '../abstracts/mixins' as *;
+
+:root {
+  color-scheme: light;
+
+  // Brand tones (fixed across themes).
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  // Semantic roles — light.
+  --background: var(--color-white);
+  --surface: color-mix(in oklab, var(--color-white) 85%, var(--color-silver));
+  --surface-2: var(--color-silver);
+  --foreground: var(--color-zinc);
+  --muted-foreground: var(--color-gray);
+  --border: color-mix(in oklab, var(--color-silver) 55%, var(--color-white));
+  --input: var(--color-silver);
+
+  --primary: var(--color-orange);
+  --primary-foreground: var(--color-black);
+  --secondary: var(--color-skyblue);
+  --secondary-foreground: var(--color-black);
+  --accent: var(--color-violet);
+  --accent-foreground: var(--color-white);
+  --brand: var(--color-orange);
+  --ring: var(--color-orange);
+  --destructive: var(--color-orange);
+  --destructive-foreground: var(--color-black);
+
+  // Brand gradient (primary → tertiary → accent).
+  --brand-sweep: linear-gradient(
+    100deg,
+    var(--color-orange) 0%,
+    var(--color-skyblue) 55%,
+    var(--color-violet) 100%
+  );
+
+  --font-display: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: var(--color-green);
+  --surface: color-mix(in oklab, var(--color-green) 88%, var(--color-white));
+  --surface-2: color-mix(in oklab, var(--color-green) 74%, var(--color-white));
+  --foreground: var(--color-white);
+  --muted-foreground: var(--color-silver);
+  --border: color-mix(in oklab, var(--color-white) 16%, var(--color-green));
+  --input: color-mix(in oklab, var(--color-white) 30%, var(--color-green));
+
+  --primary: var(--color-orange);
+  --primary-foreground: var(--color-black);
+  --secondary: var(--color-skyblue);
+  --secondary-foreground: var(--color-black);
+  --accent: var(--color-violet);
+  --accent-foreground: var(--color-white);
+  --brand: var(--color-orange);
+  --ring: var(--color-violet);
+  --destructive: var(--color-orange);
+  --destructive-foreground: var(--color-black);
+}
+
+// Elements inherit the theme border colour by default.
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+// Below the desktop breakpoint the header is a fixed bottom bar.
+@include below(lg) {
+  body {
+    padding-bottom: 4rem;
+  }
+}
+
+:focus-visible {
+  @include focus-ring();
+}

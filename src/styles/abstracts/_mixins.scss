@@ -1,0 +1,54 @@
+// Reusable mixins.
+
+@use 'colors' as *;
+@use 'breakpoints' as *;
+@use 'functions' as *;
+
+/// Accessible focus outline using the theme ring colour.
+@mixin focus-ring($offset: 3px) {
+  outline: 2px solid var(--ring);
+  outline-offset: $offset;
+}
+
+/// Visually hidden but still reachable by assistive tech.
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/// Brand gradient text, clipped to the glyphs.
+@mixin text-sweep($gradient) {
+  background-image: $gradient;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/// Emit a utility class (`.name`) plus its responsive variants
+/// (`.sm\:name`, `.md\:name`, `.lg\:name`, `.xl\:name`).
+@mixin u($name, $decls, $responsive: true) {
+  .#{esc($name)} {
+    @each $prop, $value in $decls {
+      #{$prop}: #{$value};
+    }
+  }
+
+  @if $responsive {
+    @each $bp, $w in $breakpoints {
+      @include bp($bp) {
+        .#{$bp}\:#{esc($name)} {
+          @each $prop, $value in $decls {
+            #{$prop}: #{$value};
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+// Spacing utilities: padding, margin, gap, space-y.
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+@each $key, $value in $spacing {
+  @include u(
+    'p-#{$key}',
+    (
+      padding: $value,
+    )
+  );
+  @include u(
+    'px-#{$key}',
+    (
+      padding-inline: $value,
+    )
+  );
+  @include u(
+    'py-#{$key}',
+    (
+      padding-block: $value,
+    )
+  );
+  @include u(
+    'pt-#{$key}',
+    (
+      padding-top: $value,
+    )
+  );
+  @include u(
+    'pb-#{$key}',
+    (
+      padding-bottom: $value,
+    )
+  );
+  @include u(
+    'pl-#{$key}',
+    (
+      padding-left: $value,
+    )
+  );
+  @include u(
+    'pr-#{$key}',
+    (
+      padding-right: $value,
+    )
+  );
+
+  @include u(
+    'm-#{$key}',
+    (
+      margin: $value,
+    )
+  );
+  @include u(
+    'mx-#{$key}',
+    (
+      margin-inline: $value,
+    )
+  );
+  @include u(
+    'my-#{$key}',
+    (
+      margin-block: $value,
+    )
+  );
+  @include u(
+    'mt-#{$key}',
+    (
+      margin-top: $value,
+    )
+  );
+  @include u(
+    'mb-#{$key}',
+    (
+      margin-bottom: $value,
+    )
+  );
+  @include u(
+    'ml-#{$key}',
+    (
+      margin-left: $value,
+    )
+  );
+  @include u(
+    'mr-#{$key}',
+    (
+      margin-right: $value,
+    )
+  );
+
+  @include u(
+    'gap-#{$key}',
+    (
+      gap: $value,
+    )
+  );
+  @include u(
+    'gap-x-#{$key}',
+    (
+      column-gap: $value,
+    )
+  );
+  @include u(
+    'gap-y-#{$key}',
+    (
+      row-gap: $value,
+    )
+  );
+
+  .space-y-#{esc($key)} > * + * {
+    margin-top: $value;
+  }
+}
+
+@include u(
+  'mx-auto',
+  (
+    margin-inline: auto,
+  )
+);
+@include u(
+  'ml-auto',
+  (
+    margin-left: auto,
+  )
+);
+@include u(
+  'mr-auto',
+  (
+    margin-right: auto,
+  )
+);
+@include u(
+  'my-auto',
+  (
+    margin-block: auto,
+  )
+);
+@include u(
+  'mt-auto',
+  (
+    margin-top: auto,
+  )
+);
+@include u(
+  'mb-auto',
+  (
+    margin-bottom: auto,
+  )
+);

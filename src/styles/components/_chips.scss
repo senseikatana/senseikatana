@@ -1,0 +1,28 @@
+// Chips (skill/craft tags).
+
+@use '../abstracts/mixins' as *;
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.25rem;
+  color: color-mix(in oklab, var(--foreground) 80%, transparent);
+}
+
+.chip-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: -0.025em;
+  color: color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+
+.chip-craft {
+  border-color: color-mix(in oklab, var(--brand) 35%, transparent);
+  background-color: color-mix(in oklab, var(--brand) 10%, transparent);
+  color: var(--foreground);
+}

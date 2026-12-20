@@ -1,0 +1,83 @@
+// Code-flavoured navigation. Punctuation uses the secondary teal and
+// hover/current states use the primary rose.
+
+.code-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.3em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.code-nav > li {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.code-nav > li:not(:last-child) > a::after,
+.code-nav a > span::before,
+.code-nav a > span::after {
+  color: var(--secondary);
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+.code-nav > li:not(:last-child) > a::after {
+  content: '|';
+  margin-inline-start: 0.28em;
+}
+
+.code-nav a {
+  color: var(--foreground);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.code-nav a > span::before {
+  content: "'";
+  margin-inline-end: -0.04em;
+}
+
+.code-nav a > span::after {
+  content: "'";
+  margin-inline-start: -0.04em;
+}
+
+.code-nav a:hover > span,
+.code-nav a[aria-current] > span {
+  color: var(--primary);
+}
+
+.code-nav--stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+}
+
+.code-nav--stack > li {
+  display: block;
+}
+
+.code-nav--stack a {
+  display: block;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 55%, transparent);
+}
+
+.code-nav--stack > li:not(:last-child) > a::after {
+  content: none;
+}
+
+.code-nav--stack > li:last-child > a {
+  border-bottom: 0;
+}

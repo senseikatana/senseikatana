@@ -1,16 +1,12 @@
-// @ts-check
 /// <reference types="node" />
-import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'astro/config';
+import { fileURLToPath } from 'node:url';
 import { loadEnv } from 'vite';
 
 const mode = process.env.NODE_ENV ?? 'development';
 const env = loadEnv(mode, process.cwd(), '');
-// The apex is the one and only canonical origin. Keep it fixed so previews,
-// environment drift or a missing PUBLIC_SITE_URL can never leak another host
-// into canonicals, Open Graph URLs or sitemaps.
 const siteUrl = 'https://senseikatana.com';
 const port = Number(env.NODE_PORT) || 4321;
 
