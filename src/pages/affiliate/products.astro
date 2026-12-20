@@ -1,7 +1,7 @@
 ---
-import AffiliatePage from '@/components/affiliate-page.astro';
-import { getAffiliateEntries } from '@/lib/content';
-import { profile } from '@/lib/portfolio-data';
+import AffiliatePage from '@/features/affiliate/components/affiliate-page.astro';
+import { getAffiliateEntries } from '@/features/content/lib/content';
+import { profile } from '@/features/site/lib/portfolio-data';
 
 const products = await getAffiliateEntries();
 ---

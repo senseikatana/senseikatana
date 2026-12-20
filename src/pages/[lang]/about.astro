@@ -1,6 +1,6 @@
 ---
-import AboutPage from '@/views/about-page.astro';
-import { defaultLang, getLang, locales } from '@/i18n';
+import AboutPage from '@/features/site/views/about-page.astro';
+import { defaultLang, getLang, locales } from '@/features/core/i18n';
 
 export function getStaticPaths() {
   return locales.filter((lang) => lang !== defaultLang).map((lang) => ({ params: { lang } }));

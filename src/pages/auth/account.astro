@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/features/site/layouts/BaseLayout.astro';
+import Account from '@/features/auth/islands/account';
+import { profile } from '@/features/site/lib/portfolio-data';
+---
+
+<BaseLayout
+  title={`Account — ${profile.name}`}
+  description="Private account settings for the SenseiKatana portfolio."
+  noindex
+>
+  <Account client:only="react" />
+</BaseLayout>

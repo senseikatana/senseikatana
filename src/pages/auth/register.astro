@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/features/site/layouts/BaseLayout.astro';
+import Register from '@/features/auth/islands/register';
+import { profile } from '@/features/site/lib/portfolio-data';
+---
+
+<BaseLayout
+  title={`Owner setup — ${profile.name}`}
+  description="Private first-time owner setup for the SenseiKatana portfolio."
+  noindex
+>
+  <Register client:only="react" />
+</BaseLayout>

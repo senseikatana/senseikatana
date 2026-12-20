@@ -1,8 +1,8 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import NotFound from '@/islands/not-found';
-import { getProjects } from '@/lib/content';
-import { profile } from '@/lib/portfolio-data';
+import BaseLayout from '@/features/site/layouts/BaseLayout.astro';
+import NotFound from '@/features/works/islands/not-found';
+import { getProjects } from '@/features/content/lib/content';
+import { profile } from '@/features/site/lib/portfolio-data';
 
 const projects = await getProjects();
 ---

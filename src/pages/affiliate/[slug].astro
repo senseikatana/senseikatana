@@ -1,11 +1,11 @@
 ---
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { render, type CollectionEntry } from 'astro:content';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import SiteHeader from '@/islands/site-header';
-import SiteFooter from '@/islands/site-footer';
-import { getAffiliateEntries } from '@/lib/content';
-import { profile } from '@/lib/portfolio-data';
+import BaseLayout from '@/features/site/layouts/BaseLayout.astro';
+import SiteHeader from '@/features/site/islands/site-header';
+import SiteFooter from '@/features/site/islands/site-footer';
+import { getAffiliateEntries } from '@/features/content/lib/content';
+import { profile } from '@/features/site/lib/portfolio-data';
 
 export async function getStaticPaths() {
   const items = await getAffiliateEntries();

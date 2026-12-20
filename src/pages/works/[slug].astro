@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import CaseStudy from '@/islands/case-study';
-import { getProjects } from '@/lib/content';
-import { profile } from '@/lib/portfolio-data';
-import type { Project } from '@/lib/projects';
+import BaseLayout from '@/features/site/layouts/BaseLayout.astro';
+import CaseStudy from '@/features/works/islands/case-study';
+import { getProjects } from '@/features/content/lib/content';
+import { profile } from '@/features/site/lib/portfolio-data';
+import type { Project } from '@/features/works/lib/projects';
 
 export async function getStaticPaths() {
   const projects = await getProjects();

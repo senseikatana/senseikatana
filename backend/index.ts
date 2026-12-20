@@ -219,7 +219,7 @@ function buildContactEmail(name: string, email: string, message: string) {
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message);
   const received = new Date().toUTCString();
-  const inboxUrl = env.CONTACT_INBOX_URL ?? 'https://senseikatana.com/admin';
+  const inboxUrl = env.CONTACT_INBOX_URL ?? 'https://senseikatana.com/auth/admin';
   const subject = `New message from ${oneLine(name).slice(0, 60)} — portfolio`;
   const replyHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(
     'Re: your message to Sergio Jurado',

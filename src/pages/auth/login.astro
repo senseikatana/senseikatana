@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/features/site/layouts/BaseLayout.astro';
+import Login from '@/features/auth/islands/login';
+import { profile } from '@/features/site/lib/portfolio-data';
+---
+
+<BaseLayout
+  title={`Sign in — ${profile.name}`}
+  description="Private sign-in for the SenseiKatana portfolio."
+  noindex
+>
+  <!-- Rendered in the browser only: auth state lives in the session token. -->
+  <Login client:only="react" />
+</BaseLayout>
