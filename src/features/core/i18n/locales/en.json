@@ -148,6 +148,37 @@
     "defaultDescription": "Sergio Jurado (SenseiKatana) is a fullstack developer, logistics operator and content creator based in Cambrils, Tarragona: web applications, internal tools, integrations and visual content.",
     "shareDescription": "Fullstack developer, logistics operator and content creator in Cambrils, Tarragona. Web applications, internal tools and visual content."
   },
+  "home": {
+    "kicker": "Workshop notebook",
+    "title": "Before the first line of code.",
+    "intro": "The best starting point isn’t a list of features. It’s a close look at where a task gets harder than it needs to be.",
+    "steps": [
+      {
+        "title": "Follow the real workflow",
+        "description": "Watch someone do the task. The spreadsheets, shortcuts and handoffs show where the friction is."
+      },
+      {
+        "title": "Build the smallest useful version",
+        "description": "Pick one bottleneck. Try a version that removes it without changing everything around it."
+      },
+      {
+        "title": "Make it easy to hand over",
+        "description": "Write down what changed, why it works and what to check if something breaks."
+      }
+    ],
+    "reading": {
+      "kicker": "From the notebook / 01",
+      "title": "Which rules belong outside the framework?",
+      "description": "A small Nuxt example shows how to separate the rules of the product from the code that connects it to the outside world.",
+      "link": "Read the architecture note"
+    },
+    "next": {
+      "kicker": "Your turn",
+      "title": "What should take one step but takes five?",
+      "description": "Tell me how you do it today and where you get stuck. You don’t need a spec to start the conversation.",
+      "link": "Tell me what’s slowing you down"
+    }
+  },
   "nav": {
     "works": "Works",
     "services": "Services",

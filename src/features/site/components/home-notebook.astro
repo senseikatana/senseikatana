@@ -1,0 +1,73 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { getPosts } from '@/features/content/lib/content';
+import { resolveHref, useTranslations, type Lang } from '@/features/core/i18n';
+
+interface Props {
+  locale: Lang;
+}
+
+const { locale } = Astro.props;
+const { home } = useTranslations(locale);
+const note = (await getPosts()).find(({ id }) => id === 'hexagonal-architecture-with-nuxt-4');
+---
+
+<div class="home-notebook page-shell">
+  <section aria-labelledby="notebook-title" class="home-notebook__sheet">
+    <header class="home-notebook__header">
+      <p class="home-notebook__eyebrow">
+        <span class="kicker-mark" aria-hidden="true">
+          //
+        </span>
+        {home.kicker}
+      </p>
+      <h2 id="notebook-title" class="home-notebook__title">
+        {home.title}
+      </h2>
+      <p class="home-notebook__text">{home.intro}</p>
+    </header>
+
+    <ol class="home-notebook__steps" role="list">
+      {home.steps.map((step, index) => (
+        <li class="home-notebook__step">
+          <span class="home-notebook__number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <h3 class="home-notebook__step-title">{step.title}</h3>
+          <p class="home-notebook__text">{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="home-notebook__cards">
+    {note && (
+      <section
+        aria-labelledby="notebook-note"
+        class="home-notebook__card home-notebook__card--note"
+      >
+        <p class="home-notebook__eyebrow">{home.reading.kicker}</p>
+        <h2 id="notebook-note" class="home-notebook__card-title">
+          {home.reading.title}
+        </h2>
+        <p class="home-notebook__text">{home.reading.description}</p>
+        <a href={resolveHref(locale, `blog/${note.id}`)} hreflang="en" class="home-notebook__link">
+          {home.reading.link}
+          <ArrowRight className="home-notebook__arrow" aria-hidden="true" />
+        </a>
+      </section>
+    )}
+
+    <section aria-labelledby="notebook-next" class="home-notebook__card home-notebook__card--next">
+      <p class="home-notebook__eyebrow">{home.next.kicker}</p>
+      <h2 id="notebook-next" class="home-notebook__card-title">
+        {home.next.title}
+      </h2>
+      <p class="home-notebook__text">{home.next.description}</p>
+      <a href={resolveHref(locale, 'contact')} class="home-notebook__link">
+        {home.next.link}
+        <ArrowRight className="home-notebook__arrow" aria-hidden="true" />
+      </a>
+    </section>
+  </div>
+</div>

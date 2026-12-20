@@ -185,14 +185,14 @@ $border-opacity: (
 @include u(
   'bg-primary/[0.07]',
   (
-    background-color: color-mix(in oklab, var(--color-primary) 7%, transparent),
+    background-color: color-mix(in oklab, var(--primary) 7%, transparent),
   ),
   false
 );
 @include u(
   'bg-accent/[0.07]',
   (
-    background-color: color-mix(in oklab, var(--color-accent) 7%, transparent),
+    background-color: color-mix(in oklab, var(--accent) 7%, transparent),
   ),
   false
 );
@@ -202,14 +202,14 @@ $border-opacity: (
   hover,
   'bg-primary/4',
   (
-    background-color: color-mix(in oklab, var(--color-primary) 4%, transparent),
+    background-color: color-mix(in oklab, var(--primary) 4%, transparent),
   )
 );
 @include state(
   hover,
   'bg-primary/90',
   (
-    background-color: color-mix(in oklab, var(--color-primary) 90%, transparent),
+    background-color: color-mix(in oklab, var(--primary) 90%, transparent),
   )
 );
 @include state(

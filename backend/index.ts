@@ -9,7 +9,6 @@ import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import {
   adminOwner,
   contactMessages,
-  dataVersion,
   projectShots,
   projects,
   resumeDownloads,

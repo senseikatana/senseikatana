@@ -10,12 +10,12 @@ function StackSkeleton() {
     <div className="stack-list" aria-busy="true">
       {Array.from({ length: 3 }, (_, row) => (
         <div key={row} className="stack-row">
-          <div className="skeleton skeleton--label skeleton--w-5" />
-          <div className="skeleton__row skeleton__row--tight">
+          <div className="block h-3 w-20 animate-pulse rounded-xs bg-surface-2" />
+          <div className="flex flex-wrap gap-1.5">
             {CHIP_WIDTHS.map((width, index) => (
               <div
                 key={width}
-                className="skeleton skeleton--chip"
+                className="block h-6 animate-pulse rounded-full bg-surface-2"
                 style={{ width, animationDelay: `${(row * 5 + index) * 40}ms` }}
               />
             ))}

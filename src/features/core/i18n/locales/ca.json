@@ -148,6 +148,37 @@
     "defaultDescription": "Sergio Jurado (SenseiKatana) és desenvolupador fullstack, operador de logística i creador de contingut a Cambrils, Tarragona: aplicacions web, eines internes, integracions i contingut visual.",
     "shareDescription": "Desenvolupador fullstack, operador de logística i creador de contingut a Cambrils, Tarragona. Aplicacions web, eines internes i contingut visual."
   },
+  "home": {
+    "kicker": "Quadern de taller",
+    "title": "Abans de la primera línia de codi.",
+    "intro": "El millor punt de partida no és una llista de funcionalitats. És mirar de prop quan una tasca es fa més difícil del que cal.",
+    "steps": [
+      {
+        "title": "Seguir el flux real",
+        "description": "Mira com algú fa la tasca. Els fulls de càlcul, les dreceres i els traspassos t’ensenyen on s’encalla."
+      },
+      {
+        "title": "Construir el mínim que sigui útil",
+        "description": "Tria un coll d’ampolla. Prova una versió que el resolgui sense canviar tota la resta."
+      },
+      {
+        "title": "Fer que sigui fàcil de mantenir",
+        "description": "Deixa per escrit què ha canviat, per què funciona i què cal revisar si alguna cosa falla."
+      }
+    ],
+    "reading": {
+      "kicker": "Del quadern / 01",
+      "title": "Quines regles haurien de quedar fora del framework?",
+      "description": "Un exemple senzill en Nuxt mostra com separar les regles del producte del codi que el connecta amb la resta del món.",
+      "link": "Llegeix la nota d’arquitectura (en anglès)"
+    },
+    "next": {
+      "kicker": "El teu torn",
+      "title": "Què hauria de fer-se en un pas i n’acaba necessitant cinc?",
+      "description": "Explica’m com ho fas ara i on t’encalles. No et cal cap especificació per començar a parlar-ne.",
+      "link": "Explica’m què et frena"
+    }
+  },
   "nav": {
     "works": "Projectes",
     "services": "Serveis",

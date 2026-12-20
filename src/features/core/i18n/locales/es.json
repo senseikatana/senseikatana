@@ -148,6 +148,37 @@
     "defaultDescription": "Sergio Jurado (SenseiKatana) es desarrollador fullstack, operador de logística y creador de contenido en Cambrils, Tarragona: aplicaciones web, herramientas internas, integraciones y contenido visual.",
     "shareDescription": "Desarrollador fullstack, operador de logística y creador de contenido en Cambrils, Tarragona. Aplicaciones web, herramientas internas y contenido visual."
   },
+  "home": {
+    "kicker": "Cuaderno de taller",
+    "title": "Antes de la primera línea de código.",
+    "intro": "El mejor punto de partida no es una lista de funcionalidades. Es mirar de cerca en qué momento una tarea se vuelve más difícil de lo necesario.",
+    "steps": [
+      {
+        "title": "Seguir el flujo real",
+        "description": "Mirá a alguien haciendo la tarea. Las planillas, los atajos y los traspasos muestran dónde se traba."
+      },
+      {
+        "title": "Construir lo mínimo que sirva",
+        "description": "Elegí un cuello de botella. Probá una versión que lo resuelva sin cambiar todo lo demás."
+      },
+      {
+        "title": "Dejarlo fácil de mantener",
+        "description": "Dejá por escrito qué cambió, por qué funciona y qué revisar si algo falla."
+      }
+    ],
+    "reading": {
+      "kicker": "Del cuaderno / 01",
+      "title": "¿Qué reglas deberían quedar fuera del framework?",
+      "description": "Un ejemplo chico en Nuxt muestra cómo separar las reglas del producto del código que lo conecta con el resto del mundo.",
+      "link": "Leé la nota de arquitectura (en inglés)"
+    },
+    "next": {
+      "kicker": "Tu turno",
+      "title": "¿Qué debería llevar un paso y termina llevando cinco?",
+      "description": "Contame cómo lo hacés hoy y dónde te trabás. No necesitás una especificación para empezar a hablar.",
+      "link": "Contame qué te está frenando"
+    }
+  },
   "nav": {
     "works": "Proyectos",
     "services": "Servicios",

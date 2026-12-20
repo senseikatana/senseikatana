@@ -6,14 +6,14 @@ import { projectPrimaryLink, workDetailPath } from '@/features/works/lib/works';
 
 export function ProjectCardSkeleton() {
   return (
-    <div aria-hidden="true" className="skeleton-card">
-      <div className="skeleton skeleton--cover" />
-      <div className="skeleton skeleton--title skeleton--w-two-thirds" />
-      <div className="skeleton skeleton--text" />
-      <div className="skeleton skeleton--text skeleton--w-four-fifths" />
-      <div className="skeleton__row">
-        <div className="skeleton skeleton--pill skeleton--w-8" />
-        <div className="skeleton skeleton--pill skeleton--w-7" />
+    <div aria-hidden="true" className="flex flex-col gap-2">
+      <div className="mb-3 block aspect-4/3 w-full animate-pulse rounded-md border border-border bg-surface-2" />
+      <div className="block h-5 w-2/3 animate-pulse rounded-xs bg-surface-2" />
+      <div className="block h-3.5 animate-pulse rounded-xs bg-surface-2" />
+      <div className="block h-3.5 w-4/5 animate-pulse rounded-xs bg-surface-2" />
+      <div className="mt-3 flex flex-wrap gap-2">
+        <div className="block h-9 w-32 animate-pulse rounded-full bg-surface-2" />
+        <div className="block h-9 w-28 animate-pulse rounded-full bg-surface-2" />
       </div>
     </div>
   );

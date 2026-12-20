@@ -72,6 +72,7 @@
 
   // Layout and motion tokens referenced by the utilities.
   --container-page: 78rem;
+  --site-bar-height: 5.6rem;
   --tracking-tightest: -0.045em;
   --animate-spin: spin 1s linear infinite;
   --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -159,7 +160,7 @@ html {
 // Below the desktop breakpoint the header is a fixed bottom bar.
 @include below(lg) {
   body {
-    padding-bottom: 4rem;
+    padding-bottom: var(--site-bar-height);
   }
 }
 

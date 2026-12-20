@@ -1,10 +1,13 @@
 // Base typography: the body sets the typeface, colours and antialiasing that
 // everything else inherits.
 
+@use '../abstracts/functions' as *;
+
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: rem(16);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;

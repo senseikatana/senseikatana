@@ -244,15 +244,6 @@
   }
 }
 
-.case-cover__image {
-  aspect-ratio: 16 / 9;
-  width: 100%;
-  border-radius: 0.5rem;
-  border: 1px solid var(--border);
-  background-color: var(--surface-2);
-  object-fit: cover;
-}
-
 .case-section {
   margin-top: 3rem;
   border-top: 1px solid var(--border);
@@ -347,17 +338,6 @@
   @include bp(sm) {
     grid-column: span 2 / span 2;
   }
-}
-
-.case-shot__frame {
-  overflow: hidden;
-  border-radius: 0.375rem;
-  border: 1px solid var(--border);
-  background-color: var(--surface-2);
-}
-
-.case-shot__image {
-  width: 100%;
 }
 
 .case-shot__caption {

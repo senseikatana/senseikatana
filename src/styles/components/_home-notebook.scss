@@ -1,0 +1,143 @@
+@use '../abstracts/breakpoints' as *;
+@use '../abstracts/layout';
+
+.home-notebook {
+  --notebook-gutter: clamp(2.4rem, 5vw, 5rem);
+
+  @include layout.stack(1.6rem);
+  padding-block: clamp(4.8rem, 8vw, 9.6rem);
+
+  &__sheet {
+    border: 1px solid var(--border);
+    border-radius: 0.8rem;
+    background-color: var(--surface);
+  }
+
+  &__header {
+    @include layout.stack(1.6rem);
+    padding: var(--notebook-gutter);
+    background-image: linear-gradient(
+      110deg,
+      color-mix(in oklab, var(--primary) 9%, transparent),
+      transparent 75%
+    );
+  }
+
+  &__eyebrow {
+    color: var(--muted-foreground);
+    font: 500 1.2rem / 1.4 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__title,
+  &__card-title,
+  &__step-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tightest);
+    text-wrap: balance;
+  }
+
+  &__title {
+    max-width: 18ch;
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    line-height: 1.1;
+  }
+
+  &__text {
+    max-width: 53ch;
+    color: var(--muted-foreground);
+    font-size: 1.6rem;
+    line-height: 1.55;
+  }
+
+  &__steps,
+  &__cards {
+    display: grid;
+  }
+
+  &__steps {
+    list-style: none;
+
+    @include bp(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__step {
+    @include layout.stack(0.8rem);
+    padding: 2.4rem var(--notebook-gutter);
+    border-block-start: 1px solid var(--border);
+
+    @include bp(md) {
+      padding-inline: 2.4rem;
+
+      & + & {
+        border-inline-start: 1px solid var(--border);
+      }
+    }
+  }
+
+  &__number {
+    color: var(--primary);
+    font: 600 1.3rem var(--font-mono);
+  }
+
+  &__step-title {
+    font-size: 1.8rem;
+    line-height: 1.3;
+  }
+
+  &__cards {
+    gap: 1.6rem;
+
+    @include bp(md) {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+
+  &__card {
+    @include layout.stack(1.2rem);
+    align-items: flex-start;
+    padding: var(--notebook-gutter);
+    border: 1px solid var(--border);
+    border-block-start: 2px solid var(--notebook-accent);
+    border-radius: 0.8rem;
+    background-color: var(--surface);
+
+    &:only-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__card--note {
+    --notebook-accent: var(--secondary);
+  }
+
+  &__card--next {
+    --notebook-accent: var(--accent);
+  }
+
+  &__card-title {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    line-height: 1.2;
+  }
+
+  &__link {
+    @include layout.row(0.8rem);
+    min-block-size: 4.4rem;
+    margin-block-start: auto;
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  &__arrow {
+    flex: none;
+    inline-size: 1.6rem;
+    block-size: 1.6rem;
+  }
+}

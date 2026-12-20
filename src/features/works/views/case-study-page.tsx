@@ -165,7 +165,7 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
             src={project.image}
             alt={project.imageAlt}
             data-testid="case-study-cover"
-            className="case-cover__image"
+            className="aspect-video w-full rounded-lg border border-border bg-surface-2 object-cover"
           />
         </div>
       ) : null}
@@ -214,12 +214,12 @@ function CaseStudyArticle({ project, previous, next, position, total }: CaseStud
                   data-testid={`case-shot-${shotIndex + 1}`}
                   className={shotIndex === 0 ? 'case-shot case-shot--wide' : 'case-shot'}
                 >
-                  <div className="case-shot__frame">
+                  <div className="overflow-hidden rounded-md border border-border bg-surface-2">
                     <img
                       src={shot.imageUrl}
                       alt={shot.caption || `${project.title} screenshot ${shotIndex + 1}`}
                       loading="lazy"
-                      className="case-shot__image"
+                      className="w-full"
                     />
                   </div>
                   {shot.caption ? (
@@ -337,19 +337,19 @@ function CaseStudyLoading() {
   return (
     <div className="page-shell case-loading" aria-busy="true">
       <div className="case-loading__intro">
-        <div className="skeleton skeleton--label skeleton--w-5" />
-        <div className="skeleton skeleton--heading skeleton--w-four-fifths" />
-        <div className="skeleton skeleton--text-md skeleton--w-two-thirds" />
+        <div className="block h-3 w-20 animate-pulse rounded-xs bg-surface-2" />
+        <div className="block h-12 w-4/5 animate-pulse rounded-xs bg-surface-2 sm:h-16" />
+        <div className="block h-4 w-2/3 animate-pulse rounded-xs bg-surface-2" />
       </div>
       <div className="case-loading__meta">
         {Array.from({ length: 4 }, (_, index) => (
           <div key={index} className="case-loading__cell">
-            <div className="skeleton skeleton--text-xs skeleton--w-3" />
-            <div className="skeleton skeleton--text skeleton--w-6" />
+            <div className="block h-2.5 w-12 animate-pulse rounded-xs bg-surface-2" />
+            <div className="block h-3.5 w-24 animate-pulse rounded-xs bg-surface-2" />
           </div>
         ))}
       </div>
-      <div className="skeleton skeleton--media" />
+      <div className="block aspect-video w-full animate-pulse rounded-lg bg-surface-2" />
       <span className="sr-only">Loading the case study.</span>
     </div>
   );
