@@ -13,8 +13,6 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "css:build": "sass src/styles/main.scss public/css/main.css --style=compressed --no-source-map",
-    "css:watch": "sass --watch src/styles/main.scss:public/css/main.css --style=expanded",
     "css:check": "sass src/styles/main.scss /dev/null --style=expanded --no-source-map",
     "build": "astro build",
     "preview": "astro preview",

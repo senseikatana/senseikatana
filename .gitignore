@@ -40,3 +40,6 @@ pnpm-debug.log*
 # Private CV: never commit the plaintext PDF
 public/cv/*.pdf
 .neon
+
+# Generated SCSS output (Astro/Vite compiles natively; kept out of the repo and build).
+public/css/
