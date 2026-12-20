@@ -1,5 +1,5 @@
 ---
-title: 'ERP-Lite'
+title: 'Suite VivirdeIA'
 summary: 'Multi-company ERP with a FastAPI API and Nuxt front end: sales, purchasing, warehouse and transport in one system.'
 description: |-
   Several companies, one ERP: sales, purchasing, warehouse and transport without mixing data between legal entities.
@@ -12,7 +12,7 @@ liveUrl: ''
 sourceUrl: 'https://github.com/senseikatana/erp-lite-dashboard'
 year: '2026'
 role: 'Architecture & full-stack development'
-client: 'ERP-Lite · ERP / operations'
+client: 'Suite VivirdeIA · ERP / operations'
 challenge: 'Several companies, one ERP: sales, purchasing, warehouse and transport without mixing data between legal entities.'
 approach: 'A FastAPI API with SQLAlchemy and JWT, a Nuxt front end with Pinia and i18n, Docker Compose for development and versioned migrations.'
 outcome: 'A multi-company base with separated modules and one front end for sales, purchasing and stock operations.'

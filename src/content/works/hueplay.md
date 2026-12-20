@@ -1,5 +1,5 @@
 ---
-title: 'Hueplay'
+title: 'Hueplay An Interactive Playground for HSL and OKLCH'
 summary: 'Interactive tool for reading the difference between HSL and OKLCH.'
 description: 'An interactive playground that puts both colour models side by side so you can move a colour and see how the numbers and the perceived result change.'
 tags: ['typescript', 'color', 'tooling', 'open source']
