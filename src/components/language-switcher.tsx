@@ -65,7 +65,7 @@ export function LanguageSwitcher({
             <a
               key={item.code}
               href={item.href}
-              hreflang={item.code}
+              hrefLang={item.code}
               lang={item.code}
               aria-current={item.active ? 'true' : undefined}
               className={cn(
@@ -111,7 +111,7 @@ export function LanguageSwitcher({
             <a
               key={item.code}
               href={item.href}
-              hreflang={item.code}
+              hrefLang={item.code}
               lang={item.code}
               role="menuitem"
               aria-current={item.active ? 'true' : undefined}

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { About } from '@/components/about';
+import { Services } from '@/components/services';
+import { Experience } from '@/components/experience';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import Hero from '@/islands/hero';
+import Work from '@/islands/work';
+import Stack from '@/islands/stack';
+import Contact from '@/islands/contact';
+import { getProjects, getServices } from '@/lib/content';
+import { getLang, useTranslations } from '@/i18n';
+
+interface Props {
+  locale?: string;
+}
+
+const lang = getLang(Astro.props.locale ?? Astro.currentLocale);
+const t = useTranslations(lang);
+const [projects, services] = await Promise.all([getProjects(), getServices()]);
+---
+
+<BaseLayout>
+  <a
+    href="#content"
+    data-testid="skip-to-content"
+    class="sr-only rounded-xs bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+  >
+    {t.ui.skipToContent}
+  </a>
+
+  <SiteHeader client:load pathname={Astro.url.pathname} locale={lang} />
+
+  <main id="content" tabindex="-1" class="focus:outline-hidden">
+    <Hero client:load locale={lang} />
+    <Work client:load initialProjects={projects} />
+    <Services services={services} />
+    <About locale={lang} />
+    <Stack client:visible />
+    <Experience locale={lang} />
+    <Contact client:visible />
+  </main>
+
+  <SiteFooter client:visible locale={lang} />
+</BaseLayout>

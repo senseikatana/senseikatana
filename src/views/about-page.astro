@@ -1,0 +1,56 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/islands/site-header';
+import SiteFooter from '@/islands/site-footer';
+import Stack from '@/islands/stack';
+import { About } from '@/components/about';
+import { Experience } from '@/components/experience';
+import { Link } from '@/components/link';
+import { getLang, useTranslations } from '@/i18n';
+
+interface Props {
+  locale?: string;
+}
+
+const lang = getLang(Astro.props.locale ?? Astro.currentLocale);
+const t = useTranslations(lang);
+const profile = t.profile;
+---
+
+<BaseLayout
+  title={`About — ${profile.name}`}
+  description="About Sergio Jurado: from warehouse operations to fullstack development, logistics and content creation, with the toolkit and trajectory behind the work."
+>
+  <div id="top">
+    <a
+      href="#content"
+      data-testid="skip-to-content"
+      class="sr-only rounded-xs bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+    >
+      {t.ui.skipToContent}
+    </a>
+
+    <SiteHeader client:load pathname={Astro.url.pathname} locale={lang} />
+
+    <main id="content" tabindex="-1" class="focus:outline-hidden">
+      <header class="page-shell pt-8 sm:pt-12">
+        <Link
+          to="/"
+          data-testid="about-back-home"
+          className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          portfolio
+        </Link>
+        <h1 class="sr-only">About {profile.name}</h1>
+      </header>
+
+      <About locale={lang} />
+      <Stack client:visible />
+      <Experience locale={lang} />
+    </main>
+
+    <SiteFooter client:visible locale={lang} />
+  </div>
+</BaseLayout>
