@@ -1,17 +1,23 @@
 // Global design tokens: type, spacing, radii, elevation and motion.
 
 $font-families: (
-  'display': 'JetBrains Mono',
-  ui-monospace,
-  SFMono-Regular,
-  monospace,
-  'sans': 'Instrument Sans',
-  ui-sans-serif,
-  system-ui,
-  sans-serif,
-  'mono': 'JetBrains Mono',
-  ui-monospace,
-  monospace,
+  'display': (
+    'JetBrains Mono',
+    ui-monospace,
+    SFMono-Regular,
+    monospace,
+  ),
+  'sans': (
+    'Instrument Sans',
+    ui-sans-serif,
+    system-ui,
+    sans-serif,
+  ),
+  'mono': (
+    'JetBrains Mono',
+    ui-monospace,
+    monospace,
+  ),
 );
 
 // 0.25rem base — matches the Tailwind spacing scale the markup was built on.
@@ -32,6 +38,7 @@ $spacing: (
   '8': 2rem,
   '9': 2.25rem,
   '10': 2.5rem,
+  '11': 2.75rem,
   '12': 3rem,
   '14': 3.5rem,
   '16': 4rem,

@@ -19,7 +19,7 @@ interface DownloadCvButtonProps {
 }
 
 const VARIANTS: Record<Variant, string> = {
-  hero: 'inline-flex items-center gap-3 rounded-full bg-orange-500 px-5 py-3 text-[0.92rem] font-semibold text-black shadow-[0_14px_34px_-22px_var(--color-black)] transition-[background-color,box-shadow,transform] hover:-translate-y-0.5 hover:bg-orange-500/90 hover:shadow-[0_18px_40px_-22px_var(--color-black)] active:translate-y-0',
+  hero: 'inline-flex items-center gap-3 rounded-full bg-petrol-soft px-5 py-3 text-[0.92rem] font-semibold text-ink shadow-[0_14px_34px_-22px_var(--color-black)] transition-[background-color,box-shadow,transform] hover:-translate-y-0.5 hover:bg-petrol-soft/90 hover:shadow-[0_18px_40px_-22px_var(--color-black)] active:translate-y-0',
   outline:
     'inline-flex items-center gap-2.5 rounded-full border border-border px-4 py-2 text-[0.84rem] font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-primary/4 hover:text-primary',
   quiet:
@@ -69,7 +69,7 @@ export function DownloadCvButton({
       {isHero ? (
         <span
           aria-hidden="true"
-          className="grid size-6 shrink-0 place-items-center rounded-full bg-black/10"
+          className="grid size-6 shrink-0 place-items-center rounded-full bg-ink/10"
         >
           {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
         </span>
@@ -85,7 +85,7 @@ export function DownloadCvButton({
       <span>{busy ? 'Preparing…' : 'Download CV'}</span>
 
       {isHero ? (
-        <span className="rounded-full border border-black/25 px-1.5 py-0.5 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-black/80">
+        <span className="rounded-full border border-ink/25 px-1.5 py-0.5 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-ink/80">
           PDF
         </span>
       ) : null}
@@ -97,7 +97,7 @@ export function DownloadCvButton({
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
       {button}
-      <p className="max-w-[16rem] font-mono text-[0.63rem] leading-relaxed tracking-[0.04em] text-slate-500">
+      <p className="max-w-[16rem] font-mono text-[0.63rem] leading-relaxed tracking-[0.04em] text-stone">
         {resume.name}
         <span aria-hidden="true"> · </span>
         {updated ? `updated ${updated}` : 'PDF'}

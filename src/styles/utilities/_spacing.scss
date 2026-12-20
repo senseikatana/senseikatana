@@ -1,6 +1,7 @@
 // Spacing utilities: padding, margin, gap, space-y.
 
 @use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
 @use '../abstracts/mixins' as *;
 
 @each $key, $value in $spacing {

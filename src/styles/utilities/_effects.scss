@@ -1,0 +1,526 @@
+// Effects utilities: transitions, animation, opacity, shadows, filters, the
+// focus ring/outline system, and the group-hover / focus-within variants.
+
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+
+// ── Transitions ──────────────────────────────────────────────────────────────
+@include u(
+  'transition',
+  (
+    transition-property: (
+      color,
+      background-color,
+      border-color,
+      text-decoration-color,
+      fill,
+      stroke,
+      opacity,
+      box-shadow,
+      transform,
+      translate,
+      scale,
+      rotate,
+      filter,
+      backdrop-filter,
+    ),
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1),
+    transition-duration: 0.15s,
+  )
+);
+@include u(
+  'transition-colors',
+  (
+    transition-property: (
+      color,
+      background-color,
+      border-color,
+      text-decoration-color,
+      fill,
+      stroke,
+    ),
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1),
+    transition-duration: 0.15s,
+  )
+);
+@include u(
+  'transition-opacity',
+  (
+    transition-property: opacity,
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1),
+    transition-duration: 0.15s,
+  )
+);
+@include u(
+  'transition-transform',
+  (
+    transition-property: (
+      transform,
+      translate,
+      scale,
+      rotate,
+    ),
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1),
+    transition-duration: 0.15s,
+  )
+);
+@include u(
+  'transition-[background-color,box-shadow,transform]',
+  (
+    transition-property: (
+      background-color,
+      box-shadow,
+      transform,
+    ),
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1),
+    transition-duration: 0.15s,
+  ),
+  false
+);
+
+// Duration / easing (emitted after `transition-*` so they override its defaults).
+@include u(
+  'duration-150',
+  (
+    transition-duration: 0.15s,
+  ),
+  false
+);
+@include u(
+  'duration-200',
+  (
+    transition-duration: 0.2s,
+  ),
+  false
+);
+@include u(
+  'duration-300',
+  (
+    transition-duration: 0.3s,
+  ),
+  false
+);
+@include u(
+  'duration-500',
+  (
+    transition-duration: 0.5s,
+  ),
+  false
+);
+@include u(
+  'ease-out',
+  (
+    transition-timing-function: cubic-bezier(0, 0, 0.2, 1),
+  ),
+  false
+);
+
+// ── Animation ────────────────────────────────────────────────────────────────
+@include u(
+  'animate-spin',
+  (
+    animation: var(--animate-spin),
+  ),
+  false
+);
+@include u(
+  'animate-pulse',
+  (
+    animation: var(--animate-pulse),
+  ),
+  false
+);
+@include u(
+  'animate-rise-in',
+  (
+    animation: var(--animate-rise-in),
+  ),
+  false
+);
+
+.data-\[state\=open\]\:animate-dialog-in[data-state='open'] {
+  animation: var(--animate-dialog-in);
+}
+.data-\[state\=open\]\:animate-fade-in[data-state='open'] {
+  animation: var(--animate-fade-in);
+}
+
+// ── Opacity ──────────────────────────────────────────────────────────────────
+@include u(
+  'opacity-0',
+  (
+    opacity: 0,
+  )
+);
+@include u(
+  'opacity-60',
+  (
+    opacity: 0.6,
+  )
+);
+@include u(
+  'opacity-80',
+  (
+    opacity: 0.8,
+  )
+);
+@include u(
+  'opacity-[0.035]',
+  (
+    opacity: 0.035,
+  ),
+  false
+);
+
+@include state(
+  disabled,
+  'opacity-35',
+  (
+    opacity: 0.35,
+  )
+);
+@include state(
+  disabled,
+  'opacity-40',
+  (
+    opacity: 0.4,
+  )
+);
+@include state(
+  disabled,
+  'opacity-60',
+  (
+    opacity: 0.6,
+  )
+);
+@include state(
+  disabled,
+  'opacity-70',
+  (
+    opacity: 0.7,
+  )
+);
+
+// ── Box shadow ───────────────────────────────────────────────────────────────
+@include u(
+  'shadow-xs',
+  (
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05),
+  )
+);
+@include u(
+  'shadow-2xl',
+  (
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25),
+  )
+);
+
+@include u(
+  'shadow-[0_14px_34px_-22px_var(--color-black)]',
+  (
+    box-shadow: 0 14px 34px -22px var(--color-black),
+  ),
+  false
+);
+@include u(
+  'shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]',
+  (
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.45),
+  ),
+  false
+);
+@include u(
+  'shadow-[0_-24px_50px_-35px_rgba(0,0,0,0.6)]',
+  (
+    box-shadow: 0 -24px 50px -35px rgba(0, 0, 0, 0.6),
+  ),
+  false
+);
+
+@include state(
+  hover,
+  'shadow-[0_18px_40px_-22px_var(--color-black)]',
+  (
+    box-shadow: 0 18px 40px -22px var(--color-black),
+  )
+);
+
+// ── Filters ──────────────────────────────────────────────────────────────────
+@include u(
+  'blur-[110px]',
+  (
+    filter: blur(110px),
+  ),
+  false
+);
+@include u(
+  'saturate-[0.8]',
+  (
+    filter: saturate(0.8),
+  ),
+  false
+);
+@include u(
+  'backdrop-blur-xs',
+  (
+    backdrop-filter: blur(4px),
+  ),
+  false
+);
+@include u(
+  'backdrop-blur-md',
+  (
+    backdrop-filter: blur(12px),
+  ),
+  false
+);
+
+// ── Cursor / selection / resize ──────────────────────────────────────────────
+@include u(
+  'cursor-pointer',
+  (
+    cursor: pointer,
+  ),
+  false
+);
+@include u(
+  'cursor-not-allowed',
+  (
+    cursor: not-allowed,
+  ),
+  false
+);
+@include u(
+  'select-none',
+  (
+    user-select: none,
+    -webkit-user-select: none,
+  ),
+  false
+);
+@include u(
+  'resize-y',
+  (
+    resize: vertical,
+  ),
+  false
+);
+
+@include state(
+  disabled,
+  'cursor-not-allowed',
+  (
+    cursor: not-allowed,
+  )
+);
+@include state(
+  disabled,
+  'cursor-progress',
+  (
+    cursor: progress,
+  )
+);
+
+// ── Screen-reader-only helpers ───────────────────────────────────────────────
+@include u(
+  'sr-only',
+  (
+    position: absolute,
+    width: 1px,
+    height: 1px,
+    padding: 0,
+    margin: -1px,
+    overflow: hidden,
+    clip: rect(0, 0, 0, 0),
+    white-space: nowrap,
+    border-width: 0,
+  )
+);
+
+.focus\:not-sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+// ── Focus ring / outline ─────────────────────────────────────────────────────
+.focus\:outline-hidden:focus,
+.focus-visible\:outline-hidden:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.focus-within\:outline-solid:focus-within {
+  outline-style: solid;
+}
+.focus-within\:outline-2:focus-within {
+  outline-width: 2px;
+}
+.focus-within\:outline-offset-2:focus-within {
+  outline-offset: 2px;
+}
+.focus-within\:outline-ring:focus-within {
+  outline-color: var(--ring);
+}
+
+.focus-visible\:ring-2:focus-visible {
+  --tw-ring-shadow: 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+    var(--tw-ring-shadow), var(--tw-shadow);
+}
+.focus-visible\:ring-offset-2:focus-visible {
+  --tw-ring-offset-width: 2px;
+  --tw-ring-offset-shadow: 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+}
+.focus-visible\:ring-offset-4:focus-visible {
+  --tw-ring-offset-width: 4px;
+  --tw-ring-offset-shadow: 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+}
+.focus-visible\:ring-offset-background:focus-visible {
+  --tw-ring-offset-color: var(--background);
+}
+.focus-visible\:ring-primary:focus-visible {
+  --tw-ring-color: var(--primary);
+}
+
+// ── Group-hover / group-focus-within ─────────────────────────────────────────
+@mixin group-state($state, $name, $decls) {
+  :is(:where(.group):#{$state} .group-#{$state}\:#{esc($name)}) {
+    @each $prop, $value in $decls {
+      #{$prop}: #{$value};
+    }
+  }
+}
+
+@include group-state(
+  hover,
+  'opacity-100',
+  (
+    opacity: 1,
+  )
+);
+@include group-state(
+  hover,
+  'opacity-60',
+  (
+    opacity: 0.6,
+  )
+);
+@include group-state(
+  hover,
+  'pointer-events-auto',
+  (
+    pointer-events: auto,
+  )
+);
+@include group-state(
+  hover,
+  'rotate-12',
+  (
+    rotate: 12deg,
+  )
+);
+@include group-state(
+  hover,
+  'rotate-180',
+  (
+    rotate: 180deg,
+  )
+);
+@include group-state(
+  hover,
+  'scale-[1.025]',
+  (
+    scale: 1.025,
+  )
+);
+@include group-state(
+  hover,
+  'visible',
+  (
+    visibility: visible,
+  )
+);
+
+@include group-state(
+  'focus-within',
+  'opacity-100',
+  (
+    opacity: 1,
+  )
+);
+@include group-state(
+  'focus-within',
+  'pointer-events-auto',
+  (
+    pointer-events: auto,
+  )
+);
+@include group-state(
+  'focus-within',
+  'rotate-180',
+  (
+    rotate: 180deg,
+  )
+);
+@include group-state(
+  'focus-within',
+  'visible',
+  (
+    visibility: visible,
+  )
+);
+
+// ── Transform state variants ─────────────────────────────────────────────────
+@include state(
+  hover,
+  '-translate-y-0.5',
+  (
+    --tw-translate-y: -0.125rem,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
+  )
+);
+@include state(
+  active,
+  'translate-y-0',
+  (
+    --tw-translate-y: 0px,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
+  )
+);
+
+.disabled\:hover\:translate-y-0:disabled:hover {
+  --tw-translate-y: 0px;
+  translate: var(--tw-translate-x) var(--tw-translate-y);
+}
+
+// ── Accent colour for native form controls ──────────────────────────────────
+@include u(
+  'accent-primary',
+  (
+    accent-color: var(--primary),
+  ),
+  false
+);
+
+// ── Text-decoration state variants ───────────────────────────────────────────
+@include state(
+  hover,
+  'underline',
+  (
+    text-decoration-line: underline,
+  )
+);
+@include state(
+  hover,
+  'underline-offset-4',
+  (
+    text-underline-offset: 4px,
+  )
+);

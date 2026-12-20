@@ -19,7 +19,7 @@ export const profile = {
   location: 'Cambrils · Tarragona',
   monogram: 'SK',
   availability: 'available for projects & collaborations',
-  email: 'contacto.sergiojurado@protonmail.com',
+  email: 'workjourney759@protonmail.com',
   intro:
     'Analytical, detail-oriented professional bridging hands-on warehouse logistics with fullstack development and digital content creation. I build practical web tools, keep operations and inventory under control, and create visual content with structured problem-solving and reliability.',
 };

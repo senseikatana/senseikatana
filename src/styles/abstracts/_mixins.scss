@@ -32,7 +32,8 @@
 }
 
 /// Emit a utility class (`.name`) plus its responsive variants
-/// (`.sm\:name`, `.md\:name`, `.lg\:name`, `.xl\:name`).
+/// (`.sm\:name`, `.md\:name`, `.lg\:name`, `.xl\:name`). Pass
+/// `$responsive: false` for arbitrary values that only appear unprefixed.
 @mixin u($name, $decls, $responsive: true) {
   .#{esc($name)} {
     @each $prop, $value in $decls {
@@ -49,6 +50,17 @@
           }
         }
       }
+    }
+  }
+}
+
+/// Emit a state-variant utility where the class prefix and pseudo-class share a
+/// name — `.hover\:name:hover { … }`, `.focus\:name:focus { … }`,
+/// `.disabled\:name:disabled { … }`, and so on.
+@mixin state($variant, $name, $decls) {
+  .#{$variant}\:#{esc($name)}:#{$variant} {
+    @each $prop, $value in $decls {
+      #{$prop}: #{$value};
     }
   }
 }

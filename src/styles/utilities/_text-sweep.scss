@@ -1,0 +1,31 @@
+// Brand gradient text. `text-sweep` follows the page theme; the two `-brand`
+// variants use the fixed petrol/blue/terracotta shade scales for surfaces that
+// stay light or dark regardless of the theme (the hero halves).
+
+@use '../abstracts/mixins' as *;
+
+.text-sweep {
+  @include text-sweep(var(--brand-sweep));
+}
+
+.text-sweep-brand {
+  @include text-sweep(
+    linear-gradient(
+      100deg,
+      var(--color-petrol-600) 0%,
+      var(--color-blue-600) 55%,
+      var(--color-terracotta-500) 100%
+    )
+  );
+}
+
+.text-sweep-brand-soft {
+  @include text-sweep(
+    linear-gradient(
+      100deg,
+      var(--color-petrol-400) 0%,
+      var(--color-blue-400) 50%,
+      var(--color-terracotta-400) 100%
+    )
+  );
+}

@@ -276,7 +276,7 @@ async function sendContactNotification(name: string, email: string, message: str
     console.warn('contact notification skipped: RESEND_API_KEY or RESEND_FROM_EMAIL is not set');
     return;
   }
-  const ownerEmail = env.CONTACT_NOTIFICATION_EMAIL ?? 'contacto.sergiojurado@protonmail.com';
+  const ownerEmail = env.CONTACT_NOTIFICATION_EMAIL ?? 'workjourney759@protonmail.com';
   const { subject, html, text } = buildContactEmail(name, email, message);
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',

@@ -14,7 +14,8 @@
 }
 
 /// Escape characters that are legal in class names but need escaping inside a
-/// selector (`.`, `/`, `[`, `]`, `(`, `)`, `%`).
+/// selector (`.`, `/`, `[`, `]`, `(`, `)`, `%`, `,`). Commas are required for
+/// arbitrary values such as `grid-cols-[minmax(0,1fr)_1fr]`.
 @function esc($name) {
   $result: '';
   @for $i from 1 through string.length($name) {
@@ -25,7 +26,8 @@
       $char == ']' or
       $char == '(' or
       $char == ')' or
-      $char == '%'
+      $char == '%' or
+      $char == ','
     {
       $char: '\\' + $char;
     }

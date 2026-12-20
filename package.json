@@ -12,11 +12,11 @@
     "npm": ">=26.14.0"
   },
   "scripts": {
-    "dev": "bun run css:build && astro dev",
+    "dev": "astro dev",
     "css:build": "sass src/styles/main.scss public/css/main.css --style=compressed --no-source-map",
     "css:watch": "sass --watch src/styles/main.scss:public/css/main.css --style=expanded",
-    "css:check": "sass src/styles/main.scss /dev/null --style=expanded",
-    "build": "bun run css:build && astro build",
+    "css:check": "sass src/styles/main.scss /dev/null --style=expanded --no-source-map",
+    "build": "astro build",
     "preview": "astro preview",
     "deploy": "wrangler deploy",
     "check": "astro check",
@@ -76,7 +76,6 @@
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
-    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -90,7 +89,6 @@
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "rimraf": "^6.1.5",
-    "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.76.0",
     "wrangler": "4.176.0"

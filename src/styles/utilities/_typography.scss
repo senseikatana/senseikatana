@@ -1,0 +1,363 @@
+// Typography utilities: font size/weight/family, line-height, letter-spacing,
+// alignment, case, decoration, and text-overflow helpers.
+
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+
+// ── Font size (named scale, with matching line-height) ──────────────────────
+@include u(
+  'text-xs',
+  (
+    font-size: 0.75rem,
+    line-height: 1.3333333,
+  )
+);
+@include u(
+  'text-sm',
+  (
+    font-size: 0.875rem,
+    line-height: 1.4285714,
+  )
+);
+@include u(
+  'text-lg',
+  (
+    font-size: 1.125rem,
+    line-height: 1.5555556,
+  )
+);
+@include u(
+  'text-xl',
+  (
+    font-size: 1.25rem,
+    line-height: 1.4,
+  )
+);
+@include u(
+  'text-2xl',
+  (
+    font-size: 1.5rem,
+    line-height: 1.3333333,
+  )
+);
+@include u(
+  'text-3xl',
+  (
+    font-size: 1.875rem,
+    line-height: 1.2,
+  )
+);
+@include u(
+  'text-4xl',
+  (
+    font-size: 2.25rem,
+    line-height: 1.1111111,
+  )
+);
+@include u(
+  'text-5xl',
+  (
+    font-size: 3rem,
+    line-height: 1,
+  )
+);
+@include u(
+  'text-6xl',
+  (
+    font-size: 3.75rem,
+    line-height: 1,
+  )
+);
+@include u(
+  'text-7xl',
+  (
+    font-size: 4.5rem,
+    line-height: 1,
+  )
+);
+
+// ── Arbitrary font sizes (font-size only, no line-height) ───────────────────
+$arbitrary-text: (
+  'text-[0.55rem]': 0.55rem,
+  'text-[0.56rem]': 0.56rem,
+  'text-[0.58rem]': 0.58rem,
+  'text-[0.6rem]': 0.6rem,
+  'text-[0.62rem]': 0.62rem,
+  'text-[0.63rem]': 0.63rem,
+  'text-[0.64rem]': 0.64rem,
+  'text-[0.65rem]': 0.65rem,
+  'text-[0.66rem]': 0.66rem,
+  'text-[0.68rem]': 0.68rem,
+  'text-[0.7rem]': 0.7rem,
+  'text-[0.71rem]': 0.71rem,
+  'text-[0.72rem]': 0.72rem,
+  'text-[0.74rem]': 0.74rem,
+  'text-[0.75rem]': 0.75rem,
+  'text-[0.76rem]': 0.76rem,
+  'text-[0.78rem]': 0.78rem,
+  'text-[0.8rem]': 0.8rem,
+  'text-[0.82rem]': 0.82rem,
+  'text-[0.84rem]': 0.84rem,
+  'text-[0.85rem]': 0.85rem,
+  'text-[0.86rem]': 0.86rem,
+  'text-[0.88rem]': 0.88rem,
+  'text-[0.9rem]': 0.9rem,
+  'text-[0.92rem]': 0.92rem,
+  'text-[0.95rem]': 0.95rem,
+  'text-[0.97rem]': 0.97rem,
+  'text-[0.98rem]': 0.98rem,
+  'text-[1rem]': 1rem,
+  'text-[1.02rem]': 1.02rem,
+  'text-[1.04rem]': 1.04rem,
+  'text-[1.05rem]': 1.05rem,
+  'text-[1.35rem]': 1.35rem,
+  'text-[1.5rem]': 1.5rem,
+  'text-[1.55rem]': 1.55rem,
+  'text-[1.85rem]': 1.85rem,
+  'text-[1.9rem]': 1.9rem,
+  'text-[2.15rem]': 2.15rem,
+  'text-[2.5rem]': 2.5rem,
+  'text-[2.9rem]': 2.9rem,
+  'text-[clamp(1.9rem,4.2vw,3.35rem)]': clamp(1.9rem, 4.2vw, 3.35rem),
+  'text-[clamp(2.35rem,13.5vw,5.1rem)]': clamp(2.35rem, 13.5vw, 5.1rem),
+  'text-[clamp(3rem,6vw,5.4rem)]': clamp(3rem, 6vw, 5.4rem),
+);
+@each $name, $value in $arbitrary-text {
+  @include u(
+    $name,
+    (
+      font-size: $value,
+    )
+  );
+}
+
+// ── Line-height ──────────────────────────────────────────────────────────────
+@include u(
+  'leading-none',
+  (
+    line-height: 1,
+  )
+);
+@include u(
+  'leading-tight',
+  (
+    line-height: 1.25,
+  )
+);
+@include u(
+  'leading-snug',
+  (
+    line-height: 1.375,
+  )
+);
+@include u(
+  'leading-relaxed',
+  (
+    line-height: 1.625,
+  )
+);
+@include u(
+  'leading-[0.9]',
+  (
+    line-height: 0.9,
+  ),
+  false
+);
+@include u(
+  'leading-[0.95]',
+  (
+    line-height: 0.95,
+  ),
+  false
+);
+@include u(
+  'leading-[1.02]',
+  (
+    line-height: 1.02,
+  ),
+  false
+);
+@include u(
+  'leading-[1.05]',
+  (
+    line-height: 1.05,
+  ),
+  false
+);
+@include u(
+  'leading-[1.1]',
+  (
+    line-height: 1.1,
+  ),
+  false
+);
+@include u(
+  'leading-[1.75]',
+  (
+    line-height: 1.75,
+  ),
+  false
+);
+
+// ── Letter-spacing ───────────────────────────────────────────────────────────
+@include u(
+  'tracking-tight',
+  (
+    letter-spacing: -0.025em,
+  )
+);
+@include u(
+  'tracking-tightest',
+  (
+    letter-spacing: -0.045em,
+  )
+);
+@include u(
+  'tracking-widest',
+  (
+    letter-spacing: 0.1em,
+  )
+);
+$arbitrary-tracking: (
+  'tracking-[0.02em]': 0.02em,
+  'tracking-[0.04em]': 0.04em,
+  'tracking-[0.06em]': 0.06em,
+  'tracking-[0.08em]': 0.08em,
+  'tracking-[0.1em]': 0.1em,
+  'tracking-[0.12em]': 0.12em,
+  'tracking-[0.14em]': 0.14em,
+  'tracking-[0.16em]': 0.16em,
+  'tracking-[0.18em]': 0.18em,
+  'tracking-[0.2em]': 0.2em,
+  'tracking-[0.22em]': 0.22em,
+);
+@each $name, $value in $arbitrary-tracking {
+  @include u(
+    $name,
+    (
+      letter-spacing: $value,
+    ),
+    false
+  );
+}
+
+// ── Font weight ──────────────────────────────────────────────────────────────
+@include u(
+  'font-bold',
+  (
+    font-weight: 700,
+  )
+);
+@include u(
+  'font-medium',
+  (
+    font-weight: 500,
+  )
+);
+@include u(
+  'font-semibold',
+  (
+    font-weight: 600,
+  )
+);
+@include u(
+  'font-extrabold',
+  (
+    font-weight: 800,
+  )
+);
+
+// ── Font family ──────────────────────────────────────────────────────────────
+@include u(
+  'font-display',
+  (
+    font-family: var(--font-display),
+  )
+);
+@include u(
+  'font-mono',
+  (
+    font-family: var(--font-mono),
+  )
+);
+
+// ── Alignment / case / decoration ────────────────────────────────────────────
+@include u(
+  'text-left',
+  (
+    text-align: left,
+  )
+);
+@include u(
+  'text-center',
+  (
+    text-align: center,
+  )
+);
+@include u(
+  'text-right',
+  (
+    text-align: right,
+  )
+);
+@include u(
+  'uppercase',
+  (
+    text-transform: uppercase,
+  )
+);
+@include u(
+  'lowercase',
+  (
+    text-transform: lowercase,
+  )
+);
+@include u(
+  'underline',
+  (
+    text-decoration-line: underline,
+  )
+);
+@include u(
+  'underline-offset-2',
+  (
+    text-underline-offset: 2px,
+  )
+);
+@include u(
+  'underline-offset-4',
+  (
+    text-underline-offset: 4px,
+  )
+);
+
+// ── Overflow / wrapping ──────────────────────────────────────────────────────
+@include u(
+  'truncate',
+  (
+    overflow: hidden,
+    text-overflow: ellipsis,
+    white-space: nowrap,
+  )
+);
+@include u(
+  'line-clamp-2',
+  (
+    display: -webkit-box,
+    -webkit-line-clamp: 2,
+    -webkit-box-orient: vertical,
+    overflow: hidden,
+  )
+);
+@include u(
+  'break-all',
+  (
+    word-break: break-all,
+  )
+);
+@include u(
+  'whitespace-pre-wrap',
+  (
+    white-space: pre-wrap,
+  )
+);

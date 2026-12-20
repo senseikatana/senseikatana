@@ -1,5 +1,7 @@
 // Mobile-first breakpoints (match the Tailwind defaults the markup used).
 
+@use 'sass:map';
+
 $breakpoints: (
   'sm': 640px,
   'md': 768px,
@@ -9,14 +11,14 @@ $breakpoints: (
 
 /// `@include bp(lg) { … }` → `@media (min-width: 1024px) { … }`
 @mixin bp($name) {
-  @media (min-width: map-get($breakpoints, $name)) {
+  @media (min-width: map.get($breakpoints, $name)) {
     @content;
   }
 }
 
 /// `@include below(lg) { … }` → `@media (max-width: 1023.98px) { … }`
 @mixin below($name) {
-  $width: map-get($breakpoints, $name);
+  $width: map.get($breakpoints, $name);
   @media (max-width: ($width - 0.02px)) {
     @content;
   }

@@ -1,0 +1,20 @@
+// Page section: relative positioning with responsive vertical padding
+// (`relative py-16 sm:py-20 md:py-28`).
+
+@use '../abstracts/breakpoints' as *;
+
+.section {
+  position: relative;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+
+  @include bp(sm) {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  @include bp(md) {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}

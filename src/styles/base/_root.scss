@@ -1,73 +1,144 @@
-// Theme custom properties (light/dark) and base element rules.
+// Theme custom properties (light/dark), the fixed brand palette, and the
+// base element rules shared by every page.
 
 @use '../abstracts/colors' as *;
 @use '../abstracts/breakpoints' as *;
 @use '../abstracts/mixins' as *;
 
+// ── Keyframes ────────────────────────────────────────────────────────────────
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+// ── Tokens ───────────────────────────────────────────────────────────────────
 :root {
   color-scheme: light;
 
-  // Brand tones (fixed across themes).
-  @each $name, $value in $colors {
+  // Fixed brand tones — never change with the theme.
+  @each $name, $value in $brand-colors {
     --color-#{$name}: #{$value};
   }
 
-  // Semantic roles — light.
-  --background: var(--color-white);
-  --surface: color-mix(in oklab, var(--color-white) 85%, var(--color-silver));
-  --surface-2: var(--color-silver);
-  --foreground: var(--color-zinc);
-  --muted-foreground: var(--color-gray);
-  --border: color-mix(in oklab, var(--color-silver) 55%, var(--color-white));
-  --input: var(--color-silver);
+  // Fixed brand shade scales (for the `text-sweep-*` gradients).
+  @each $name, $scale in $brand-scales {
+    @each $step, $value in $scale {
+      --color-#{$name}-#{$step}: #{$value};
+    }
+  }
 
-  --primary: var(--color-orange);
-  --primary-foreground: var(--color-black);
-  --secondary: var(--color-skyblue);
-  --secondary-foreground: var(--color-black);
-  --accent: var(--color-violet);
-  --accent-foreground: var(--color-white);
-  --brand: var(--color-orange);
-  --ring: var(--color-orange);
-  --destructive: var(--color-orange);
-  --destructive-foreground: var(--color-black);
-
-  // Brand gradient (primary → tertiary → accent).
-  --brand-sweep: linear-gradient(
-    100deg,
-    var(--color-orange) 0%,
-    var(--color-skyblue) 55%,
-    var(--color-violet) 100%
-  );
-
+  // Typefaces.
   --font-display: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  // Layout and motion tokens referenced by the utilities.
+  --container-page: 78rem;
+  --tracking-tightest: -0.045em;
+  --animate-spin: spin 1s linear infinite;
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-rise-in: rise-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-dialog-in: dialog-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  // Semantic roles — light theme (petrol on paper).
+  --background: oklch(0.965 0.012 88);
+  --surface: oklch(0.985 0.008 88);
+  --surface-2: oklch(0.9 0.028 82);
+  --foreground: oklch(0.16 0.014 225);
+  --muted-foreground: oklch(0.36 0.02 225);
+  --border: oklch(0.84 0.032 82);
+  --input: oklch(0.74 0.018 200);
+
+  --primary: oklch(0.45 0.1 195);
+  --primary-foreground: oklch(0.965 0.012 88);
+  --secondary: oklch(0.44 0.12 252);
+  --secondary-foreground: oklch(0.965 0.012 88);
+  --accent: oklch(0.54 0.21 38);
+  --accent-foreground: oklch(0.965 0.012 88);
+  --brand: oklch(0.45 0.1 195);
+  --ring: oklch(0.45 0.1 195);
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: oklch(0.965 0.012 88);
+
+  --brand-sweep: linear-gradient(
+    100deg,
+    oklch(0.54 0.11 195) 0%,
+    oklch(0.525 0.14 252) 55%,
+    oklch(0.63 0.22 40) 100%
+  );
 }
 
+// Semantic roles — dark theme (petrol-soft on ink).
 .dark {
   color-scheme: dark;
 
-  --background: var(--color-green);
-  --surface: color-mix(in oklab, var(--color-green) 88%, var(--color-white));
-  --surface-2: color-mix(in oklab, var(--color-green) 74%, var(--color-white));
-  --foreground: var(--color-white);
-  --muted-foreground: var(--color-silver);
-  --border: color-mix(in oklab, var(--color-white) 16%, var(--color-green));
-  --input: color-mix(in oklab, var(--color-white) 30%, var(--color-green));
+  --background: oklch(0.16 0.014 225);
+  --surface: oklch(0.2 0.016 225);
+  --surface-2: oklch(0.24 0.02 222);
+  --foreground: oklch(0.965 0.012 88);
+  --muted-foreground: oklch(0.74 0.018 200);
+  --border: oklch(0.28 0.02 220);
+  --input: oklch(0.4 0.022 220);
 
-  --primary: var(--color-orange);
-  --primary-foreground: var(--color-black);
-  --secondary: var(--color-skyblue);
-  --secondary-foreground: var(--color-black);
-  --accent: var(--color-violet);
-  --accent-foreground: var(--color-white);
-  --brand: var(--color-orange);
-  --ring: var(--color-violet);
-  --destructive: var(--color-orange);
-  --destructive-foreground: var(--color-black);
+  --primary: oklch(0.728 0.11 195);
+  --primary-foreground: oklch(0.16 0.014 225);
+  --secondary: oklch(0.722 0.14 250);
+  --secondary-foreground: oklch(0.16 0.014 225);
+  --accent: oklch(0.725 0.19 40);
+  --accent-foreground: oklch(0.16 0.014 225);
+  --brand: oklch(0.728 0.11 195);
+  --ring: oklch(0.722 0.14 250);
+  --destructive: oklch(0.7 0.17 25);
+  --destructive-foreground: oklch(0.16 0.014 225);
+
+  --brand-sweep: linear-gradient(
+    100deg,
+    oklch(0.728 0.11 195) 0%,
+    oklch(0.722 0.14 250) 50%,
+    oklch(0.725 0.19 40) 100%
+  );
 }
 
+// ── Base element rules ───────────────────────────────────────────────────────
 // Elements inherit the theme border colour by default.
 *,
 ::after,
@@ -94,4 +165,18 @@ html {
 
 :focus-visible {
   @include focus-ring();
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,0 +1,352 @@
+// Colour utilities: `text-*`, `bg-*`, `border-*`, `divide-*` plus their
+// opacity modifiers (`/N` → `color-mix` at N%) and the state variants the
+// markup relies on (`hover:`, `focus:`, `dark:`, `group-hover:`, `placeholder:`).
+
+@use '../abstracts/colors' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+@use 'sass:map';
+
+/// Resolve a colour name to the custom property it maps to. Fixed brand tones
+/// live behind `--color-*`; theme roles resolve directly (`--primary`, …).
+@function ref($name) {
+  @if map.has-key($brand-colors, $name) {
+    @return var(--color-#{$name});
+  }
+  @return var(--#{$name});
+}
+
+// ── Base colour utilities (every role + every fixed tone) ──────────────────
+@each $name in $semantic-colors {
+  @include u(
+    'text-#{$name}',
+    (
+      color: var(--#{$name}),
+    )
+  );
+  @include u(
+    'bg-#{$name}',
+    (
+      background-color: var(--#{$name}),
+    )
+  );
+  @include u(
+    'border-#{$name}',
+    (
+      border-color: var(--#{$name}),
+    )
+  );
+}
+
+@each $name in map.keys($brand-colors) {
+  @include u(
+    'text-#{$name}',
+    (
+      color: var(--color-#{$name}),
+    )
+  );
+  @include u(
+    'bg-#{$name}',
+    (
+      background-color: var(--color-#{$name}),
+    )
+  );
+  @include u(
+    'border-#{$name}',
+    (
+      border-color: var(--color-#{$name}),
+    )
+  );
+}
+
+@include u(
+  'bg-transparent',
+  (
+    background-color: transparent,
+  )
+);
+@include u(
+  'border-transparent',
+  (
+    border-color: transparent,
+  )
+);
+
+// ── Opacity modifiers used in the markup ────────────────────────────────────
+$text-opacity: (
+  'foreground': (
+    80,
+    85,
+    90,
+  ),
+  'muted-foreground': (
+    50,
+    60,
+    70,
+    80,
+  ),
+  'ink': (80),
+  'blue-soft': (80),
+);
+$bg-opacity: (
+  'accent': (
+    5,
+    6,
+    10,
+  ),
+  'background': (
+    50,
+    60,
+    80,
+    85,
+    90,
+  ),
+  'destructive': (
+    4,
+    10,
+  ),
+  'ink': (10),
+  'primary': (
+    4,
+    8,
+    10,
+    15,
+  ),
+  'sand': (
+    20,
+    25,
+  ),
+  'surface': (
+    40,
+    55,
+    60,
+  ),
+  'surface-2': (60),
+);
+$border-opacity: (
+  'accent': (
+    30,
+    35,
+    40,
+  ),
+  'blue': (20),
+  'border': (
+    60,
+    70,
+    80,
+  ),
+  'destructive': (
+    30,
+    40,
+    60,
+  ),
+  'ink': (
+    15,
+    20,
+    25,
+  ),
+  'paper': (15),
+  'petrol': (70),
+  'primary': (
+    30,
+    40,
+    50,
+  ),
+);
+
+@mixin opacity-modifiers($property, $map) {
+  @each $name, $pcts in $map {
+    @each $pct in $pcts {
+      $var: ref($name);
+      $decls: ();
+      @if $property == 'text' {
+        $decls: (
+          color: color-mix(in oklab, #{$var} #{$pct}%, transparent),
+        );
+      } @else if $property == 'bg' {
+        $decls: (
+          background-color: color-mix(in oklab, #{$var} #{$pct}%, transparent),
+        );
+      } @else if $property == 'border' {
+        $decls: (
+          border-color: color-mix(in oklab, #{$var} #{$pct}%, transparent),
+        );
+      }
+      @include u('#{$property}-#{$name}/#{$pct}', $decls);
+    }
+  }
+}
+
+@include opacity-modifiers('text', $text-opacity);
+@include opacity-modifiers('bg', $bg-opacity);
+@include opacity-modifiers('border', $border-opacity);
+
+// Arbitrary alpha: `bg-primary/[0.07]`, `bg-accent/[0.07]`.
+@include u(
+  'bg-primary/[0.07]',
+  (
+    background-color: color-mix(in oklab, var(--color-primary) 7%, transparent),
+  ),
+  false
+);
+@include u(
+  'bg-accent/[0.07]',
+  (
+    background-color: color-mix(in oklab, var(--color-accent) 7%, transparent),
+  ),
+  false
+);
+
+// ── State colour variants ───────────────────────────────────────────────────
+@include state(
+  hover,
+  'bg-primary/4',
+  (
+    background-color: color-mix(in oklab, var(--color-primary) 4%, transparent),
+  )
+);
+@include state(
+  hover,
+  'bg-primary/90',
+  (
+    background-color: color-mix(in oklab, var(--color-primary) 90%, transparent),
+  )
+);
+@include state(
+  hover,
+  'bg-petrol-soft/90',
+  (
+    background-color: color-mix(in oklab, var(--color-petrol-soft) 90%, transparent),
+  )
+);
+@include state(
+  hover,
+  'bg-surface',
+  (
+    background-color: var(--surface),
+  )
+);
+@include state(
+  hover,
+  'bg-surface-2',
+  (
+    background-color: var(--surface-2),
+  )
+);
+@include state(
+  hover,
+  'bg-surface-2/60',
+  (
+    background-color: color-mix(in oklab, var(--surface-2) 60%, transparent),
+  )
+);
+@include state(
+  hover,
+  'bg-destructive/90',
+  (
+    background-color: color-mix(in oklab, var(--destructive) 90%, transparent),
+  )
+);
+
+@include state(
+  hover,
+  'border-border',
+  (
+    border-color: var(--border),
+  )
+);
+@include state(
+  hover,
+  'border-brand/40',
+  (
+    border-color: color-mix(in oklab, var(--brand) 40%, transparent),
+  )
+);
+@include state(
+  hover,
+  'border-destructive/40',
+  (
+    border-color: color-mix(in oklab, var(--destructive) 40%, transparent),
+  )
+);
+@include state(
+  hover,
+  'border-primary',
+  (
+    border-color: var(--primary),
+  )
+);
+@include state(
+  hover,
+  'border-primary/40',
+  (
+    border-color: color-mix(in oklab, var(--primary) 40%, transparent),
+  )
+);
+@include state(
+  hover,
+  'border-primary/50',
+  (
+    border-color: color-mix(in oklab, var(--primary) 50%, transparent),
+  )
+);
+
+@include state(
+  hover,
+  'text-destructive',
+  (
+    color: var(--destructive),
+  )
+);
+@include state(
+  hover,
+  'text-foreground',
+  (
+    color: var(--foreground),
+  )
+);
+@include state(
+  hover,
+  'text-primary',
+  (
+    color: var(--primary),
+  )
+);
+
+@include state(
+  focus,
+  'border-destructive',
+  (
+    border-color: var(--destructive),
+  )
+);
+@include state(
+  focus,
+  'border-primary',
+  (
+    border-color: var(--primary),
+  )
+);
+
+// Dark theme override.
+.dark\:bg-sand\/10:is(.dark *) {
+  background-color: color-mix(in oklab, var(--color-sand) 10%, transparent);
+}
+
+// Group-hover text colour.
+:is(:where(.group):hover .group-hover\:text-primary) {
+  color: var(--primary);
+}
+
+// Placeholder colour.
+.placeholder\:text-muted-foreground\/50::placeholder {
+  color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+}
+
+// Text decoration colour.
+@include u(
+  'decoration-border',
+  (
+    text-decoration-color: var(--border),
+  )
+);

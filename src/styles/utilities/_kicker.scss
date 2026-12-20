@@ -1,7 +1,8 @@
-@use '../abstracts/variables' as *;
+// Section kicker: a small monospaced label above a heading, with an optional
+// leading mark in the primary colour.
 
 .kicker {
-  font-family: $font-mono;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   line-height: 1;
   letter-spacing: 0.16em;

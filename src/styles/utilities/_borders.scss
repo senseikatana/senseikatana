@@ -1,0 +1,112 @@
+// Border and radius utilities. Border colour lives in `_colors.scss`;
+// this file owns border width/style and `rounded-*` + `divide-*`.
+
+@use '../abstracts/mixins' as *;
+
+// ── Border width / style ─────────────────────────────────────────────────────
+@include u(
+  'border',
+  (
+    border-width: 1px,
+  )
+);
+@include u(
+  'border-t',
+  (
+    border-top-width: 1px,
+  )
+);
+@include u(
+  'border-b',
+  (
+    border-bottom-width: 1px,
+  )
+);
+@include u(
+  'border-l',
+  (
+    border-left-width: 1px,
+  )
+);
+@include u(
+  'border-r',
+  (
+    border-right-width: 1px,
+  )
+);
+@include u(
+  'border-y',
+  (
+    border-top-width: 1px,
+    border-bottom-width: 1px,
+  )
+);
+@include u(
+  'border-t-0',
+  (
+    border-top-width: 0,
+  )
+);
+@include u(
+  'border-b-0',
+  (
+    border-bottom-width: 0,
+  )
+);
+@include u(
+  'border-dashed',
+  (
+    border-style: dashed,
+  )
+);
+
+// ── Radius ───────────────────────────────────────────────────────────────────
+@include u(
+  'rounded-xs',
+  (
+    border-radius: 0.125rem,
+  )
+);
+@include u(
+  'rounded-md',
+  (
+    border-radius: 0.375rem,
+  )
+);
+@include u(
+  'rounded-lg',
+  (
+    border-radius: 0.5rem,
+  )
+);
+@include u(
+  'rounded-xl',
+  (
+    border-radius: 0.75rem,
+  )
+);
+@include u(
+  'rounded-2xl',
+  (
+    border-radius: 1rem,
+  )
+);
+@include u(
+  'rounded-full',
+  (
+    border-radius: 9999px,
+  )
+);
+
+// ── Divider between stacked children ─────────────────────────────────────────
+.divide-y > :not(:last-child) {
+  border-bottom-width: 1px;
+}
+
+.divide-border\/60 > :not(:last-child) {
+  border-color: color-mix(in oklab, var(--border) 60%, transparent);
+}
+
+.divide-border\/70 > :not(:last-child) {
+  border-color: color-mix(in oklab, var(--border) 70%, transparent);
+}

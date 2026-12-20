@@ -1,0 +1,15 @@
+// Page container: centers content and caps its width at the page container,
+// with responsive horizontal padding.
+
+@use '../abstracts/breakpoints' as *;
+
+.page-shell {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @include bp(sm) {
+    padding-inline: 2rem;
+  }
+}

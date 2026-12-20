@@ -1,6 +1,5 @@
 /// <reference types="node" />
 import react from '@astrojs/react';
-import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from 'vite';
@@ -19,7 +18,6 @@ export default defineConfig({
   server: { port },
   integrations: [react()],
   vite: {
-    plugins: [tailwindcss()],
     // Public runtime configuration is exposed via PUBLIC_* and VITE_*.
     envPrefix: ['PUBLIC_', 'VITE_'],
     resolve: {

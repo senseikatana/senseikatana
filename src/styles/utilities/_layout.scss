@@ -116,6 +116,12 @@
     flex: none,
   )
 );
+@include u(
+  'shrink-0',
+  (
+    flex-shrink: 0,
+  )
+);
 
 // Alignment.
 @include u(
@@ -274,6 +280,20 @@
   'col-span-3',
   (
     grid-column: span 3 / span 3,
+  )
+);
+
+// Order.
+@include u(
+  'order-1',
+  (
+    order: 1,
+  )
+);
+@include u(
+  'order-2',
+  (
+    order: 2,
   )
 );
 
@@ -596,53 +616,69 @@
   )
 );
 
-// Translate (single axis).
+// Translate (individual `translate` property, so X and Y compose instead of
+// overriding each other the way a single `transform` would).
 @include u(
   'translate-x-0',
   (
-    transform: translateX(0),
+    --tw-translate-x: 0px,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
   )
 );
 @include u(
   'translate-x-4',
   (
-    transform: translateX(1rem),
+    --tw-translate-x: 1rem,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
   )
 );
 @include u(
   'translate-x-4.5',
   (
-    transform: translateX(1.125rem),
+    --tw-translate-x: 1.125rem,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
   )
 );
 @include u(
   'translate-x-6',
   (
-    transform: translateX(1.5rem),
+    --tw-translate-x: 1.5rem,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
   )
 );
 @include u(
   'translate-x-1/2',
   (
-    transform: translateX(50%),
+    --tw-translate-x: 50%,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
   )
 );
 @include u(
   '-translate-x-1/2',
   (
-    transform: translateX(-50%),
+    --tw-translate-x: -50%,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
+  )
+);
+@include u(
+  'translate-y-0',
+  (
+    --tw-translate-y: 0px,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
   )
 );
 @include u(
   'translate-y-1/2',
   (
-    transform: translateY(50%),
+    --tw-translate-y: 50%,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
   )
 );
 @include u(
   '-translate-y-1/2',
   (
-    transform: translateY(-50%),
+    --tw-translate-y: -50%,
+    translate: var(--tw-translate-x) var(--tw-translate-y),
   )
 );
 
@@ -657,6 +693,12 @@
   'inset-x-0',
   (
     inset-inline: 0,
+  )
+);
+@include u(
+  'inset-x-auto',
+  (
+    inset-inline: auto,
   )
 );
 @include u(
@@ -728,6 +770,12 @@
   )
 );
 @include u(
+  'left-1',
+  (
+    left: 0.25rem,
+  )
+);
+@include u(
   'left-1.5',
   (
     left: 0.375rem,
@@ -783,70 +831,67 @@
     bottom: 100%,
   )
 );
+@include u(
+  'bottom-auto',
+  (
+    bottom: auto,
+  )
+);
 
-// Arbitrary grid-template-columns used in the layout.
+// Arbitrary grid-template-columns used in the layout (with responsive variants).
 @include u(
   'grid-cols-[8rem_1fr]',
   (
     grid-template-columns: 8rem 1fr,
-  ),
-  false
+  )
 );
 @include u(
   'grid-cols-[8.5rem_1fr]',
   (
     grid-template-columns: 8.5rem 1fr,
-  ),
-  false
+  )
 );
 @include u(
   'grid-cols-[12rem_minmax(0,1fr)]',
   (
     grid-template-columns: 12rem minmax(0, 1fr),
-  ),
-  false
+  )
 );
 @include u(
   'grid-cols-[minmax(0,280px)_minmax(0,1fr)]',
   (
     grid-template-columns: minmax(0, 280px) minmax(0, 1fr),
-  ),
-  false
+  )
 );
 @include u(
   'grid-cols-[minmax(0,320px)_minmax(0,1fr)]',
   (
     grid-template-columns: minmax(0, 320px) minmax(0, 1fr),
-  ),
-  false
+  )
 );
 @include u(
   'grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]',
   (
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr),
-  ),
-  false
+  )
 );
 @include u(
   'grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)]',
   (
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr),
-  ),
-  false
+  )
 );
 @include u(
   'grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]',
   (
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr),
-  ),
-  false
+  )
 );
 @include u(
   'grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]',
   (
     grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr),
-  ),
-  false
+  )
 );
 
 // Arbitrary sizing.
@@ -868,36 +913,31 @@
   'max-w-[292px]',
   (
     max-width: 292px,
-  ),
-  false
+  )
 );
 @include u(
   'max-w-[300px]',
   (
     max-width: 300px,
-  ),
-  false
+  )
 );
 @include u(
   'max-w-[326px]',
   (
     max-width: 326px,
-  ),
-  false
+  )
 );
 @include u(
   'max-w-[330px]',
   (
     max-width: 330px,
-  ),
-  false
+  )
 );
 @include u(
   'max-w-[372px]',
   (
     max-width: 372px,
-  ),
-  false
+  )
 );
 @include u(
   'max-w-[16rem]',
@@ -921,11 +961,31 @@
   false
 );
 @include u(
+  'h-[72vh]',
+  (
+    height: 72vh,
+  ),
+  false
+);
+@include u(
+  'min-h-[28rem]',
+  (
+    min-height: 28rem,
+  ),
+  false
+);
+@include u(
   'min-h-[calc(100dvh-4rem)]',
   (
     min-height: calc(100dvh - 4rem),
   ),
   false
+);
+@include u(
+  'min-h-[calc(100svh-4rem)]',
+  (
+    min-height: calc(100svh - 4rem),
+  )
 );
 @include u(
   'max-h-[calc(100svh-4rem)]',
@@ -945,6 +1005,53 @@
   'max-h-[65dvh]',
   (
     max-height: 65dvh,
-  ),
-  false
+  )
+);
+@include u(
+  'min-h-screen',
+  (
+    min-height: 100vh,
+  )
+);
+@include u(
+  'min-h-56',
+  (
+    min-height: 14rem,
+  )
+);
+@include u(
+  'min-w-56',
+  (
+    min-width: 14rem,
+  )
+);
+
+// Skip-link focus state (reveals the sr-only link when it receives focus).
+@include state(
+  focus,
+  'absolute',
+  (
+    position: absolute,
+  )
+);
+@include state(
+  focus,
+  'left-4',
+  (
+    left: 1rem,
+  )
+);
+@include state(
+  focus,
+  'top-4',
+  (
+    top: 1rem,
+  )
+);
+@include state(
+  focus,
+  'z-50',
+  (
+    z-index: 50,
+  )
 );

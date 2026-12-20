@@ -1,27 +1,36 @@
-// ─────────────────────────────────────────────────────────────
-// _partials.scss — re-exporta todos los partials del proyecto
-// Orden: abstracts → base → components → utilities
-// ─────────────────────────────────────────────────────────────
+// main.scss — entry point. Load order:
+//   abstracts (vars/mixins/functions — emit no CSS) → base → components →
+//   utilities. Utilities are ordered so that later files can override earlier
+//   defaults (e.g. `duration-*` after `transition-*`).
 
-// Abstractos (solo variables, mixins, funciones — no generan CSS)
-@use 'abstracts/colors';
+// Abstracts (aliased to avoid clashing with same-named utilities).
+@use 'abstracts/colors' as brand;
 @use 'abstracts/variables';
 @use 'abstracts/breakpoints';
+@use 'abstracts/functions';
 @use 'abstracts/mixins';
 
-// Base
+// Base (the base typography partial is aliased against the type utilities).
 @use 'base/root';
 @use 'base/reset';
-@use 'base/typography';
+@use 'base/typography' as base-typography;
 
-// Componentes
+// Components.
 @use 'components/chips';
 @use 'components/code-nav';
 @use 'components/post-body';
 @use 'components/buttons';
 @use 'components/theme-transition';
 
-// Utilidades
+// Utilities (layout & spacing first, then colour/type/borders, then effects).
+@use 'utilities/layout';
+@use 'utilities/spacing';
+@use 'utilities/colors' as color-utils;
+@use 'utilities/typography' as type-utils;
+@use 'utilities/borders';
+@use 'utilities/effects';
+
+// Semantic helpers.
 @use 'utilities/page-shell';
 @use 'utilities/section';
 @use 'utilities/kicker';

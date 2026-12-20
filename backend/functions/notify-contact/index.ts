@@ -10,8 +10,7 @@
 
 const EMAIL_ENDPOINT = Deno.env.get('AUTOMO_BUILD_EMAIL_URL');
 const EMAIL_KEY = Deno.env.get('AUTOMO_BUILD_EMAIL_KEY');
-const OWNER_EMAIL =
-  Deno.env.get('CONTACT_NOTIFICATION_EMAIL') ?? 'contacto.sergiojurado@protonmail.com';
+const OWNER_EMAIL = Deno.env.get('CONTACT_NOTIFICATION_EMAIL') ?? 'workjourney759@protonmail.com';
 const INBOX_URL =
   Deno.env.get('CONTACT_INBOX_URL') ??
   'https://app.automo.build/w/senseikatana-s-workspace-e62y72/projects/aed63446-cefc-406f-a8c7-8a347fff2209/builder';
