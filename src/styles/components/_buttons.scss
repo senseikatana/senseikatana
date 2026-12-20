@@ -172,3 +172,9 @@
   letter-spacing: 0.04em;
   color: var(--color-stone);
 }
+
+// Small pill (work-card actions): a tighter label over the solid/outline base.
+// Declared last so it overrides the variant font-size.
+.btn--sm {
+  font-size: 0.82rem;
+}

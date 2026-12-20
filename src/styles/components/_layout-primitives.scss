@@ -1,0 +1,11 @@
+// Emits the semantic layout primitives (`.stack`, `.row`, `.cluster`,
+// `.split`, `.center` and their `--*` modifiers) from the `$flex-layouts` map
+// in `abstracts/_layout`, with every property spelled out.
+
+@use '../abstracts/layout' as *;
+
+@each $name, $config in $flex-layouts {
+  .#{$name} {
+    @include flex-layout($config);
+  }
+}

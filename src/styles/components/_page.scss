@@ -1,0 +1,89 @@
+// Shared page chrome: the app shell, page headers (title/lede/toolbar) used by
+// the works, case-study, affiliate and private pages.
+
+@use '../abstracts/breakpoints' as *;
+
+// The app frame that holds the grain overlay and the page content.
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+// Header block that opens an inner page (works, case study, affiliate…).
+.page-head {
+  padding-top: 2rem;
+
+  @include bp(sm) {
+    padding-top: 3rem;
+  }
+
+  // The kicker sits well below the back link.
+  .kicker {
+    margin-top: 2rem;
+
+    @include bp(sm) {
+      margin-top: 3rem;
+    }
+  }
+}
+
+// Large display title under a page header.
+.page-title {
+  margin-top: 1rem;
+  max-width: 56rem;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: var(--tracking-tightest);
+  color: var(--foreground);
+
+  @include bp(sm) {
+    font-size: 3.75rem;
+  }
+
+  @include bp(lg) {
+    font-size: 4.5rem;
+  }
+}
+
+// Medium variant for smaller inner pages (404, affiliate).
+.page-title--md {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+
+  @include bp(sm) {
+    font-size: 2.25rem;
+  }
+}
+
+// Intro paragraph under a page title.
+.page-lede {
+  margin-top: 1.25rem;
+  max-width: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+
+  @include bp(sm) {
+    font-size: 1.25rem;
+  }
+}
+
+// A row of actions / meta under the lede.
+.page-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.page-toolbar__note {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+}

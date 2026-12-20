@@ -23,6 +23,7 @@
 @use 'components/buttons';
 @use 'components/theme-transition';
 @use 'components/primitives';
+@use 'components/layout-primitives';
 @use 'components/section-heading';
 @use 'components/portrait';
 @use 'components/forms';
@@ -30,6 +31,9 @@
 @use 'components/about';
 @use 'components/sections';
 @use 'components/skeleton';
+@use 'components/page';
+@use 'components/works';
+@use 'components/affiliate';
 @use 'components/chrome';
 
 // Utilities (layout & spacing first, then colour/type/borders, then effects).

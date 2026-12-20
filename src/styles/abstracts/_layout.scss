@@ -1,0 +1,183 @@
+// Semantic flex-layout primitives. A single data map is the source of truth;
+// the `flex-layout` mixin expands it, `components/_layout-primitives` iterates
+// it with `@each` to emit the classes, and the named mixins below let component
+// partials reuse the same property set without adding a class to the markup.
+
+@use 'sass:map';
+
+/// Source of truth: class name → the five flex axes. `gap` is `null` for the
+/// pure-alignment primitives (`.center`), which then omit the property.
+$flex-layouts: (
+  // Vertical stack.
+  'stack': (
+    'direction': column,
+    'wrap': nowrap,
+    'align': stretch,
+    'justify': flex-start,
+    'gap': 1rem,
+  ),
+  'stack--tight': (
+    'direction': column,
+    'wrap': nowrap,
+    'align': stretch,
+    'justify': flex-start,
+    'gap': 0.5rem,
+  ),
+  'stack--loose': (
+    'direction': column,
+    'wrap': nowrap,
+    'align': stretch,
+    'justify': flex-start,
+    'gap': 1.5rem,
+  ),
+  'stack--center': (
+    'direction': column,
+    'wrap': nowrap,
+    'align': center,
+    'justify': flex-start,
+    'gap': 1rem,
+  ),
+
+  // Single-line row, centred on the cross axis.
+  'row': (
+    'direction': row,
+    'wrap': nowrap,
+    'align': center,
+    'justify': flex-start,
+    'gap': 0.5rem,
+  ),
+  'row--tight': (
+    'direction': row,
+    'wrap': nowrap,
+    'align': center,
+    'justify': flex-start,
+    'gap': 0.375rem,
+  ),
+  'row--loose': (
+    'direction': row,
+    'wrap': nowrap,
+    'align': center,
+    'justify': flex-start,
+    'gap': 0.75rem,
+  ),
+  'row--spread': (
+    'direction': row,
+    'wrap': nowrap,
+    'align': center,
+    'justify': space-between,
+    'gap': 0.5rem,
+  ),
+
+  // Wrapping cluster.
+  'cluster': (
+    'direction': row,
+    'wrap': wrap,
+    'align': center,
+    'justify': flex-start,
+    'gap': 0.75rem,
+  ),
+  'cluster--tight': (
+    'direction': row,
+    'wrap': wrap,
+    'align': center,
+    'justify': flex-start,
+    'gap': 0.5rem,
+  ),
+  'cluster--loose': (
+    'direction': row,
+    'wrap': wrap,
+    'align': center,
+    'justify': flex-start,
+    'gap': 1rem,
+  ),
+
+  // Space-between row that wraps.
+  'split': (
+    'direction': row,
+    'wrap': wrap,
+    'align': center,
+    'justify': space-between,
+    'gap': 1rem,
+  ),
+  'split--tight': (
+    'direction': row,
+    'wrap': wrap,
+    'align': center,
+    'justify': space-between,
+    'gap': 0.75rem,
+  ),
+
+  // Centred on both axes.
+  'center': (
+    'direction': row,
+    'wrap': nowrap,
+    'align': center,
+    'justify': center,
+    'gap': null,
+  ),
+);
+
+/// Expand a `$flex-layouts` entry into the full set of flex properties.
+@mixin flex-layout($config) {
+  display: flex;
+  flex-direction: map.get($config, 'direction');
+  flex-wrap: map.get($config, 'wrap');
+  align-items: map.get($config, 'align');
+  justify-content: map.get($config, 'justify');
+
+  $gap: map.get($config, 'gap');
+  @if $gap != null {
+    gap: $gap;
+  }
+}
+
+/// Named mixins, for component partials that prefer `@include stack(…)` over a
+/// markup class. Each reuses the map so the property set never drifts from the
+/// generated classes.
+@mixin stack($gap: 1rem) {
+  @include flex-layout(
+    map.merge(
+      map.get($flex-layouts, 'stack'),
+      (
+        'gap': $gap,
+      )
+    )
+  );
+}
+
+@mixin row($gap: 0.5rem) {
+  @include flex-layout(
+    map.merge(
+      map.get($flex-layouts, 'row'),
+      (
+        'gap': $gap,
+      )
+    )
+  );
+}
+
+@mixin cluster($gap: 0.75rem) {
+  @include flex-layout(
+    map.merge(
+      map.get($flex-layouts, 'cluster'),
+      (
+        'gap': $gap,
+      )
+    )
+  );
+}
+
+@mixin split($gap: 1rem) {
+  @include flex-layout(
+    map.merge(
+      map.get($flex-layouts, 'split'),
+      (
+        'gap': $gap,
+      )
+    )
+  );
+}
+
+@mixin center {
+  @include flex-layout(map.get($flex-layouts, 'center'));
+}
