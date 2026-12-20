@@ -1,0 +1,17 @@
+// The site bar yields to the hero on the home page. On mobile it is fixed at
+// the bottom and sits off-screen while the hero (`#top`) is in view, sliding in
+// once the visitor scrolls past (jonmircha.com pattern). `data-site-bar-hidden`
+// is toggled by `useHiddenBelowHero`. From `lg` up the bar is sticky at the top
+// and always visible — sticky already yields to the scroll, so there is nothing
+// to hide there.
+@use '../abstracts/breakpoints' as *;
+
+.site-bar {
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@include below(lg) {
+  .site-bar[data-site-bar-hidden] {
+    transform: translateY(100%);
+  }
+}

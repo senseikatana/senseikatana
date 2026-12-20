@@ -44,8 +44,8 @@ const PLACEHOLDER_URL = 'https://neon-not-connected.invalid';
 const authUrl = validAuthUrl ?? PLACEHOLDER_URL;
 const apiUrl = validApiUrl ?? PLACEHOLDER_URL;
 
-if (!isBackendConfigured) {
-  console.error(
+if (!isBackendConfigured && import.meta.env.DEV) {
+  console.warn(
     '[backend] The Neon backend is not connected, so data features are unavailable right now.',
   );
 }

@@ -6,6 +6,7 @@ import { SocialLinks } from '@/features/site/components/social-links';
 import { ThemeToggle } from '@/features/site/components/theme-toggle';
 import { LanguageSwitcher } from '@/features/site/components/language-switcher';
 import { useTheme } from '@/features/site/hooks/use-theme';
+import { useHiddenBelowHero } from '@/features/site/hooks/use-hidden-below-hero';
 import { getPathWithoutLocale, resolveHref, useTranslations } from '@/features/core/i18n';
 
 type TopNavSlug = 'works' | 'services' | 'about' | 'contact';
@@ -57,6 +58,8 @@ export function SiteHeader({ pathname: rawPathname = '/', locale = 'en' }: SiteH
             : '';
   const onAffiliate = pathname === '/affiliate' || pathname.startsWith('/affiliate/');
   const { theme, toggleTheme } = useTheme();
+  const isHomepage = pathname === '/';
+  const barHidden = useHiddenBelowHero(isHomepage);
   const closeMenu = () => setMenuOpen(false);
 
   const topNav: Array<{ slug: TopNavSlug; path: string }> = [
@@ -123,7 +126,10 @@ export function SiteHeader({ pathname: rawPathname = '/', locale = 'en' }: SiteH
   }, [menuOpen]);
 
   return (
-    <header className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background/90 backdrop-blur-md lg:sticky lg:inset-x-auto lg:bottom-auto lg:top-0 lg:border-b lg:border-t-0 lg:bg-background/85">
+    <header
+      data-site-bar-hidden={barHidden ? '' : undefined}
+      className="site-bar fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background/90 backdrop-blur-md lg:sticky lg:inset-x-auto lg:bottom-auto lg:top-0 lg:border-b lg:border-t-0 lg:bg-background/85"
+    >
       <div className="page-shell flex h-16 items-center justify-between gap-3 lg:grid lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]">
         <a
           href={resolveHref(locale, '')}

@@ -11,16 +11,16 @@
   // Composition defaults for the individual transform properties (translate /
   // rotate / scale) and the focus-ring system, mirroring the utilities so they
   // combine instead of overriding each other.
-  --tw-translate-x: 0;
-  --tw-translate-y: 0;
-  --tw-ring-color: currentcolor;
-  --tw-ring-shadow: 0 0 #0000;
-  --tw-inset-ring-shadow: 0 0 #0000;
-  --tw-ring-offset-width: 0px;
-  --tw-ring-offset-color: #fff;
-  --tw-ring-offset-shadow: 0 0 #0000;
-  --tw-shadow: 0 0 #0000;
-  --tw-inset-shadow: 0 0 #0000;
+  --translate-x: 0;
+  --translate-y: 0;
+  --ring-color: currentcolor;
+  --ring-shadow: 0 0 #0000;
+  --inset-ring-shadow: 0 0 #0000;
+  --ring-offset-width: 0px;
+  --ring-offset-color: #fff;
+  --ring-offset-shadow: 0 0 #0000;
+  --shadow: 0 0 #0000;
+  --inset-shadow: 0 0 #0000;
 }
 
 * {

@@ -42,8 +42,8 @@ export const isBackendConfigured = isValidConfig(baseUrl, publishableKey);
 const PLACEHOLDER_URL = 'https://autobase-not-connected.invalid';
 const apiUrl = isBackendConfigured ? baseUrl!.replace(/\/$/, '') : PLACEHOLDER_URL;
 
-if (!isBackendConfigured) {
-  console.error(
+if (!isBackendConfigured && import.meta.env.DEV) {
+  console.warn(
     '[backend] The backend is not connected, so data features are unavailable right now.',
   );
 }
@@ -51,8 +51,13 @@ if (!isBackendConfigured) {
 // The session token lives in localStorage and travels as a bearer token: the
 // backend is on another site than the app, where cookies would be blocked.
 const SESSION_KEY = `autobase:session:${apiUrl}`;
+// `localStorage` does not exist during static prerender; guard every access so
+// the module never touches it on the server (reading it there emits a Node
+// ExperimentalWarning). `typeof window` is safe to evaluate at module load.
+const canStore = typeof window !== 'undefined';
 const session = {
   get(): string | null {
+    if (!canStore) return null;
     try {
       return localStorage.getItem(SESSION_KEY);
     } catch {
@@ -60,6 +65,7 @@ const session = {
     }
   },
   set(token: string) {
+    if (!canStore) return;
     try {
       localStorage.setItem(SESSION_KEY, token);
     } catch {
@@ -67,6 +73,7 @@ const session = {
     }
   },
   clear() {
+    if (!canStore) return;
     try {
       localStorage.removeItem(SESSION_KEY);
     } catch {

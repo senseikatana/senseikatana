@@ -621,64 +621,64 @@
 @include u(
   'translate-x-0',
   (
-    --tw-translate-x: 0px,
-    translate: var(--tw-translate-x) var(--tw-translate-y),
+    --translate-x: 0px,
+    translate: var(--translate-x) var(--translate-y),
   )
 );
 @include u(
   'translate-x-4',
   (
-    --tw-translate-x: 1rem,
-    translate: var(--tw-translate-x) var(--tw-translate-y),
+    --translate-x: 1rem,
+    translate: var(--translate-x) var(--translate-y),
   )
 );
 @include u(
   'translate-x-4.5',
   (
-    --tw-translate-x: 1.125rem,
-    translate: var(--tw-translate-x) var(--tw-translate-y),
+    --translate-x: 1.125rem,
+    translate: var(--translate-x) var(--translate-y),
   )
 );
 @include u(
   'translate-x-6',
   (
-    --tw-translate-x: 1.5rem,
-    translate: var(--tw-translate-x) var(--tw-translate-y),
+    --translate-x: 1.5rem,
+    translate: var(--translate-x) var(--translate-y),
   )
 );
 @include u(
   'translate-x-1/2',
   (
-    --tw-translate-x: 50%,
-    translate: var(--tw-translate-x) var(--tw-translate-y),
+    --translate-x: 50%,
+    translate: var(--translate-x) var(--translate-y),
   )
 );
 @include u(
   '-translate-x-1/2',
   (
-    --tw-translate-x: -50%,
-    translate: var(--tw-translate-x) var(--tw-translate-y),
+    --translate-x: -50%,
+    translate: var(--translate-x) var(--translate-y),
   )
 );
 @include u(
   'translate-y-0',
   (
-    --tw-translate-y: 0px,
-    translate: var(--tw-translate-x) var(--tw-translate-y),
+    --translate-y: 0px,
+    translate: var(--translate-x) var(--translate-y),
   )
 );
 @include u(
   'translate-y-1/2',
   (
-    --tw-translate-y: 50%,
-    translate: var(--tw-translate-x) var(--tw-translate-y),
+    --translate-y: 50%,
+    translate: var(--translate-x) var(--translate-y),
   )
 );
 @include u(
   '-translate-y-1/2',
   (
-    --tw-translate-y: -50%,
-    translate: var(--tw-translate-x) var(--tw-translate-y),
+    --translate-y: -50%,
+    translate: var(--translate-x) var(--translate-y),
   )
 );
 
