@@ -1,0 +1,9 @@
+
+# DOJO ggshield hook
+if ! command -v ggshield >/dev/null 2>&1; then
+  PATH="$HOME/.local/bin:$PATH"
+  export PATH
+fi
+GG_SHIELD_BIN="$(command -v ggshield 2>/dev/null || true)"
+[ -n "$GG_SHIELD_BIN" ] || GG_SHIELD_BIN="$HOME/.local/bin/ggshield"
+"$GG_SHIELD_BIN" secret scan pre-push "$@"
