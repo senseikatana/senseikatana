@@ -7,7 +7,8 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "prepare": "husky"
   },
   "dependencies": {
     "@nuxt/content": "^3.16.1",
@@ -22,9 +23,20 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "clsx": "^2.1.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,jsonc,md,yml,yaml,css,scss,html}": [
+      "prettier --write"
+    ]
   }
 }
