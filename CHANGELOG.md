@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.1.1] - 2026-12-26
+
+Maintenance release with 1 change.
+
+- 🔹 ]7;file://localhost/home/senseikatana/Projects/senseikatana-vue]7;file://localhost/home/senseikatana/Projects/senseikatana-vuechore(tooling): add devtools, Vitest, and ggshield hooks `90cd89b`
+  - `.husky/pre-commit`
+  - `.husky/pre-push`
+  - `bun.lock`
+  - `package.json`
+- 🔹 ]7;file://localhost/home/senseikatana/Projects/senseikatana-vuebun add v1.4.5 (a7733435c) `cd8d2cb`
+- 🚀 feat(components): add cn, count and decrement `cc3e301`
+
 ## [0.1.0] - 2026-12-25
 
 Highlights: feat(components): add cn, count and decrement, plus 1 more change.
