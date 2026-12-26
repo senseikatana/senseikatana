@@ -16,12 +16,9 @@ useHead({
 
 <template>
   <div class="relative min-h-screen overflow-x-clip">
-    <a
-      href="#content"
-      data-testid="skip-to-content"
-      class="skip-link"
-      >{{ t('ui.skipToContent') }}</a
-    >
+    <a href="#content" data-testid="skip-to-content" class="skip-link">{{
+      t('ui.skipToContent')
+    }}</a>
 
     <main id="content" tabindex="-1" class="site-main focus:outline-hidden">
       <slot />

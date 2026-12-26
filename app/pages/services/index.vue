@@ -43,7 +43,9 @@ const { data: services } = await useAsyncData('services', () => fetchServices(lo
           class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-line pb-7"
         >
           <div>
-            <p class="kicker"><span class="kicker-mark">//</span>{{ t('pages.services.kicker') }}</p>
+            <p class="kicker">
+              <span class="kicker-mark">//</span>{{ t('pages.services.kicker') }}
+            </p>
             <h2 id="services-section-title" class="display display-lg reveal mt-5 max-w-3xl">
               {{ t('pages.services.sectionTitle') }}
             </h2>

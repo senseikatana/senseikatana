@@ -42,11 +42,10 @@ function platformLabel(platform: Platform): string {
       </NuxtLink>
 
       <div data-page-hero class="mt-8 max-w-3xl pb-10 sm:pb-14">
-        <p class="kicker"><span class="kicker-mark">//</span>{{ t('pages.resources.secondHand.kicker') }}</p>
-        <h1
-          data-testid="resources-second-hand-title"
-          class="display display-lg reveal mt-5"
-        >
+        <p class="kicker">
+          <span class="kicker-mark">//</span>{{ t('pages.resources.secondHand.kicker') }}
+        </p>
+        <h1 data-testid="resources-second-hand-title" class="display display-lg reveal mt-5">
           {{ t('pages.resources.secondHand.title') }}
         </h1>
         <p class="lead mt-6">
@@ -60,9 +59,9 @@ function platformLabel(platform: Platform): string {
         data-testid="resources-second-hand-note"
         class="mt-6 max-w-3xl rounded-[calc(var(--radius)*0.55)] border border-line bg-paper-2/50 px-5 py-4 text-[0.9rem] leading-relaxed text-mute"
       >
-        <span class="meta !text-[0.68rem] !text-ink"
-          >{{ t('pages.resources.secondHand.noteLabel') }}</span
-        ><br />{{ t('pages.resources.secondHand.note') }}
+        <span class="meta !text-[0.68rem] !text-ink">{{
+          t('pages.resources.secondHand.noteLabel')
+        }}</span><br />{{ t('pages.resources.secondHand.note') }}
       </p>
 
       <section
@@ -71,10 +70,7 @@ function platformLabel(platform: Platform): string {
         aria-labelledby="resources-second-hand-title"
         class="mt-12 max-w-3xl border-t border-line pt-10"
       >
-        <h2
-          id="resources-second-hand-list-title"
-          class="display display-sm"
-        >
+        <h2 id="resources-second-hand-list-title" class="display display-sm">
           {{ t('pages.resources.secondHand.availableTitle') }}
         </h2>
 
@@ -93,9 +89,7 @@ function platformLabel(platform: Platform): string {
                     >· {{ t('pages.resources.secondHand.sold') }}</span
                   >
                 </p>
-                <h3
-                  class="display display-sm mt-2"
-                >
+                <h3 class="display display-sm mt-2">
                   {{ item.title }}
                 </h3>
               </div>
@@ -104,9 +98,7 @@ function platformLabel(platform: Platform): string {
             <p class="mt-3 text-[0.92rem] leading-relaxed text-mute">
               {{ item.note }}
             </p>
-            <p
-              class="mt-2 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-mute"
-            >
+            <p class="mt-2 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-mute">
               {{ item.condition }}
             </p>
             <a
@@ -134,11 +126,7 @@ function platformLabel(platform: Platform): string {
       </section>
 
       <div class="mt-12 max-w-3xl border-t border-line pt-10">
-        <NuxtLink
-          to="/contact"
-          data-testid="resources-second-hand-cta"
-          class="btn group"
-        >
+        <NuxtLink to="/contact" data-testid="resources-second-hand-cta" class="btn group">
           {{ t('pages.resources.secondHand.cta') }}
         </NuxtLink>
         <p class="mt-4 max-w-xl text-[0.86rem] leading-relaxed text-mute">

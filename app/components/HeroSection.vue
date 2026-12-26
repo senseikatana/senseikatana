@@ -117,9 +117,7 @@ const isNumeric = (value: string) => /^\d+$/.test(value)
         </div>
       </div>
 
-      <div
-        class="mt-10 grid gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] sm:mt-12"
-      >
+      <div class="mt-10 grid gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] sm:mt-12">
         <section
           class="rounded-[var(--radius)] border border-line bg-paper-2 p-5 sm:p-6"
           :aria-label="t('ui.stack')"

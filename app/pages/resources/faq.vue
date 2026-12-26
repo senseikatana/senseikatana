@@ -31,11 +31,10 @@ useHead({
       </NuxtLink>
 
       <div data-page-hero class="mt-8 max-w-3xl pb-10 sm:pb-14">
-        <p class="kicker"><span class="kicker-mark">//</span>{{ t('pages.resources.faq.kicker') }}</p>
-        <h1
-          data-testid="affiliate-title"
-          class="display display-lg reveal mt-5"
-        >
+        <p class="kicker">
+          <span class="kicker-mark">//</span>{{ t('pages.resources.faq.kicker') }}
+        </p>
+        <h1 data-testid="affiliate-title" class="display display-lg reveal mt-5">
           {{ t('pages.resources.faq.title') }}
         </h1>
         <p class="lead mt-6">
@@ -51,10 +50,7 @@ useHead({
         aria-labelledby="affiliate-faq-title"
         class="mt-12 max-w-3xl border-t border-line pt-10"
       >
-        <h2
-          id="affiliate-faq-title"
-          class="display display-sm"
-        >
+        <h2 id="affiliate-faq-title" class="display display-sm">
           {{ t('pages.resources.faq.sectionTitle') }}
         </h2>
         <dl class="mt-7 grid gap-6 sm:grid-cols-2">
@@ -70,11 +66,7 @@ useHead({
       </section>
 
       <div class="mt-12 max-w-3xl border-t border-line pt-10">
-        <NuxtLink
-          to="/contact"
-          data-testid="affiliate-cta"
-          class="btn group"
-        >
+        <NuxtLink to="/contact" data-testid="affiliate-cta" class="btn group">
           {{ t('pages.resources.cta') }}
         </NuxtLink>
         <p class="mt-4 max-w-xl text-[0.86rem] leading-relaxed text-mute">

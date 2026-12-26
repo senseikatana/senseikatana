@@ -31,11 +31,10 @@ useHead({
       </NuxtLink>
 
       <div data-page-hero class="mt-8 max-w-3xl pb-10 sm:pb-14">
-        <p class="kicker"><span class="kicker-mark">//</span>{{ t('pages.resources.products.kicker') }}</p>
-        <h1
-          data-testid="affiliate-title"
-          class="display display-lg reveal mt-5"
-        >
+        <p class="kicker">
+          <span class="kicker-mark">//</span>{{ t('pages.resources.products.kicker') }}
+        </p>
+        <h1 data-testid="affiliate-title" class="display display-lg reveal mt-5">
           {{ t('pages.resources.products.title') }}
         </h1>
         <p class="lead mt-6">
@@ -49,9 +48,9 @@ useHead({
         data-testid="affiliate-disclosure"
         class="mt-6 max-w-3xl rounded-[calc(var(--radius)*0.55)] border border-line bg-paper-2/50 px-5 py-4 text-[0.9rem] leading-relaxed text-mute"
       >
-        <span class="meta !text-[0.68rem] !text-ink"
-          >{{ t('pages.resources.disclosureLabel') }}</span
-        ><br />{{ t('pages.resources.disclosureShort') }}
+        <span class="meta !text-[0.68rem] !text-ink">{{
+          t('pages.resources.disclosureLabel')
+        }}</span><br />{{ t('pages.resources.disclosureShort') }}
       </p>
 
       <section
@@ -60,10 +59,7 @@ useHead({
         aria-labelledby="affiliate-products-title"
         class="mt-12 max-w-3xl border-t border-line pt-10"
       >
-        <h2
-          id="affiliate-products-title"
-          class="display display-sm"
-        >
+        <h2 id="affiliate-products-title" class="display display-sm">
           {{ t('pages.resources.products.sectionTitle') }}
         </h2>
         <ul v-if="resourceProducts.length" class="mt-6 grid gap-4 sm:grid-cols-2">
@@ -75,9 +71,7 @@ useHead({
             <p class="meta !text-[0.68rem] !text-signal">
               {{ product.category }}
             </p>
-            <h3
-              class="display display-sm mt-3 transition-colors group-hover:text-signal"
-            >
+            <h3 class="display display-sm mt-3 transition-colors group-hover:text-signal">
               {{ product.title }}
             </h3>
             <p class="mt-3 text-[0.92rem] leading-relaxed text-mute">
@@ -86,10 +80,7 @@ useHead({
             <p v-if="product.price" class="meta mt-3 !text-[0.7rem] !text-ink">
               {{ product.price }}
             </p>
-            <p
-              v-if="product.affiliate"
-              class="meta mt-2 !text-[0.64rem]"
-            >
+            <p v-if="product.affiliate" class="meta mt-2 !text-[0.64rem]">
               {{ t('pages.resources.products.affiliateNote') }}
             </p>
             <div class="mt-3 flex flex-wrap gap-4">
@@ -130,11 +121,7 @@ useHead({
       </section>
 
       <div class="mt-12 max-w-3xl border-t border-line pt-10">
-        <NuxtLink
-          to="/contact"
-          data-testid="affiliate-cta"
-          class="btn group"
-        >
+        <NuxtLink to="/contact" data-testid="affiliate-cta" class="btn group">
           {{ t('pages.resources.cta') }}
         </NuxtLink>
         <p class="mt-4 max-w-xl text-[0.86rem] leading-relaxed text-mute">

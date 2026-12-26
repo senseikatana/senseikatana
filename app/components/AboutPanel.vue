@@ -9,11 +9,7 @@ const { t } = useI18n()
  */
 const props = withDefaults(defineProps<{ hero?: boolean }>(), { hero: false })
 
-const manifestoWords = computed(() =>
-  (manifesto.value[0] ?? '')
-    .split(/\s+/)
-    .filter(Boolean),
-)
+const manifestoWords = computed(() => (manifesto.value[0] ?? '').split(/\s+/).filter(Boolean))
 </script>
 
 <template>
@@ -81,11 +77,7 @@ const manifestoWords = computed(() =>
           <dl
             class="mt-10 grid gap-px overflow-hidden rounded-[var(--radius)] border border-line bg-line sm:grid-cols-2"
           >
-            <div
-              v-for="fact in facts"
-              :key="fact.label"
-              class="bg-paper px-5 py-4"
-            >
+            <div v-for="fact in facts" :key="fact.label" class="bg-paper px-5 py-4">
               <dt class="meta text-signal">{{ fact.label }}</dt>
               <dd class="mt-2 text-[0.9rem] leading-relaxed text-ink-2">
                 {{ fact.value }}

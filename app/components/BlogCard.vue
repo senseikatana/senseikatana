@@ -28,11 +28,7 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
 <template>
   <article
     class="group reveal relative flex h-full flex-col overflow-hidden rounded-[var(--radius)] border border-line bg-paper-2/45 transition-colors hover:border-line-strong"
-    :class="
-      featured
-        ? 'lg:grid lg:grid-cols-[1.4fr_1fr]'
-        : ''
-    "
+    :class="featured ? 'lg:grid lg:grid-cols-[1.4fr_1fr]' : ''"
     :style="{ '--i': index % 3 }"
   >
     <div
@@ -68,11 +64,7 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
 
       <h2
         class="display mt-4 text-ink transition-colors group-hover:text-signal"
-        :class="
-          featured
-            ? 'display-lg !text-[clamp(1.9rem,1rem+3.5vw,4rem)]'
-            : 'display-sm'
-        "
+        :class="featured ? 'display-lg !text-[clamp(1.9rem,1rem+3.5vw,4rem)]' : 'display-sm'"
       >
         <NuxtLink
           :to="post.path"

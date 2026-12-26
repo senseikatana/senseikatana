@@ -8,7 +8,9 @@ const { t } = useI18n()
     <div class="page-shell">
       <div class="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 xl:gap-24">
         <div class="min-w-0">
-          <p class="kicker"><span class="kicker-mark">//</span>{{ t('sections.contact.kicker') }}</p>
+          <p class="kicker">
+            <span class="kicker-mark">//</span>{{ t('sections.contact.kicker') }}
+          </p>
           <h2 id="contact-title" class="display display-lg reveal mt-5 max-w-xl">
             {{ t('sections.contact.title') }}
           </h2>
@@ -33,9 +35,7 @@ const { t } = useI18n()
             {{ t('sections.contact.responseTime') }}
           </p>
 
-          <dl
-            class="mt-8 grid gap-3 border-t border-line pt-6 text-[0.9rem] sm:grid-cols-1"
-          >
+          <dl class="mt-8 grid gap-3 border-t border-line pt-6 text-[0.9rem] sm:grid-cols-1">
             <div class="flex gap-4">
               <dt class="meta w-28 shrink-0 !text-[0.68rem]">
                 {{ t('sections.contact.basedIn') }}

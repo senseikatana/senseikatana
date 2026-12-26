@@ -144,7 +144,9 @@ onBeforeUnmount(() => {
               :aria-haspopup="section.menu === 'dropdown' ? 'true' : undefined"
               class="nav-link header-link items-center gap-1 text-[0.95rem] font-medium"
             >
-              <span class="roll"><span :data-text="section.label">{{ section.label }}</span></span>
+              <span class="roll"
+                ><span :data-text="section.label">{{ section.label }}</span></span
+              >
               <AppIcon
                 v-if="section.menu === 'dropdown'"
                 name="chevron-down"
@@ -181,11 +183,10 @@ onBeforeUnmount(() => {
       <div class="flex shrink-0 items-center gap-2">
         <PaletteTrigger />
 
-        <NuxtLink
-          :to="localePath(locale, '/contact')"
-          class="header-cta hidden sm:inline-flex"
-        >
-          <span class="roll"><span :data-text="t('ui.heroCta')">{{ t('ui.heroCta') }}</span></span>
+        <NuxtLink :to="localePath(locale, '/contact')" class="header-cta hidden sm:inline-flex">
+          <span class="roll"
+            ><span :data-text="t('ui.heroCta')">{{ t('ui.heroCta') }}</span></span
+          >
           <span class="header-cta-dot" aria-hidden="true">
             <AppIcon name="arrow-up-right" size="size-3.5" />
           </span>
@@ -201,13 +202,20 @@ onBeforeUnmount(() => {
           class="header-menu header-link lg:hidden"
           @click="toggleMenu"
         >
-          <span class="sr-only">{{
-            menuOpen ? t('ui.closeMenu') : t('ui.openMenu')
-          }}</span>
+          <span class="sr-only">{{ menuOpen ? t('ui.closeMenu') : t('ui.openMenu') }}</span>
           <span aria-hidden="true" class="menu-lines">
-            <span :class="menuOpen ? 'translate-y-[0.56rem] rotate-45' : ''" class="transition-transform duration-300"></span>
-            <span :class="menuOpen ? 'opacity-0' : ''" class="transition-opacity duration-200"></span>
-            <span :class="menuOpen ? '-translate-y-[0.56rem] -rotate-45 !w-full' : ''" class="transition-transform duration-300"></span>
+            <span
+              :class="menuOpen ? 'translate-y-[0.56rem] rotate-45' : ''"
+              class="transition-transform duration-300"
+            ></span>
+            <span
+              :class="menuOpen ? 'opacity-0' : ''"
+              class="transition-opacity duration-200"
+            ></span>
+            <span
+              :class="menuOpen ? '-translate-y-[0.56rem] -rotate-45 !w-full' : ''"
+              class="transition-transform duration-300"
+            ></span>
           </span>
         </button>
       </div>
@@ -268,11 +276,7 @@ onBeforeUnmount(() => {
           </nav>
 
           <div class="flex flex-wrap items-center gap-4 border-t border-line pt-6">
-            <NuxtLink
-              :to="localePath(locale, '/contact')"
-              class="btn"
-              @click="closeMenu"
-            >
+            <NuxtLink :to="localePath(locale, '/contact')" class="btn" @click="closeMenu">
               {{ t('ui.heroCta') }}
               <span class="btn-dot" aria-hidden="true">
                 <AppIcon name="arrow-up-right" size="size-4" />

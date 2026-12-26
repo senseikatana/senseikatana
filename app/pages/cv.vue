@@ -123,15 +123,17 @@ onMounted(() => {
 
     <div class="page-shell pt-10 pb-20 sm:pt-12">
       <div class="mx-auto max-w-3xl">
-        <div v-if="error" id="cv-error" class="rounded-[var(--radius)] border border-line bg-paper-2/50 p-6">
+        <div
+          v-if="error"
+          id="cv-error"
+          class="rounded-[var(--radius)] border border-line bg-paper-2/50 p-6"
+        >
           <p class="meta !text-[0.68rem] !text-signal">
             {{ t('pages.cv.unavailableLabel') }}
           </p>
           <p class="mt-3 text-[0.95rem] leading-relaxed text-mute">
             {{ t('pages.cv.unavailableTitle') }}
-            <a
-              href="mailto:workjourney759@protonmail.com"
-              class="link font-semibold text-ink"
+            <a href="mailto:workjourney759@protonmail.com" class="link font-semibold text-ink"
               >workjourney759@protonmail.com</a
             >.
           </p>
@@ -163,7 +165,9 @@ onMounted(() => {
             </a>
           </div>
 
-          <p class="mt-4 rounded-[calc(var(--radius)*0.55)] border border-line bg-paper-2/45 px-4 py-3 text-[0.86rem] leading-relaxed text-mute">
+          <p
+            class="mt-4 rounded-[calc(var(--radius)*0.55)] border border-line bg-paper-2/45 px-4 py-3 text-[0.86rem] leading-relaxed text-mute"
+          >
             {{ t('pages.cv.note') }}
           </p>
 

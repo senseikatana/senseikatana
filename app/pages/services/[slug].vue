@@ -4,9 +4,8 @@ const { t, locale } = useI18n()
 
 const slug = computed(() => route.path.split('/').filter(Boolean).pop() ?? '')
 
-const { data: service } = await useAsyncData(
-  `service-${route.path}-${locale.value}`,
-  () => fetchService(locale.value, slug.value),
+const { data: service } = await useAsyncData(`service-${route.path}-${locale.value}`, () =>
+  fetchService(locale.value, slug.value),
 )
 
 if (!service.value) {

@@ -4,9 +4,8 @@ const { t, locale } = useI18n()
 
 const slug = computed(() => route.path.split('/').filter(Boolean).pop() ?? '')
 
-const { data: page } = await useAsyncData(
-  `legal-${route.path}-${locale.value}`,
-  () => fetchLegalPage(locale.value, slug.value),
+const { data: page } = await useAsyncData(`legal-${route.path}-${locale.value}`, () =>
+  fetchLegalPage(locale.value, slug.value),
 )
 
 if (!page.value) {
@@ -28,7 +27,9 @@ useHead({
     <div class="page-shell pt-6 sm:pt-10">
       <article class="max-w-3xl">
         <header data-page-hero class="pb-10 sm:pb-14">
-          <p class="kicker"><span class="kicker-mark">//</span>{{ page.kicker || t('ui.legal') }}</p>
+          <p class="kicker">
+            <span class="kicker-mark">//</span>{{ page.kicker || t('ui.legal') }}
+          </p>
           <h1 data-testid="page-title" class="display display-lg reveal mt-5">
             {{ page.title }}
           </h1>

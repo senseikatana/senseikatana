@@ -52,11 +52,9 @@ const variant = computed(() => String(props.index % 4))
           </span>
         </div>
       </div>
-      <span
-        v-if="work.featured"
-        class="chip chip-sm chip-solid absolute right-3 top-3 z-10"
-        >{{ t('common.featured') }}</span
-      >
+      <span v-if="work.featured" class="chip chip-sm chip-solid absolute right-3 top-3 z-10">{{
+        t('common.featured')
+      }}</span>
       <span class="sr-only">{{ t('common.noCover') }}</span>
     </NuxtLink>
 

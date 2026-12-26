@@ -46,7 +46,9 @@ useHead({
           </h1>
           <p class="lead mt-6">{{ post.description }}</p>
           <ul v-if="post.tags?.length" class="mt-6 flex flex-wrap gap-1.5">
-            <li v-for="tag in post.tags ?? []" :key="tag" class="chip chip-sm chip-code">{{ tag }}</li>
+            <li v-for="tag in post.tags ?? []" :key="tag" class="chip chip-sm chip-code">
+              {{ tag }}
+            </li>
           </ul>
         </header>
 

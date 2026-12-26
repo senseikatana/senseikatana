@@ -32,7 +32,9 @@ const { t } = useI18n()
         </span>
       </NuxtLink>
 
-      <div class="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_auto] lg:gap-16 lg:py-12">
+      <div
+        class="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_auto] lg:gap-16 lg:py-12"
+      >
         <div>
           <p class="flex items-center gap-2.5 font-display text-base font-bold tracking-tight">
             <SiteMark height="h-5" />

@@ -36,10 +36,7 @@ useHead({
         <p class="kicker">
           <span class="kicker-mark">//</span>{{ t('pages.resources.howIChoose.kicker') }}
         </p>
-        <h1
-          data-testid="affiliate-title"
-          class="display display-lg reveal mt-5"
-        >
+        <h1 data-testid="affiliate-title" class="display display-lg reveal mt-5">
           {{ t('pages.resources.howIChoose.title') }}
         </h1>
         <p class="lead mt-6">
@@ -55,10 +52,7 @@ useHead({
         aria-labelledby="affiliate-why-title"
         class="mt-12 max-w-3xl border-t border-line pt-10"
       >
-        <h2
-          id="affiliate-why-title"
-          class="display display-sm"
-        >
+        <h2 id="affiliate-why-title" class="display display-sm">
           {{ t('pages.resources.howIChoose.filtersTitle') }}
         </h2>
         <div class="mt-7 grid gap-6 sm:grid-cols-2">
@@ -79,17 +73,14 @@ useHead({
         aria-labelledby="affiliate-method-title"
         class="mt-12 max-w-3xl border-t border-line pt-10"
       >
-        <h2
-          id="affiliate-method-title"
-          class="display display-sm"
-        >
+        <h2 id="affiliate-method-title" class="display display-sm">
           {{ t('pages.resources.howIChoose.methodTitle') }}
         </h2>
         <ol class="mt-7 grid gap-6 sm:grid-cols-2">
           <li v-for="(step, index) in steps" :key="step.title" class="flex gap-4">
-            <span class="meta mt-1 shrink-0 !text-signal"
-              >{{ String(index + 1).padStart(2, '0') }}</span
-            >
+            <span class="meta mt-1 shrink-0 !text-signal">{{
+              String(index + 1).padStart(2, '0')
+            }}</span>
             <div>
               <h3 class="display display-sm">
                 {{ step.title }}
@@ -108,10 +99,7 @@ useHead({
         aria-labelledby="affiliate-checklist-title"
         class="mt-12 max-w-3xl border-t border-line pt-10"
       >
-        <h2
-          id="affiliate-checklist-title"
-          class="display display-sm"
-        >
+        <h2 id="affiliate-checklist-title" class="display display-sm">
           {{ t('pages.resources.howIChoose.checklistTitle') }}
         </h2>
         <ul class="mt-6 space-y-3">
@@ -127,11 +115,7 @@ useHead({
       </section>
 
       <div class="mt-12 max-w-3xl border-t border-line pt-10">
-        <NuxtLink
-          to="/contact"
-          data-testid="affiliate-cta"
-          class="btn group"
-        >
+        <NuxtLink to="/contact" data-testid="affiliate-cta" class="btn group">
           {{ t('pages.resources.cta') }}
         </NuxtLink>
         <p class="mt-4 max-w-xl text-[0.86rem] leading-relaxed text-mute">

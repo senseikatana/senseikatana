@@ -29,10 +29,7 @@ const groups = computed(() => dictionary.value.stackGroups)
           :style="{ '--i': index % 4 }"
         >
           <div>
-            <h3
-              :id="`stack-category-${group.id}`"
-              class="meta !text-[0.8rem] !text-ink"
-            >
+            <h3 :id="`stack-category-${group.id}`" class="meta !text-[0.8rem] !text-ink">
               <span aria-hidden="true" class="mr-2 text-signal">#</span>{{ group.label }}
             </h3>
             <p class="meta mt-2 !text-[0.66rem]">

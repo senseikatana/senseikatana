@@ -22,11 +22,10 @@ useHead({
 
     <div class="page-shell pt-6 sm:pt-10">
       <div data-page-hero class="max-w-2xl pb-10 sm:pb-14">
-        <p class="kicker"><span class="kicker-mark">//</span>{{ t('pages.resources.index.kicker') }}</p>
-        <h1
-          data-testid="affiliate-title"
-          class="display display-lg reveal mt-5"
-        >
+        <p class="kicker">
+          <span class="kicker-mark">//</span>{{ t('pages.resources.index.kicker') }}
+        </p>
+        <h1 data-testid="affiliate-title" class="display display-lg reveal mt-5">
           {{ t('pages.resources.index.title') }}
         </h1>
         <p class="lead mt-6">
@@ -40,9 +39,9 @@ useHead({
         data-testid="affiliate-disclosure"
         class="mt-6 max-w-3xl rounded-[calc(var(--radius)*0.55)] border border-line bg-paper-2/50 px-5 py-4 text-[0.9rem] leading-relaxed text-mute"
       >
-        <span class="meta !text-[0.68rem] !text-ink"
-          >{{ t('pages.resources.disclosureLabel') }}</span
-        ><br />{{ t('pages.resources.disclosure') }}
+        <span class="meta !text-[0.68rem] !text-ink">{{
+          t('pages.resources.disclosureLabel')
+        }}</span><br />{{ t('pages.resources.disclosure') }}
       </p>
 
       <section
@@ -50,10 +49,7 @@ useHead({
         aria-labelledby="affiliate-products-title"
         class="mt-12 max-w-3xl border-t border-line pt-10"
       >
-        <h2
-          id="affiliate-products-title"
-          class="display display-sm"
-        >
+        <h2 id="affiliate-products-title" class="display display-sm">
           {{ t('pages.resources.index.recommendedTitle') }}
         </h2>
         <ul v-if="resourceProducts.length" class="mt-6 grid gap-4 sm:grid-cols-2">
@@ -65,9 +61,7 @@ useHead({
             <p class="meta !text-[0.68rem] !text-signal">
               {{ product.category }}
             </p>
-            <h3
-              class="display display-sm mt-3 transition-colors group-hover:text-signal"
-            >
+            <h3 class="display display-sm mt-3 transition-colors group-hover:text-signal">
               {{ product.title }}
             </h3>
             <p class="mt-3 text-[0.92rem] leading-relaxed text-mute">
@@ -85,7 +79,11 @@ useHead({
               :aria-label="t('common.ariaOpenProduct', { title: product.title })"
               class="link mt-4 inline-flex items-center gap-1.5 text-[0.86rem] font-semibold text-ink transition-colors hover:text-signal"
             >
-              {{ product.affiliate ? t('pages.resources.products.hotmartLink') : t('pages.resources.products.open') }}
+              {{
+                product.affiliate
+                  ? t('pages.resources.products.hotmartLink')
+                  : t('pages.resources.products.open')
+              }}
               <AppIcon name="arrow-up-right" size="size-3.5" />
             </a>
           </li>
@@ -110,10 +108,7 @@ useHead({
         aria-labelledby="affiliate-overview-title"
         class="mt-12 max-w-3xl border-t border-line pt-10"
       >
-        <h2
-          id="affiliate-overview-title"
-          class="display display-sm"
-        >
+        <h2 id="affiliate-overview-title" class="display display-sm">
           {{ t('pages.resources.index.moreTitle') }}
         </h2>
         <ul class="mt-6 grid gap-4 sm:grid-cols-2">
@@ -129,9 +124,7 @@ useHead({
                   : t('pages.resources.metaTesting')
               }}
             </p>
-            <h3
-              class="display display-sm mt-3 transition-colors group-hover:text-signal"
-            >
+            <h3 class="display display-sm mt-3 transition-colors group-hover:text-signal">
               {{ t('pages.resources.index.recommendedTitle') }}
             </h3>
             <p class="mt-3 text-[0.92rem] leading-relaxed text-mute">
@@ -153,9 +146,7 @@ useHead({
             <p class="meta !text-[0.68rem] !text-signal">
               {{ t('pages.resources.index.secondHandKicker') }}
             </p>
-            <h3
-              class="display display-sm mt-3 transition-colors group-hover:text-signal"
-            >
+            <h3 class="display display-sm mt-3 transition-colors group-hover:text-signal">
               {{ t('pages.resources.index.secondHandTitle') }}
             </h3>
             <p class="mt-3 text-[0.92rem] leading-relaxed text-mute">
@@ -177,9 +168,7 @@ useHead({
             <p class="meta !text-[0.68rem] !text-signal">
               {{ t('pages.resources.index.criteriaKicker') }}
             </p>
-            <h3
-              class="display display-sm mt-3 transition-colors group-hover:text-signal"
-            >
+            <h3 class="display display-sm mt-3 transition-colors group-hover:text-signal">
               {{ t('pages.resources.index.criteriaTitle') }}
             </h3>
             <p class="mt-3 text-[0.92rem] leading-relaxed text-mute">
@@ -201,9 +190,7 @@ useHead({
             <p class="meta !text-[0.68rem] !text-signal">
               {{ t('pages.resources.index.faqKicker') }}
             </p>
-            <h3
-              class="display display-sm mt-3 transition-colors group-hover:text-signal"
-            >
+            <h3 class="display display-sm mt-3 transition-colors group-hover:text-signal">
               {{ t('pages.resources.index.faqTitle') }}
             </h3>
             <p class="mt-3 text-[0.92rem] leading-relaxed text-mute">
@@ -223,11 +210,7 @@ useHead({
       </section>
 
       <div class="mt-12 max-w-3xl border-t border-line pt-10">
-        <NuxtLink
-          to="/contact"
-          data-testid="affiliate-cta"
-          class="btn group"
-        >
+        <NuxtLink to="/contact" data-testid="affiliate-cta" class="btn group">
           {{ t('pages.resources.cta') }}
         </NuxtLink>
         <p class="mt-4 max-w-xl text-[0.86rem] leading-relaxed text-mute">

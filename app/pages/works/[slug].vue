@@ -4,20 +4,17 @@ const { t, locale } = useI18n()
 
 const slug = computed(() => route.path.split('/').filter(Boolean).pop() ?? '')
 
-const { data: work } = await useAsyncData(
-  `work-${route.path}-${locale.value}`,
-  () => fetchWork(locale.value, slug.value),
+const { data: work } = await useAsyncData(`work-${route.path}-${locale.value}`, () =>
+  fetchWork(locale.value, slug.value),
 )
 
 if (!work.value) {
   throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
 }
 
-const { data: allWorks } = await useAsyncData(
-  'works-list',
-  () => fetchWorks(locale.value),
-  { watch: [locale] },
-)
+const { data: allWorks } = await useAsyncData('works-list', () => fetchWorks(locale.value), {
+  watch: [locale],
+})
 
 const index = computed(() => (allWorks.value ?? []).findIndex((item) => item.path === route.path))
 const total = computed(() => (allWorks.value ?? []).length)
@@ -113,7 +110,9 @@ useHead({
             {{ t('pages.workDetail.stack') }}
           </dt>
           <dd class="mt-2 flex flex-wrap gap-1.5">
-            <span v-for="tag in work.tags" :key="tag" class="chip chip-sm chip-code">{{ tag }}</span>
+            <span v-for="tag in work.tags" :key="tag" class="chip chip-sm chip-code">{{
+              tag
+            }}</span>
           </dd>
         </div>
       </dl>
@@ -128,10 +127,7 @@ useHead({
       <div
         class="page-shell grid gap-5 py-10 sm:py-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16"
       >
-        <h2
-          :id="`case-section-${sectionIndex}`"
-          class="kicker leading-relaxed !text-ink lg:pt-1"
-        >
+        <h2 :id="`case-section-${sectionIndex}`" class="kicker leading-relaxed !text-ink lg:pt-1">
           <span aria-hidden="true" class="mr-2 text-signal">{{
             String(sectionIndex + 1).padStart(2, '0')
           }}</span>{{ section.title }}

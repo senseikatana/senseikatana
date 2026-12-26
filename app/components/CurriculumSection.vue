@@ -5,11 +5,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section
-    id="experience"
-    aria-labelledby="experience-title"
-    class="section border-t border-line"
-  >
+  <section id="experience" aria-labelledby="experience-title" class="section border-t border-line">
     <div class="page-shell">
       <div
         class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-line pb-7"
@@ -53,7 +49,10 @@ const { t } = useI18n()
             <div>
               <h4 class="display display-sm">{{ entry.role }}</h4>
               <p class="meta mt-2 text-signal">
-                <span aria-hidden="true" class="mr-2 inline-block size-1.5 rounded-full bg-signal align-middle"></span>
+                <span
+                  aria-hidden="true"
+                  class="mr-2 inline-block size-1.5 rounded-full bg-signal align-middle"
+                ></span>
                 {{ entry.org }}
               </p>
               <p class="mt-4 max-w-2xl text-[1rem] leading-relaxed text-mute">

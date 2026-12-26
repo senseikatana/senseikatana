@@ -30,11 +30,7 @@ const { data: services } = await useAsyncData('home-services', () => fetchServic
           class="flex shrink-0 items-center"
           :class="copy === 2 ? 'motion-reduce:hidden' : undefined"
         >
-          <span
-            v-for="chip in techChips"
-            :key="`${copy}-${chip}`"
-            class="marquee-item !py-4"
-          >
+          <span v-for="chip in techChips" :key="`${copy}-${chip}`" class="marquee-item !py-4">
             <span class="display display-sm !tracking-[-0.03em]">{{ chip }}</span>
             <span class="size-2 shrink-0 rounded-full bg-signal"></span>
           </span>
@@ -83,11 +79,7 @@ const { data: services } = await useAsyncData('home-services', () => fetchServic
       aria-labelledby="services-title"
       class="on-ink section relative border-t border-line"
     >
-      <div
-        aria-hidden="true"
-        data-follow-float
-        class="follow-float"
-      >
+      <div aria-hidden="true" data-follow-float class="follow-float">
         <div
           v-for="(service, index) in services ?? []"
           :key="service.path"
@@ -112,7 +104,9 @@ const { data: services } = await useAsyncData('home-services', () => fetchServic
           class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-line pb-7"
         >
           <div>
-            <p class="kicker"><span class="kicker-mark">//</span>{{ t('sections.services.kicker') }}</p>
+            <p class="kicker">
+              <span class="kicker-mark">//</span>{{ t('sections.services.kicker') }}
+            </p>
             <h2 id="services-title" class="display display-lg reveal mt-5 max-w-3xl">
               {{ t('sections.services.title') }}
             </h2>

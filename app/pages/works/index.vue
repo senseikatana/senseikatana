@@ -37,14 +37,17 @@ const { data: works } = await useAsyncData('works', () => fetchWorks(locale.valu
             <AppIcon name="arrow-right" size="size-4" />
           </span>
         </NuxtLink>
-        <span class="meta !text-[0.7rem]">{{ t('pages.works.count', { count: String(works?.length ?? 0).padStart(2, '0') }) }}</span>
+        <span class="meta !text-[0.7rem]">{{
+          t('pages.works.count', { count: String(works?.length ?? 0).padStart(2, '0') })
+        }}</span>
       </div>
     </header>
 
     <section aria-labelledby="works-grid-title" class="page-shell mt-10 pb-20 sm:mt-14">
       <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-5">
         <h2 id="works-grid-title" class="kicker !text-ink">
-          <span class="mr-2 text-signal" aria-hidden="true">//</span>{{ t('pages.works.gridTitle') }}
+          <span class="mr-2 text-signal" aria-hidden="true">//</span
+          >{{ t('pages.works.gridTitle') }}
         </h2>
         <span class="meta !text-[0.68rem]">{{ t('pages.works.gridMeta') }}</span>
       </div>
