@@ -73,3 +73,19 @@ bun run preview
 ```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+
+## Quality checks
+
+```bash
+bun run test        # vitest run (entorno nuxt)
+bun run test:watch  # vitest en modo watch
+bun run typecheck   # vue-tsc sobre los tipos generados por Nuxt
+bun run lint        # eslint
+bun run format      # prettier
+```
+
+## Tailwind CSS
+
+Tailwind v4 está integrado como plugin de Vite (`@tailwindcss/vite`) y se carga desde
+`app/assets/css/main.css`. Las fuentes se declaran a mano con `@source` en ese archivo:
+si añades un directorio nuevo con clases de Tailwind, actualiza las rutas `@source`.

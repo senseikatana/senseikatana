@@ -1,0 +1,6 @@
+@import 'tailwindcss' source(none);
+
+/* Fuentes explícitas: con `source(none)` Tailwind no autodetecta, así que se declaran a mano. */
+@source "../../../app/**/*.{vue,ts}";
+@source "../../../content/**/*.md";
+@source "../../../src/**/*.{vue,ts}";
