@@ -1,0 +1,229 @@
+{
+  "profile": {
+    "name": "Sergio Jurado",
+    "brand": "SenseiKatana",
+    "role": "Fullstack Developer · Logistics · Content Creator",
+    "location": "Tarragona, Spain",
+    "monogram": "(sk):",
+    "availability": "available for projects & collaborations",
+    "email": "workjourney759@protonmail.com",
+    "intro": "Analytical, detail-oriented professional bridging hands-on warehouse logistics with fullstack development and digital content creation. I build practical web tools, keep operations and inventory under control, and create visual content with structured problem-solving and reliability."
+  },
+  "techChips": [
+    "typescript",
+    "bun",
+    "node",
+    "astro",
+    "nuxt",
+    "vue",
+    "react",
+    "python",
+    "fastapi",
+    "postgresql",
+    "prisma",
+    "docker"
+  ],
+  "craftChips": [
+    "fullstack development",
+    "warehouse logistics",
+    "inventory control",
+    "content creation",
+    "photography & video",
+    "3D & multimedia"
+  ],
+  "stats": [
+    { "value": "6", "label": "years across operations, logistics & code" },
+    { "value": "4", "label": "KatanaKit open-source libraries" },
+    { "value": "3", "label": "languages: Spanish · Catalan · English" },
+    { "value": "2", "label": "core stacks: TypeScript & Python" }
+  ],
+  "manifesto": [
+    "Operations come first. Hands-on work in warehouses, deliveries and customer service taught me how software actually gets used: under time pressure, with real stock and real people.",
+    "Fullstack, with clear boundaries. I build with TypeScript, Python, SQL and boring, dependable tooling; domain rules stay readable and the interface stays honest.",
+    "Content is part of the product. From photography and video to 3D and digital content, visual craft and clear communication help people understand what they are looking at.",
+    "Reliability in dynamic environments. I stay analytical, adaptable and committed to continuous learning; I document what matters and finish what I start."
+  ],
+  "facts": [
+    { "label": "based in", "value": "Cambrils · Tarragona" },
+    { "label": "languages", "value": "Spanish (native) · Catalan (comprehension) · English (A2)" },
+    {
+      "label": "certifications",
+      "value": "Forklift operator (counterbalance, reach truck, stackers) · PRL"
+    },
+    {
+      "label": "also",
+      "value": "Category B driving licence · warehouse logistics · customer service"
+    }
+  ],
+  "timeline": [
+    {
+      "role": "Front Desk & Reception Lead",
+      "org": "Municipal Sports Center · Valladolid",
+      "years": "2020",
+      "description": "User registration management and efficient incident resolution."
+    },
+    {
+      "role": "Logistics Delivery Courier",
+      "org": "GlovoApp S.L. · Cambrils",
+      "years": "2021 — 2023",
+      "description": "Home delivery focused on route efficiency. Operational delivery-chain support for restaurant partners."
+    },
+    {
+      "role": "Logistics Delivery Courier",
+      "org": "Uber Eats · Cambrils",
+      "years": "2023",
+      "description": "Route planning and timely distribution of food orders."
+    },
+    {
+      "role": "Logistics Delivery Driver",
+      "org": "Passos de Cuinar · Cambrils",
+      "years": "2024",
+      "description": "Logistics transport of goods ensuring on-time delivery for every shipment."
+    },
+    {
+      "role": "Hospitality Assistant",
+      "org": "Bar Las Cadenas",
+      "years": "2024",
+      "description": "High-standard bar service and direct table service. Supervision of order, thorough cleanliness, and proper venue readiness."
+    },
+    {
+      "role": "Maintenance & Gardening Staff",
+      "org": "Salou City Council",
+      "years": "2025",
+      "description": "Brushcutter operation for the upkeep of public gardens. Planting and phytosanitary floral maintenance across the municipality."
+    },
+    {
+      "role": "Unpaid Warehouse Internship",
+      "org": "Esinsa Gaskets",
+      "years": "2026",
+      "description": "Order picking of studs, washers, bolts, and nuts. Box handling and manual order preparation."
+    },
+    {
+      "role": "Grounds & Gardening Worker",
+      "org": "Fundación Onada · Parque Torre en Dolça",
+      "years": "ongoing",
+      "description": "Brushcutter operation and gutter cleaning. General upkeep and maintenance of park grounds."
+    },
+    {
+      "role": "Independent fullstack developer & content creator",
+      "org": "SenseiKatana · KatanaKit",
+      "years": "2021 — now",
+      "description": "Build web applications for operations and maintain the KatanaKit open-source family: a TypeScript toolkit, SCSS framework, systemd TUI and code-first WordPress setup. Create photography, video, 3D and digital content."
+    }
+  ],
+  "education": [
+    {
+      "program": "Compulsory Secondary Education (E.S.O.)",
+      "school": "Valladolid",
+      "year": "2005 — 2008"
+    },
+    {
+      "program": "Intermediate Vocational Training (CFGM) in Image Laboratory",
+      "school": "Vocational Education",
+      "year": "2008 — 2010"
+    },
+    {
+      "program": "Higher Vocational Training (CFGS) in ICT",
+      "school": "I.E.S. Vega del Prado",
+      "year": "2017 — 2019"
+    },
+    { "program": "Multimedia & 3D Design Course", "school": "ESI Valladolid", "year": "2020" },
+    {
+      "program": "Certified Forklift Operator (Carretons Elevadors)",
+      "school": "IDFO",
+      "year": "2024"
+    },
+    {
+      "program": "Occupational Risk Prevention (PRL)",
+      "school": "Novatecnica · Vila-seca",
+      "year": "2026"
+    },
+    {
+      "program": "Professional Certificate in Commerce & Marketing Assistant (Forklifts & Sales)",
+      "school": "Novatecnica",
+      "year": "2026"
+    }
+  ],
+  "seo": {
+    "defaultDescription": "Sergio Jurado (SenseiKatana) is a fullstack developer, logistics operator and content creator based in Cambrils, Tarragona: web applications, internal tools, integrations and visual content.",
+    "shareDescription": "Fullstack developer, logistics operator and content creator in Cambrils, Tarragona. Web applications, internal tools and visual content."
+  },
+  "home": {
+    "kicker": "Workshop notebook",
+    "title": "Before the first line of code.",
+    "intro": "The best starting point isn’t a list of features. It’s a close look at where a task gets harder than it needs to be.",
+    "steps": [
+      {
+        "title": "Follow the real workflow",
+        "description": "Watch someone do the task. The spreadsheets, shortcuts and handoffs show where the friction is."
+      },
+      {
+        "title": "Build the smallest useful version",
+        "description": "Pick one bottleneck. Try a version that removes it without changing everything around it."
+      },
+      {
+        "title": "Make it easy to hand over",
+        "description": "Write down what changed, why it works and what to check if something breaks."
+      }
+    ],
+    "reading": {
+      "kicker": "From the notebook / 01",
+      "title": "Which rules belong outside the framework?",
+      "description": "A small Nuxt example shows how to separate the rules of the product from the code that connects it to the outside world.",
+      "link": "Read the architecture note"
+    },
+    "next": {
+      "kicker": "Your turn",
+      "title": "What should take one step but takes five?",
+      "description": "Tell me how you do it today and where you get stuck. You don’t need a spec to start the conversation.",
+      "link": "Tell me what’s slowing you down"
+    }
+  },
+  "nav": {
+    "works": "Works",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "affiliate": "Affiliate",
+    "affiliateOverview": "Overview",
+    "affiliateProducts": "Recommended products",
+    "affiliateWhy": "How I choose",
+    "affiliateFaq": "FAQ"
+  },
+  "ui": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "themeSwitch": "Switch to {theme} theme",
+    "light": "light",
+    "dark": "dark",
+    "themeDark": "Dark theme applied",
+    "themeLight": "Light theme applied",
+    "elsewhere": "elsewhere",
+    "backToTop": "Back to top",
+    "privacy": "privacy",
+    "skipToContent": "Skip to content",
+    "navPrimary": "Primary",
+    "navMobile": "Mobile",
+    "elsewhereNav": "Elsewhere",
+    "builtIn": "designed and built in Cambrils · Tarragona",
+    "photosBy": "Photos by",
+    "on": "on",
+    "portraitAlt": "Black-and-white portrait of Sergio Jurado",
+    "hello": "Hello, I'm",
+    "alsoKnownAs": "I'm also known as",
+    "stack": "Stack",
+    "craft": "Craft",
+    "about": "about",
+    "aboutHeading": "From operations to code.",
+    "aboutTagline": "fullstack developer · logistics · content creation",
+    "offTheClock": "Off the clock: photography, video and audiovisual production, 3D and multimedia experiments, and a steady stream of side projects — from logistics tools to open-source libraries.",
+    "curriculum": "curriculum",
+    "expTitle": "Education & experience.",
+    "expNote": "formation first, then the roles — oldest to newest",
+    "education": "education",
+    "experience": "experience",
+    "heroWordOne": "Fullstack",
+    "heroWordTwo": "Developer"
+  }
+}
