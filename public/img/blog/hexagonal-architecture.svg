@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Hexagonal architecture</title>
+  <desc id="desc">A hexagonal lattice with one highlighted central hexagon and connected nodes.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#12323a"/>
+      <stop offset="65%" stop-color="#0b171a"/>
+      <stop offset="100%" stop-color="#071013"/>
+    </radialGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#79dfe0"/>
+      <stop offset="55%" stop-color="#2e8f9b"/>
+      <stop offset="100%" stop-color="#1b4a61"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="38" patternUnits="userSpaceOnUse">
+      <path d="M22 0l22 12.7v25.4L22 50.8 0 38.1V12.7z" fill="none" stroke="#8fd7d8" stroke-opacity="0.13" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <circle cx="260" cy="160" r="190" fill="#2c9aa5" opacity="0.13"/>
+  <circle cx="980" cy="520" r="210" fill="#3557d6" opacity="0.12"/>
+  <g transform="translate(600 338)">
+    <polygon points="0,-168 145,-84 145,84 0,168 -145,84 -145,-84" fill="url(#core)" opacity="0.94"/>
+    <polygon points="0,-118 102,-59 102,59 0,118 -102,59 -102,-59" fill="#0c171a" opacity="0.86"/>
+    <polygon points="0,-118 102,-59 102,59 0,118 -102,59 -102,-59" fill="none" stroke="#8fe5e6" stroke-opacity="0.5" stroke-width="2"/>
+    <text x="0" y="-6" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" letter-spacing="4" fill="#8fe5e6">DOMAIN</text>
+    <text x="0" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="3" fill="#d6ebe8" opacity="0.7">PURE / TESTABLE</text>
+  </g>
+  <g stroke="#8fe5e6" stroke-opacity="0.55" stroke-width="2" fill="none">
+    <path d="M600 170V112"/>
+    <path d="M745 254l58-34"/>
+    <path d="M745 422l58 34"/>
+    <path d="M600 506v58"/>
+    <path d="M455 422l-58 34"/>
+    <path d="M455 254l-58-34"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#e5f3ef">
+    <g transform="translate(600 78)">
+      <rect x="-98" y="-25" width="196" height="50" rx="25" fill="#10282d" stroke="#6fd6d8" stroke-opacity="0.5"/>
+      <text x="0" y="6" text-anchor="middle">ADAPTERS</text>
+    </g>
+    <g transform="translate(868 210)">
+      <rect x="-80" y="-25" width="160" height="50" rx="25" fill="#101a33" stroke="#7e9df5" stroke-opacity="0.55"/>
+      <text x="0" y="6" text-anchor="middle">HTTP</text>
+    </g>
+    <g transform="translate(868 466)">
+      <rect x="-88" y="-25" width="176" height="50" rx="25" fill="#101a33" stroke="#7e9df5" stroke-opacity="0.55"/>
+      <text x="0" y="6" text-anchor="middle">PRISMA</text>
+    </g>
+    <g transform="translate(600 598)">
+      <rect x="-88" y="-25" width="176" height="50" rx="25" fill="#231914" stroke="#f2925f" stroke-opacity="0.6"/>
+      <text x="0" y="6" text-anchor="middle">PORTS</text>
+    </g>
+    <g transform="translate(332 466)">
+      <rect x="-96" y="-25" width="192" height="50" rx="25" fill="#10282d" stroke="#6fd6d8" stroke-opacity="0.5"/>
+      <text x="0" y="6" text-anchor="middle">USECASES</text>
+    </g>
+    <g transform="translate(332 210)">
+      <rect x="-84" y="-25" width="168" height="50" rx="25" fill="#10282d" stroke="#6fd6d8" stroke-opacity="0.5"/>
+      <text x="0" y="6" text-anchor="middle">TESTS</text>
+    </g>
+  </g>
+  <g transform="translate(64 60)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="0" y="0" font-size="18" letter-spacing="4" fill="#8fb3b0">ARCHITECTURE / NUXT 4</text>
+  </g>
+  <g transform="translate(1136 628)" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="0" y="0" font-size="18" letter-spacing="4" fill="#8fb3b0">PORTS &amp; ADAPTERS</text>
+  </g>
+</svg>

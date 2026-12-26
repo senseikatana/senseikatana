@@ -1,15 +1,15 @@
 ---
 title: 'Plate Numerology'
 summary: 'Numerology plate generator, built as a side project.'
-description: 'A numerology plate generator built for the fun of shipping something small from start to finish.'
-tags: [side, project, typescript, open, source]
+description: 'Numerology plate generator, built as a side project.'
+tags: ['side project', 'typescript', 'open source']
 liveUrl: ''
 sourceUrl: 'https://github.com/senseikatana/numplate'
 year: '2026'
 role: 'Build'
 client: 'Personal project'
 category: ''
-sortOrder: 2026
+sortOrder: 6
 featured: false
 sections:
   - title: 'the brief'

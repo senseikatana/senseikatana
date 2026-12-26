@@ -1,0 +1,10 @@
+node_modules
+.nuxt
+.output
+.data
+bun.lock
+public
+
+# El contenido se formatea a mano: los bloques de código son ejemplos
+# literales del sitio original y no deben reescribirse.
+content

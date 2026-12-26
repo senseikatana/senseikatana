@@ -4,7 +4,6 @@ description: 'Dashboards, ERP, WMS and POS that replace parallel spreadsheets an
 summary: 'Dashboards, ERP, WMS and POS that replace parallel spreadsheets and processes only one person understands.'
 icon: 'panels-top-left'
 order: 2
-sections:
 ---
 
 ## What I build

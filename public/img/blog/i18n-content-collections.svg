@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Content collections in three languages</title>
+  <desc id="desc">Three overlapping content cards labelled EN, ES and CA connected by thin lines on a dark background.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#14343a"/>
+      <stop offset="60%" stop-color="#0c171a"/>
+      <stop offset="100%" stop-color="#081013"/>
+    </radialGradient>
+    <linearGradient id="petrol" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6fd6d8"/>
+      <stop offset="100%" stop-color="#157b88"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9bb8ff"/>
+      <stop offset="100%" stop-color="#3557d6"/>
+    </linearGradient>
+    <linearGradient id="terra" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffb07a"/>
+      <stop offset="100%" stop-color="#d4571f"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <circle cx="230" cy="140" r="210" fill="#2c9aa5" opacity="0.14"/>
+  <circle cx="990" cy="540" r="250" fill="#d4571f" opacity="0.12"/>
+  <g fill="none" stroke="#7bd7d9" stroke-opacity="0.35" stroke-width="1.5">
+    <path d="M165 500c110-150 250-220 435-220"/>
+    <path d="M600 280c185 0 325 70 435 220"/>
+  </g>
+  <g transform="translate(95 170) rotate(-7 210 170)">
+    <rect width="420" height="340" rx="26" fill="#10262b" stroke="#2c9aa5" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="28" y="28" width="84" height="44" rx="12" fill="url(#petrol)"/>
+    <text x="70" y="58" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#071417">EN</text>
+    <rect x="28" y="104" width="250" height="14" rx="7" fill="#e9f2ee" opacity="0.75"/>
+    <rect x="28" y="134" width="330" height="10" rx="5" fill="#b7c9c5" opacity="0.35"/>
+    <rect x="28" y="158" width="290" height="10" rx="5" fill="#b7c9c5" opacity="0.25"/>
+    <rect x="28" y="210" width="364" height="96" rx="14" fill="#0a171a" stroke="#ffffff" stroke-opacity="0.1"/>
+    <rect x="48" y="232" width="150" height="10" rx="5" fill="#6fd6d8" opacity="0.7"/>
+    <rect x="48" y="256" width="248" height="10" rx="5" fill="#ffffff" opacity="0.28"/>
+    <rect x="48" y="280" width="210" height="10" rx="5" fill="#ffffff" opacity="0.18"/>
+  </g>
+  <g transform="translate(600 240) rotate(4 210 170)" style="mix-blend-mode: normal">
+    <rect width="420" height="340" rx="26" fill="#151d33" stroke="#7e9df5" stroke-opacity="0.6" stroke-width="2"/>
+    <rect x="28" y="28" width="84" height="44" rx="12" fill="url(#blue)"/>
+    <text x="70" y="58" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#071417">ES</text>
+    <rect x="28" y="104" width="280" height="14" rx="7" fill="#eef1ff" opacity="0.8"/>
+    <rect x="28" y="134" width="342" height="10" rx="5" fill="#bcc7e8" opacity="0.38"/>
+    <rect x="28" y="158" width="262" height="10" rx="5" fill="#bcc7e8" opacity="0.26"/>
+    <rect x="28" y="210" width="364" height="96" rx="14" fill="#0c1224" stroke="#ffffff" stroke-opacity="0.1"/>
+    <rect x="48" y="232" width="176" height="10" rx="5" fill="#9bb8ff" opacity="0.78"/>
+    <rect x="48" y="256" width="230" height="10" rx="5" fill="#ffffff" opacity="0.3"/>
+    <rect x="48" y="280" width="194" height="10" rx="5" fill="#ffffff" opacity="0.2"/>
+  </g>
+  <g transform="translate(390 300) rotate(11 190 150)">
+    <rect width="380" height="300" rx="26" fill="#231914" stroke="#f2925f" stroke-opacity="0.6" stroke-width="2"/>
+    <rect x="26" y="26" width="78" height="44" rx="12" fill="url(#terra)"/>
+    <text x="65" y="56" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#1b0d07">CA</text>
+    <rect x="26" y="98" width="236" height="14" rx="7" fill="#fff0e6" opacity="0.82"/>
+    <rect x="26" y="126" width="306" height="10" rx="5" fill="#e6c7b5" opacity="0.4"/>
+    <rect x="26" y="150" width="260" height="10" rx="5" fill="#e6c7b5" opacity="0.28"/>
+    <rect x="26" y="194" width="328" height="76" rx="14" fill="#170e0a" stroke="#ffffff" stroke-opacity="0.09"/>
+    <rect x="46" y="214" width="138" height="10" rx="5" fill="#ffb07a" opacity="0.85"/>
+    <rect x="46" y="238" width="220" height="10" rx="5" fill="#ffffff" opacity="0.28"/>
+  </g>
+  <g transform="translate(64 590)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="0" y="0" font-size="18" letter-spacing="4" fill="#8fb3b0">CONTENT / I18N / NUXT</text>
+  </g>
+  <g transform="translate(1136 590)" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="0" y="0" font-size="18" letter-spacing="4" fill="#8fb3b0">01 — 03</text>
+  </g>
+</svg>

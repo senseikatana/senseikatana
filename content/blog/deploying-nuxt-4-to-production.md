@@ -2,8 +2,10 @@
 title: 'Deploying Nuxt 4 to Production'
 date: '2025-07-20'
 readingTime: '2 min'
-excerpt: 'A step-by-step guide to deploying a Nuxt 4 application on Vercel, Railway or a VPS with Docker.'
-tags: [deployment, nuxt, docker, vercel, devops]
+description: 'A step-by-step guide to deploying a Nuxt 4 application on Vercel, Railway or a VPS with Docker.'
+tags: ['deployment', 'nuxt', 'docker', 'vercel', 'devops']
+cover: '/img/blog/deploying-nuxt.svg'
+coverAlt: "Release pipeline connecting a build to Vercel, Railway and Docker"
 draft: false
 ---
 
@@ -32,7 +34,7 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'vercel',
   },
-})
+});
 ```
 
 ### 2. Railway

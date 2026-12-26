@@ -32,10 +32,22 @@
     "3D & multimedia"
   ],
   "stats": [
-    { "value": "6", "label": "years across operations, logistics & code" },
-    { "value": "4", "label": "KatanaKit open-source libraries" },
-    { "value": "3", "label": "languages: Spanish · Catalan · English" },
-    { "value": "2", "label": "core stacks: TypeScript & Python" }
+    {
+      "value": "6",
+      "label": "years across operations, logistics & code"
+    },
+    {
+      "value": "4",
+      "label": "KatanaKit open-source libraries"
+    },
+    {
+      "value": "3",
+      "label": "languages: Spanish · Catalan · English"
+    },
+    {
+      "value": "2",
+      "label": "core stacks: TypeScript & Python"
+    }
   ],
   "manifesto": [
     "Operations come first. Hands-on work in warehouses, deliveries and customer service taught me how software actually gets used: under time pressure, with real stock and real people.",
@@ -44,8 +56,14 @@
     "Reliability in dynamic environments. I stay analytical, adaptable and committed to continuous learning; I document what matters and finish what I start."
   ],
   "facts": [
-    { "label": "based in", "value": "Cambrils · Tarragona" },
-    { "label": "languages", "value": "Spanish (native) · Catalan (comprehension) · English (A2)" },
+    {
+      "label": "based in",
+      "value": "Cambrils · Tarragona"
+    },
+    {
+      "label": "languages",
+      "value": "Spanish (native) · Catalan (comprehension) · English (A2)"
+    },
     {
       "label": "certifications",
       "value": "Forklift operator (counterbalance, reach truck, stackers) · PRL"
@@ -127,7 +145,11 @@
       "school": "I.E.S. Vega del Prado",
       "year": "2017 — 2019"
     },
-    { "program": "Multimedia & 3D Design Course", "school": "ESI Valladolid", "year": "2020" },
+    {
+      "program": "Multimedia & 3D Design Course",
+      "school": "ESI Valladolid",
+      "year": "2020"
+    },
     {
       "program": "Certified Forklift Operator (Carretons Elevadors)",
       "school": "IDFO",
@@ -184,11 +206,13 @@
     "services": "Services",
     "about": "About",
     "contact": "Contact",
-    "affiliate": "Affiliate",
-    "affiliateOverview": "Overview",
-    "affiliateProducts": "Recommended products",
-    "affiliateWhy": "How I choose",
-    "affiliateFaq": "FAQ"
+    "resources": "Resources",
+    "resourcesOverview": "Overview",
+    "resourcesProducts": "Recommended products",
+    "resourcesHowIChoose": "How I choose",
+    "resourcesFaq": "FAQ",
+    "resourcesSecondHand": "Second hand",
+    "journal": "Journal"
   },
   "ui": {
     "openMenu": "Open menu",
@@ -211,6 +235,7 @@
     "on": "on",
     "portraitAlt": "Black-and-white portrait of Sergio Jurado",
     "hello": "Hello, I'm",
+    "heroAka": "aka",
     "alsoKnownAs": "I'm also known as",
     "stack": "Stack",
     "craft": "Craft",
@@ -224,6 +249,390 @@
     "education": "education",
     "experience": "experience",
     "heroWordOne": "Fullstack",
-    "heroWordTwo": "Developer"
-  }
+    "heroWordTwo": "Developer",
+    "palette": "Search",
+    "paletteTitle": "Quick jump",
+    "palettePlaceholder": "Search pages, projects, articles…",
+    "paletteEmpty": "Nothing matches that search.",
+    "paletteHint": "↑ ↓ to move · ↵ to open",
+    "paletteClose": "Close search",
+    "paletteActions": "Actions",
+    "paletteSections": "Sections",
+    "paletteLanguage": "Language",
+    "navSeeAll": "see all",
+    "navComingSoon": "This section is being prepared.",
+    "resourcesProductsDesc": "Courses and infoproducts that survived a real project.",
+    "resourcesOverviewDesc": "What this page is: the tools I recommend, the gear I resell and the method behind both.",
+    "resourcesSecondHandDesc": "Gear I no longer use, sold directly or listed on Wallapop and Vinted.",
+    "resourcesHowIChooseDesc": "The filters and the method behind every recommendation.",
+    "resourcesFaqDesc": "Disclosure, commissions and how to suggest a product.",
+    "aboutDesc": "From the warehouse floor to the code, with the curriculum in between.",
+    "heroCta": "let's talk",
+    "heroCtaWorks": "see the work",
+    "email": "Email",
+    "paletteCurrent": "current",
+    "hintToggleTheme": "toggle theme",
+    "hintSayHi": "say hi",
+    "legal": "legal"
+  },
+  "sections": {
+    "work": {
+      "kicker": "selected work",
+      "title": "Six things I made, and what they changed.",
+      "meta": "2021 — 2026 · software for operations",
+      "all": "all works · project pages"
+    },
+    "services": {
+      "kicker": "services",
+      "title": "From the warehouse floor to the front end.",
+      "meta": "06 services · end to end"
+    },
+    "stack": {
+      "kicker": "toolkit",
+      "title": "The tools that earn their keep.",
+      "meta": "grouped by where they do the work",
+      "note": "no percentages, no skill bars — only the things i am happy to be left alone with."
+    },
+    "contact": {
+      "kicker": "say hi",
+      "title": "Let's build something useful.",
+      "body": "From an operations tool or internal dashboard to a website or visual content, tell me what you need and I'll answer with a clear plan.",
+      "channelsTitle": "Direct channels",
+      "channelsIntro": "No corporate inbox and no ticket system: pick the channel that is fastest for you and write directly to me.",
+      "responseTime": "answer within ~24h on weekdays",
+      "telegram": "Telegram",
+      "telegramHint": "Quick questions and files. Usually the fastest way to reach me.",
+      "whatsapp": "WhatsApp Business",
+      "whatsappHint": "Voice notes, photos and documents. Good for quick briefs.",
+      "email": "Email",
+      "emailHint": "Best for detailed briefs, proposals and anything with attachments.",
+      "linkedin": "LinkedIn",
+      "linkedinHint": "Say hello and check my public profile.",
+      "github": "GitHub",
+      "githubHint": "The code behind the projects.",
+      "basedIn": "based in",
+      "languages": "languages",
+      "languagesValue": "Spanish · Catalan · English",
+      "availability": "availability",
+      "projects": "projects & collaborations",
+      "form": {
+        "channelLabel": "send it through",
+        "channelEmail": "email form",
+        "channelWhatsapp": "whatsapp",
+        "channelTelegram": "telegram",
+        "name": "Name",
+        "email": "Email",
+        "message": "Message",
+        "namePlaceholder": "Your name",
+        "emailPlaceholder": "you@company.com",
+        "messagePlaceholder": "What are you building, and what's stuck?",
+        "submit": "Send message",
+        "submitWhatsapp": "Open WhatsApp",
+        "submitTelegram": "Open Telegram",
+        "sending": "Sending…",
+        "sent": "Message sent — I will reply soon.",
+        "opened": "Opening your app with the message ready.",
+        "note": "no newsletter, no CRM — just me.",
+        "error": "Something went wrong. Try another channel or write me directly.",
+        "directNote": "Prefer your own mail app?",
+        "mailFallback": "Open the mail draft",
+        "mailSubject": "Project enquiry for Sergio Jurado",
+        "directGreeting": "Hi Sergio, I'm {name}."
+      }
+    }
+  },
+  "common": {
+    "pinned": "pinned",
+    "readPost": "read post",
+    "viewProject": "View project",
+    "liveSite": "Live site",
+    "viewSource": "View source",
+    "exploreService": "explore service",
+    "noCover": "No cover image",
+    "featured": "featured",
+    "ariaViewProject": "View the {title} project",
+    "ariaViewProjectDetails": "View the {title} project details",
+    "ariaViewSource": "View source for {title}",
+    "ariaLiveSite": "Visit live site for {title}",
+    "ariaReadMoreService": "Read more about {title}",
+    "ariaReadPost": "Read {title}",
+    "ariaOpenListing": "Open the listing for {title}",
+    "ariaOpenProduct": "Open {title}",
+    "ariaOpenMaterial": "Open the promotional material for {title}",
+    "toolsCount": "{count} tools",
+    "minLabel": "min",
+    "website": "Website",
+    "notFoundProject": "Project not found",
+    "notFoundService": "Service not found",
+    "notFoundPost": "Post not found",
+    "notFoundPage": "Page not found",
+    "devBadge": "dev"
+  },
+  "pages": {
+    "works": {
+      "seoTitle": "Works — Sergio Jurado",
+      "seoDescription": "Every project in one place: the brief, the decisions, the stack and the result.",
+      "kicker": "works · project pages",
+      "title": "Projects, and how they were built.",
+      "intro": "Every project in one place: the brief, the decisions, the stack and the result. Open a project page for the full case study, or jump straight to the live site or source code.",
+      "cta": "Start a project",
+      "count": "{count} projects",
+      "gridTitle": "all work",
+      "gridMeta": "internal project pages"
+    },
+    "workDetail": {
+      "kicker": "works · case study",
+      "back": "all works",
+      "live": "Visit live site",
+      "source": "View source",
+      "role": "role",
+      "period": "period",
+      "client": "client",
+      "stack": "stack",
+      "linksAria": "Project links",
+      "talk": "talk about a project like this",
+      "moreAria": "More case studies",
+      "previous": "previous",
+      "next": "next"
+    },
+    "services": {
+      "seoTitle": "Services — Sergio Jurado",
+      "seoDescription": "From the warehouse floor to the front end: websites, internal tools, integrations and visual content, delivered end to end.",
+      "kicker": "services",
+      "title": "Services built for real operations.",
+      "intro": "From the warehouse floor to the front end: websites, internal tools, integrations and visual content, delivered end to end. Open a service for what it includes and how it works.",
+      "sectionTitle": "From the warehouse floor to the front end.",
+      "meta": "06 services · end to end"
+    },
+    "serviceDetail": {
+      "back": "all services",
+      "cta": "Talk about a project"
+    },
+    "blog": {
+      "seoTitle": "Blog — Sergio Jurado",
+      "seoDescription": "Field notes on web engineering: architecture, testing and deployments.",
+      "kicker": "writing",
+      "title": "Field notes on web engineering",
+      "intro": "Architecture, testing and deployments, written the day I needed them: what worked, what broke and what I would do differently.",
+      "entries": "{count} entries",
+      "back": "all writing"
+    },
+    "contact": {
+      "seoTitle": "Contact — Sergio Jurado",
+      "seoDescription": "Telegram, WhatsApp Business or email: pick the channel that suits you. Web applications, internal tools, integrations or visual content.",
+      "kicker": "contact"
+    },
+    "resources": {
+      "back": "resources",
+      "disclosureLabel": "disclosure",
+      "disclosure": "Some links on this page are affiliate links. If you buy through them I may earn a commission at no extra cost to you. I only recommend products I have used myself. Second-hand items are sold by me or listed on Wallapop and Vinted, and those links pay me nothing.",
+      "disclosureShort": "Some links on this page are affiliate links. If you buy through them I may earn a commission at no extra cost to you. I only recommend products I have used myself.",
+      "cta": "Suggest a tool or ask a question",
+      "footerMeta": "Sergio Jurado · Cambrils · Tarragona · recommendations are revisited when products, prices or terms change.",
+      "metaListed": "{count} listed",
+      "metaTesting": "in testing",
+      "index": {
+        "seoTitle": "Resources — Sergio Jurado",
+        "seoDescription": "Tools, courses and gear worth your money: what I recommend (and earn a commission on) and what I am reselling second hand.",
+        "kicker": "resources · tools & gear",
+        "title": "Tools I recommend for code, operations and visual content",
+        "intro": "I’m Sergio Jurado — fullstack developer, logistics operator and content creator from Cambrils. This is where I keep the tools, courses and resources that survived real work, explained with their trade-offs instead of hype — plus the gear I no longer need and am reselling.",
+        "recommendedTitle": "Recommended courses & infoproducts",
+        "recommendedEmpty": "The first courses and tools are being tested. When one survives a real project it will be listed here with its price, trade-offs and Hotmart link.",
+        "allProducts": "all recommended products",
+        "moreTitle": "More about how this page works",
+        "productsDesc": "The products that survived a real project, with their price, trade-offs and Hotmart link.",
+        "secondHandKicker": "second hand",
+        "secondHandTitle": "Gear I no longer need",
+        "secondHandDesc": "Hardware and equipment I am not using anymore: sold directly or listed on Wallapop and Vinted.",
+        "criteriaKicker": "criteria & method",
+        "criteriaTitle": "What earns a recommendation",
+        "criteriaDesc": "How I filter tools, test them on real work and decide where a product does not fit.",
+        "faqKicker": "faq",
+        "faqTitle": "Questions people actually ask",
+        "faqDesc": "Disclosure, commissions, topics and how to suggest a tool or course.",
+        "ariaOpenProducts": "Open Recommended courses & infoproducts",
+        "ariaOpenSecondHand": "Open Gear I no longer need",
+        "ariaOpenCriteria": "Open What earns a recommendation",
+        "ariaOpenFaq": "Open Questions people actually ask"
+      },
+      "products": {
+        "seoTitle": "Recommended products — Sergio Jurado",
+        "seoDescription": "Only products that survived a real project make this list.",
+        "kicker": "resources · recommended products",
+        "title": "Recommended courses & infoproducts",
+        "intro": "Only products that survived a real project make this list. Each entry states its price, trade-offs and who it is not for.",
+        "sectionTitle": "Courses & infoproducts",
+        "affiliateNote": "affiliate link · price unchanged",
+        "hotmartLink": "hotmart link",
+        "material": "material",
+        "empty": "The first courses and tools are being tested. When one survives a real project it will be listed here with its price, trade-offs and Hotmart link.",
+        "open": "open"
+      },
+      "secondHand": {
+        "seoTitle": "Second hand — Sergio Jurado",
+        "seoDescription": "Hardware and equipment I no longer use: sold directly or listed on Wallapop and Vinted, with condition and price in plain text.",
+        "kicker": "resources · second hand",
+        "title": "Gear I no longer need",
+        "intro": "Some things are only useful once. Instead of letting them sit in a box, I sell them: some directly from Cambrils, others listed on Wallapop and Vinted. Every entry states the condition, the price and where the item actually lives.",
+        "noteLabel": "note",
+        "note": "Prices and availability come from the platform listing, so they can change without notice. These links pay me nothing: no commission, no affiliate programme, just a second life for the gear.",
+        "availableTitle": "Available now",
+        "sold": "sold",
+        "seeListing": "see the listing",
+        "empty": "Nothing is listed at the moment. The list refreshes every few weeks — ask me through the contact page if you are looking for something specific.",
+        "directSale": "Direct sale",
+        "externalListing": "External listing",
+        "cta": "Ask about a piece of gear",
+        "footerMeta": "Sergio Jurado · Cambrils · Tarragona · handovers in Cambrils and Tarragona, shipping available for bigger pieces."
+      },
+      "faq": {
+        "seoTitle": "FAQ — Sergio Jurado",
+        "seoDescription": "Straight answers about disclosure, commissions and how tools get on the list.",
+        "kicker": "resources · faq",
+        "title": "Questions people actually ask",
+        "intro": "Straight answers about disclosure, commissions and how tools get on the list.",
+        "sectionTitle": "Frequently asked questions",
+        "items": [
+          {
+            "question": "Do affiliate links cost me more?",
+            "answer": "No. The price is set by the seller and is the same whether you use my link or not. If a link is an affiliate link, it is labelled."
+          },
+          {
+            "question": "Do you only recommend what pays?",
+            "answer": "No. Plenty of tools I use daily have no affiliate programme at all, and they can be mentioned just as easily. Commission never decides whether something is worth writing about."
+          },
+          {
+            "question": "What topics do you cover?",
+            "answer": "Fullstack development, logistics and inventory operations, and visual content production — the three areas in my CV. If I have not used a tool in one of those areas, I do not review it."
+          },
+          {
+            "question": "Can I suggest a tool or course?",
+            "answer": "Yes. Send it through the contact page with what problem it solves and what you liked or disliked. I test suggestions the same way as everything else."
+          },
+          {
+            "question": "Do you sell anything yourself?",
+            "answer": "Yes — the hardware and equipment I no longer use. Each piece states its condition and price, and the listing lives either with me or on Wallapop and Vinted. Those links pay me nothing."
+          },
+          {
+            "question": "How do the Hotmart links work?",
+            "answer": "They are affiliate links: the price is set by the seller and stays the same for you, and I get a commission if you buy. The promotional material Hotmart provides for each product is linked next to it, so you can check the syllabus before paying."
+          }
+        ]
+      },
+      "howIChoose": {
+        "seoTitle": "How I choose — Sergio Jurado",
+        "seoDescription": "The rules I apply before a link goes live: real work, three lenses and the reader before the commission.",
+        "kicker": "resources · how I choose",
+        "title": "What earns a recommendation",
+        "intro": "A recommendation has to survive a real project and a clear explanation of where it falls short. These are the rules I apply before a link goes live.",
+        "filtersTitle": "The three filters",
+        "filters": [
+          {
+            "title": "Tested in real work",
+            "body": "Every recommendation has to survive a real project — an ERP build, a warehouse shift or a video edit. If it only looks good in a demo, it does not make the list."
+          },
+          {
+            "title": "Three lenses, one page",
+            "body": "I work across fullstack development, logistics operations and visual content creation. That mix shapes the categories I follow: developer tooling, inventory and commerce software, and production resources."
+          },
+          {
+            "title": "The reader comes before the commission",
+            "body": "No commission is worth recommending something that does not fit. If a better free option exists, I will say so before mentioning a paid one."
+          }
+        ],
+        "methodTitle": "How I test before recommending",
+        "steps": [
+          {
+            "title": "Start from a real problem",
+            "body": "A tool earns a place only when it removes a specific friction: a manual stock count, a repeated deployment or a slow edit. Start with the workflow, not the catalogue."
+          },
+          {
+            "title": "Read the price, licence and limits",
+            "body": "Check renewals, seats, export options, data handling and the refund window before spending time on it. A cheap tool that traps your data is expensive."
+          },
+          {
+            "title": "Use it on a real project",
+            "body": "Build the feature, run the inventory or finish the edit. Keep notes on setup time, rough edges and the things the documentation hides."
+          },
+          {
+            "title": "Write the trade-offs, then the link",
+            "body": "Publish what it solved and where it fell short, including who should not buy it. Disclose the affiliate relationship clearly above the first link."
+          },
+          {
+            "title": "Review and retire",
+            "body": "Recheck prices and features on a schedule. When a product changes terms or stops being worth it, remove it. A stale recommendation costs trust."
+          }
+        ],
+        "checklistTitle": "Before a link goes live",
+        "checklist": [
+          "The affiliate relationship is disclosed above the first link.",
+          "Every claim traces back to something I used or verified myself.",
+          "The recommendation fits the reader’s problem, not the highest commission.",
+          "Price, licence and refund terms are stated plainly.",
+          "Who the product is not for is written down too."
+        ]
+      },
+      "openPage": "open page"
+    },
+    "cv": {
+      "seoTitle": "CV — Sergio Jurado",
+      "seoDescription": "Sergio Jurado — CV, available at this direct link.",
+      "kicker": "private",
+      "statusChecking": "Checking CV…",
+      "statusLoaded": "CV loaded.",
+      "unavailableLabel": "CV unavailable",
+      "unavailableNoKey": "This CV is not available right now. Ask for a fresh link.",
+      "unavailableOldBrowser": "This browser cannot decrypt the CV here. Open the link over HTTPS in a modern browser.",
+      "unavailableDecrypt": "This CV could not be decrypted. Ask for a fresh link.",
+      "unavailableTitle": "This CV is not linked from the public pages. If you need it, write to",
+      "openPdf": "Open PDF",
+      "downloadCv": "Download CV",
+      "note": "The PDF was decrypted in this browser and nothing was uploaded anywhere. You can close this tab when you are done."
+    }
+  },
+  "stackGroups": [
+    {
+      "id": "frontend",
+      "label": "frontend",
+      "note": "the interface, from markup to interaction",
+      "tools": ["astro", "nuxt 4", "vue", "react", "typescript", "tailwind css", "scss"]
+    },
+    {
+      "id": "backend",
+      "label": "backend",
+      "note": "APIs, data and integrations",
+      "tools": ["node.js", "bun", "python", "fastapi", "postgresql", "prisma", "sqlalchemy"]
+    },
+    {
+      "id": "design",
+      "label": "design",
+      "note": "interface, content and visual craft",
+      "tools": [
+        "design tokens",
+        "data modelling",
+        "accessibility",
+        "technical seo",
+        "photography & audiovisual",
+        "multimedia & 3D",
+        "i18n (es · ca · en)"
+      ]
+    },
+    {
+      "id": "tooling",
+      "label": "tooling",
+      "note": "what keeps the operation and the repo honest",
+      "tools": [
+        "git",
+        "docker",
+        "vitest",
+        "cloudflare",
+        "github actions",
+        "inventory control",
+        "forklift operation",
+        "office software",
+        "maintenance & gardening"
+      ]
+    }
+  ]
 }

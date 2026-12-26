@@ -4,7 +4,6 @@ description: 'Core Web Vitals, indexing and technical content. Fewer ranking pro
 summary: 'Core Web Vitals, indexing and technical content. Fewer ranking promises, more measurable data.'
 icon: 'gauge'
 order: 4
-sections:
 ---
 
 ## What I check

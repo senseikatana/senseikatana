@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Testing with Vitest</title>
+  <desc id="desc">A terminal-style test report with passing checks and a large green check mark.</desc>
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="45%" r="80%">
+      <stop offset="0%" stop-color="#12352f"/>
+      <stop offset="60%" stop-color="#0b1718"/>
+      <stop offset="100%" stop-color="#071012"/>
+    </radialGradient>
+    <linearGradient id="pass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8af0c2"/>
+      <stop offset="100%" stop-color="#1b9a7a"/>
+    </linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#102326"/>
+      <stop offset="100%" stop-color="#0a1719"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g opacity="0.16" stroke="#8af0c2" stroke-width="1">
+    <path d="M0 135h1200M0 270h1200M0 405h1200M0 540h1200"/>
+    <path d="M150 0v675M300 0v675M450 0v675M600 0v675M750 0v675M900 0v675M1050 0v675"/>
+  </g>
+  <circle cx="930" cy="170" r="200" fill="#1b9a7a" opacity="0.14"/>
+  <g transform="translate(90 125)">
+    <rect width="720" height="430" rx="24" fill="url(#win)" stroke="#8af0c2" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="1" y="1" width="718" height="52" rx="23" fill="#0d1f22"/>
+    <circle cx="34" cy="27" r="7" fill="#f2925f"/>
+    <circle cx="58" cy="27" r="7" fill="#f2cf72"/>
+    <circle cx="82" cy="27" r="7" fill="#8af0c2"/>
+    <text x="120" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#93b5af">bun run test</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#dcefe9">
+      <g transform="translate(40 104)">
+        <text x="0" y="0" fill="#8af0c2">✓</text>
+        <text x="42" y="0">composables/useSlugify.test.ts</text>
+        <text x="570" y="0" text-anchor="end" fill="#8fb3b0" font-size="16">12 ms</text>
+      </g>
+      <g transform="translate(40 162)">
+        <text x="0" y="0" fill="#8af0c2">✓</text>
+        <text x="42" y="0">stores/cart.test.ts</text>
+        <text x="570" y="0" text-anchor="end" fill="#8fb3b0" font-size="16">18 ms</text>
+      </g>
+      <g transform="translate(40 220)">
+        <text x="0" y="0" fill="#8af0c2">✓</text>
+        <text x="42" y="0">components/__tests__/CartSlideover.test.ts</text>
+        <text x="570" y="0" text-anchor="end" fill="#8fb3b0" font-size="16">31 ms</text>
+      </g>
+      <g transform="translate(40 278)">
+        <text x="0" y="0" fill="#8af0c2">✓</text>
+        <text x="42" y="0">hexagonal/use-cases.test.ts</text>
+        <text x="570" y="0" text-anchor="end" fill="#8fb3b0" font-size="16">14 ms</text>
+      </g>
+      <g transform="translate(40 350)" font-size="17">
+        <text x="0" y="0" fill="#f2925f">PASS</text>
+        <text x="60" y="0" fill="#dcefe9">Tests</text>
+        <text x="570" y="0" text-anchor="end" fill="#8af0c2">32 passed (32)</text>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(905 338)">
+    <circle r="142" fill="#0c1a1c" stroke="#8af0c2" stroke-opacity="0.35" stroke-width="2"/>
+    <circle r="106" fill="url(#pass)"/>
+    <path d="M-46 4l34 36 62-78" fill="none" stroke="#071316" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(64 612)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="0" y="0" font-size="18" letter-spacing="4" fill="#8fb3b0">TESTING / VITEST / NUXT 4</text>
+  </g>
+</svg>

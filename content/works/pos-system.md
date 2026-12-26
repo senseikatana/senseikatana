@@ -1,15 +1,15 @@
 ---
 title: 'POS System'
 summary: 'Point of sale configurable per business domain, with a hexagonal core and atomic transactions.'
-description: '|-'
-tags: [nuxt, vue, typescript, prisma, postgresql, tailwind]
+description: 'Point of sale configurable per business domain, with a hexagonal core and atomic transactions.'
+tags: ['nuxt', 'vue', 'typescript', 'prisma', 'postgresql', 'tailwind']
 liveUrl: ''
 sourceUrl: 'https://github.com/senseikatana/pos-system'
 year: '2026'
 role: 'Architecture & full-stack development'
 client: 'POS System · retail / point of sale'
 category: 'retail / point of sale'
-sortOrder: 2026
+sortOrder: 3
 featured: true
 sections:
   - title: 'the challenge'

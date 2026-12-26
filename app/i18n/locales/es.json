@@ -32,10 +32,22 @@
     "3D y multimedia"
   ],
   "stats": [
-    { "value": "6", "label": "años entre operaciones, logística y código" },
-    { "value": "4", "label": "librerías open-source de KatanaKit" },
-    { "value": "3", "label": "idiomas: castellano · catalán · inglés" },
-    { "value": "2", "label": "stacks principales: TypeScript y Python" }
+    {
+      "value": "6",
+      "label": "años entre operaciones, logística y código"
+    },
+    {
+      "value": "4",
+      "label": "librerías open-source de KatanaKit"
+    },
+    {
+      "value": "3",
+      "label": "idiomas: castellano · catalán · inglés"
+    },
+    {
+      "value": "2",
+      "label": "stacks principales: TypeScript y Python"
+    }
   ],
   "manifesto": [
     "Las operaciones van primero. El trabajo práctico en almacenes, repartos y atención al cliente me enseñó cómo se usa el software de verdad: bajo presión de tiempo, con stock real y personas reales.",
@@ -44,8 +56,14 @@
     "Fiabilidad en entornos dinámicos. Me mantengo analítico, adaptable y comprometido con el aprendizaje continuo; documento lo que importa y termino lo que empiezo."
   ],
   "facts": [
-    { "label": "residencia", "value": "Cambrils · Tarragona" },
-    { "label": "idiomas", "value": "Castellano (nativo) · Catalán (comprensión) · Inglés (A2)" },
+    {
+      "label": "residencia",
+      "value": "Cambrils · Tarragona"
+    },
+    {
+      "label": "idiomas",
+      "value": "Castellano (nativo) · Catalán (comprensión) · Inglés (A2)"
+    },
     {
       "label": "certificaciones",
       "value": "Operador de carretillas elevadoras (contrapesada, retráctil, apiladores) · PRL"
@@ -127,7 +145,11 @@
       "school": "I.E.S. Vega del Prado",
       "year": "2017 — 2019"
     },
-    { "program": "Curso de Multimedia y Diseño 3D", "school": "ESI Valladolid", "year": "2020" },
+    {
+      "program": "Curso de Multimedia y Diseño 3D",
+      "school": "ESI Valladolid",
+      "year": "2020"
+    },
     {
       "program": "Operador Certificado de Carretillas Elevadoras",
       "school": "IDFO",
@@ -184,11 +206,13 @@
     "services": "Servicios",
     "about": "Sobre mí",
     "contact": "Contacto",
-    "affiliate": "Afiliados",
-    "affiliateOverview": "Resumen",
-    "affiliateProducts": "Productos recomendados",
-    "affiliateWhy": "Cómo elijo",
-    "affiliateFaq": "FAQ"
+    "resources": "Recursos",
+    "resourcesOverview": "Resumen",
+    "resourcesProducts": "Productos recomendados",
+    "resourcesHowIChoose": "Cómo elijo",
+    "resourcesFaq": "FAQ",
+    "resourcesSecondHand": "Segunda mano",
+    "journal": "Artículos"
   },
   "ui": {
     "openMenu": "Abrir menú",
@@ -211,6 +235,7 @@
     "on": "en",
     "portraitAlt": "Retrato en blanco y negro de Sergio Jurado",
     "hello": "Hola, soy",
+    "heroAka": "también conocido como",
     "alsoKnownAs": "También me conocen como",
     "stack": "Stack",
     "craft": "Oficios",
@@ -224,6 +249,390 @@
     "education": "formación",
     "experience": "experiencia",
     "heroWordOne": "Fullstack",
-    "heroWordTwo": "Desarrollador"
-  }
+    "heroWordTwo": "Desarrollador",
+    "palette": "Buscar",
+    "paletteTitle": "Salto rápido",
+    "palettePlaceholder": "Busca páginas, proyectos, artículos…",
+    "paletteEmpty": "Nada coincide con esa búsqueda.",
+    "paletteHint": "↑ ↓ para moverse · ↵ para abrir",
+    "paletteClose": "Cerrar la búsqueda",
+    "paletteActions": "Acciones",
+    "paletteSections": "Secciones",
+    "paletteLanguage": "Idioma",
+    "navSeeAll": "ver todo",
+    "navComingSoon": "Esta sección está en preparación.",
+    "resourcesProductsDesc": "Cursos e infoproductos que han sobrevivido a un proyecto real.",
+    "resourcesOverviewDesc": "De qué va esta página: las herramientas que recomiendo, el equipo que revendo y el método de ambos.",
+    "resourcesSecondHandDesc": "Material que ya no uso, vendido directamente o publicado en Wallapop y Vinted.",
+    "resourcesHowIChooseDesc": "Los filtros y el método detrás de cada recomendación.",
+    "resourcesFaqDesc": "Divulgación, comisiones y cómo sugerir un producto.",
+    "aboutDesc": "De la nave del almacén al código, con el currículum en medio.",
+    "heroCta": "hablemos",
+    "heroCtaWorks": "ver el trabajo",
+    "email": "Correo",
+    "paletteCurrent": "actual",
+    "hintToggleTheme": "cambiar tema",
+    "hintSayHi": "saluda",
+    "legal": "legal"
+  },
+  "sections": {
+    "work": {
+      "kicker": "trabajo seleccionado",
+      "title": "Seis cosas que hice, y qué cambió.",
+      "meta": "2021 — 2026 · software para operaciones",
+      "all": "todos los proyectos · páginas de proyecto"
+    },
+    "services": {
+      "kicker": "servicios",
+      "title": "De la nave del almacén al front end.",
+      "meta": "06 servicios · de principio a fin"
+    },
+    "stack": {
+      "kicker": "herramientas",
+      "title": "Las herramientas que se ganan su sitio.",
+      "meta": "agrupadas por donde hacen el trabajo",
+      "note": "sin porcentajes ni barras de nivel — solo las herramientas que me dejan usar a solas."
+    },
+    "contact": {
+      "kicker": "hola",
+      "title": "Hagamos algo útil.",
+      "body": "Desde una herramienta de operaciones o un panel interno hasta una web o contenido visual: cuéntame qué necesitas y te responderé con un plan claro.",
+      "channelsTitle": "Canales directos",
+      "channelsIntro": "Sin buzón corporativo ni tickets: elige el canal más rápido para ti y escríbeme directamente.",
+      "responseTime": "respondo en ~24h entre semana",
+      "telegram": "Telegram",
+      "telegramHint": "Preguntas rápidas y archivos. Es la vía más rápida.",
+      "whatsapp": "WhatsApp Business",
+      "whatsappHint": "Notas de voz, fotos y documentos. Ideal para briefings rápidos.",
+      "email": "Correo",
+      "emailHint": "Lo mejor para briefings detallados, propuestas y adjuntos.",
+      "linkedin": "LinkedIn",
+      "linkedinHint": "Saluda y mira mi perfil público.",
+      "github": "GitHub",
+      "githubHint": "El código detrás de los proyectos.",
+      "basedIn": "residencia",
+      "languages": "idiomas",
+      "languagesValue": "Castellano · Catalán · Inglés",
+      "availability": "disponibilidad",
+      "projects": "proyectos y colaboraciones",
+      "form": {
+        "channelLabel": "envíalo por",
+        "channelEmail": "formulario",
+        "channelWhatsapp": "whatsapp",
+        "channelTelegram": "telegram",
+        "name": "Nombre",
+        "email": "Correo",
+        "message": "Mensaje",
+        "namePlaceholder": "Tu nombre",
+        "emailPlaceholder": "tu@empresa.com",
+        "messagePlaceholder": "¿Qué estás construyendo y dónde estás atascado?",
+        "submit": "Enviar mensaje",
+        "submitWhatsapp": "Abrir WhatsApp",
+        "submitTelegram": "Abrir Telegram",
+        "sending": "Enviando…",
+        "sent": "Mensaje enviado — respondo pronto.",
+        "opened": "Abriendo la aplicación con el mensaje listo.",
+        "note": "sin newsletter, sin CRM — solo yo.",
+        "error": "Algo ha fallado. Prueba otro canal o escríbeme directamente.",
+        "directNote": "¿Prefieres tu propio gestor de correo?",
+        "mailFallback": "Abrir el borrador",
+        "mailSubject": "Consulta de proyecto para Sergio Jurado",
+        "directGreeting": "Hola Sergio, soy {name}."
+      }
+    }
+  },
+  "common": {
+    "pinned": "fijado",
+    "readPost": "leer artículo",
+    "viewProject": "Ver proyecto",
+    "liveSite": "Sitio en vivo",
+    "viewSource": "Ver código",
+    "exploreService": "ver servicio",
+    "noCover": "Sin imagen de portada",
+    "featured": "destacado",
+    "ariaViewProject": "Ver el proyecto {title}",
+    "ariaViewProjectDetails": "Ver los detalles del proyecto {title}",
+    "ariaViewSource": "Ver el código de {title}",
+    "ariaLiveSite": "Visitar el sitio en vivo de {title}",
+    "ariaReadMoreService": "Leer más sobre {title}",
+    "ariaReadPost": "Leer {title}",
+    "ariaOpenListing": "Abrir el anuncio de {title}",
+    "ariaOpenProduct": "Abrir {title}",
+    "ariaOpenMaterial": "Abrir el material promocional de {title}",
+    "toolsCount": "{count} herramientas",
+    "minLabel": "mín.",
+    "website": "Sitio web",
+    "notFoundProject": "Proyecto no encontrado",
+    "notFoundService": "Servicio no encontrado",
+    "notFoundPost": "Artículo no encontrado",
+    "notFoundPage": "Página no encontrada",
+    "devBadge": "dev"
+  },
+  "pages": {
+    "works": {
+      "seoTitle": "Proyectos — Sergio Jurado",
+      "seoDescription": "Todos los proyectos en un solo sitio: el encargo, las decisiones, el stack y el resultado.",
+      "kicker": "proyectos · páginas de proyecto",
+      "title": "Proyectos, y cómo se construyeron.",
+      "intro": "Todos los proyectos en un solo sitio: el encargo, las decisiones, el stack y el resultado. Abre la página de un proyecto para leer el caso completo, o ve directamente al sitio en vivo o al código.",
+      "cta": "Empezar un proyecto",
+      "count": "{count} proyectos",
+      "gridTitle": "todo el trabajo",
+      "gridMeta": "páginas internas de proyecto"
+    },
+    "workDetail": {
+      "kicker": "proyectos · caso de estudio",
+      "back": "todos los proyectos",
+      "live": "Visitar sitio en vivo",
+      "source": "Ver código",
+      "role": "rol",
+      "period": "periodo",
+      "client": "cliente",
+      "stack": "stack",
+      "linksAria": "Enlaces del proyecto",
+      "talk": "hablar de un proyecto así",
+      "moreAria": "Más casos de estudio",
+      "previous": "anterior",
+      "next": "siguiente"
+    },
+    "services": {
+      "seoTitle": "Servicios — Sergio Jurado",
+      "seoDescription": "De la nave del almacén al front end: webs, herramientas internas, integraciones y contenido visual, de principio a fin.",
+      "kicker": "servicios",
+      "title": "Servicios pensados para operaciones reales.",
+      "intro": "De la nave del almacén al front end: webs, herramientas internas, integraciones y contenido visual, de principio a fin. Abre un servicio para ver qué incluye y cómo funciona.",
+      "sectionTitle": "De la nave del almacén al front end.",
+      "meta": "06 servicios · de principio a fin"
+    },
+    "serviceDetail": {
+      "back": "todos los servicios",
+      "cta": "Hablar de un proyecto"
+    },
+    "blog": {
+      "seoTitle": "Blog — Sergio Jurado",
+      "seoDescription": "Notas de campo sobre ingeniería web: arquitectura, pruebas y despliegues.",
+      "kicker": "artículos",
+      "title": "Notas de campo sobre ingeniería web",
+      "intro": "Arquitectura, pruebas y despliegues, escritos el día que los necesité: qué funcionó, qué se rompió y qué haría distinto.",
+      "entries": "{count} entradas",
+      "back": "todos los artículos"
+    },
+    "contact": {
+      "seoTitle": "Contacto — Sergio Jurado",
+      "seoDescription": "Telegram, WhatsApp Business o correo: elige el canal que te resulte más cómodo. Aplicaciones web, herramientas internas, integraciones o contenido visual.",
+      "kicker": "contacto"
+    },
+    "resources": {
+      "back": "recursos",
+      "disclosureLabel": "transparencia",
+      "disclosure": "Algunos enlaces de esta página son de afiliado. Si compras a través de ellos puedo ganar una comisión sin coste extra para ti. Solo recomiendo productos que he usado yo mismo. Los artículos de segunda mano los vendo yo o están listados en Wallapop y Vinted, y esos enlaces no me pagan nada.",
+      "disclosureShort": "Algunos enlaces de esta página son de afiliado. Si compras a través de ellos puedo ganar una comisión sin coste extra para ti. Solo recomiendo productos que he usado yo mismo.",
+      "cta": "Sugerir una herramienta o hacer una pregunta",
+      "footerMeta": "Sergio Jurado · Cambrils · Tarragona · las recomendaciones se revisan cuando cambian productos, precios o condiciones.",
+      "metaListed": "{count} listados",
+      "metaTesting": "en pruebas",
+      "index": {
+        "seoTitle": "Recursos — Sergio Jurado",
+        "seoDescription": "Herramientas, cursos y equipo que valen la pena: lo que recomiendo (y por lo que gano comisión) y lo que revendo de segunda mano.",
+        "kicker": "recursos · herramientas y equipo",
+        "title": "Herramientas que recomiendo para código, operaciones y contenido visual",
+        "intro": "Soy Sergio Jurado — desarrollador fullstack, operador logístico y creador de contenido de Cambrils. Aquí guardo las herramientas, cursos y recursos que sobrevivieron al trabajo real, explicados con sus contras en vez de hype — además del equipo que ya no necesito y estoy revendiendo.",
+        "recommendedTitle": "Cursos e infoproductos recomendados",
+        "recommendedEmpty": "Los primeros cursos y herramientas están en pruebas. Cuando uno sobreviva a un proyecto real aparecerá aquí con su precio, sus contras y su enlace de Hotmart.",
+        "allProducts": "todos los productos recomendados",
+        "moreTitle": "Más sobre cómo funciona esta página",
+        "productsDesc": "Los productos que sobrevivieron a un proyecto real, con su precio, sus contras y su enlace de Hotmart.",
+        "secondHandKicker": "segunda mano",
+        "secondHandTitle": "Equipo que ya no necesito",
+        "secondHandDesc": "Hardware y equipo que ya no uso: se vende directamente o está listado en Wallapop y Vinted.",
+        "criteriaKicker": "criterio y método",
+        "criteriaTitle": "Qué se gana una recomendación",
+        "criteriaDesc": "Cómo filtro herramientas, las pruebo en trabajo real y decido cuándo un producto no encaja.",
+        "faqKicker": "preguntas frecuentes",
+        "faqTitle": "Preguntas que la gente hace de verdad",
+        "faqDesc": "Transparencia, comisiones, temas y cómo sugerir una herramienta o un curso.",
+        "ariaOpenProducts": "Abrir Cursos e infoproductos recomendados",
+        "ariaOpenSecondHand": "Abrir Equipo que ya no necesito",
+        "ariaOpenCriteria": "Abrir Qué se gana una recomendación",
+        "ariaOpenFaq": "Abrir Preguntas que la gente hace de verdad"
+      },
+      "products": {
+        "seoTitle": "Productos recomendados — Sergio Jurado",
+        "seoDescription": "Solo los productos que sobrevivieron a un proyecto real entran en esta lista.",
+        "kicker": "recursos · productos recomendados",
+        "title": "Cursos e infoproductos recomendados",
+        "intro": "Solo los productos que sobrevivieron a un proyecto real entran en esta lista. Cada entrada indica su precio, sus contras y para quién no es.",
+        "sectionTitle": "Cursos e infoproductos",
+        "affiliateNote": "enlace de afiliado · precio sin cambios",
+        "hotmartLink": "enlace de hotmart",
+        "material": "material",
+        "empty": "Los primeros cursos y herramientas están en pruebas. Cuando uno sobreviva a un proyecto real aparecerá aquí con su precio, sus contras y su enlace de Hotmart.",
+        "open": "abrir"
+      },
+      "secondHand": {
+        "seoTitle": "Segunda mano — Sergio Jurado",
+        "seoDescription": "Hardware y equipo que ya no uso: se vende directamente o está listado en Wallapop y Vinted, con estado y precio claros.",
+        "kicker": "recursos · segunda mano",
+        "title": "Equipo que ya no necesito",
+        "intro": "Algunas cosas solo son útiles una vez. En vez de dejarlas en una caja, las vendo: algunas directamente desde Cambrils, otras listadas en Wallapop y Vinted. Cada entrada indica el estado, el precio y dónde está de verdad el artículo.",
+        "noteLabel": "nota",
+        "note": "Los precios y la disponibilidad salen del anuncio de la plataforma, así que pueden cambiar sin aviso. Estos enlaces no me pagan nada: ni comisión, ni programa de afiliados, solo una segunda vida para el equipo.",
+        "availableTitle": "Disponible ahora",
+        "sold": "vendido",
+        "seeListing": "ver el anuncio",
+        "empty": "No hay nada listado ahora mismo. La lista se actualiza cada pocas semanas — escríbeme desde la página de contacto si buscas algo concreto.",
+        "directSale": "Venta directa",
+        "externalListing": "Anuncio externo",
+        "cta": "Preguntar por una pieza",
+        "footerMeta": "Sergio Jurado · Cambrils · Tarragona · entregas en Cambrils y Tarragona, envío disponible para piezas grandes."
+      },
+      "faq": {
+        "seoTitle": "Preguntas frecuentes — Sergio Jurado",
+        "seoDescription": "Respuestas claras sobre transparencia, comisiones y cómo entran las herramientas en la lista.",
+        "kicker": "recursos · preguntas frecuentes",
+        "title": "Preguntas que la gente hace de verdad",
+        "intro": "Respuestas claras sobre transparencia, comisiones y cómo entran las herramientas en la lista.",
+        "sectionTitle": "Preguntas frecuentes",
+        "items": [
+          {
+            "question": "¿Los enlaces de afiliado me cuestan más?",
+            "answer": "No. El precio lo pone el vendedor y es el mismo uses mi enlace o no. Si un enlace es de afiliado, está indicado."
+          },
+          {
+            "question": "¿Solo recomiendas lo que te paga?",
+            "answer": "No. Muchas herramientas que uso a diario no tienen programa de afiliados, y se pueden mencionar igual. La comisión nunca decide si algo merece la pena escribir sobre ello."
+          },
+          {
+            "question": "¿Qué temas cubres?",
+            "answer": "Desarrollo fullstack, operaciones logísticas e inventario, y producción de contenido visual — las tres áreas de mi CV. Si no he usado una herramienta en una de esas áreas, no la reseño."
+          },
+          {
+            "question": "¿Puedo sugerir una herramienta o un curso?",
+            "answer": "Sí. Mándala desde la página de contacto con qué problema resuelve y qué te gustó o no. Pruebo las sugerencias igual que todo lo demás."
+          },
+          {
+            "question": "¿Vendes algo tú mismo?",
+            "answer": "Sí — el hardware y el equipo que ya no uso. Cada pieza indica su estado y precio, y el anuncio está conmigo o en Wallapop y Vinted. Esos enlaces no me pagan nada."
+          },
+          {
+            "question": "¿Cómo funcionan los enlaces de Hotmart?",
+            "answer": "Son enlaces de afiliado: el precio lo pone el vendedor y se mantiene igual para ti, y yo gano una comisión si compras. El material promocional que Hotmart ofrece para cada producto está enlazado al lado, para que puedas revisar el temario antes de pagar."
+          }
+        ]
+      },
+      "howIChoose": {
+        "seoTitle": "Cómo elijo — Sergio Jurado",
+        "seoDescription": "Las reglas que aplico antes de publicar un enlace: trabajo real, tres enfoques y el lector antes que la comisión.",
+        "kicker": "recursos · cómo elijo",
+        "title": "Qué se gana una recomendación",
+        "intro": "Una recomendación tiene que sobrevivir a un proyecto real y a una explicación clara de dónde se queda corta. Estas son las reglas que aplico antes de publicar un enlace.",
+        "filtersTitle": "Los tres filtros",
+        "filters": [
+          {
+            "title": "Probado en trabajo real",
+            "body": "Toda recomendación tiene que sobrevivir a un proyecto real — un ERP, un turno de almacén o un montaje de vídeo. Si solo queda bien en una demo, no entra en la lista."
+          },
+          {
+            "title": "Tres enfoques, una página",
+            "body": "Trabajo en desarrollo fullstack, operaciones logísticas y creación de contenido visual. Esa mezcla define las categorías que sigo: herramientas de desarrollo, software de inventario y comercio, y recursos de producción."
+          },
+          {
+            "title": "El lector va antes que la comisión",
+            "body": "Ninguna comisión merece recomendar algo que no encaja. Si existe una alternativa gratuita mejor, lo diré antes de mencionar una de pago."
+          }
+        ],
+        "methodTitle": "Cómo pruebo antes de recomendar",
+        "steps": [
+          {
+            "title": "Partir de un problema real",
+            "body": "Una herramienta se gana un sitio solo cuando elimina una fricción concreta: un recuento manual de stock, un despliegue repetido o una edición lenta. Empieza por el flujo de trabajo, no por el catálogo."
+          },
+          {
+            "title": "Leer el precio, la licencia y los límites",
+            "body": "Revisa renovaciones, licencias, opciones de exportación, tratamiento de datos y plazo de devolución antes de invertir tiempo. Una herramienta barata que atrapa tus datos sale cara."
+          },
+          {
+            "title": "Usarla en un proyecto real",
+            "body": "Construye la función, ejecuta el inventario o termina la edición. Toma notas del tiempo de configuración, las asperezas y lo que esconde la documentación."
+          },
+          {
+            "title": "Escribir los contras, luego el enlace",
+            "body": "Publica qué resolvió y dónde se quedó corta, incluyendo para quién no debería comprarla. Declara la relación de afiliado claramente encima del primer enlace."
+          },
+          {
+            "title": "Revisar y retirar",
+            "body": "Vuelve a comprobar precios y funciones con regularidad. Cuando un producto cambia sus condiciones o deja de merecer la pena, retíralo. Una recomendación desfasada cuesta confianza."
+          }
+        ],
+        "checklistTitle": "Antes de publicar un enlace",
+        "checklist": [
+          "La relación de afiliado se declara antes del primer enlace.",
+          "Cada afirmación se remonta a algo que usé o verifiqué yo mismo.",
+          "La recomendación encaja con el problema del lector, no con la comisión más alta.",
+          "El precio, la licencia y las condiciones de devolución se dicen claramente.",
+          "También se escribe para quién no es el producto."
+        ]
+      },
+      "openPage": "abrir página"
+    },
+    "cv": {
+      "seoTitle": "CV — Sergio Jurado",
+      "seoDescription": "Sergio Jurado — CV, disponible en este enlace directo.",
+      "kicker": "privado",
+      "statusChecking": "Comprobando el CV…",
+      "statusLoaded": "CV cargado.",
+      "unavailableLabel": "CV no disponible",
+      "unavailableNoKey": "Este CV no está disponible ahora mismo. Pide un enlace nuevo.",
+      "unavailableOldBrowser": "Este navegador no puede descifrar el CV aquí. Abre el enlace por HTTPS en un navegador moderno.",
+      "unavailableDecrypt": "No se ha podido descifrar este CV. Pide un enlace nuevo.",
+      "unavailableTitle": "Este CV no está enlazado desde las páginas públicas. Si lo necesitas, escribe a",
+      "openPdf": "Abrir PDF",
+      "downloadCv": "Descargar CV",
+      "note": "El PDF se descifró en este navegador y no se ha subido nada a ningún sitio. Puedes cerrar esta pestaña cuando termines."
+    }
+  },
+  "stackGroups": [
+    {
+      "id": "frontend",
+      "label": "frontend",
+      "note": "la interfaz, del marcado a la interacción",
+      "tools": ["astro", "nuxt 4", "vue", "react", "typescript", "tailwind css", "scss"]
+    },
+    {
+      "id": "backend",
+      "label": "backend",
+      "note": "APIs, datos e integraciones",
+      "tools": ["node.js", "bun", "python", "fastapi", "postgresql", "prisma", "sqlalchemy"]
+    },
+    {
+      "id": "design",
+      "label": "diseño",
+      "note": "interfaz, contenido y oficio visual",
+      "tools": [
+        "tokens de diseño",
+        "modelado de datos",
+        "accesibilidad",
+        "seo técnico",
+        "fotografía y audiovisual",
+        "multimedia y 3D",
+        "i18n (es · ca · en)"
+      ]
+    },
+    {
+      "id": "tooling",
+      "label": "herramientas",
+      "note": "lo que mantiene la operación y el repositorio en orden",
+      "tools": [
+        "git",
+        "docker",
+        "vitest",
+        "cloudflare",
+        "github actions",
+        "control de inventario",
+        "operación de carretillas",
+        "ofimática",
+        "mantenimiento y jardinería"
+      ]
+    }
+  ]
 }

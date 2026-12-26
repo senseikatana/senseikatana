@@ -32,10 +32,22 @@
     "3D i multimèdia"
   ],
   "stats": [
-    { "value": "6", "label": "anys entre operacions, logística i codi" },
-    { "value": "4", "label": "llibreries open-source de KatanaKit" },
-    { "value": "3", "label": "idiomes: castellà · català · anglès" },
-    { "value": "2", "label": "stacks principals: TypeScript i Python" }
+    {
+      "value": "6",
+      "label": "anys entre operacions, logística i codi"
+    },
+    {
+      "value": "4",
+      "label": "llibreries open-source de KatanaKit"
+    },
+    {
+      "value": "3",
+      "label": "idiomes: castellà · català · anglès"
+    },
+    {
+      "value": "2",
+      "label": "stacks principals: TypeScript i Python"
+    }
   ],
   "manifesto": [
     "Les operacions van primer. El treball pràctic en magatzems, repartiments i atenció al client em va ensenyar com es fa servir el programari de veritat: sota pressió de temps, amb estoc real i persones reals.",
@@ -44,8 +56,14 @@
     "Fiabilitat en entorns dinàmics. Em mantinc analític, adaptable i compromès amb l'aprenentatge continu; documento el que importa i acabo el que començo."
   ],
   "facts": [
-    { "label": "residència", "value": "Cambrils · Tarragona" },
-    { "label": "idiomes", "value": "Castellà (natiu) · Català (comprensió) · Anglès (A2)" },
+    {
+      "label": "residència",
+      "value": "Cambrils · Tarragona"
+    },
+    {
+      "label": "idiomes",
+      "value": "Castellà (natiu) · Català (comprensió) · Anglès (A2)"
+    },
     {
       "label": "certificacions",
       "value": "Operador de carretons elevadors (contrapesada, retràctil, apiladors) · PRL"
@@ -127,7 +145,11 @@
       "school": "I.E.S. Vega del Prado",
       "year": "2017 — 2019"
     },
-    { "program": "Curs de Multimèdia i Disseny 3D", "school": "ESI Valladolid", "year": "2020" },
+    {
+      "program": "Curs de Multimèdia i Disseny 3D",
+      "school": "ESI Valladolid",
+      "year": "2020"
+    },
     {
       "program": "Operador Certificat de Carretons Elevadors",
       "school": "IDFO",
@@ -184,11 +206,13 @@
     "services": "Serveis",
     "about": "Sobre mi",
     "contact": "Contacte",
-    "affiliate": "Afiliats",
-    "affiliateOverview": "Resum",
-    "affiliateProducts": "Productes recomanats",
-    "affiliateWhy": "Com trio",
-    "affiliateFaq": "FAQ"
+    "resources": "Recursos",
+    "resourcesOverview": "Resum",
+    "resourcesProducts": "Productes recomanats",
+    "resourcesHowIChoose": "Com ho trio",
+    "resourcesFaq": "FAQ",
+    "resourcesSecondHand": "Segona mà",
+    "journal": "Articles"
   },
   "ui": {
     "openMenu": "Obrir menú",
@@ -211,6 +235,7 @@
     "on": "a",
     "portraitAlt": "Retrat en blanc i negre de Sergio Jurado",
     "hello": "Hola, soc",
+    "heroAka": "també conegut com a",
     "alsoKnownAs": "També em coneixen com a",
     "stack": "Stack",
     "craft": "Oficis",
@@ -224,6 +249,390 @@
     "education": "formació",
     "experience": "experiència",
     "heroWordOne": "Fullstack",
-    "heroWordTwo": "Desenvolupador"
-  }
+    "heroWordTwo": "Desenvolupador",
+    "palette": "Cerca",
+    "paletteTitle": "Salt ràpid",
+    "palettePlaceholder": "Busca pàgines, projectes, articles…",
+    "paletteEmpty": "Res coincideix amb aquesta cerca.",
+    "paletteHint": "↑ ↓ per moure's · ↵ per obrir",
+    "paletteClose": "Tanca la cerca",
+    "paletteActions": "Accions",
+    "paletteSections": "Seccions",
+    "paletteLanguage": "Idioma",
+    "navSeeAll": "veure tot",
+    "navComingSoon": "Aquesta secció està en preparació.",
+    "resourcesProductsDesc": "Cursos e infoproductes que han sobrevisit a un projecte real.",
+    "resourcesOverviewDesc": "De què va aquesta pàgina: les eines que recomano, l'equip que revenc i el mètode de tots dos.",
+    "resourcesSecondHandDesc": "Material que ja no faig servir, venut directament o publicat a Wallapop i Vinted.",
+    "resourcesHowIChooseDesc": "Els filtres i el mètode darrere de cada recomanació.",
+    "resourcesFaqDesc": "Divulgació, comissions i com suggerir un producte.",
+    "aboutDesc": "De la nau del magatzem al codi, amb el currículum al mig.",
+    "heroCta": "parlem",
+    "heroCtaWorks": "veure el treball",
+    "email": "Correu",
+    "paletteCurrent": "actual",
+    "hintToggleTheme": "canviar tema",
+    "hintSayHi": "saluda",
+    "legal": "legal"
+  },
+  "sections": {
+    "work": {
+      "kicker": "treball seleccionat",
+      "title": "Sis coses que he fet, i què ha canviat.",
+      "meta": "2021 — 2026 · software per a operacions",
+      "all": "tots els projectes · pàgines de projecte"
+    },
+    "services": {
+      "kicker": "serveis",
+      "title": "De la nau del magatzem al front end.",
+      "meta": "06 serveis · de principi a fi"
+    },
+    "stack": {
+      "kicker": "eines",
+      "title": "Les eines que es guanyen el seu lloc.",
+      "meta": "agrupades per on fan el treball",
+      "note": "sense percentatges ni barres de nivell — només les eines que em deixen usar sol."
+    },
+    "contact": {
+      "kicker": "hola",
+      "title": "Fem alguna cosa útil.",
+      "body": "Des d'una eina d'operacions o un tauler intern fins a una web o contingut visual: explica'm què necessites i et respondré amb un pla clar.",
+      "channelsTitle": "Canals directes",
+      "channelsIntro": "Sense bústia corporativa ni tiquets: tria el canal més ràpid per a tu i escriu-me directament.",
+      "responseTime": "contesto en ~24h entre setmana",
+      "telegram": "Telegram",
+      "telegramHint": "Preguntes ràpides i fitxers. És la via més ràpida.",
+      "whatsapp": "WhatsApp Business",
+      "whatsappHint": "Notes de veu, fotos i documents. Ideal per a briefings ràpids.",
+      "email": "Correu",
+      "emailHint": "El millor per a briefings detallats, propostes i adjunts.",
+      "linkedin": "LinkedIn",
+      "linkedinHint": "Saluda i mira el meu perfil públic.",
+      "github": "GitHub",
+      "githubHint": "El codi darrere dels projectes.",
+      "basedIn": "residencia",
+      "languages": "idiomes",
+      "languagesValue": "Castellà · Català · Anglès",
+      "availability": "disponibilitat",
+      "projects": "projectes i col·laboracions",
+      "form": {
+        "channelLabel": "envia-ho per",
+        "channelEmail": "formulari",
+        "channelWhatsapp": "whatsapp",
+        "channelTelegram": "telegram",
+        "name": "Nom",
+        "email": "Correu",
+        "message": "Missatge",
+        "namePlaceholder": "El teu nom",
+        "emailPlaceholder": "tu@empresa.com",
+        "messagePlaceholder": "Què estàs construint i on t'has encallat?",
+        "submit": "Enviar missatge",
+        "submitWhatsapp": "Obrir WhatsApp",
+        "submitTelegram": "Obrir Telegram",
+        "sending": "Enviant…",
+        "sent": "Missatge enviat — responc aviat.",
+        "opened": "Obrint l'aplicació amb el missatge a punt.",
+        "note": "sense newsletter, sense CRM — només jo.",
+        "error": "Alguna cosa ha anat malament. Prova un altre canal o escriu-me directament.",
+        "directNote": "Prefereixes el teu propi client de correu?",
+        "mailFallback": "Obrir l'esborrany",
+        "mailSubject": "Consulta de projecte per a Sergio Jurado",
+        "directGreeting": "Hola Sergio, soc {name}."
+      }
+    }
+  },
+  "common": {
+    "pinned": "fixat",
+    "readPost": "llegeix l'article",
+    "viewProject": "Veure projecte",
+    "liveSite": "Lloc en directe",
+    "viewSource": "Veure codi",
+    "exploreService": "veure servei",
+    "noCover": "Sense imatge de portada",
+    "featured": "destacat",
+    "ariaViewProject": "Veure el projecte {title}",
+    "ariaViewProjectDetails": "Veure els detalls del projecte {title}",
+    "ariaViewSource": "Veure el codi de {title}",
+    "ariaLiveSite": "Visitar el lloc en directe de {title}",
+    "ariaReadMoreService": "Llegir més sobre {title}",
+    "ariaReadPost": "Llegir {title}",
+    "ariaOpenListing": "Obrir l'anunci de {title}",
+    "ariaOpenProduct": "Obrir {title}",
+    "ariaOpenMaterial": "Obrir el material promocional de {title}",
+    "toolsCount": "{count} eines",
+    "minLabel": "mín.",
+    "website": "Lloc web",
+    "notFoundProject": "Projecte no trobat",
+    "notFoundService": "Servei no trobat",
+    "notFoundPost": "Article no trobat",
+    "notFoundPage": "Pàgina no trobada",
+    "devBadge": "dev"
+  },
+  "pages": {
+    "works": {
+      "seoTitle": "Projectes — Sergio Jurado",
+      "seoDescription": "Tots els projectes en un sol lloc: l’encàrrec, les decisions, l’stack i el resultat.",
+      "kicker": "projectes · pàgines de projecte",
+      "title": "Projectes, i com es van construir.",
+      "intro": "Tots els projectes en un sol lloc: l’encàrrec, les decisions, l’stack i el resultat. Obre la pàgina d’un projecte per llegir el cas complet, o ves directament al lloc en directe o al codi.",
+      "cta": "Començar un projecte",
+      "count": "{count} projectes",
+      "gridTitle": "tot el treball",
+      "gridMeta": "pàgines internes de projecte"
+    },
+    "workDetail": {
+      "kicker": "projectes · cas d’estudi",
+      "back": "tots els projectes",
+      "live": "Visitar el lloc en directe",
+      "source": "Veure codi",
+      "role": "rol",
+      "period": "període",
+      "client": "client",
+      "stack": "stack",
+      "linksAria": "Enllaços del projecte",
+      "talk": "parlar d’un projecte així",
+      "moreAria": "Més casos d’estudi",
+      "previous": "anterior",
+      "next": "següent"
+    },
+    "services": {
+      "seoTitle": "Serveis — Sergio Jurado",
+      "seoDescription": "De la nau del magatzem al front end: webs, eines internes, integracions i contingut visual, de cap a fi.",
+      "kicker": "serveis",
+      "title": "Serveis pensats per a operacions reals.",
+      "intro": "De la nau del magatzem al front end: webs, eines internes, integracions i contingut visual, de cap a fi. Obre un servei per veure què inclou i com funciona.",
+      "sectionTitle": "De la nau del magatzem al front end.",
+      "meta": "06 serveis · de cap a fi"
+    },
+    "serviceDetail": {
+      "back": "tots els serveis",
+      "cta": "Parlar d’un projecte"
+    },
+    "blog": {
+      "seoTitle": "Blog — Sergio Jurado",
+      "seoDescription": "Notes de camp sobre enginyeria web: arquitectura, proves i desplegaments.",
+      "kicker": "articles",
+      "title": "Notes de camp sobre enginyeria web",
+      "intro": "Arquitectura, proves i desplegaments, escrits el dia que els vaig necessitar: què va funcionar, què es va trencar i què faria diferent.",
+      "entries": "{count} entrades",
+      "back": "tots els articles"
+    },
+    "contact": {
+      "seoTitle": "Contacte — Sergio Jurado",
+      "seoDescription": "Telegram, WhatsApp Business o correu: tria el canal que et vagi millor. Aplicacions web, eines internes, integracions o contingut visual.",
+      "kicker": "contacte"
+    },
+    "resources": {
+      "back": "recursos",
+      "disclosureLabel": "transparència",
+      "disclosure": "Alguns enllaços d’aquesta pàgina són d’afiliat. Si compres a través d’ells puc guanyar una comissió sense cost extra per a tu. Només recomano productes que he fet servir jo mateix. Els articles de segona mà els venc jo o estan llistats a Wallapop i Vinted, i aquests enllaços no em paguen res.",
+      "disclosureShort": "Alguns enllaços d’aquesta pàgina són d’afiliat. Si compres a través d’ells puc guanyar una comissió sense cost extra per a tu. Només recomano productes que he fet servir jo mateix.",
+      "cta": "Suggerir una eina o fer una pregunta",
+      "footerMeta": "Sergio Jurado · Cambrils · Tarragona · les recomanacions es revisen quan canvien productes, preus o condicions.",
+      "metaListed": "{count} llistats",
+      "metaTesting": "en proves",
+      "index": {
+        "seoTitle": "Recursos — Sergio Jurado",
+        "seoDescription": "Eines, cursos i equip que valen la pena: el que recomano (i pel que guanyo comissió) i el que revenc de segona mà.",
+        "kicker": "recursos · eines i equip",
+        "title": "Eines que recomano per a codi, operacions i contingut visual",
+        "intro": "Soc Sergio Jurado — desenvolupador fullstack, operador logístic i creador de contingut de Cambrils. Aquí guardo les eines, cursos i recursos que van sobreviure a la feina real, explicats amb els seus contres en lloc de hype — a més de l’equip que ja no necessito i estic revenent.",
+        "recommendedTitle": "Cursos i infoproductes recomanats",
+        "recommendedEmpty": "Els primers cursos i eines estan en proves. Quan un sobrevisqui a un projecte real apareixerà aquí amb el seu preu, els seus contres i el seu enllaç de Hotmart.",
+        "allProducts": "tots els productes recomanats",
+        "moreTitle": "Més sobre com funciona aquesta pàgina",
+        "productsDesc": "Els productes que van sobreviure a un projecte real, amb el seu preu, els seus contres i el seu enllaç de Hotmart.",
+        "secondHandKicker": "segona mà",
+        "secondHandTitle": "Equip que ja no necessito",
+        "secondHandDesc": "Maquinari i equip que ja no faig servir: es ven directament o està llistat a Wallapop i Vinted.",
+        "criteriaKicker": "criteri i mètode",
+        "criteriaTitle": "Què es guanya una recomanació",
+        "criteriaDesc": "Com filtro eines, les provo en feina real i decideixo quan un producte no encaixa.",
+        "faqKicker": "preguntes freqüents",
+        "faqTitle": "Preguntes que la gent fa de veritat",
+        "faqDesc": "Transparència, comissions, temes i com suggerir una eina o un curs.",
+        "ariaOpenProducts": "Obrir Cursos i infoproductes recomanats",
+        "ariaOpenSecondHand": "Obrir Equip que ja no necessito",
+        "ariaOpenCriteria": "Obrir Què es guanya una recomanació",
+        "ariaOpenFaq": "Obrir Preguntes que la gent fa de veritat"
+      },
+      "products": {
+        "seoTitle": "Productes recomanats — Sergio Jurado",
+        "seoDescription": "Només els productes que van sobreviure a un projecte real entren en aquesta llista.",
+        "kicker": "recursos · productes recomanats",
+        "title": "Cursos i infoproductes recomanats",
+        "intro": "Només els productes que van sobreviure a un projecte real entren en aquesta llista. Cada entrada indica el seu preu, els seus contres i per a qui no és.",
+        "sectionTitle": "Cursos i infoproductes",
+        "affiliateNote": "enllaç d’afiliat · preu sense canvis",
+        "hotmartLink": "enllaç de hotmart",
+        "material": "material",
+        "empty": "Els primers cursos i eines estan en proves. Quan un sobrevisqui a un projecte real apareixerà aquí amb el seu preu, els seus contres i el seu enllaç de Hotmart.",
+        "open": "obre"
+      },
+      "secondHand": {
+        "seoTitle": "Segona mà — Sergio Jurado",
+        "seoDescription": "Maquinari i equip que ja no faig servir: es ven directament o està llistat a Wallapop i Vinted, amb estat i preu clars.",
+        "kicker": "recursos · segona mà",
+        "title": "Equip que ja no necessito",
+        "intro": "Algunes coses només són útils una vegada. En lloc de deixar-les en una caixa, les venc: algunes directament des de Cambrils, altres llistades a Wallapop i Vinted. Cada entrada indica l’estat, el preu i on és de veritat l’article.",
+        "noteLabel": "nota",
+        "note": "Els preus i la disponibilitat surten de l’anunci de la plataforma, així que poden canviar sense avís. Aquests enllaços no em paguen res: ni comissió, ni programa d’afiliats, només una segona vida per a l’equip.",
+        "availableTitle": "Disponible ara",
+        "sold": "venut",
+        "seeListing": "veure l’anunci",
+        "empty": "No hi ha res llistat ara mateix. La llista s’actualitza cada poques setmanes — escriu-me des de la pàgina de contacte si busques alguna cosa concreta.",
+        "directSale": "Venda directa",
+        "externalListing": "Anunci extern",
+        "cta": "Preguntar per una peça",
+        "footerMeta": "Sergio Jurado · Cambrils · Tarragona · lliuraments a Cambrils i Tarragona, enviament disponible per a peces grans."
+      },
+      "faq": {
+        "seoTitle": "Preguntes freqüents — Sergio Jurado",
+        "seoDescription": "Respostes clares sobre transparència, comissions i com entren les eines en la llista.",
+        "kicker": "recursos · preguntes freqüents",
+        "title": "Preguntes que la gent fa de veritat",
+        "intro": "Respostes clares sobre transparència, comissions i com entren les eines en la llista.",
+        "sectionTitle": "Preguntes freqüents",
+        "items": [
+          {
+            "question": "Els enllaços d’afiliat em costen més?",
+            "answer": "No. El preu el posa el venedor i és el mateix tant si fas servir el meu enllaç com si no. Si un enllaç és d’afiliat, ho indica."
+          },
+          {
+            "question": "Només recomanes el que et paga?",
+            "answer": "No. Moltes eines que faig servir cada dia no tenen programa d’afiliats, i es poden esmentar igual. La comissió mai decideix si alguna cosa val la pena escriure’n."
+          },
+          {
+            "question": "Quins temes cobreixes?",
+            "answer": "Desenvolupament fullstack, operacions logístiques i inventari, i producció de contingut visual — les tres àrees del meu CV. Si no he fet servir una eina en una d’aquestes àrees, no la ressenyo."
+          },
+          {
+            "question": "Puc suggerir una eina o un curs?",
+            "answer": "Sí. Envia-la des de la pàgina de contacte amb quin problema resol i què et va agradar o no. Provo els suggeriments igual que tot la resta."
+          },
+          {
+            "question": "Vens alguna cosa tu mateix?",
+            "answer": "Sí — el maquinari i l’equip que ja no faig servir. Cada peça indica el seu estat i preu, i l’anunci és amb mi o a Wallapop i Vinted. Aquests enllaços no em paguen res."
+          },
+          {
+            "question": "Com funcionen els enllaços de Hotmart?",
+            "answer": "Són enllaços d’afiliat: el preu el posa el venedor i es manté igual per a tu, i jo guanyo una comissió si compres. El material promocional que Hotmart ofereix per a cada producte està enllaçat al costat, perquè puguis revisar el temari abans de pagar."
+          }
+        ]
+      },
+      "howIChoose": {
+        "seoTitle": "Com trio — Sergio Jurado",
+        "seoDescription": "Les regles que aplico abans de publicar un enllaç: feina real, tres enfocaments i el lector abans que la comissió.",
+        "kicker": "recursos · com trio",
+        "title": "Què es guanya una recomanació",
+        "intro": "Una recomanació ha de sobreviure a un projecte real i a una explicació clara d’on es queda curta. Aquestes són les regles que aplico abans de publicar un enllaç.",
+        "filtersTitle": "Els tres filtres",
+        "filters": [
+          {
+            "title": "Provat en feina real",
+            "body": "Tota recomanació ha de sobreviure a un projecte real — un ERP, un torn de magatzem o un muntatge de vídeo. Si només queda bé en una demo, no entra a la llista."
+          },
+          {
+            "title": "Tres enfocaments, una pàgina",
+            "body": "Treballo en desenvolupament fullstack, operacions logístiques i creació de contingut visual. Aquesta barreja defineix les categories que segueixo: eines de desenvolupament, programari d’inventari i comerç, i recursos de producció."
+          },
+          {
+            "title": "El lector va abans que la comissió",
+            "body": "Cap comissió no val la pena per recomanar una cosa que no encaixa. Si existeix una alternativa gratuïta millor, ho diré abans de mencionar-ne una de pagament."
+          }
+        ],
+        "methodTitle": "Com provo abans de recomanar",
+        "steps": [
+          {
+            "title": "Partir d’un problema real",
+            "body": "Una eina es guanya un lloc només quan elimina una fricció concreta: un recompte manual de stock, un desplegament repetit o una edició lenta. Comença pel flux de treball, no pel catàleg."
+          },
+          {
+            "title": "Llegir el preu, la llicència i els límits",
+            "body": "Revisa renovacions, llicències, opcions d’exportació, tractament de dades i termini de devolució abans d’invertir-hi temps. Una eina barata que atrapa les teves dades surt cara."
+          },
+          {
+            "title": "Fer-la servir en un projecte real",
+            "body": "Construeix la funció, executa l’inventari o acaba l’edició. Pren notes del temps de configuració, de les asprors i del que amaga la documentació."
+          },
+          {
+            "title": "Escriure els contres, després l’enllaç",
+            "body": "Publica què va resoldre i on es va quedar curta, incloent-hi per a qui no l’hauria de comprar. Declara la relació d’afiliat clarament per sobre del primer enllaç."
+          },
+          {
+            "title": "Revisar i retirar",
+            "body": "Torna a comprovar preus i funcions amb regularitat. Quan un producte canvia les condicions o deixa de valer la pena, retira’l. Una recomanació desfasada costa confiança."
+          }
+        ],
+        "checklistTitle": "Abans de publicar un enllaç",
+        "checklist": [
+          "La relació d’afiliat es declara abans del primer enllaç.",
+          "Cada afirmació es remunta a alguna cosa que vaig fer servir o vaig verificar jo mateix.",
+          "La recomanació encaixa amb el problema del lector, no amb la comissió més alta.",
+          "El preu, la llicència i les condicions de devolució es diuen clarament.",
+          "També s’escriu per a qui no és el producte."
+        ]
+      },
+      "openPage": "obre la pàgina"
+    },
+    "cv": {
+      "seoTitle": "CV — Sergio Jurado",
+      "seoDescription": "Sergio Jurado — CV, disponible en aquest enllaç directe.",
+      "kicker": "privat",
+      "statusChecking": "Comprovant el CV…",
+      "statusLoaded": "CV carregat.",
+      "unavailableLabel": "CV no disponible",
+      "unavailableNoKey": "Aquest CV no està disponible ara mateix. Demana un enllaç nou.",
+      "unavailableOldBrowser": "Aquest navegador no pot desxifrar el CV aquí. Obre l’enllaç per HTTPS en un navegador modern.",
+      "unavailableDecrypt": "No s’ha pogut desxifrar aquest CV. Demana un enllaç nou.",
+      "unavailableTitle": "Aquest CV no està enllaçat des de les pàgines públiques. Si el necessites, escriu a",
+      "openPdf": "Obrir PDF",
+      "downloadCv": "Descarregar CV",
+      "note": "El PDF es va desxifrar en aquest navegador i no s’ha pujat res enlloc. Pots tancar aquesta pestanya quan acabis."
+    }
+  },
+  "stackGroups": [
+    {
+      "id": "frontend",
+      "label": "frontend",
+      "note": "la interfície, del marcatge a la interacció",
+      "tools": ["astro", "nuxt 4", "vue", "react", "typescript", "tailwind css", "scss"]
+    },
+    {
+      "id": "backend",
+      "label": "backend",
+      "note": "APIs, dades i integracions",
+      "tools": ["node.js", "bun", "python", "fastapi", "postgresql", "prisma", "sqlalchemy"]
+    },
+    {
+      "id": "design",
+      "label": "disseny",
+      "note": "interfície, contingut i ofici visual",
+      "tools": [
+        "tokens de disseny",
+        "modelatge de dades",
+        "accessibilitat",
+        "seo tècnic",
+        "fotografia i audiovisual",
+        "multimèdia i 3D",
+        "i18n (es · ca · en)"
+      ]
+    },
+    {
+      "id": "tooling",
+      "label": "eines",
+      "note": "el que manté l’operació i el repositori en ordre",
+      "tools": [
+        "git",
+        "docker",
+        "vitest",
+        "cloudflare",
+        "github actions",
+        "control d’inventari",
+        "operació de carretilles",
+        "ofimàtica",
+        "manteniment i jardineria"
+      ]
+    }
+  ]
 }

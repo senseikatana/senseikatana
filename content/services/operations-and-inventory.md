@@ -1,10 +1,9 @@
 ---
-title: 'Operations &amp; inventory support'
+title: 'Operations & inventory support'
 description: 'Warehouse logistics, inventory control, order preparation and forklift operation for teams that need the operation under control.'
 summary: 'Warehouse logistics, inventory control, order preparation and forklift operation for teams that need the operation under control.'
 icon: 'blocks'
 order: 6
-sections:
 ---
 
 ## What I bring to the floor

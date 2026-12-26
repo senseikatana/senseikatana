@@ -1,15 +1,15 @@
 ---
 title: 'Hueplay'
 summary: 'Interactive tool for reading the difference between HSL and OKLCH.'
-description: 'An interactive playground that puts both colour models side by side so you can move a colour and see how the numbers and the perceived result change.'
-tags: [typescript, color, tooling, open, source]
+description: 'Interactive tool for reading the difference between HSL and OKLCH.'
+tags: ['typescript', 'color', 'tooling', 'open source']
 liveUrl: ''
 sourceUrl: 'https://github.com/senseikatana/hueplay'
 year: '2026'
 role: 'Build'
 client: 'Open source · personal tool'
 category: 'personal tool'
-sortOrder: 2026
+sortOrder: 5
 featured: false
 sections:
   - title: 'the challenge'

@@ -4,7 +4,6 @@ description: 'APIs, webhooks and jobs that connect what you already use, so data
 summary: 'APIs, webhooks and jobs that connect what you already use, so data stops being copied by hand.'
 icon: 'plug-zap'
 order: 3
-sections:
 ---
 
 ## What I connect

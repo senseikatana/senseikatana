@@ -1,15 +1,15 @@
 ---
 title: 'Empresa Plana'
 summary: 'Public site and internal panel over one data model: the team publishes, the site serves static.'
-description: '|-'
-tags: [astro, typescript, prisma, insforge, cloudflare, tailwind]
+description: 'Public site and internal panel over one data model: the team publishes, the site serves static.'
+tags: ['astro', 'typescript', 'prisma', 'insforge', 'cloudflare', 'tailwind']
 liveUrl: 'https://empresaplana.cat'
 sourceUrl: 'https://github.com/senseikatana/empresaplana.cat'
 year: '2026'
 role: 'Technical design & full-stack implementation'
 client: 'Empresa Plana · transport and logistics'
 category: 'transport and logistics'
-sortOrder: 2026
+sortOrder: 1
 featured: true
 sections:
   - title: 'the challenge'

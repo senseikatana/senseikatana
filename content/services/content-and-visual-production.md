@@ -1,10 +1,9 @@
 ---
-title: 'Content &amp; visual production'
+title: 'Content & visual production'
 description: 'Photography, video, 3D and digital content for brands that need coherent visual material.'
 summary: 'Photography, video, 3D and digital content for brands that need coherent visual material.'
 icon: 'pen-line'
 order: 5
-sections:
 ---
 
 ## What I make

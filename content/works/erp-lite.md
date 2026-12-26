@@ -1,15 +1,15 @@
 ---
 title: 'ERP-Lite'
 summary: 'Multi-company ERP with a FastAPI API and Nuxt front end: sales, purchasing, warehouse and transport in one system.'
-description: '|-'
-tags: [fastapi, python, nuxt, typescript, postgresql, docker]
+description: 'Multi-company ERP with a FastAPI API and Nuxt front end: sales, purchasing, warehouse and transport in one system.'
+tags: ['fastapi', 'python', 'nuxt', 'typescript', 'postgresql', 'docker']
 liveUrl: ''
 sourceUrl: 'https://github.com/senseikatana/erp-lite-dashboard'
 year: '2026'
 role: 'Architecture & full-stack development'
 client: 'ERP-Lite · ERP / operations'
 category: 'ERP / operations'
-sortOrder: 2026
+sortOrder: 2
 featured: true
 sections:
   - title: 'the challenge'

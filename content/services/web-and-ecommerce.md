@@ -4,7 +4,6 @@ description: 'Sites and stores that load fast, index well and do not depend on a
 summary: 'Sites and stores that load fast, index well and do not depend on a plugin to work.'
 icon: 'monitor'
 order: 1
-sections:
 ---
 
 ## What I build

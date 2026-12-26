@@ -2,8 +2,10 @@
 title: 'Testing with Vitest in Nuxt 4'
 date: '2025-08-15'
 readingTime: '3 min'
-excerpt: 'A complete guide to writing unit and integration tests in Nuxt 4 projects using Vitest.'
-tags: [testing, vitest, nuxt, typescript]
+description: 'A complete guide to writing unit and integration tests in Nuxt 4 projects using Vitest.'
+tags: ['testing', 'vitest', 'nuxt', 'typescript']
+cover: '/img/blog/testing-vitest.svg'
+coverAlt: "Terminal-style test report with passing checks and a large check mark"
 draft: false
 ---
 
@@ -28,48 +30,48 @@ bun add -D vitest @vue/test-utils happy-dom
 
 ```typescript
 // vitest.config.ts
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
     environment: 'happy-dom',
   },
-})
+});
 ```
 
 ## Testing composables
 
 ```typescript
 // composables/__tests__/useSlugify.test.ts
-import { describe, it, expect } from 'vitest'
-import { useSlugify } from 'katanakit-js'
+import { describe, it, expect } from 'vitest';
+import { useSlugify } from 'katanakit-js';
 
 describe('useSlugify', () => {
   it('converts text to a slug', () => {
-    expect(useSlugify('Hello World')).toBe('hello-world')
-  })
+    expect(useSlugify('Hello World')).toBe('hello-world');
+  });
 
   it('handles special characters', () => {
-    expect(useSlugify('Nuxt 4 from Scratch')).toBe('nuxt-4-from-scratch')
-  })
-})
+    expect(useSlugify('Nuxt 4 from Scratch')).toBe('nuxt-4-from-scratch');
+  });
+});
 ```
 
 ## Testing Pinia stores
 
 ```typescript
 // stores/__tests__/cart.test.ts
-import { describe, it, expect, beforeEach } from 'vitest'
-import { setActivePinia, createPinia } from 'pinia'
-import { useCartStore } from '../cart'
+import { describe, it, expect, beforeEach } from 'vitest';
+import { setActivePinia, createPinia } from 'pinia';
+import { useCartStore } from '../cart';
 
 describe('Cart Store', () => {
   beforeEach(() => {
-    setActivePinia(createPinia())
-  })
+    setActivePinia(createPinia());
+  });
 
   it('adds items to the cart', () => {
-    const cart = useCartStore()
+    const cart = useCartStore();
     const product = {
       slug: 'test',
       name: 'Test',
@@ -80,16 +82,16 @@ describe('Cart Store', () => {
       category: '',
       stripePriceId: '',
       featured: false,
-    }
+    };
 
-    cart.addItem(product)
+    cart.addItem(product);
 
-    expect(cart.items).toHaveLength(1)
-    expect(cart.totalItems).toBe(1)
-  })
+    expect(cart.items).toHaveLength(1);
+    expect(cart.totalItems).toBe(1);
+  });
 
   it('calculates the total correctly', () => {
-    const cart = useCartStore()
+    const cart = useCartStore();
 
     cart.addItem({
       slug: 'a',
@@ -101,7 +103,7 @@ describe('Cart Store', () => {
       category: '',
       stripePriceId: '',
       featured: false,
-    })
+    });
     cart.addItem({
       slug: 'b',
       name: 'B',
@@ -112,27 +114,27 @@ describe('Cart Store', () => {
       category: '',
       stripePriceId: '',
       featured: false,
-    })
+    });
 
-    expect(cart.totalPrice).toBe(30)
-  })
-})
+    expect(cart.totalPrice).toBe(30);
+  });
+});
 ```
 
 ## Testing components
 
 ```typescript
 // components/__tests__/CartSlideover.test.ts
-import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
-import CartSlideover from '../CartSlideover.vue'
+import { describe, it, expect } from 'vitest';
+import { mount } from '@vue/test-utils';
+import CartSlideover from '../CartSlideover.vue';
 
 describe('CartSlideover', () => {
   it('renders the empty cart message', () => {
-    const wrapper = mount(CartSlideover)
-    expect(wrapper.text()).toContain('Your cart is empty')
-  })
-})
+    const wrapper = mount(CartSlideover);
+    expect(wrapper.text()).toContain('Your cart is empty');
+  });
+});
 ```
 
 ## Running tests

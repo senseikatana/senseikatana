@@ -2,8 +2,10 @@
 title: 'Hexagonal Architecture with Nuxt 4'
 date: '2025-09-01'
 readingTime: '2 min'
-excerpt: 'How to apply Clean Architecture and Hexagonal Architecture principles in a real Nuxt 4 project.'
-tags: [architecture, nuxt, clean-architecture, typescript]
+description: 'How to apply Clean Architecture and Hexagonal Architecture principles in a real Nuxt 4 project.'
+tags: ['architecture', 'nuxt', 'clean-architecture', 'typescript']
+cover: '/img/blog/hexagonal-architecture.svg'
+coverAlt: "Hexagonal lattice with a highlighted domain core and connected adapters"
 draft: false
 ---
 
@@ -17,8 +19,8 @@ When we build web applications, it is common to couple business logic directly t
 
 ```typescript
 // Anti-pattern: logic coupled to the component
-const { data } = await useFetch('/api/products')
-const filtered = data.value.filter((p) => p.price > 100)
+const { data } = await useFetch('/api/products');
+const filtered = data.value.filter((p) => p.price > 100);
 ```
 
 ## The solution
@@ -63,7 +65,7 @@ export class Product {
   ) {}
 
   isExpensive(): boolean {
-    return this.price > 100
+    return this.price > 100;
   }
 }
 ```
@@ -73,9 +75,9 @@ export class Product {
 ```typescript
 // domain/repositories/ProductRepository.ts
 export interface ProductRepository {
-  findAll(): Promise<Product[]>
-  findFeatured(): Promise<Product[]>
-  findById(id: string): Promise<Product | null>
+  findAll(): Promise<Product[]>;
+  findFeatured(): Promise<Product[]>;
+  findById(id: string): Promise<Product | null>;
 }
 ```
 
@@ -87,7 +89,7 @@ export class GetFeaturedProducts {
   constructor(private repository: ProductRepository) {}
 
   async execute(): Promise<Product[]> {
-    return this.repository.findFeatured()
+    return this.repository.findFeatured();
   }
 }
 ```
@@ -102,8 +104,8 @@ export class PrismaProductRepository implements ProductRepository {
   async findFeatured(): Promise<Product[]> {
     const products = await this.prisma.product.findMany({
       where: { featured: true },
-    })
-    return products.map((p) => new Product(p.id, p.name, p.price, p.featured))
+    });
+    return products.map((p) => new Product(p.id, p.name, p.price, p.featured));
   }
 }
 ```

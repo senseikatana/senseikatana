@@ -2,8 +2,10 @@
 title: 'Welcome to My Blog'
 date: '2025-01-08'
 readingTime: '1 min'
-excerpt: 'First post of my new blog built with Nuxt Content v3.'
+description: 'First post of my new blog built with Nuxt Content v3.'
 tags: [nuxt, vue, introduction]
+cover: '/img/blog/welcome-journal.svg'
+coverAlt: 'Editorial cover with the (sk): monogram and concentric rings'
 draft: false
 ---
 
