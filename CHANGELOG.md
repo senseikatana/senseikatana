@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.1.4] - 2026-12-26
+
+Maintenance release with 1 change.
+
+- 💄 style(site): normalize Vue template formatting `34c50c0`
+  - `app/components/AboutPanel.vue`
+  - `app/components/BlogCard.vue`
+  - `app/components/ContactSection.vue`
+  - `app/components/CurriculumSection.vue`
+  - `app/components/HeroSection.vue`
+  - `app/components/HomeView.vue`
+  - `app/components/SiteFooter.vue`
+  - `app/components/SiteHeader.vue`
+  - `app/components/StackSection.vue`
+  - `app/components/WorkCard.vue`
+  - `app/layouts/default.vue`
+  - `app/pages/blog/[slug].vue`
+  - `app/pages/cv.vue`
+  - `app/pages/p/privacy.vue`
+  - `app/pages/resources/faq.vue`
+  - `app/pages/resources/how-i-choose.vue`
+  - `app/pages/resources/index.vue`
+  - `app/pages/resources/products.vue`
+  - `app/pages/resources/second-hand.vue`
+  - `app/pages/services/[slug].vue`
+  - `app/pages/services/index.vue`
+  - `app/pages/works/[slug].vue`
+  - `app/pages/works/index.vue`
+- 🚀 feat(site): redesign portfolio with Lucenta visual system `a10d1a8`
+- 🚀 feat(site): add portfolio content, translations, and design system `8215d18`
+- 🚀 feat(components): add dev, legacy and mutable `bd544a9`
+- 🔹 ]7;file://localhost/home/senseikatana/Projects/senseikatana-vue]7;file://localhost/home/senseikatana/Projects/senseikatana-vuechore(tooling): add devtools, Vitest, and ggshield hooks `90cd89b`
+- 🔹 ]7;file://localhost/home/senseikatana/Projects/senseikatana-vuebun add v1.4.5 (a7733435c) `cd8d2cb`
+
 ## [0.1.3] - 2026-12-26
 
 Highlights: feat(site): redesign portfolio with Lucenta visual system.
