@@ -7,12 +7,15 @@
  * (⌘K), el CTA de contacto y el menú móvil a pantalla completa con los
  * mismos `data-testid` que el sitio anterior.
  */
+import { isAppRoute as isPanelRoute } from '~/utils/panelRoutes'
+
 const route = useRoute()
 
 const { theme } = useTheme()
 const { locale, t, localePath } = useI18n()
 const { profile } = useSiteData()
 const { sections } = useNavigation()
+const { public: publicConfig } = useRuntimeConfig()
 
 const menuOpen = ref(false)
 const hidden = ref(false)
@@ -25,6 +28,19 @@ let lastY = 0
 let ticking = false
 
 const homePath = computed(() => localePath(locale.value, '/'))
+
+// En la zona protegida (devs, login, registro y panel) la cabecera no muestra
+// la navegación del sitio público: es un subdominio aparte y solo enlaza al
+// panel. El logotipo sigue llevando al home y se conservan el buscador, el
+// idioma, el theme y los accesos Sign in / Sign up.
+const inPanel = computed(() => isPanelRoute(route.path))
+const showNav = computed(() => !inPanel.value)
+
+// Acceso directo al panel de developers (subdominio SSR): la web pública es
+// estática y no puede autenticar, así que los enlaces son absolutos hacia
+// `panelOrigin` con la ruta traducida del login/registro.
+const signInHref = computed(() => `${publicConfig.panelOrigin}${localePath(locale.value, '/login')}`)
+const signUpHref = computed(() => `${publicConfig.panelOrigin}${localePath(locale.value, '/register')}`)
 
 const isCurrent = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
 
@@ -141,7 +157,7 @@ onBeforeUnmount(() => {
         <span class="logo-word">{{ profile.brand.toLowerCase() }}</span>
       </NuxtLink>
 
-      <nav :aria-label="t('ui.navPrimary')" class="hidden lg:block">
+      <nav v-if="showNav" :aria-label="t('ui.navPrimary')" class="hidden lg:block">
         <ul class="flex items-center gap-7 whitespace-nowrap">
           <li v-for="section in sections" :key="section.id" class="group relative">
             <NuxtLink
@@ -190,14 +206,23 @@ onBeforeUnmount(() => {
       <div class="flex shrink-0 items-center gap-2">
         <PaletteTrigger />
 
-        <NuxtLink :to="localePath(locale, '/contact')" class="header-cta hidden sm:inline-flex">
+        <a :href="signInHref" class="header-cta header-cta--ghost hidden sm:inline-flex">
           <span class="roll"
-            ><span :data-text="t('ui.heroCta')">{{ t('ui.heroCta') }}</span></span
+            ><span :data-text="t('ui.signIn')">{{ t('ui.signIn') }}</span></span
           >
           <span class="header-cta-dot" aria-hidden="true">
-            <AppIcon name="arrow-up-right" size="size-3.5" />
+            <AppIcon name="log-in" size="size-3.5" />
           </span>
-        </NuxtLink>
+        </a>
+
+        <a :href="signUpHref" class="header-cta hidden sm:inline-flex">
+          <span class="roll"
+            ><span :data-text="t('ui.signUp')">{{ t('ui.signUp') }}</span></span
+          >
+          <span class="header-cta-dot" aria-hidden="true">
+            <AppIcon name="user-plus" size="size-3.5" />
+          </span>
+        </a>
 
         <button
           ref="toggleBtn"
@@ -239,7 +264,7 @@ onBeforeUnmount(() => {
         :aria-label="t('ui.navMobile')"
       >
         <div class="shell flex min-h-full flex-col justify-between gap-10 py-8">
-          <nav :aria-label="t('ui.navMobile')">
+          <nav v-if="showNav" :aria-label="t('ui.navMobile')">
             <ul>
               <li
                 v-for="(section, index) in sections"
@@ -280,12 +305,16 @@ onBeforeUnmount(() => {
           </nav>
 
           <div class="flex flex-wrap items-center gap-4 border-t border-line pt-6">
-            <NuxtLink :to="localePath(locale, '/contact')" class="btn" @click="closeMenu">
-              {{ t('ui.heroCta') }}
+            <a :href="signInHref" class="btn btn-ghost" @click="closeMenu">
+              {{ t('ui.signIn') }}
+              <AppIcon name="log-in" size="size-4" />
+            </a>
+            <a :href="signUpHref" class="btn" @click="closeMenu">
+              {{ t('ui.signUp') }}
               <span class="btn-dot" aria-hidden="true">
-                <AppIcon name="arrow-up-right" size="size-4" />
+                <AppIcon name="user-plus" size="size-4" />
               </span>
-            </NuxtLink>
+            </a>
             <span class="meta">{{ profile.availability }}</span>
           </div>
         </div>

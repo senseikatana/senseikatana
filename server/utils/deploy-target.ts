@@ -5,18 +5,14 @@
  * propio proyecto de Cloudflare Pages. Estas funciones deciden qué rutas
  * existen en ese subdominio: la sección de developers, el login y el panel.
  * Están aparte del middleware para poder comprobarlas con tests.
+ *
+ * El listado de rutas del panel y la utilidad `isAppRoute` viven en
+ * `app/utils/panelRoutes.ts` para que el cliente (`SiteHeader`) y el
+ * servidor compartan la misma fuente de verdad.
  */
+import { APP_ROUTES, isAppRoute, stripLocalePrefix } from '../../app/utils/panelRoutes'
 
-/** Rutas del panel y de autenticación que sí existen en el subdominio. */
-export const APP_ROUTES = [
-  '/login',
-  '/register',
-  '/forgot-password',
-  '/reset-password',
-  '/verify-email',
-  '/admin',
-  '/developers',
-] as const
+export { APP_ROUTES, isAppRoute, stripLocalePrefix }
 
 /** Recursos estáticos que el subdominio necesita para funcionar. */
 export const STATIC_PREFIXES = [
@@ -33,23 +29,9 @@ export const STATIC_PREFIXES = [
   '/api/health',
 ] as const
 
-/** Quita el prefijo de idioma (`/es/admin` → `/admin`, `/es` → `/`). */
-export function stripLocalePrefix(path: string): string {
-  if (path === '/es' || path === '/ca') return '/'
-  return path.replace(/^\/(es|ca)(?=\/)/, '')
-}
-
 /** ¿La ruta es un recurso estático que se sirve tal cual? */
 export function isStaticPath(path: string): boolean {
   return STATIC_PREFIXES.some((prefix) => path.startsWith(prefix))
-}
-
-/** ¿La ruta pertenece al panel o al flujo de autenticación? */
-export function isAppRoute(path: string): boolean {
-  const withoutLocale = stripLocalePrefix(path)
-  return APP_ROUTES.some(
-    (route) => withoutLocale === route || withoutLocale.startsWith(`${route}/`),
-  )
 }
 
 /**
