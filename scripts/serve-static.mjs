@@ -14,7 +14,7 @@ import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../.output/public', import.meta.url))
-const port = Number(process.argv[2] ?? process.env.PORT ?? 3000)
+const port = Number(process.argv[2] ?? process.env.PORT ?? 3100)
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

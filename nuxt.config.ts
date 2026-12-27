@@ -2,7 +2,11 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/content', '@nuxt/eslint', '@nuxt/image'],
+  // `@nuxt/image` no se activa: el sitio sirve todas las imágenes con `<img>`
+  // plano y recursos estáticos de `public/`, sin transformaciones IPX. Activar
+  // el módulo solo añadiría los binarios de `sharp` al build (con el aviso de
+  // arquitectura `linux-x64`) sin que ninguna ruta los use.
+  modules: ['@nuxt/content', '@nuxt/eslint'],
   css: ['~/assets/css/main.css'],
   // Tailwind v4 se integra como plugin de Vite: con el plugin de PostCSS, Vite 8
   // resuelve los `@import` antes de que Tailwind pueda expandir sus directivas.

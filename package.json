@@ -7,7 +7,7 @@
     "build": "rm -rf ./dist && rm -rf .output/ && nuxt build",
     "dev": "nuxt dev",
     "generate": "rm -rf ./dist && rm -rf .output/ && nuxt generate",
-    "preview": "node scripts/serve-static.mjs",
+    "preview": "node scripts/preview.mjs",
     "typecheck": "nuxt typecheck",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
