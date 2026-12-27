@@ -7,6 +7,66 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.3] - 2026-12-27
+
+Highlights: feat(seo): centralize metadata and add social preview images, plus 1 more change.
+
+- 🚀 feat(seo): centralize metadata and add social preview images `fa938b8`
+  - `app/assets/css/main.css`
+  - `app/components/AboutPanel.vue`
+  - `app/components/ContactSection.vue`
+  - `app/components/HeroSection.vue`
+  - `app/components/HomeView.vue`
+  - `app/components/SiteFooter.vue`
+  - `app/components/SocialLogosBand.vue`
+  - `app/composables/useSeo.ts`
+  - `app/data/contact.json`
+  - `app/data/contact.ts`
+  - `app/data/resources.ts`
+  - `app/data/stack.ts`
+  - `app/i18n/locales/ca.json`
+  - `app/i18n/locales/en.json`
+  - `app/i18n/locales/es.json`
+  - `app/pages/about.vue`
+  - `app/pages/blog/[slug].vue`
+  - `app/pages/blog/index.vue`
+  - `app/pages/blog/tag/[tag].vue`
+  - `app/pages/ca/about.vue`
+  - `app/pages/ca/index.vue`
+  - `app/pages/contact.vue`
+  - `app/pages/cv.vue`
+  - `app/pages/es/about.vue`
+  - `app/pages/es/index.vue`
+  - `app/pages/index.vue`
+  - `app/pages/p/privacy.vue`
+  - `app/pages/resources/faq.vue`
+  - `app/pages/resources/how-i-choose.vue`
+  - `app/pages/resources/index.vue`
+  - `app/pages/resources/products.vue`
+  - `app/pages/resources/second-hand.vue`
+  - `app/pages/services/[slug].vue`
+  - `app/pages/services/index.vue`
+  - `app/pages/works/[slug].vue`
+  - `app/pages/works/index.vue`
+  - `nuxt.config.ts`
+  - `public/img/blog/og/bento-grids-with-clear-hierarchy.png`
+  - `public/img/blog/og/content-collections-in-three-languages.png`
+  - `public/img/blog/og/deploying-nuxt-4-to-production.png`
+  - `public/img/blog/og/hexagonal-architecture-with-nuxt-4.png`
+  - `public/img/blog/og/locale-aware-cache-keys-nuxt.png`
+  - `public/img/blog/og/predictable-slugs-across-locales.png`
+  - `public/img/blog/og/runtime-css-islands-nuxt.png`
+  - `public/img/blog/og/scroll-linked-expansion-without-a-motion-library.png`
+  - `public/img/blog/og/static-nuxt-on-cloudflare-pages.png`
+  - `public/img/blog/og/testing-with-vitest-in-nuxt-4.png`
+  - `public/img/blog/og/welcome-to-my-blog.png`
+- 🧹 chore(release): change package.json data `58f44fb`
+  - `package.json`
+- 🚀 feat(site): refine homepage and contact experiences `8635cb8`
+- 🚀 feat(site): add homepage resources and sponsor sections `2f442e0`
+- 🚀 feat(site): add tagged journal archives and featured work layouts `0ad04c4`
+- 🚀 feat(site): feature live projects and journal on homepage `0543dd0`
+
 ## [0.2.2] - 2026-12-27
 
 Highlights: feat(site): refine homepage and contact experiences.
