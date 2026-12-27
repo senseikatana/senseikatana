@@ -130,8 +130,7 @@ onBeforeUnmount(() => {
         :aria-label="`${profile.name} — ${profile.brand}, home`"
         class="logo header-link"
       >
-        <SiteMark height="h-5" class="text-signal" />
-        <span>senseikatana</span>
+        <SiteMark />
       </NuxtLink>
 
       <nav :aria-label="t('ui.navPrimary')" class="hidden lg:block">

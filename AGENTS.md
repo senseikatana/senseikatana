@@ -37,9 +37,10 @@ cualquier cambio debe ser incremental y verificado: no se rompe lo que ya funcio
 ## Identidad y despliegue
 
 - Identidad de marca de referencia: `public/brand/BRAND.md` y `public/brand/DESIGN.md`
-  (emblema de katana definitivo en `public/brand/logo-senseikatana-06.png`, paleta definitiva
-  en `public/brand/branding-senseikatana-02.jpeg`). La paleta Tailwind de 9 sombras
-  (Vermell Base / Blau Capsule / Groc Senyera / Escala de Grisos) se expone en
+  (emblema de katana definitivo en `public/brand/logo-brand-2.png`, paleta definitiva
+  en `public/brand/brand-palette.jpeg`). La UI usa el recurso web optimizado
+  `public/brand/logo-senseikatana.png` en `app/components/SiteMark.vue`. La paleta Tailwind
+  de 9 sombras (Vermell Base / Blau Capsule / Groc Senyera / Escala de Grisos) se expone en
   `app/assets/css/main.css` como variables CSS (`--vermell-*`, `--blau-*`, `--groc-*`,
   `--gris-*`) y utilidades Tailwind.
 - Iconos y tarjeta social en `public/icons/` (incluye `og-image.png`, usado en los metadatos de la portada). La portada mantiene el sistema visual Lucenta definido en `app/assets/css/main.css`.

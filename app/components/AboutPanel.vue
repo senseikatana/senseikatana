@@ -27,22 +27,19 @@ const manifestoWords = computed(() => (manifesto.value[0] ?? '').split(/\s+/).fi
         <div class="reveal-img relative">
           <div class="lg:sticky lg:top-28">
             <figure
-              class="media group relative aspect-[4/5] overflow-hidden rounded-[var(--radius)] border border-line bg-paper-2"
+              class="media group relative aspect-square overflow-hidden rounded-full border border-line bg-paper-2"
             >
-              <div aria-hidden="true" class="hero-grid absolute inset-0" />
-              <picture
-                class="relative z-10 flex h-full w-full items-center justify-center p-8 sm:p-12"
-              >
-                <source type="image/avif" srcset="/img/portrait-circle-720.avif" />
-                <source type="image/webp" srcset="/img/portrait-circle-720.webp" />
+              <picture class="relative z-10 block h-full w-full">
+                <source type="image/avif" srcset="/img/avatar-bio-576.avif" />
+                <source type="image/webp" srcset="/img/avatar-bio-576.webp" />
                 <img
-                  src="/img/portrait-circle.png"
+                  src="/img/avatar-bio.png"
                   :alt="t('ui.portraitAlt')"
-                  width="720"
-                  height="720"
+                  width="576"
+                  height="576"
                   loading="lazy"
                   decoding="async"
-                  class="h-full w-full object-contain transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
+                  class="h-full w-full scale-[1.06] object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.1]"
                 />
               </picture>
               <figcaption

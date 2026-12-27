@@ -8,6 +8,8 @@ const props = defineProps<{
     year?: string
     client?: string
     tags?: string[]
+    cover?: string
+    coverAlt?: string
   }
   index: number
   total: number

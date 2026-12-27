@@ -5,10 +5,10 @@ por un **emblema circular de katana** y una paleta **Tailwind Spec v3 de 9 sombr
 familia. Paleta definitiva: **Vermell Base** (principal), **Blau Capsule** (secundario),
 **Groc Senyera** (acento) y **Escala de Grisos** (neutros).
 
-> Fuente de verdad de la marca: `public/brand/branding-senseikatana-02.jpeg`. Logotipo
-> definitivo: `public/brand/logo-senseikatana-06.png`. Los tokens se exponen como variables
-> CSS en `:root` de `app/assets/css/main.css` (`--vermell-*`, `--blau-*`, `--groc-*`,
-> `--gris-*`) y como utilidades Tailwind (`bg-vermell-500`, `text-gris-900`, …).
+> Fuente de verdad de color: `public/brand/brand-palette.jpeg`. Logotipo definitivo:
+> `public/brand/logo-brand-2.png`. Los tokens se exponen como variables CSS en `:root` de
+> `app/assets/css/main.css` (`--vermell-*`, `--blau-*`, `--groc-*`, `--gris-*`) y como
+> utilidades Tailwind (`bg-vermell-500`, `text-gris-900`, …).
 
 ---
 
@@ -20,10 +20,12 @@ familia. Paleta definitiva: **Vermell Base** (principal), **Blau Capsule** (secu
   diafragma/iris circular rematando el conjunto. Alrededor, un anillo doble con ocho hojas
   (cuatro pares) y puntos de remate; en los puntos cardinales, cuatro kanjis — 先生 (sensei),
   発達 (desarrollo), 刀 (katana) y デザイン (diseño) — con puntos ornamentales.
+- **Variante alterna:** kabuto (casco samurái) estilizado dentro del mismo anillo, con los
+  kanjis 先生 y 刀 a los lados (`logo-brand-1.png`).
 - **Estilo:** trazo plano, un solo color (Vermell Base), sin degradados ni rellenos
   complejos. Escala nítido desde el favicon hasta el cartel.
-- **Formato:** imagen raster definitiva (`logo-senseikatana-06.png`). No hay texto vivo ni
-  fuentes externas: el emblema se sirve como imagen.
+- **Formato:** imagen raster definitiva (`logo-brand-2.png`); la UI usa la versión web
+  optimizada (`logo-senseikatana.png`). No hay texto vivo ni fuentes externas.
 
 ### 1.2 Construcción
 
@@ -36,10 +38,12 @@ familia. Paleta definitiva: **Vermell Base** (principal), **Blau Capsule** (secu
 
 | Archivo                            | Uso                                                        |
 | ---------------------------------- | ---------------------------------------------------------- |
-| `public/brand/logo-senseikatana-06.png` | Emblema definitivo (Vermell Base) sobre fondo neutro claro. |
-| `public/brand/branding-senseikatana-02.jpeg` | Paleta definitiva (fuente de verdad de color). |
+| `public/brand/logo-brand-2.png`    | Emblema definitivo (katana + kanjis), Vermell Base.        |
+| `public/brand/logo-brand-1.png`    | Emblema alterno (kabuto + kanjis), Vermell Base.           |
+| `public/brand/logo-senseikatana.png` | Recurso web optimizado (512×512 RGBA) para header/footer.  |
+| `public/brand/brand-palette.jpeg`  | Paleta definitiva (fuente de verdad de color).             |
 
-- **Fondo claro:** `logo-senseikatana-06.png` tal cual.
+- **Fondo claro:** `logo-brand-2.png` tal cual (o `logo-senseikatana.png` en la UI).
 - **Fondo oscuro / foto:** variante clara del mismo emblema (los kanjis y el anillo se
   leen sobre `gris-900`).
 
@@ -164,6 +168,8 @@ semánticos existentes.
 public/brand/
   DESIGN.md      # esta ficha (fuente de verdad del design system)
   BRAND.md       # ficha de identidad (emblema y paleta definitivos)
-  branding-senseikatana-02.jpeg   # paleta definitiva
-  logo-senseikatana-06.png        # emblema definitivo
+  brand-palette.jpeg            # paleta definitiva
+  logo-brand-2.png              # emblema definitivo (katana + kanjis)
+  logo-brand-1.png              # emblema alterno (kabuto)
+  logo-senseikatana.png         # recurso web optimizado (512×512 RGBA)
 ```

@@ -237,7 +237,7 @@
   color-scheme: light;
 
   /* --- Paleta definitiva SenseiKatana (Tailwind Spec v3, 9 sombras) -------
-     Fuente de verdad: public/brand/branding-senseikatana-02.jpeg.
+     Fuente de verdad: public/brand/brand-palette.jpeg.
      Cuatro familias × 9 sombras (100–900); la base es la sombra 500.
      Vermell Base (principal) · Blau Capsule (secundario) · Groc Senyera
      (acento) · Escala de Grisos (neutros, sin blancos ni negros puros). */
@@ -1607,6 +1607,19 @@
 
   .site-header .header-link:hover {
     color: var(--signal);
+  }
+
+  /* Marca: emblema monocromo que contrasta con el fondo. Grayscale + contraste
+     conserva la forma interna (kabuto, kanjis, anillo); brightness lo lleva a
+     negro en claro y invert lo sube a blanco en oscuro. */
+  .site-mark {
+    filter: grayscale(1) contrast(1.8) brightness(0.55);
+  }
+
+  .dark .site-mark,
+  .site-header[data-tone='dark'] .site-mark,
+  .on-ink .site-mark {
+    filter: grayscale(1) contrast(1.8) invert(1);
   }
 
   .site-header[data-hidden] {
