@@ -43,8 +43,7 @@ const variant = computed(() => String(props.index % 4))
           :alt="work.coverAlt || work.title"
           loading="lazy"
           decoding="async"
-          class="zoom-img h-full w-full object-cover"
-        />
+          class="zoom-img h-full w-full object-cover">
         <div v-else class="work-cover" :data-variant="variant">
           <div class="work-cover-grid" />
         </div>

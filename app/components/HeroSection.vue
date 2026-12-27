@@ -90,8 +90,8 @@ function resetPointer() {
             class="media group relative aspect-square overflow-hidden rounded-full border border-line bg-paper-2"
           >
             <picture class="relative z-10 block h-full w-full">
-              <source type="image/avif" srcset="/img/avatar-bio-576.avif" />
-              <source type="image/webp" srcset="/img/avatar-bio-576.webp" />
+              <source type="image/avif" srcset="/img/avatar-bio-576.avif">
+              <source type="image/webp" srcset="/img/avatar-bio-576.webp">
               <img
                 src="/img/avatar-bio.png"
                 :alt="t('ui.portraitAlt')"
@@ -99,8 +99,7 @@ function resetPointer() {
                 height="576"
                 fetchpriority="high"
                 decoding="async"
-                class="h-full w-full scale-[1.06] object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.1]"
-              />
+                class="h-full w-full scale-[1.06] object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.1]">
             </picture>
             <div aria-hidden="true" class="avatar-scrim" />
             <span

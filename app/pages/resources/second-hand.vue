@@ -56,7 +56,7 @@ function platformLabel(platform: Platform): string {
       >
         <span class="meta !text-[0.68rem] !text-ink">{{
           t('pages.resources.secondHand.noteLabel')
-        }}</span><br />{{ t('pages.resources.secondHand.note') }}
+        }}</span><br>{{ t('pages.resources.secondHand.note') }}
       </p>
 
       <section

@@ -138,8 +138,7 @@ function onSubmit() {
         :placeholder="t('sections.contact.form.namePlaceholder')"
         data-testid="contact-form-name"
         class="field"
-        name="name"
-      />
+        name="name">
     </div>
 
     <div v-if="isEmailChannel">
@@ -157,8 +156,7 @@ function onSubmit() {
         :placeholder="t('sections.contact.form.emailPlaceholder')"
         data-testid="contact-form-email"
         class="field"
-        name="email"
-      />
+        name="email">
     </div>
 
     <div class="sm:col-span-2 lg:col-span-1 xl:col-span-2">
@@ -190,8 +188,7 @@ function onSubmit() {
         type="text"
         tabindex="-1"
         autocomplete="off"
-        name="website"
-      />
+        name="website">
     </div>
 
     <div

@@ -46,8 +46,7 @@ const variant = computed(() => String(props.index % 4))
               :alt="work.coverAlt || work.title"
               loading="lazy"
               decoding="async"
-              class="work-cover-img"
-            />
+              class="work-cover-img">
             <div aria-hidden="true" class="work-cover-shade" />
           </template>
           <div v-else aria-hidden="true" class="work-cover-grid" />

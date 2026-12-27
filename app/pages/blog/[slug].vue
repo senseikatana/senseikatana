@@ -46,8 +46,7 @@ useSeo({
         data-testid="blog-post-cover"
         fetchpriority="high"
         decoding="async"
-        class="absolute inset-0 h-full w-full object-cover"
-      />
+        class="absolute inset-0 h-full w-full object-cover">
       <div class="blog-hero-overlay absolute inset-0" aria-hidden="true" />
 
       <div class="page-shell relative z-10 flex w-full flex-col pt-6 sm:pt-10">

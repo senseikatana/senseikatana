@@ -168,8 +168,7 @@ watch(query, () => {
             type="text"
             :placeholder="t('ui.palettePlaceholder')"
             data-testid="palette-input"
-            class="w-full bg-transparent font-sans text-[0.98rem] text-ink outline-hidden placeholder:text-mute"
-          />
+            class="w-full bg-transparent font-sans text-[0.98rem] text-ink outline-hidden placeholder:text-mute">
           <kbd
             class="hidden shrink-0 rounded-full border border-line-strong px-2 py-0.5 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-mute sm:block"
           >

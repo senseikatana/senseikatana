@@ -45,7 +45,7 @@ useSeo({
       >
         <span class="meta !text-[0.68rem] !text-ink">{{
           t('pages.resources.disclosureLabel')
-        }}</span><br />{{ t('pages.resources.disclosureShort') }}
+        }}</span><br>{{ t('pages.resources.disclosureShort') }}
       </p>
 
       <section

@@ -36,8 +36,7 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
           :alt="post.coverAlt || ''"
           loading="lazy"
           decoding="async"
-          class="zoom-img size-full object-cover"
-        />
+          class="zoom-img size-full object-cover">
       </div>
       <div class="pt-5">
         <div class="flex items-center justify-between gap-3">

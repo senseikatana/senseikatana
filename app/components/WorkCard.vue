@@ -47,8 +47,7 @@ const meta = computed(() =>
         :alt="work.coverAlt || work.title"
         loading="lazy"
         decoding="async"
-        class="zoom-img h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
-      />
+        class="zoom-img h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]">
 
       <span
         v-if="work.featured"

@@ -18,6 +18,5 @@ const props = withDefaults(defineProps<{ height?: string }>(), { height: 'h-11 s
     width="2048"
     height="2048"
     decoding="async"
-    fetchpriority="high"
-  />
+    fetchpriority="high">
 </template>
