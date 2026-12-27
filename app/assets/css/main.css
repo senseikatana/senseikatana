@@ -562,6 +562,43 @@
     line-height: 1.55;
   }
 
+  /* --- Cinta de logos de redes sociales del hero --------------------------- */
+  .social-logos-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .social-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.25rem);
+  }
+
+  .social-logos li {
+    display: inline-flex;
+  }
+
+  .social-logo {
+    color: var(--brand);
+    display: inline-flex;
+    opacity: 0.5;
+    filter: grayscale(1);
+    transition:
+      filter 0.35s,
+      opacity 0.35s,
+      transform 0.35s var(--ease-out-expo);
+  }
+
+  .social-logo:hover,
+  .social-logo:focus-visible {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
   .meta {
     font-family: var(--font-mono);
     letter-spacing: 0.06em;
@@ -757,6 +794,24 @@
     font-size: 0.8125rem;
     font-weight: 500;
     display: inline-flex;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      box-shadow 0.3s,
+      transform 0.3s var(--ease-out-expo);
+  }
+
+  /* Los chips enlazados (tags/categorías) necesitan un hover visible de
+     verdad: el borde no existe y el color del texto ya era el mismo. */
+  a.chip:hover,
+  a.chip:focus-visible {
+    background: var(--signal);
+    color: #0d0d0c;
+    box-shadow: inset 0 0 0 1px var(--signal);
+  }
+
+  a.chip:active {
+    transform: translateY(1px);
   }
 
   .chip-sm {
@@ -1113,7 +1168,7 @@
   @media (width >= 48rem) {
     .scroll-expand .stack-card {
       aspect-ratio: auto;
-      height: clamp(26rem, 72svh, 46rem);
+      height: clamp(24rem, 62svh, 42rem);
     }
   }
 
@@ -1314,65 +1369,120 @@
     white-space: nowrap;
   }
 
-  /* --- Banda de sponsors y colaboradores ----------------------------------- */
-  .sponsor-band {
-    border-block: 1px solid var(--line);
+  /* --- Sponsors y colaboradores (rejilla tipo Vue) ------------------------- */
+  .sponsor-values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 4rem);
   }
 
-  .sponsor-lane {
-    padding-block: clamp(1rem, 2vw, 1.6rem);
-    border-bottom: 1px solid var(--line);
+  .sponsor-value-title {
+    color: var(--signal);
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.55rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
   }
 
-  .sponsor-lane:last-child {
-    border-bottom: 0;
+  .sponsor-value-body {
+    margin-top: 0.9rem;
+    max-width: 32ch;
+    color: var(--mute);
+    font-size: 0.95rem;
+    line-height: 1.65;
   }
 
-  .sponsor-lane-label {
-    display: inline-flex;
+  @media (width < 48rem) {
+    .sponsor-values {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .sponsor-grid {
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .sponsor-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    margin-inline: clamp(1rem, 2.5vw, 2.5rem) 0;
-    padding: 0.34rem 0.7rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: clamp(8rem, 12vw, 10.5rem);
+    padding: 1.25rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in oklab, var(--paper-2) 35%, transparent);
+    text-align: center;
+    transition: background-color 0.35s;
+  }
+
+  .sponsor-tile:hover {
+    background: var(--paper-2);
+  }
+
+  .sponsor-tile-tag {
     font-family: var(--font-mono);
-    font-size: 0.6rem;
+    font-size: 0.56rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink-2);
-    white-space: nowrap;
+    color: var(--mute);
   }
 
-  .sponsor-lane-label--signal {
+  .sponsor-tile-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1rem + 0.9vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .sponsor-tile-role {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+
+  .sponsor-tile--open {
+    background: transparent;
+  }
+
+  .sponsor-tile--open .sponsor-tile-tag {
+    color: var(--signal);
+  }
+
+  .sponsor-tile--open .sponsor-tile-name {
+    color: var(--mute);
+  }
+
+  .sponsor-tile--cta {
     background: var(--signal);
-    border-color: var(--signal);
     color: #0d0d0c;
   }
 
-  .sponsor-item {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding-inline: clamp(1.25rem, 2.8vw, 3rem);
+  .sponsor-tile--cta .sponsor-tile-tag,
+  .sponsor-tile--cta .sponsor-tile-role {
+    color: #0d0d0c;
   }
 
-  .sponsor-item-role {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--mute);
-    white-space: nowrap;
-  }
-
-  .sponsor-lane--sponsors .display {
-    color: transparent;
-    -webkit-text-stroke: 1px var(--ink);
-    transition: color 0.35s;
-  }
-
-  .sponsor-lane--sponsors .sponsor-item:hover .display {
+  .sponsor-tile--cta:hover {
+    background: var(--paper);
     color: var(--ink);
+  }
+
+  .sponsor-tile--cta:hover .sponsor-tile-tag,
+  .sponsor-tile--cta:hover .sponsor-tile-role {
+    color: var(--ink-2);
+  }
+
+  .sponsor-tile--cta:hover .sponsor-tile-name {
+    color: var(--signal);
   }
 
   /* --- Cabecera fija y menú a pantalla completa --------------------------- */
@@ -1888,6 +1998,34 @@
     outline: none;
     border-color: var(--signal);
     background: var(--paper);
+  }
+
+  /* --- Cabecera del artículo: portada de fondo con overlay ------------------ */
+  .blog-hero {
+    min-height: 72svh;
+    isolation: isolate;
+  }
+
+  .blog-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgb(13 13 12 / 66%) 0%,
+      rgb(13 13 12 / 32%) 34%,
+      rgb(13 13 12 / 26%) 56%,
+      rgb(13 13 12 / 82%) 100%
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-hero-overlay {
+      background: rgb(13 13 12 / 55%);
+    }
+  }
+
+  @media (width < 48rem) {
+    .blog-hero {
+      min-height: 80svh;
+    }
   }
 
   /* --- Prosa (contenido Markdown) ----------------------------------------- */

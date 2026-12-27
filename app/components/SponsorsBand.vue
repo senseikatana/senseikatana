@@ -93,9 +93,9 @@ const hasSponsors = computed(() => sponsors.value.length > 0)
             <NuxtLink
               to="/contact"
               data-testid="home-sponsor-cta"
-              class="flex h-full w-full flex-col items-center justify-center gap-2 p-5 text-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
+              class="group flex h-full w-full flex-col items-center justify-center gap-2 p-5 text-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
             >
-              <span class="sponsor-tile-tag !text-signal">{{ t('sections.sponsors.ctaTag') }}</span>
+              <span class="sponsor-tile-tag">{{ t('sections.sponsors.ctaTag') }}</span>
               <span class="sponsor-tile-name">{{ t('sections.sponsors.becomeSponsor') }}</span>
               <span class="sponsor-tile-role inline-flex items-center gap-2">
                 {{ t('sections.sponsors.becomeSponsorHint') }}

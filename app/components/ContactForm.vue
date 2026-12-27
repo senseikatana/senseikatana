@@ -24,6 +24,13 @@ const channel = ref<Channel>('email')
 const state = ref<'idle' | 'sending' | 'sent' | 'error' | 'opened'>('idle')
 const errorMessage = ref('')
 
+/** Primer campo; recibe el foco al entrar en la página. */
+const nameInput = ref<HTMLInputElement | null>(null)
+
+onMounted(() => {
+  nameInput.value?.focus({ preventScroll: true })
+})
+
 const MIN_MESSAGE = 20
 
 const messageLength = computed(() => form.message.trim().length)
@@ -137,6 +144,7 @@ async function onSubmit() {
       </div>
       <input
         id="contact-name"
+        ref="nameInput"
         v-model="form.name"
         type="text"
         maxlength="120"
@@ -182,7 +190,7 @@ async function onSubmit() {
         id="contact-message"
         v-model="form.message"
         name="message"
-        rows="5"
+        rows="4"
         maxlength="4000"
         :placeholder="t('sections.contact.form.messagePlaceholder')"
         :aria-invalid="state === 'error'"

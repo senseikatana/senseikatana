@@ -81,6 +81,11 @@ const bentoWorks = computed(() => homeWorks.value.slice(1))
       </div>
     </section>
 
+    <!-- La banda de sponsors/colaboradores va justo debajo del hero y los
+         proyectos; el formulario de contacto y el CV viven en sus propias
+         páginas. Recursos de Hotmart cierra la portada. -->
+    <SponsorsBand />
+
     <ManifestoSection />
 
     <section
@@ -143,6 +148,5 @@ const bentoWorks = computed(() => homeWorks.value.slice(1))
          sus propias páginas. Aquí van recursos de Hotmart y la banda de
          sponsors/colaboradores. -->
     <HomeResourcesSection />
-    <SponsorsBand />
   </div>
 </template>

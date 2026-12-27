@@ -1,6 +1,7 @@
 <script setup lang="ts">
-/** Hero de la portada: presentación, retrato y cifras. */
-const { profile, stats } = useSiteData()
+/** Hero de la portada: presentación y retrato. Las cifras viven en el
+ *  manifiesto, donde se animan al entrar en pantalla. */
+const { profile } = useSiteData()
 const { t } = useI18n()
 
 const mx = ref(0)
@@ -22,8 +23,6 @@ function resetPointer() {
   mx.value = 0
   my.value = 0
 }
-
-const isNumeric = (value: string) => /^\d+$/.test(value)
 </script>
 
 <template>
@@ -42,7 +41,7 @@ const isNumeric = (value: string) => /^\d+$/.test(value)
           <span aria-hidden="true" class="size-2 rounded-full bg-signal" />
           {{ profile.availability }}
         </p>
-        <p class="meta">@senseikatana · Cambrils · Tarragona</p>
+        <p class="meta">@senseikatana · {{ t('profile.locationShort') }}</p>
       </div>
 
       <div
@@ -111,29 +110,21 @@ const isNumeric = (value: string) => /^\d+$/.test(value)
               class="meta absolute inset-x-4 bottom-4 z-20 flex items-center justify-between gap-3 !text-[0.68rem]"
             >
               <span>// {{ profile.name }}</span>
-              <span class="text-signal">Cambrils</span>
+              <span class="text-signal">{{ t('profile.city') }}</span>
             </figcaption>
           </figure>
         </div>
       </div>
 
-      <dl
-        class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius)] border border-line bg-line sm:mt-12 md:grid-cols-4"
+      <!-- Cinta de logos de redes sociales: gris → color al pasar el ratón. -->
+      <div
+        class="social-logos-band mt-[clamp(2.5rem,5vw,4rem)] border-t border-line pt-[clamp(1.25rem,2.5vw,2rem)]"
       >
-        <div
-          v-for="(stat, index) in stats"
-          :key="stat.label"
-          class="reveal flex min-w-0 flex-col bg-paper px-4 py-5 sm:px-6 sm:py-7"
-          :style="{ '--i': index }"
-        >
-          <dt class="order-2 mt-3 text-[0.82rem] leading-snug text-mute">{{ stat.label }}</dt>
-          <dd class="display display-md order-1">
-            <span :data-count="isNumeric(stat.value) ? stat.value : undefined">{{
-              stat.value
-            }}</span><span aria-hidden="true" class="text-signal">.</span>
-          </dd>
-        </div>
-      </dl>
+        <p class="meta !text-[0.66rem] uppercase tracking-[0.14em] text-mute">
+          {{ t('ui.findMe') }}
+        </p>
+        <SocialLogosBand />
+      </div>
     </div>
   </section>
 </template>

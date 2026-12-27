@@ -1,16 +1,16 @@
 /**
  * Canales de contacto del sitio.
  *
- * Este es el ÚNICO archivo donde se editan los datos de contacto: Telegram,
- * WhatsApp Business, correo, LinkedIn y GitHub. La página de contacto, el
- * pie y el formulario leen de aquí, así que cambiar un número o un usuario
- * se propaga a todo el sitio.
+ * Los valores editables viven en `contact.json` (misma carpeta): usuario de
+ * Telegram, número de WhatsApp, correo, LinkedIn y GitHub. Aquí solo se
+ * reconstruyen los enlaces y se ordenan los canales.
  *
  *   · TELEGRAM_USERNAME: usuario público de Telegram, sin la `@`.
  *   · WHATSAPP_NUMBER: número internacional de WhatsApp Business, solo
  *     dígitos, sin `+` ni espacios.
  *   · CONTACT_EMAIL: correo de contacto.
  */
+import contact from './contact.json'
 
 export type ContactChannelId = 'telegram' | 'whatsapp' | 'email' | 'linkedin' | 'github'
 
@@ -30,19 +30,19 @@ export interface ContactChannel {
 }
 
 /** Usuario de Telegram (sin `@`). */
-export const TELEGRAM_USERNAME = 'senseikatana'
+export const TELEGRAM_USERNAME = contact.telegramUsername
 
 /** Número de WhatsApp Business en formato internacional, solo dígitos. */
-export const WHATSAPP_NUMBER = '34637723747'
+export const WHATSAPP_NUMBER = contact.whatsappNumber
 
 /** Correo de contacto. */
-export const CONTACT_EMAIL = 'workjourney759@protonmail.com'
+export const CONTACT_EMAIL = contact.contactEmail
 
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/senseijurado/'
-export const GITHUB_URL = 'https://github.com/senseikatana'
+export const LINKEDIN_URL = contact.linkedinUrl
+export const GITHUB_URL = contact.githubUrl
 
 /** Número de WhatsApp como se muestra al usuario. */
-export const WHATSAPP_DISPLAY = '+34 637 723 747'
+export const WHATSAPP_DISPLAY = contact.whatsappDisplay
 
 /**
  * Enlace de WhatsApp con el mensaje ya escrito. `wa.me` abre el chat

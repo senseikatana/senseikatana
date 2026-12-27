@@ -141,7 +141,7 @@ const { t } = useI18n()
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6">
-        <p class="meta !text-[0.66rem]">SenseiKatana · Cambrils · Tarragona</p>
+        <p class="meta !text-[0.66rem]">SenseiKatana · {{ t('profile.locationShort') }}</p>
         <p class="meta !text-[0.66rem]">{{ t('ui.builtIn') }}</p>
       </div>
     </div>

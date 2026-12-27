@@ -47,7 +47,7 @@ const manifestoWords = computed(() => (manifesto.value[0] ?? '').split(/\s+/).fi
                 class="meta absolute inset-x-5 bottom-5 z-20 flex items-center justify-between gap-3 !text-[0.7rem]"
               >
                 <span>// {{ profile.name }}</span>
-                <span class="text-signal">Cambrils</span>
+                <span class="text-signal">{{ t('profile.city') }}</span>
               </figcaption>
             </figure>
           </div>

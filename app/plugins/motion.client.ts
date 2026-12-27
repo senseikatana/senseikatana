@@ -265,7 +265,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       tasks.push((viewportHeight) => {
         const p = clamp(
           1 -
-            (element.getBoundingClientRect().top - viewportHeight * 0.1) / (viewportHeight * 0.75),
+            (element.getBoundingClientRect().top - viewportHeight * 0.1) / (viewportHeight * 0.55),
         )
         element.style.setProperty('--p', p.toFixed(4))
       })

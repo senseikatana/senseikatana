@@ -24,50 +24,56 @@ useHead({
     <!-- Navegación: cabecera de la página, encima del contenido. -->
     <SiteHeader />
 
-    <div class="page-shell pt-6 sm:pt-10">
-      <NuxtLink
-        to="/blog"
-        data-testid="blog-post-back"
-        class="meta inline-flex items-center gap-2 transition-colors hover:text-signal"
-      >
-        <AppIcon name="arrow-left" size="size-3.5" />
-        {{ t('pages.blog.back') }}
-      </NuxtLink>
-
-      <header data-page-hero class="mx-auto mt-8 max-w-4xl pb-10 text-center sm:pb-14">
-        <p class="meta flex flex-wrap items-center justify-center gap-3 !text-[0.86rem]">
-          <time :datetime="post.date ?? ''">{{ formatPostDate(post.date, locale) }}</time>
-          <span aria-hidden="true">·</span>
-          <span>{{ post.readingTime }}</span>
-        </p>
-        <h1 data-testid="blog-post-title" class="display display-lg reveal mt-5">
-          {{ post.title }}
-        </h1>
-        <p class="lead mx-auto mt-6 max-w-2xl">{{ post.description }}</p>
-        <ul v-if="post.tags?.length" class="mt-6 flex flex-wrap justify-center gap-1.5">
-          <li v-for="tag in post.tags ?? []" :key="tag">
-            <NuxtLink
-              :to="blogTagPath(tag)"
-              class="chip chip-sm chip-code transition-colors hover:border-signal hover:text-ink"
-            >
-              {{ tag }}
-            </NuxtLink>
-          </li>
-        </ul>
-      </header>
-
-      <figure
+    <!-- Cabecera del artículo: portada de fondo, overlay oscuro y contenido
+         encima (z-index). El texto usa los tokens claros de `.on-ink`. -->
+    <header
+      data-page-hero
+      data-header-tone="dark"
+      class="blog-hero on-ink relative isolate flex overflow-hidden"
+    >
+      <img
         v-if="post.cover"
-        class="media w-full overflow-hidden rounded-[var(--radius)] border border-line"
-        :data-testid="'blog-post-cover'"
-      >
-        <img
-          :src="post.cover"
-          :alt="post.coverAlt || ''"
-          class="aspect-video w-full object-cover"
-        />
-      </figure>
-    </div>
+        :src="post.cover"
+        :alt="post.coverAlt || ''"
+        data-testid="blog-post-cover"
+        fetchpriority="high"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="blog-hero-overlay absolute inset-0" aria-hidden="true" />
+
+      <div class="page-shell relative z-10 flex w-full flex-col pt-6 sm:pt-10">
+        <NuxtLink
+          to="/blog"
+          data-testid="blog-post-back"
+          class="meta inline-flex items-center gap-2 transition-colors hover:text-white"
+        >
+          <AppIcon name="arrow-left" size="size-3.5" />
+          {{ t('pages.blog.back') }}
+        </NuxtLink>
+
+        <div
+          class="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center py-14 text-center sm:py-16"
+        >
+          <p class="meta flex flex-wrap items-center justify-center gap-3 !text-[0.86rem]">
+            <time :datetime="post.date ?? ''">{{ formatPostDate(post.date, locale) }}</time>
+            <span aria-hidden="true">·</span>
+            <span>{{ post.readingTime }}</span>
+          </p>
+          <h1 data-testid="blog-post-title" class="display display-lg reveal mt-5">
+            {{ post.title }}
+          </h1>
+          <p class="lead mx-auto mt-6 max-w-2xl">{{ post.description }}</p>
+          <ul v-if="post.tags?.length" class="mt-6 flex flex-wrap justify-center gap-1.5">
+            <li v-for="tag in post.tags ?? []" :key="tag">
+              <NuxtLink :to="blogTagPath(tag)" class="chip chip-sm chip-code">
+                {{ tag }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
 
     <article data-testid="blog-post" class="page-shell max-w-4xl pt-10 pb-20 sm:pt-12">
       <ContentRenderer :value="post" class="post-body" />

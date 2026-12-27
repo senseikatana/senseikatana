@@ -86,7 +86,7 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
         <li v-for="tag in post.tags" :key="tag" class="relative z-20">
           <NuxtLink
             :to="blogTagPath(tag)"
-            class="chip chip-sm chip-code transition-colors hover:border-signal hover:text-ink"
+            class="chip chip-sm chip-code"
             >{{ tag }}</NuxtLink
           >
         </li>

@@ -1,7 +1,8 @@
 /**
  * Contenido de la sección `/resources`.
  *
- * Dos bloques conolicies distintas:
+ * Los datos editables viven en `resources.json` (misma carpeta). Aquí solo se
+ * tipan y se exponen las listas:
  *
  * - `resourceProducts`: cursos e infoproductos de Hotmart que recomiendo. Si
  *   están enlazados a través de mi enlace de afiliado, la comisión va a mí y
@@ -10,9 +11,10 @@
  * - `secondHandItems`: material de segunda mano. Cada pieza se vende directamente
  *   o a través de Wallapop/Vinted; el enlace externo lleva a la ficha real.
  *
- * Al añadir una entrada basta con añadirla al array correspondiente: las
- * páginas se encargo de pintar el estado vacío cuando no hay ninguna.
+ * Al añadir una entrada basta con añadirla al array correspondiente del JSON:
+ * las páginas se encargan de pintar el estado vacío cuando no hay ninguna.
  */
+import data from './resources.json'
 
 export type Platform = 'hotmart' | 'wallapop' | 'vinted' | 'direct' | 'other'
 
@@ -51,10 +53,10 @@ export interface SecondHandItem {
 }
 
 /** Productos de Hotmart recomendados. Vacío = "en pruebas". */
-export const resourceProducts: ResourceProduct[] = []
+export const resourceProducts: ResourceProduct[] = data.resourceProducts
 
 /** Material de segunda mano. Vacío = "nada listado ahora mismo". */
-export const secondHandItems: SecondHandItem[] = []
+export const secondHandItems: SecondHandItem[] = data.secondHandItems
 
 /** Texto de estado de la lista de productos. */
 export const productListMeta = (count: number) =>

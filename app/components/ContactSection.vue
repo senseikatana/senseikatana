@@ -40,7 +40,7 @@ const { t } = useI18n()
               <dt class="meta w-28 shrink-0 !text-[0.68rem]">
                 {{ t('sections.contact.basedIn') }}
               </dt>
-              <dd class="text-ink-2">Cambrils · Tarragona</dd>
+              <dd class="text-ink-2">{{ t('sections.contact.basedInValue') }}</dd>
             </div>
             <div class="flex gap-4">
               <dt class="meta w-28 shrink-0 !text-[0.68rem]">
