@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
+    "build": "rm -rf ./dist && rm -rf .output/ && nuxt build",
     "dev": "nuxt dev",
-    "generate": "nuxt generate",
+    "generate": "rm -rf ./dist && rm -rf .output/ && nuxt generate",
     "preview": "node scripts/serve-static.mjs",
     "typecheck": "nuxt typecheck",
     "lint": "eslint .",
