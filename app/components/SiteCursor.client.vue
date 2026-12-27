@@ -4,8 +4,9 @@
  *
  * El patrón es el de los cursores de CodePen ("Custom Cursor - Circle Follows
  * The Mouse Pointer"): un punto pequeño que va pegado al puntero real y un
- * círculo grande que lo persigue con suavizado (lerp). El círculo se engranda
- * y se llena cuando el puntero pasa por encima de algo pulsable.
+ * círculo grande que lo persigue con suavizado (lerp). Al pasar por encima de
+ * algo pulsable el círculo no crece: solo se tiñe, y el punto rojo sigue
+ * visible dentro (efecto puntero láser).
  *
  * Solo se activa en ratones de verdad (`hover: hover` + `pointer: fine`) y se
  * apaga con `prefers-reduced-motion`, donde el puntero del sistema es lo
@@ -158,20 +159,15 @@ onBeforeUnmount(() => {
   opacity: 1;
 }
 
-/* Sobre algo pulsable el círculo crece y se tiñe, sin tapar el contenido. */
+/* Sobre algo pulsable el círculo NO crece: solo se tiñe un poco. El punto
+   rojo se mantiene dentro del círculo (efecto puntero láser). */
 .site-cursor.is-hovering .site-cursor__ring {
-  width: 2rem;
-  height: 2rem;
-  background: color-mix(in oklab, var(--signal) 22%, transparent);
+  background: color-mix(in oklab, var(--signal) 16%, transparent);
   border-color: var(--signal);
 }
 
-.site-cursor.is-hovering .site-cursor__dot {
-  opacity: 0;
-}
-
 .site-cursor.is-pressed .site-cursor__ring {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 </style>
