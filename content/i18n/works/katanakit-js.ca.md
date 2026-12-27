@@ -18,8 +18,14 @@ year: '2026'
 role: Autor i mantenidor
 client: Codi obert · KatanaKit
 category: KatanaKit
+disciplines: ['Open source']
 sortOrder: 7
 featured: false
+results:
+  - label: 'Exports de subruta'
+    value: '4'
+  - label: 'Documents ADR'
+    value: '3'
 sections:
 - title: l’encàrrec
   body: 'KatanaKit JS és un toolkit de serveis en TypeScript agnòstic de framework.

@@ -16,8 +16,14 @@ year: '2026'
 role: Disseny i implementació fullstack
 client: Plataforma de tornejos
 category: Web3 / tornejos
+disciplines: ['Web app', 'Platform']
 sortOrder: 2
 featured: true
+results:
+  - label: 'Torneigs en directe'
+    value: '3'
+  - label: 'Moneda d'inscripció'
+    value: 'USDC'
 sections:
 - title: l’encàrrec
   body: Tornejos de billar i dards amb quotes d’inscripció i premis en USDC sobre Base, publicats de manera que els jugadors puguin comprovar-los abans d’apuntar-s’hi.

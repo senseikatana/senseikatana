@@ -8,9 +8,9 @@ order: 5
 
 ## What I make
 
-- Photography and video for products, spaces and personal brands.
-- 3D and multimedia pieces, from models to motion graphics.
-- Digital content that keeps a coherent look across channels.
+- Photography and video for content creation, from product to lifestyle, shooting in studio or on location. Assistant and retouching included.
+- Digital content that keeps a coherent look across channels. Many formats, one visual language made to fit the brand and the message. 
+- AI tools are used to speed up production and keep the material consistent.
 
 ## How it works
 

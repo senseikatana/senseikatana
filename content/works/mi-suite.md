@@ -4,13 +4,21 @@ summary: 'Private AI tools workspace for businesses: one login, one panel and ev
 description: 'Private AI tools workspace for businesses: one login, one panel and every tool in its place.'
 tags: ['astro', 'typescript', 'cloudflare', 'ai tools']
 liveUrl: 'https://suite.senseikatana.com'
-sourceUrl: ''
+sourceUrl: 'https://github.com/senseikatana/suite-vivirdeia'
 year: '2026'
 role: 'Design & full-stack implementation'
-client: 'AI tools suite'
-category: 'AI tools / web application'
+client: 'Everybody in the suite and the suite itself'
+category: 'AI / tools and workspace toolkit'
+disciplines: ['spa', 'Web app', 'Platform']
 sortOrder: 1
+cover: '/img/works/mi-suite.png'
+coverAlt: 'Cover image of Mi Suite'
 featured: true
+results:
+  - label: 'Tools in the suite'
+    value: '6'
+  - label: 'Login gate'
+    value: '1'
 sections:
   - title: 'the brief'
     body: 'A single entry point for a growing set of AI tools aimed at businesses, with a private workspace behind a login.'

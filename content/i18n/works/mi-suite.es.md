@@ -15,8 +15,14 @@ year: '2026'
 role: Diseño e implementación fullstack
 client: Suite de herramientas de IA
 category: Herramientas de IA / aplicación web
+disciplines: ['Web app']
 sortOrder: 1
 featured: true
+results:
+  - label: 'Herramientas en la suite'
+    value: '6'
+  - label: 'Puerta de acceso'
+    value: '1'
 sections:
 - title: el encargo
   body: Un único punto de entrada para un conjunto creciente de herramientas de IA pensadas para negocios, con un espacio privado tras el inicio de sesión.

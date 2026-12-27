@@ -19,8 +19,14 @@ year: '2026'
 role: Disseny tècnic i implementació fullstack
 client: Empresa Plana · transport i logística
 category: transport i logística
+disciplines: ['Web app']
 sortOrder: 4
 featured: true
+results:
+  - label: 'Idiomes'
+    value: 'ES / CA'
+  - label: 'Editors de contingut'
+    value: '1'
 sections:
 - title: el repte
   body: 'La web pública i la gestió de continguts interna vivien en dos mons: contingut

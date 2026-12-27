@@ -9,8 +9,16 @@ year: '2026'
 role: 'Architecture & full-stack development'
 client: 'ERP-Lite · ERP / operations'
 category: 'ERP / operations'
+disciplines: ['Web app', 'ERP']
 sortOrder: 5
+cover: '/img/works/erp-lite.png'
+coverAlt: 'Editorial cover for ERP-Lite'
 featured: true
+results:
+  - label: 'Companies'
+    value: '3'
+  - label: 'Modules'
+    value: '4'
 sections:
   - title: 'the challenge'
     body: 'Several companies, one ERP: sales, purchasing, warehouse and transport without mixing data between legal entities.'

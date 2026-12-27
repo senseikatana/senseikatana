@@ -12,9 +12,9 @@ order: 5
 
 ## Qué hago
 
-- Fotografía y vídeo para productos, espacios y marcas personales.
-- Piezas 3D y multimedia, de modelos a motion graphics.
-- Contenido digital que mantiene un aspecto coherente en todos los canales.
+- Fotografía y vídeo para creación de contenido, de producto a lifestyle, rodando en estudio o en exteriores. Ayudante y retoque incluidos.
+- Contenido digital que mantiene un aspecto coherente en todos los canales. Muchos formatos, un lenguaje visual hecho a medida de la marca y del mensaje.
+- Herramientas de IA para acelerar la producción y mantener el material coherente.
 
 ## Cómo funciona
 

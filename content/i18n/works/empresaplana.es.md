@@ -19,8 +19,14 @@ year: '2026'
 role: Diseño técnico e implementación fullstack
 client: Empresa Plana · transporte y logística
 category: transporte y logística
+disciplines: ['Web app']
 sortOrder: 4
 featured: true
+results:
+  - label: 'Idiomas'
+    value: 'ES / CA'
+  - label: 'Editores de contenido'
+    value: '1'
 sections:
 - title: el reto
   body: 'La web pública y la gestión de contenidos interna vivían en dos mundos: contenido

@@ -15,8 +15,14 @@ year: '2026'
 role: Desarrollo
 client: Calculadora de matrículas
 category: Proyecto personal / herramienta
+disciplines: ['Web app', 'Tool']
 sortOrder: 3
 featured: true
+results:
+  - label: 'Entradas'
+    value: '1'
+  - label: 'Tiempo de resultado'
+    value: '<1s'
 sections:
 - title: el encargo
   body: Una calculadora sencilla para leer el número de una matrícula española a partir de sus cuatro números y tres letras.

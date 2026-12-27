@@ -19,8 +19,14 @@ year: '2026'
 role: Arquitectura y desarrollo fullstack
 client: ERP-Lite · ERP / operaciones
 category: ERP / operaciones
+disciplines: ['Web app', 'ERP']
 sortOrder: 5
 featured: true
+results:
+  - label: 'Empresas'
+    value: '3'
+  - label: 'Módulos'
+    value: '4'
 sections:
 - title: el reto
   body: 'Varias empresas, un solo ERP: ventas, compras, almacén y transporte sin mezclar

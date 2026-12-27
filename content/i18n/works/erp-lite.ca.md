@@ -19,8 +19,14 @@ year: '2026'
 role: Arquitectura i desenvolupament fullstack
 client: ERP-Lite · ERP / operacions
 category: ERP / operacions
+disciplines: ['Web app', 'ERP']
 sortOrder: 5
 featured: true
+results:
+  - label: 'Empreses'
+    value: '3'
+  - label: 'Mòduls'
+    value: '4'
 sections:
 - title: el repte
   body: 'Diverses empreses, un sol ERP: vendes, compres, magatzem i transport sense

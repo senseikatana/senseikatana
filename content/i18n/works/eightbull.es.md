@@ -16,8 +16,14 @@ year: '2026'
 role: Diseño e implementación fullstack
 client: Plataforma de torneos
 category: Web3 / torneos
+disciplines: ['Web app', 'Platform']
 sortOrder: 2
 featured: true
+results:
+  - label: 'Torneos en directo'
+    value: '3'
+  - label: 'Moneda de inscripción'
+    value: 'USDC'
 sections:
 - title: el encargo
   body: Torneos de billar y dardos con cuotas de inscripción y premios en USDC sobre Base, publicados de forma que los jugadores puedan comprobarlos antes de apuntarse.

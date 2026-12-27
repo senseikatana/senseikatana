@@ -19,8 +19,14 @@ year: '2026'
 role: Arquitectura y desarrollo fullstack
 client: POS System · retail / punto de venta
 category: retail / punto de venta
+disciplines: ['Web app', 'ERP']
 sortOrder: 6
 featured: true
+results:
+  - label: 'Sectores'
+    value: '3'
+  - label: 'Transacciones atómicas'
+    value: 'Sí'
 sections:
 - title: el reto
   body: Un punto de venta que funcione igual de bien para ferretería, retail y electrónica

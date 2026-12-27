@@ -15,8 +15,12 @@ year: '2026'
 role: Desenvolupament
 client: Codi obert · eina personal
 category: eina personal
+disciplines: ['Tool', 'Open source']
 sortOrder: 8
 featured: false
+results:
+  - label: 'Models de color'
+    value: '2'
 sections:
 - title: el repte
   body: HSL és familiar però perceptivament desigual, mentre que OKLCH és més coherent

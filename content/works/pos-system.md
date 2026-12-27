@@ -9,8 +9,16 @@ year: '2026'
 role: 'Architecture & full-stack development'
 client: 'POS System · retail / point of sale'
 category: 'retail / point of sale'
+disciplines: ['Web app', 'ERP']
 sortOrder: 6
+cover: '/img/works/pos-system.png'
+coverAlt: 'Editorial cover for POS System'
 featured: true
+results:
+  - label: 'Sectors'
+    value: '3'
+  - label: 'Atomic transactions'
+    value: 'Yes'
 sections:
   - title: 'the challenge'
     body: 'A point of sale that works equally well for hardware, retail and electronics without forking the codebase for every client.'

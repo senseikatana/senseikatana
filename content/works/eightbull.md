@@ -9,8 +9,16 @@ year: '2026'
 role: 'Design & full-stack implementation'
 client: 'Tournament platform'
 category: 'Web3 / tournaments'
+disciplines: ['Web app', 'Platform']
 sortOrder: 2
+cover: '/img/works/eightbull.png'
+coverAlt: 'Screenshot of EightBull'
 featured: true
+results:
+  - label: 'Tournaments live'
+    value: '3'
+  - label: 'Entry currency'
+    value: 'USDC'
 sections:
   - title: 'the brief'
     body: 'Pool and darts tournaments with entry fees and prizes in USDC on Base, published in a way players can check before joining.'

@@ -19,8 +19,14 @@ year: '2026'
 role: Arquitectura i desenvolupament fullstack
 client: POS System · retail / punt de venda
 category: retail / punt de venda
+disciplines: ['Web app', 'ERP']
 sortOrder: 6
 featured: true
+results:
+  - label: 'Sectors'
+    value: '3'
+  - label: 'Transaccions atòmiques'
+    value: 'Sí'
 sections:
 - title: el repte
   body: Un punt de venda que funcioni igual de bé per a ferreteria, retail i electrònica

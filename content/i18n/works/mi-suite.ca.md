@@ -15,8 +15,14 @@ year: '2026'
 role: Disseny i implementació fullstack
 client: Suite d’eines d’IA
 category: Eines d’IA / aplicació web
+disciplines: ['Web app']
 sortOrder: 1
 featured: true
+results:
+  - label: 'Eines a la suite'
+    value: '6'
+  - label: 'Porta d'accés'
+    value: '1'
 sections:
 - title: l’encàrrec
   body: Un únic punt d’entrada per a un conjunt creixent d’eines d’IA pensades per a negocis, amb un espai privat després de l’inici de sessió.

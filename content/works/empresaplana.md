@@ -9,8 +9,16 @@ year: '2026'
 role: 'Technical design & full-stack implementation'
 client: 'Empresa Plana · transport and logistics'
 category: 'transport and logistics'
+disciplines: ['Web app']
 sortOrder: 4
+cover: '/img/works/empresaplana.png'
+coverAlt: 'Screenshot of Empresa Plana'
 featured: true
+results:
+  - label: 'Languages'
+    value: 'ES / CA'
+  - label: 'Content editors'
+    value: '1'
 sections:
   - title: 'the challenge'
     body: 'The public site and internal content management lived in two worlds: duplicated content, hand-made changes and no single source of truth.'

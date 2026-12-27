@@ -15,8 +15,12 @@ year: '2026'
 role: Desarrollo
 client: Código abierto · herramienta personal
 category: herramienta personal
+disciplines: ['Tool', 'Open source']
 sortOrder: 8
 featured: false
+results:
+  - label: 'Modelos de color'
+    value: '2'
 sections:
 - title: el reto
   body: HSL es familiar pero perceptualmente desigual, mientras que OKLCH es más coherente

@@ -9,8 +9,16 @@ year: '2026'
 role: 'Author & maintainer'
 client: 'Open source · KatanaKit'
 category: 'KatanaKit'
+disciplines: ['Open source']
 sortOrder: 7
+cover: '/img/works/katanakit-js.png'
+coverAlt: 'Editorial cover for KatanaKit JS'
 featured: false
+results:
+  - label: 'Subpath exports'
+    value: '4'
+  - label: 'ADR documents'
+    value: '3'
 sections:
   - title: 'the brief'
     body: 'KatanaKit JS is a framework-agnostic TypeScript service toolkit. It gives applications a small core with clear boundaries instead of another wrapper around a framework. The core depends on nothing: domain rules and use cases expose ports, and adapters live behind subpath exports.'

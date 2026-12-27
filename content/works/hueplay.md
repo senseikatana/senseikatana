@@ -9,8 +9,14 @@ year: '2026'
 role: 'Build'
 client: 'Open source · personal tool'
 category: 'personal tool'
+disciplines: ['Tool', 'Open source']
 sortOrder: 8
+cover: '/img/works/hueplay.png'
+coverAlt: 'Editorial cover for Hueplay'
 featured: false
+results:
+  - label: 'Colour models'
+    value: '2'
 sections:
   - title: 'the challenge'
     body: 'HSL is familiar but perceptually uneven, while OKLCH is more consistent but harder to reason about when you are coming from HSL values.'

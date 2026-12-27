@@ -9,8 +9,16 @@ year: '2026'
 role: 'Build'
 client: 'Plate calculator'
 category: 'Side project / tool'
+disciplines: ['Web app', 'Tool']
 sortOrder: 3
+cover: '/img/works/numplate.png'
+coverAlt: 'Screenshot of NumPlate'
 featured: true
+results:
+  - label: 'Inputs'
+    value: '1'
+  - label: 'Result time'
+    value: '<1s'
 sections:
   - title: 'the brief'
     body: 'A simple calculator for reading the number of a Spanish plate from its four numbers and three letters.'

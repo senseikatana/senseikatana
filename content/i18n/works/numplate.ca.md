@@ -15,8 +15,14 @@ year: '2026'
 role: Desenvolupament
 client: Calculadora de matrícules
 category: Projecte personal / eina
+disciplines: ['Web app', 'Tool']
 sortOrder: 3
 featured: true
+results:
+  - label: 'Entrades'
+    value: '1'
+  - label: 'Temps de resultat'
+    value: '<1s'
 sections:
 - title: l’encàrrec
   body: Una calculadora senzilla per llegir el número d’una matrícula espanyola a partir dels seus quatre números i tres lletres.
