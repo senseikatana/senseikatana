@@ -1,11 +1,10 @@
 <script setup lang="ts">
-const { dictionary } = useI18n()
-
-useSeo({
-  title: computed(() => `${dictionary.value.profile.name} — ${dictionary.value.profile.role}, ${dictionary.value.profile.location}`),
-  description: dictionary.value.seo.defaultDescription,
-  path: '/es/',
-})
+/**
+ * portada · español.
+ *
+ * La vista vive en `app/components/HomeView.vue`: el idioma y la URL canónica
+ * los decide el prefijo de la ruta.
+ */
 </script>
 
 <template>

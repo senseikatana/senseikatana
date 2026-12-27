@@ -5,6 +5,7 @@ title: Privacidad
 description: Cómo trata esta web la información que envías a través del formulario
   de contacto, la descarga del CV y la preferencia de tema.
 kicker: legal
+order: 2
 draft: false
 ---
 

@@ -7,7 +7,7 @@
 import { NuxtLink } from '#components'
 import type { PaletteAction } from '~/composables/useNavigation'
 
-const { t, locale, localeLabels, isLocalized, switchLocalePath, switchLocale } = useI18n()
+const { t, locale, localeLabels, switchLocalePath } = useI18n()
 const { searchIndex } = useNavigation()
 
 const open = useState('command-palette-open', () => false)
@@ -28,14 +28,9 @@ const localeEntries = computed<PaletteAction[]>(() =>
     label: localeLabels[code],
     group: t('ui.paletteLanguage'),
     hint: code === locale.value ? t('ui.paletteCurrent') : undefined,
-    // En páginas traducidas navega a su ruta; en el resto cambia en el sitio.
-    ...(isLocalized.value
-      ? { to: switchLocalePath(code) }
-      : {
-          run: () => {
-            void switchLocale(code)
-          },
-        }),
+    // Todo el sitio está traducido: se navega a la misma página en el idioma
+    // pedido.
+    to: switchLocalePath(code),
   })),
 )
 

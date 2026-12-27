@@ -48,14 +48,20 @@ export function useNavigation() {
   const { t, locale, localePath } = useI18n()
   const { theme, toggleTheme } = useTheme()
 
-  const { data: works } = useAsyncData('nav-works', () => fetchWorks(locale.value), {
-    watch: [locale],
-  })
-  const { data: services } = useAsyncData('nav-services', () => fetchServices(locale.value), {
-    watch: [locale],
-  })
+  const { data: works } = useAsyncData(
+    `nav-works-${locale.value}`,
+    () => fetchWorks(locale.value),
+    {
+      watch: [locale],
+    },
+  )
+  const { data: services } = useAsyncData(
+    `nav-services-${locale.value}`,
+    () => fetchServices(locale.value),
+    { watch: [locale] },
+  )
   const { data: posts } = useAsyncData(
-    'nav-posts',
+    `nav-posts-${locale.value}`,
     async () => (await fetchBlogPosts(locale.value)).slice(0, 4),
     { watch: [locale] },
   )
@@ -98,35 +104,35 @@ export function useNavigation() {
     {
       id: 'resource-overview',
       label: t('nav.resourcesOverview'),
-      to: '/resources',
+      to: localePath(locale.value, '/resources'),
       description: t('ui.resourcesOverviewDesc'),
       testId: 'nav-affiliate-overview',
     },
     {
       id: 'resource-products',
       label: t('nav.resourcesProducts'),
-      to: '/resources/products',
+      to: localePath(locale.value, '/resources/products'),
       description: t('ui.resourcesProductsDesc'),
       testId: 'nav-affiliate-recommended-products',
     },
     {
       id: 'resource-second-hand',
       label: t('nav.resourcesSecondHand'),
-      to: '/resources/second-hand',
+      to: localePath(locale.value, '/resources/second-hand'),
       description: t('ui.resourcesSecondHandDesc'),
       testId: 'nav-resources-second-hand',
     },
     {
       id: 'resource-how-i-choose',
       label: t('nav.resourcesHowIChoose'),
-      to: '/resources/how-i-choose',
+      to: localePath(locale.value, '/resources/how-i-choose'),
       description: t('ui.resourcesHowIChooseDesc'),
       testId: 'nav-affiliate-how-i-choose',
     },
     {
       id: 'resource-faq',
       label: t('nav.resourcesFaq'),
-      to: '/resources/faq',
+      to: localePath(locale.value, '/resources/faq'),
       description: t('ui.resourcesFaqDesc'),
       testId: 'nav-affiliate-faq',
     },
@@ -137,7 +143,7 @@ export function useNavigation() {
     {
       id: 'work',
       label: t('nav.works'),
-      to: '/works',
+      to: localePath(locale.value, '/works'),
       testId: 'nav-link-works',
       icon: 'blocks',
       menu: 'none',
@@ -146,7 +152,7 @@ export function useNavigation() {
     {
       id: 'services',
       label: t('nav.services'),
-      to: '/services',
+      to: localePath(locale.value, '/services'),
       testId: 'nav-link-services',
       icon: 'gauge',
       menu: 'none',
@@ -155,7 +161,7 @@ export function useNavigation() {
     {
       id: 'journal',
       label: t('nav.journal'),
-      to: '/blog',
+      to: localePath(locale.value, '/blog'),
       testId: 'nav-link-blog',
       icon: 'notebook-pen',
       menu: 'none',
@@ -164,7 +170,7 @@ export function useNavigation() {
     {
       id: 'resources',
       label: t('nav.resources'),
-      to: '/resources',
+      to: localePath(locale.value, '/resources'),
       testId: 'nav-link-affiliate',
       icon: 'package',
       menu: 'dropdown',
@@ -194,7 +200,7 @@ export function useNavigation() {
       id: 'action-contact',
       label: t('nav.contact'),
       group: t('ui.paletteActions'),
-      to: '/contact',
+      to: localePath(locale.value, '/contact'),
       hint: t('ui.hintSayHi'),
     },
   ])

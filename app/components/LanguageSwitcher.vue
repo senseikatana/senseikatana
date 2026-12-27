@@ -7,7 +7,6 @@
  * que no se salga de la pantalla).
  */
 import { NuxtLink } from '#components'
-import type { LocaleCode } from '~/i18n/dictionaries'
 
 const props = withDefaults(
   defineProps<{
@@ -20,7 +19,7 @@ const props = withDefaults(
   },
 )
 
-const { locale, locales, localeLabels, isLocalized, switchLocalePath, switchLocale, t } = useI18n()
+const { locale, locales, localeLabels, switchLocalePath, t } = useI18n()
 
 const open = ref(false)
 const root = ref<HTMLElement | null>(null)
@@ -53,14 +52,11 @@ const items = computed(() =>
 )
 
 /**
- * En páginas sin traducir el cambio de idioma se aplica en la propia página:
- * se guarda la preferencia y no se navega, así no se pierde el scroll.
+ * Todas las páginas existen en los tres idiomas: el cambio navega a la
+ * versión traducida de la página actual.
  */
-function onSelect(event: MouseEvent, code: LocaleCode) {
+function onSelect() {
   open.value = false
-  if (isLocalized.value) return
-  event.preventDefault()
-  void switchLocale(code)
 }
 </script>
 
@@ -72,9 +68,8 @@ function onSelect(event: MouseEvent, code: LocaleCode) {
     <ul class="flex items-center gap-1.5">
       <li v-for="item in items" :key="item.code">
         <component
-          :is="isLocalized ? NuxtLink : 'button'"
-          :to="isLocalized ? item.href : undefined"
-          :type="isLocalized ? undefined : 'button'"
+          :is="NuxtLink"
+          :to="item.href"
           :hreflang="item.code"
           :lang="item.code"
           :aria-current="item.active ? 'true' : undefined"
@@ -85,7 +80,7 @@ function onSelect(event: MouseEvent, code: LocaleCode) {
               ? 'border-signal bg-signal/10 text-ink'
               : 'border-line-strong text-mute hover:border-ink hover:text-ink'
           "
-          @click="onSelect($event, item.code)"
+          @click="onSelect"
         >
           {{ item.code }}
           <AppIcon v-if="item.active" name="check" size="size-3" />
@@ -126,16 +121,15 @@ function onSelect(event: MouseEvent, code: LocaleCode) {
       <ul>
         <li v-for="item in items" :key="item.code" role="none">
           <component
-            :is="isLocalized ? NuxtLink : 'button'"
-            :to="isLocalized ? item.href : undefined"
-            :type="isLocalized ? undefined : 'button'"
+            :is="NuxtLink"
+            :to="item.href"
             role="menuitem"
             :hreflang="item.code"
             :lang="item.code"
             :aria-current="item.active ? 'true' : undefined"
             :data-testid="`language-option-${item.code}`"
             class="flex w-full items-center gap-2 rounded-[calc(var(--radius)*0.4)] px-3 py-2 text-left text-[0.78rem] font-medium text-ink transition-colors hover:bg-paper-2 hover:text-signal"
-            @click="onSelect($event, item.code)"
+            @click="onSelect"
           >
             <span class="font-mono text-[0.64rem] uppercase text-signal">{{ item.code }}</span>
             <span>{{ item.label }}</span>

@@ -18,19 +18,27 @@ describe('rutas de idioma', () => {
     expect(stripLocale('/works/empresaplana')).toBe('/works/empresaplana')
   })
 
-  it('prefija solo las páginas traducidas', () => {
+  it('prefija cualquier ruta del sitio', () => {
     expect(localePathFor('en', '/')).toBe('/')
     expect(localePathFor('es', '/')).toBe('/es')
     expect(localePathFor('ca', '/about')).toBe('/ca/about')
-    expect(localePathFor('es', '/works')).toBe('/works')
-    expect(localePathFor('es', '/blog/hola')).toBe('/blog/hola')
+    expect(localePathFor('es', '/works')).toBe('/es/works')
+    expect(localePathFor('es', '/blog/hola')).toBe('/es/blog/hola')
+    expect(localePathFor('ca', '/legal/privacy')).toBe('/ca/legal/privacy')
   })
 
-  it('lleva a la portada cuando la página no está traducida', () => {
+  it('es idempotente: prefijar una ruta ya prefijada no la duplica', () => {
+    expect(localePathFor('es', '/es/works')).toBe('/es/works')
+    expect(localePathFor('ca', '/es/about')).toBe('/ca/about')
+    expect(localePathFor('en', '/ca/works')).toBe('/works')
+  })
+
+  it('mantiene la página actual al cambiar de idioma', () => {
     expect(switchLocalePathFor('es', '/')).toBe('/es')
     expect(switchLocalePathFor('ca', '/es')).toBe('/ca')
     expect(switchLocalePathFor('en', '/ca')).toBe('/')
     expect(switchLocalePathFor('es', '/about')).toBe('/es/about')
-    expect(switchLocalePathFor('es', '/works')).toBe('/es')
+    expect(switchLocalePathFor('es', '/works')).toBe('/es/works')
+    expect(switchLocalePathFor('ca', '/es/works/empresaplana')).toBe('/ca/works/empresaplana')
   })
 })

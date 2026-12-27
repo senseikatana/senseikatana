@@ -5,30 +5,28 @@ definido por un **emblema circular de katana** y una paleta **Tailwind de 9 somb
 familia, con base en `500`. Paleta definitiva: **Vermell Base** (principal), **Blau Capsule**
 (secundario), **Groc Senyera** (acento) y **Escala de Grisos** (neutros).
 
-> Fuente de verdad de color: `public/brand/brand-palette.jpeg`. Emblema preferido para
-> la web: `public/brand/logo-brand-1.png` (kabuto + kanjis). Emblema alterno:
-> `public/brand/logo-brand-2.png` (katana + kanjis). En la UI el emblema se sirve
-> **monocromo** (negro en tema claro, blanco en oscuro) vía filtros CSS, sin archivos
-> derivados ni renombrados.
+> Fuente de verdad de color: `public/brand/brand-palette.jpeg`. Emblema de la web:
+> `public/brand/logo-brand-1.png` (kabuto + kanjis), cuyo archivo maestro se
+> sirve en la UI a través del recurso web optimizado
+> `public/brand/logo-senseikatana.png` (192 px, 10 KB). En la UI el emblema se
+> sirve **monocromo** (negro en tema claro, blanco en oscuro) vía filtros CSS,
+> sin recolorear el archivo.
 
 ## Logotipo
 
-- **Emblema preferido (`logo-brand-1.png`):** kabuto (casco samurái) estilizado dentro de
+- **Emblema (`logo-brand-1.png`):** kabuto (casco samurái) estilizado dentro de
   un anillo doble, con los kanjis 先生 (sensei) y 刀 (katana) a los lados y hojas en la base.
-  Es el que usa el header y el footer de la web.
-- **Emblema alterno (`logo-brand-2.png`):** katana estilizada en el centro, rodeada por un
-  anillo doble con ocho hojas (cuatro pares) y puntos de remate. Alrededor del anillo,
-  cuatro kanjis en los puntos cardinales — 先生 (sensei) arriba, 発達 (desarrollo) a la
-  derecha, 刀 (katana) abajo y デザイン (diseño) a la izquierda — con un diafragma circular
-  en el centro.
-- **Color:** el emblema se dibuja en **Vermell Base** (`#FE4D7C`) sobre fondo transparente;
-  es el rojo corporativo e identidad web principal. La marca se sirve como imagen raster y
-  no como texto vivo ni formas vectoriales.
-- **Uso en UI:** el header y el footer renderizan `logo-brand-1.png` directamente con la
-  clase `.site-mark`, que aplica `grayscale + contrast + brightness/invert` para mostrarlo
+  Es el maestro del que derivan el recurso web y los iconos del navegador.
+- **Color:** el maestro se dibuja en rojo (`#C61E20`) sobre fondo transparente; el color
+  corporativo de la interfaz es **Vermell Base** (`#FE4D7C`), que es el que aparece en
+  texto, bordes y superficies. La marca se sirve como imagen raster y no como texto vivo
+  ni formas vectoriales.
+- **Uso en UI:** el header y el footer renderizan `logo-senseikatana.png` (el emblema
+  optimizado a 192 px) con la clase `.site-mark`, que aplica
+  `grayscale + contrast + brightness/invert` para mostrarlo
   **negro sobre fondo claro** y **blanco sobre fondo oscuro**, conservando la forma interna.
-  No se generan ni renombran archivos derivados. Para iconos pequeños se usa el emblema
-  recortado al círculo interior en `public/icons/`.
+  El maestro `logo-brand-1.png` no se sirve a las visitas: pesa 4,7 MB. Para iconos
+  pequeños se usa el emblema recortado al círculo interior en `public/icons/`.
 
 ## Paleta — Tailwind Spec v3 (9 sombras, base 500)
 
@@ -59,16 +57,25 @@ Inspirada en el CV de Sergio (`public/cv/cv_sergiojurado.pdf`), que combina etiq
 
 ## Archivos
 
-Todo en `public/brand/`:
-
 ```
 public/brand/
   BRAND.md                        # esta ficha
   DESIGN.md                       # design system (tokens y componentes)
   brand-palette.jpeg              # paleta definitiva (fuente de verdad de color)
-  logo-brand-1.png                # emblema preferido (kabuto) — usado en la UI
-  logo-brand-2.png                # emblema alterno (katana con kanjis)
+  logo-brand-1.png                # maestro del emblema (kabuto) — 2048 px, 4,7 MB
+  logo-senseikatana.png           # recurso web del emblema — 192 px, usado en la UI
+
+public/icons/
+  favicon.svg                     # emblema vectorizado (512 px, trazo potrace)
+  favicon.ico                     # 16/32/48 px
+  favicon-32.png                  # emblema recortado al círculo interior
+  favicon-192.png                 # emblema completo
+  apple-touch-icon.png            # emblema blanco sobre vermell (180 px)
+  og-image.png                    # tarjeta social del sitio
 ```
+
+El maestro `logo-brand-1.png` no lo descarga ninguna visita: solo se usa para
+regenerar los iconos.
 
 ## Uso
 
@@ -87,8 +94,8 @@ public/brand/
 
 ## Aplicación actual
 
-- Header, footer y barra de admin usan el emblema definitivo
-  (`logo-senseikatana.png`, derivado del master `logo-brand-2.png`) como imagen,
+- Header y footer usan el emblema definitivo
+  (`logo-senseikatana.png`, derivado del maestro `logo-brand-1.png`) como imagen,
   con la variante clara sobre fondo oscuro. El header de escritorio toma la
   navegación tipo código de jonmircha.com (`code-nav` entre corchetes); en pantallas
   chicas es una barra fija abajo con panel desplegable.
@@ -96,5 +103,4 @@ public/brand/
   `vermell-500`, secundario `blau-500`, acento `groc-500`. Tema oscuro: fondo `gris-900`,
   superficies derivadas, texto claro, primario/acento con las sombras claras
   (`vermell-400`, `groc-400`) y secundario `blau-400`.
-- `public/icons/og-image.png` usa el emblema con retrato circular y la paleta definitiva;
-  `public/icons/og-image-positive.png` es su par positiva.
+- `public/icons/og-image.png` es la imagen social que usa la portada.

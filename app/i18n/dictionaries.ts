@@ -26,7 +26,10 @@ export const htmlLang: Record<LocaleCode, string> = { en: 'en', es: 'es', ca: 'c
 export const ogLocale: Record<LocaleCode, string> = { en: 'en_US', es: 'es_ES', ca: 'ca_ES' }
 
 /**
- * Rutas que tienen versión traducida (portada y "sobre mí"). El resto de
- * páginas se mantienen en inglés, igual que en el sitio original.
+ * Prefijos de idioma que se anteponen a las rutas traducidas. El inglés vive
+ * en la raíz del sitio y el español y el catalán bajo `/es` y `/ca`.
  */
-export const localizedPaths = new Set(['/', '/about'])
+export const localePrefixes: Record<Exclude<LocaleCode, 'en'>, string> = {
+  es: '/es',
+  ca: '/ca',
+}

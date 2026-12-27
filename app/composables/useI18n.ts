@@ -3,7 +3,6 @@ import {
   htmlLang,
   localeCodes,
   localeLabels,
-  localizedPaths,
   ogLocale,
   type LocaleCode,
 } from '~/i18n/dictionaries'
@@ -19,31 +18,16 @@ function resolve(dictionary: unknown, key: string): unknown {
   }, dictionary)
 }
 
-/** Cookie donde se recuerda el idioma elegido en páginas sin traducir. */
-const LOCALE_COOKIE = 'sk-locale'
-
-function isLocaleCode(value: unknown): value is LocaleCode {
-  return typeof value === 'string' && (localeCodes as readonly string[]).includes(value)
-}
-
 /**
  * Idioma activo, textos y rutas por idioma.
  *
- * En la portada y en `/about` el idioma va en la ruta (`/es`, `/es/about`);
- * ahí manda el prefijo. El resto de páginas solo existe en inglés, así que
- * al cambiar de idioma no se abandona la página: se guarda la preferencia en
- * una cookie y se traduce la interfaz en el sitio, sin perder la posición.
+ * Todas las páginas del sitio existen en los tres idiomas, así que la ruta
+ * manda: `/`, `/about`, `/services/...` son inglés y `/es/...`, `/ca/...` son
+ * las versiones traducidas. El prefijo de la ruta decide el idioma y el
+ * cambio de idioma conserva la página en la que se está.
  */
 export function useI18n() {
   const route = useRoute()
-
-  const savedLocale = useCookie<string | null>(LOCALE_COOKIE, {
-    default: () => null,
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: 'lax',
-    path: '/',
-    watch: true,
-  })
 
   /** ¿La ruta lleva prefijo de idioma explícito (`/es…`, `/ca…`)? */
   const hasLocalePrefix = computed(() => {
@@ -51,14 +35,9 @@ export function useI18n() {
     return (localeCodes as readonly string[]).includes(segment)
   })
 
-  /** ¿La página actual tiene versión traducida (portada y `/about`)? */
-  const isLocalized = computed(() => localizedPaths.has(stripLocale(route.path)))
-
-  const locale = computed<LocaleCode>(() => {
-    if (hasLocalePrefix.value) return resolveLocale(route.path)
-    if (isLocalized.value) return 'en'
-    return isLocaleCode(savedLocale.value) ? savedLocale.value : 'en'
-  })
+  const locale = computed<LocaleCode>(() =>
+    hasLocalePrefix.value ? resolveLocale(route.path) : 'en',
+  )
 
   const dictionary = computed(() => dictionaries[locale.value] ?? dictionaries.en)
 
@@ -77,21 +56,13 @@ export function useI18n() {
   const currentPath = () => stripLocale(route.path)
 
   /**
-   * Destino del selector de idioma. En páginas sin traducir apunta a la
-   * propia página, porque el cambio se aplica en el sitio.
+   * Destino del selector de idioma: la página actual en el idioma pedido.
+   * Como todo el sitio está traducido, nunca se pierde la posición.
    */
-  const switchLocalePath = (code: LocaleCode) => {
-    if (!isLocalized.value) return route.path
-    return switchLocalePathFor(code, route.path)
-  }
+  const switchLocalePath = (code: LocaleCode) => switchLocalePathFor(code, route.path)
 
-  /**
-   * Cambia el idioma: guarda la preferencia y, solo si la página tiene
-   * versión traducida, navega a su ruta en ese idioma.
-   */
+  /** Cambia de idioma conservando la página actual. */
   async function switchLocale(code: LocaleCode) {
-    savedLocale.value = code
-    if (!isLocalized.value) return
     await navigateTo(switchLocalePathFor(code, route.path))
   }
 
@@ -100,8 +71,6 @@ export function useI18n() {
     dictionary,
     locales: localeCodes,
     localeLabels,
-    localizedPaths,
-    isLocalized,
     htmlLang: computed(() => htmlLang[locale.value]),
     ogLocale: computed(() => ogLocale[locale.value]),
     t,

@@ -17,6 +17,7 @@ const { sections } = useNavigation()
 const menuOpen = ref(false)
 const hidden = ref(false)
 const tone = ref<'light' | 'dark'>('light')
+const scrolled = ref(false)
 const headerEl = ref<HTMLElement | null>(null)
 const toggleBtn = ref<HTMLButtonElement | null>(null)
 
@@ -45,6 +46,10 @@ const onKeydown = (event: KeyboardEvent) => {
 
 const updateHeader = () => {
   const y = window.scrollY
+
+  // Cristal: al dejar de estar en el primer pantallazo, la cabecera se
+  // vuelve translúcida y deja ver el contenido difuminado detrás.
+  scrolled.value = y > 24
 
   // Tono: mira qué hay justo debajo de la cabecera.
   const headerHeight = headerEl.value?.getBoundingClientRect().height ?? 72
@@ -121,6 +126,8 @@ onBeforeUnmount(() => {
     class="site-header"
     :data-tone="tone"
     :data-hidden="hidden ? '' : undefined"
+    :data-scrolled="scrolled ? '' : undefined"
+    :data-menu-open="menuOpen ? '' : undefined"
     data-header
   >
     <div class="shell header-inner flex items-center justify-between gap-3">

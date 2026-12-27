@@ -5,6 +5,7 @@ title: Privadesa
 description: Com tracta aquesta web la informació que envies a través del formulari
   de contacte, la descàrrega del CV i la preferència de tema.
 kicker: legal
+order: 2
 draft: false
 ---
 

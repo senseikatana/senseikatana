@@ -1,4 +1,4 @@
-import { localeCodes, localizedPaths, type LocaleCode } from './dictionaries'
+import { localeCodes, type LocaleCode } from './dictionaries'
 
 /** Idioma de una ruta a partir de su prefijo (`/es/...` → `es`). */
 export function resolveLocale(path: string): LocaleCode {
@@ -15,21 +15,25 @@ export function stripLocale(path: string): string {
 }
 
 /**
- * Ruta de `path` en el idioma `code`. Las páginas sin traducción se mantienen
- * en inglés, igual que en el sitio original.
+ * Ruta de `path` en el idioma `code`.
+ *
+ * Todas las páginas del sitio existen en los tres idiomas: el inglés vive en
+ * la raíz y el español y el catalán llevan prefijo. La función es idempotente,
+ * así que se puede pasar una ruta que ya viene traducida (`/es/about`) y
+ * devolver la del idioma pedido (`/ca/about`).
  */
 export function localePathFor(code: LocaleCode, path = '/'): string {
-  const clean = path === '/' ? '/' : path.replace(/\/+$/, '')
+  const stripped = stripLocale(path)
+  const clean = stripped === '/' ? '/' : stripped.replace(/\/+$/, '')
   if (code === 'en') return clean
-  if (!localizedPaths.has(clean)) return clean
   return clean === '/' ? `/${code}` : `/${code}${clean}`
 }
 
 /**
- * Destino del selector de idioma: mantiene la página actual si está traducida
- * y, si no, vuelve a la portada del idioma elegido.
+ * Destino del selector de idioma: la página actual, en el idioma pedido.
+ * Como todas las secciones están traducidas, no hace falta perder la posición
+ * ni volver a la portada.
  */
 export function switchLocalePathFor(code: LocaleCode, path: string): string {
-  const current = stripLocale(path)
-  return localePathFor(code, localizedPaths.has(current) ? current : '/')
+  return localePathFor(code, path)
 }

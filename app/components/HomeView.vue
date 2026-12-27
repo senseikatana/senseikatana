@@ -3,20 +3,34 @@
  * Contenido de la portada, compartido entre la versión inglesa y las
  * traducidas (`/es`, `/ca`).
  */
-const { t, locale } = useI18n()
+const route = useRoute()
+const { t, locale, dictionary, localePath } = useI18n()
+
+useSeo({
+  title: computed(
+    () =>
+      `${dictionary.value.profile.name} — ${dictionary.value.profile.role}, ${dictionary.value.profile.location}`,
+  ),
+  description: computed(() => dictionary.value.seo.defaultDescription),
+  path: route.path,
+})
 
 /** Proyectos nuevos que se muestran apilados en la portada. */
 const HOME_WORK_SLUGS = new Set(['mi-suite', 'eightbull', 'numplate'])
 
-const { data: works } = await useAsyncData('home-works', () => fetchWorks(locale.value), {
+const { data: works } = await useAsyncData(`home-works-${locale.value}`, () => fetchWorks(locale.value), {
   watch: [locale],
 })
-const { data: services } = await useAsyncData('home-services', () => fetchServices(locale.value), {
-  watch: [locale],
-})
-const { data: posts } = await useAsyncData('home-journal', () => fetchBlogPosts(locale.value), {
-  watch: [locale],
-})
+const { data: services } = await useAsyncData(
+  `home-services-${locale.value}`,
+  () => fetchServices(locale.value),
+  { watch: [locale] },
+)
+const { data: posts } = await useAsyncData(
+  `home-journal-${locale.value}`,
+  () => fetchBlogPosts(locale.value),
+  { watch: [locale] },
+)
 
 const homeWorks = computed(() =>
   (works.value ?? []).filter((work) =>
@@ -50,7 +64,7 @@ const bentoWorks = computed(() => homeWorks.value.slice(1))
           <div class="flex flex-col items-start gap-4 sm:items-end">
             <p class="meta max-w-xs sm:text-right">{{ t('sections.work.meta') }}</p>
             <NuxtLink
-              to="/works"
+              :to="localePath(locale, '/works')"
               data-testid="work-all-link"
               class="group inline-flex items-center gap-3 text-[0.95rem] font-semibold text-ink"
             >
@@ -141,11 +155,11 @@ const bentoWorks = computed(() => homeWorks.value.slice(1))
 
     <!-- La portada no repite el formulario de contacto ni el CV: eso vive en
          sus propias páginas. Aquí van recursos de Hotmart y la banda de
-         sponsors/colaboradores. -->
+         marcas. -->
     <HomeResourcesSection />
 
-    <!-- La banda de sponsors/colaboradores cierra la portada; el formulario de
-         contacto y el CV viven en sus propias páginas. -->
-    <SponsorsBand />
+    <!-- La banda de marcas cierra la portada; el formulario de contacto y el
+         CV viven en sus propias páginas. -->
+    <TrustedBrandsBand />
   </div>
 </template>

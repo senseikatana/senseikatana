@@ -273,7 +273,11 @@
     "paletteCurrent": "actual",
     "hintToggleTheme": "canviar tema",
     "hintSayHi": "saluda",
-    "legal": "legal"
+    "legal": "legal",
+    "legalNotice": "Avís legal",
+    "legalPrivacy": "Privadesa",
+    "legalCookies": "Cookies",
+    "legalTerms": "Termes"
   },
   "error": {
     "notFoundTitle": "Pàgina no trobada",
@@ -400,73 +404,56 @@
         }
       ]
     },
-    "sponsors": {
-      "kicker": "sponsors i col·laboradors",
-      "title": "Persones i equips amb qui vull construir.",
-      "meta": "llocs oberts · llista de desitjos · patrocinis",
-      "cta": "Obrir conversa",
-      "values": [
+    "trusted": {
+      "kicker": "confien en",
+      "title": "Marques i equips amb qui",
+      "titleAccent": "treballo.",
+      "lead": "Estudis, plataformes i productes que confien en el taller amb el seu web, el seu panell o la seva documentació.",
+      "note": "Cada logotip és una relació real: un projecte lliurat, una eina usada a diari o una col·laboració encara oberta.",
+      "ctaTitle": "La teva marca",
+      "ctaHint": "Treballem junts",
+      "brands": [
         {
-          "title": "Construït en públic",
-          "body": "KatanaKit, el diari i cada projecte es documenten en obert, contres inclosos."
+          "name": "Daath Design",
+          "role": "disseny web · estudi de Freiya",
+          "logo": "/img/daathdesign-logo-white.png",
+          "url": "https://daathdesign.com/"
         },
-        {
-          "title": "Públic tècnic",
-          "body": "Gent que construeix amb Nuxt, Astro, Cloudflare i Bun — lectors que comproven abans de comprar."
-        },
-        {
-          "title": "Col·locació honesta",
-          "body": "Sense banners intrusius. El lloc de patrocini és on toca i s’etiqueta com a tal."
-        }
-      ],
-      "gridTitle": "Sponsors i col·laboradors",
-      "gridMeta": "llocs oberts + llista de desitjos",
-      "sponsorTag": "sponsor",
-      "openSlotTag": "lloc obert",
-      "collaboratorTag": "llista de desitjos",
-      "ctaTag": "el teu torn",
-      "becomeSponsor": "Fes-te sponsor",
-      "becomeSponsorHint": "Posa la teva marca aquí",
-      "sponsorNote": "Busco marques i productes que encaixin amb el taller: sense banners intrusius, només patrocinis honestos i ben col·locats al costat de KatanaKit i el diari.",
-      "collaborators": [
         {
           "name": "Nuxt",
-          "role": "framework i DX"
+          "role": "framework i DX",
+          "logo": "",
+          "url": "https://nuxt.com/"
         },
         {
           "name": "Astro",
-          "role": "webs content-first"
+          "role": "webs content-first",
+          "logo": "",
+          "url": "https://astro.build/"
         },
         {
           "name": "Cloudflare",
-          "role": "edge i pàgines"
+          "role": "edge i pàgines",
+          "logo": "",
+          "url": "https://cloudflare.com/"
         },
         {
           "name": "Bun",
-          "role": "runtime i tooling"
+          "role": "runtime i tooling",
+          "logo": "",
+          "url": "https://bun.sh/"
         },
         {
           "name": "Prisma",
-          "role": "capa de dades"
+          "role": "capa de dades",
+          "logo": "",
+          "url": "https://prisma.io/"
         },
         {
           "name": "Hotmart",
-          "role": "cursos i productes"
-        }
-      ],
-      "sponsors": [],
-      "sponsorSlots": [
-        {
-          "name": "La teva marca",
-          "role": "lloc 01"
-        },
-        {
-          "name": "La teva eina",
-          "role": "lloc 02"
-        },
-        {
-          "name": "El teu curs",
-          "role": "lloc 03"
+          "role": "cursos i productes",
+          "logo": "",
+          "url": "https://hotmart.com/"
         }
       ]
     }
@@ -513,6 +500,7 @@
       "filterLabel": "Filtra per tipus de projecte",
       "layoutLabel": "Vista",
       "all": "Tots",
+      "clearFilters": "Neteja els filtres",
       "grid": "Quadrícula",
       "list": "Llista",
       "empty": "Cap projecte coincideix amb aquest filtre."
@@ -553,7 +541,14 @@
       "title": "Notes de camp sobre enginyeria web",
       "intro": "Arquitectura, proves i desplegaments, escrits el dia que els vaig necessitar: què va funcionar, què es va trencar i què faria diferent.",
       "entries": "{count} entrades",
-      "back": "tots els articles"
+      "back": "tots els articles",
+      "taxonomy": "temes",
+      "taxonomyFilterLabel": "Filtrar per tema",
+      "date": "data",
+      "dateFilterLabel": "Filtrar per data",
+      "all": "Tots",
+      "clearFilters": "Neteja els filtres",
+      "empty": "Cap entrada coincideix amb aquest filtre."
     },
     "contact": {
       "seoTitle": "Contacte — Sergio Jurado",
@@ -735,6 +730,175 @@
       "title": "{tag}",
       "intro": "Tots els articles arxivats a {tag}.",
       "entries": "{count} entrades"
+    },
+    "legal": {
+      "kicker": "legal",
+      "title": "Legal, privadesa i cookies.",
+      "intro": "Les pàgines avorrides però necessàries: qui publica aquesta web, quines dades tracta, quines cookies fa servir i quines condicions s’apliquen quan la navegues.",
+      "seoTitle": "Avís legal, privadesa i cookies — Sergio Jurado",
+      "seoDescription": "Avís legal, política de privadesa, política de cookies i termes d’ús de senseikatana.com."
+    },
+    "auth": {
+      "kicker": "àrea de developers",
+      "backToSite": "Torna a senseikatana.com",
+      "loginTitle": "Inicia la sessió",
+      "loginSubtitle": "Entra al panell de developers, a les teves claus d'API i al teu equip.",
+      "registerTitle": "Crea un compte",
+      "registerSubtitle": "Un sol compte per a l'API, el servidor MCP i el panell.",
+      "forgotTitle": "Restableix la contrasenya",
+      "forgotSubtitle": "Escriu el correu del teu compte i t'envio un enllaç per restablir-la.",
+      "resetTitle": "Posa una contrasenya nova",
+      "resetSubtitle": "Tria la contrasenya nova del teu compte.",
+      "verifyTitle": "Verificació del correu",
+      "verifySubtitle": "L'enllaç que arriba per correu confirma l'adreça del teu compte.",
+      "verifyDone": "El teu correu està verificat. Ja pots iniciar la sessió.",
+      "email": "Correu",
+      "password": "Contrasenya",
+      "newPassword": "Contrasenya nova",
+      "confirmPassword": "Repeteix la contrasenya nova",
+      "name": "Nom",
+      "emailPlaceholder": "tu@empresa.com",
+      "passwordPlaceholder": "Mínim 8 caràcters",
+      "namePlaceholder": "El teu nom",
+      "passwordHint": "Fes servir almenys 8 caràcters, amb un número i un símbol.",
+      "working": "Un moment…",
+      "submitLogin": "Entra",
+      "submitRegister": "Crea el compte",
+      "submitForgot": "Envia l'enllaç",
+      "submitReset": "Actualitza la contrasenya",
+      "forgot": "Has oblidat la contrasenya?",
+      "noAccount": "Encara no tens compte?",
+      "registerLink": "Crea'n un",
+      "haveAccount": "Ja tens compte?",
+      "loginLink": "Entra",
+      "backToLogin": "Torna a iniciar la sessió",
+      "resetEmailSent": "Si aquest correu existeix, t'he enviat un enllaç a {email}.",
+      "resetDone": "Contrasenya actualitzada. Ja pots iniciar la sessió.",
+      "errors": {
+        "invalid": "El correu o la contrasenya no són correctes.",
+        "emailTaken": "Aquest correu ja està registrat.",
+        "generic": "Alguna cosa ha fallat. Torna-ho a provar.",
+        "mismatch": "Les dues contrasenyes no coincideixen.",
+        "invalidToken": "Aquest enllaç ja no val. Demana'n un de nou."
+      }
+    },
+    "admin": {
+      "kicker": "panell de developers",
+      "signOut": "Tanca la sessió",
+      "signedInAs": "Sessió iniciada com a {email}",
+      "nav": {
+        "aria": "Seccions del panell",
+        "overview": "Resum",
+        "security": "Seguretat",
+        "members": "Membres",
+        "notifications": "Notificacions"
+      },
+      "overview": {
+        "title": "Resum",
+        "lead": "Tot el teu compte en una pantalla: sessió, organització i accessos ràpids.",
+        "session": "Sessió",
+        "email": "Correu",
+        "verified": "Verificat",
+        "yes": "Sí",
+        "no": "Encara no",
+        "sessions": "Sessions actives",
+        "organization": "Organització",
+        "noOrganization": "Encara no pertanyes a cap organització.",
+        "quick": "Accessos ràpids"
+      },
+      "quick": {
+        "security": "Canviar contrasenya i sessions",
+        "members": "Gestionar l'equip",
+        "notifications": "Preferències d'avisos"
+      },
+      "security": {
+        "title": "Seguretat",
+        "lead": "Contrasenya, verificació del correu i els dispositius amb la sessió iniciada.",
+        "password": "Contrasenya",
+        "currentPassword": "Contrasenya actual",
+        "updatePassword": "Actualitza la contrasenya",
+        "passwordChanged": "Contrasenya actualitzada. S'han tancat les altres sessions.",
+        "wrongPassword": "La contrasenya actual no és correcta.",
+        "email": "Verificació del correu",
+        "emailLead": "Verifica el teu correu per rebre els avisos importants sobre les claus.",
+        "sendVerification": "Envia el correu de verificació",
+        "verificationSent": "Correu de verificació enviat.",
+        "sessions": "Sessions actives",
+        "revoke": "Tanca",
+        "noSessions": "No hi ha altres sessions.",
+        "unknownDevice": "Dispositiu desconegut"
+      },
+      "members": {
+        "title": "Membres",
+        "lead": "L'equip que comparteix les teves claus i la teva organització.",
+        "organizations": "Organitzacions",
+        "active": "activa",
+        "newOrganization": "Nova organització",
+        "namePlaceholder": "Nom de l'organització",
+        "slugPlaceholder": "slug (opcional)",
+        "create": "Crea",
+        "created": "Organització creada.",
+        "createError": "No s'ha pogut crear l'organització.",
+        "noOrganizations": "Encara no hi ha organitzacions.",
+        "people": "Persones",
+        "noMembers": "No hi ha membres en l'organització activa.",
+        "invite": "Convida algú",
+        "sendInvite": "Envia la invitació",
+        "invited": "Invitació creada.",
+        "inviteError": "No s'ha pogut crear la invitació."
+      },
+      "notifications": {
+        "title": "Notificacions",
+        "lead": "Tria de què vols assabentar-te. Les preferències es desen en aquest navegador.",
+        "items": {
+          "deploys": {
+            "title": "Desplegaments",
+            "description": "Un avís quan surti una versió nova de l'API o del servidor MCP."
+          },
+          "incidents": {
+            "title": "Incidències",
+            "description": "Només els problemes: quan alguna cosa cau o va lent."
+          },
+          "newsletter": {
+            "title": "Butlletí",
+            "description": "De tant en tant, un correu amb treballs nous i notes."
+          }
+        }
+      }
+    },
+    "developers": {
+      "seoTitle": "Developers — Sergio Jurado",
+      "seoDescription": "API, servidor MCP i panell de developers: integra el que construeixo i gestiona les teves claus.",
+      "kicker": "developers",
+      "title": "Construeix sobre el que lliuro.",
+      "lead": "Una API documentada, un servidor MCP per als editors i un panell per gestionar les claus, l'equip i el consum.",
+      "cards": {
+        "api": {
+          "title": "API REST",
+          "description": "Endpoints amb JSON d'entrada i de sortida, versionats i documentats.",
+          "point1": "Tokens amb permisos per projecte",
+          "point2": "Escriptures idempotents i webhooks",
+          "point3": "Límits d'ús publicats a les capçaleres"
+        },
+        "mcp": {
+          "title": "Servidor MCP",
+          "description": "Les mateixes eines dins de l'editor, amb un token personal.",
+          "point1": "Funciona amb els editors d'IA habituals",
+          "point2": "Tokens de només lectura per a revisions",
+          "point3": "Una ordre per executar-lo en local"
+        },
+        "panel": {
+          "title": "Panell de developers",
+          "description": "On es gestionen les claus, l'equip i les sessions.",
+          "point1": "Claus per entorn",
+          "point2": "Rols d'equip i invitacions",
+          "point3": "Consum i registre d'activitat"
+        }
+      },
+      "cta": {
+        "signIn": "Obre el panell",
+        "register": "Crea un compte"
+      }
     }
   },
   "stackGroups": [

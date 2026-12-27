@@ -15,6 +15,11 @@ const props = withDefaults(
     }
     index: number
     featured?: boolean
+    /**
+     * Distintivo de "fijada". Si no se pasa, manda el `pinned` del propio
+     * artículo (ver `isPinnedPost`: también se fija la entrada más reciente).
+     */
+    pinned?: boolean
   }>(),
   { featured: false },
 )
@@ -24,6 +29,7 @@ const { t, locale } = useI18n()
 const slug = computed(() => props.post.path.split('/').filter(Boolean).pop() ?? '')
 const number = computed(() => String(props.index + 1).padStart(2, '0'))
 const published = computed(() => formatPostDate(props.post.date, locale.value))
+const isPinned = computed(() => props.pinned ?? props.post.pinned)
 </script>
 
 <template>
@@ -55,7 +61,7 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
     >
       <div class="meta flex items-center justify-between gap-3">
         <span>{{ published }}</span>
-        <span v-if="post.pinned" class="chip chip-sm chip-craft">
+        <span v-if="isPinned" class="chip chip-sm chip-craft">
           <span aria-hidden="true" class="mr-2 size-1.5 rounded-full bg-signal" />
           {{ t('common.pinned') }}
         </span>
@@ -84,7 +90,7 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
       <ul v-if="post.tags?.length" class="mt-5 flex flex-wrap gap-1.5">
         <li v-for="tag in post.tags" :key="tag" class="relative z-20">
           <NuxtLink
-            :to="blogTagPath(tag)"
+            :to="blogTagPath(tag, locale)"
             class="chip chip-sm chip-code"
             >{{ tag }}</NuxtLink
           >

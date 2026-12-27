@@ -2,5 +2,11 @@
 /work /works 301
 /work/* /works/:splat 301
 
-# Privacy page now lives in the content collection.
-/privacy /p/privacy 301
+# Legal pages moved from /p/<slug> to /legal/<slug>.
+/privacy /legal/privacy 301
+/p /legal 301
+/p/* /legal/:splat 301
+
+# The affiliate section is now called /resources.
+/affiliate /resources 301
+/affiliate/* /resources/:splat 301

@@ -13,6 +13,11 @@ const props = defineProps<{
     pinned?: boolean
   }
   index: number
+  /**
+   * Distintivo de "fijada". Si no se pasa, manda el `pinned` del propio
+   * artículo (ver `isPinnedPost`: también se fija la entrada más reciente).
+   */
+  pinned?: boolean
 }>()
 
 const { t, locale } = useI18n()
@@ -20,6 +25,7 @@ const { t, locale } = useI18n()
 const slug = computed(() => props.post.path.split('/').filter(Boolean).pop() ?? '')
 const category = computed(() => props.post.tags?.[0] ?? '')
 const published = computed(() => formatPostDate(props.post.date, locale.value))
+const isPinned = computed(() => props.pinned ?? props.post.pinned)
 </script>
 
 <template>
@@ -45,7 +51,7 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
             <span v-if="category" aria-hidden="true">·</span>
             <time v-if="post.date" :datetime="post.date">{{ published }}</time>
           </p>
-          <span v-if="post.pinned" class="chip chip-sm chip-craft">
+          <span v-if="isPinned" class="chip chip-sm chip-craft">
             <span aria-hidden="true" class="mr-2 size-1.5 rounded-full bg-signal" />
             {{ t('common.pinned') }}
           </span>

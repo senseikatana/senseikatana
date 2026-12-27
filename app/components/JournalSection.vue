@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Últimas entradas del diario en la portada, al estilo Lucenta. */
-defineProps<{
+const props = defineProps<{
   posts: Array<{
     path: string
     title: string
@@ -14,7 +14,11 @@ defineProps<{
   }>
 }>()
 
-const { t } = useI18n()
+const { t, locale, localePath } = useI18n()
+
+// La entrada más reciente queda fijada sola; las fijadas a mano en el
+// frontmatter conservan su distintivo.
+const latestDate = computed(() => latestPostDate(props.posts))
 </script>
 
 <template>
@@ -29,7 +33,11 @@ const { t } = useI18n()
             {{ t('sections.journal.title') }}
           </h2>
         </div>
-        <NuxtLink to="/blog" data-testid="home-journal-all" class="btn btn-ghost reveal">
+        <NuxtLink
+          :to="localePath(locale, '/blog')"
+          data-testid="home-journal-all"
+          class="btn btn-ghost reveal"
+        >
           <span class="roll">
             <span :data-text="t('sections.journal.all')">{{ t('sections.journal.all') }}</span>
           </span>
@@ -47,6 +55,7 @@ const { t } = useI18n()
           :key="post.path"
           :post="post"
           :index="index"
+          :pinned="isPinnedPost(post, latestDate)"
         />
       </div>
     </div>

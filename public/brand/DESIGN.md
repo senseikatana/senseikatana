@@ -6,7 +6,7 @@ familia. Paleta definitiva: **Vermell Base** (principal), **Blau Capsule** (secu
 **Groc Senyera** (acento) y **Escala de Grisos** (neutros).
 
 > Fuente de verdad de color: `public/brand/brand-palette.jpeg`. Logotipo definitivo:
-> `public/brand/logo-brand-2.png`. Los tokens se exponen como variables CSS en `:root` de
+> `public/brand/logo-brand-1.png`. Los tokens se exponen como variables CSS en `:root` de
 > `app/assets/css/main.css` (`--vermell-*`, `--blau-*`, `--groc-*`, `--gris-*`) y como
 > utilidades Tailwind (`bg-vermell-500`, `text-gris-900`, …).
 
@@ -16,34 +16,31 @@ familia. Paleta definitiva: **Vermell Base** (principal), **Blau Capsule** (secu
 
 ### 1.1 Descripción
 
-- **Marca:** emblema circular de katana. Una katana estilizada ocupa el centro, con un
-  diafragma/iris circular rematando el conjunto. Alrededor, un anillo doble con ocho hojas
-  (cuatro pares) y puntos de remate; en los puntos cardinales, cuatro kanjis — 先生 (sensei),
-  発達 (desarrollo), 刀 (katana) y デザイン (diseño) — con puntos ornamentales.
-- **Variante alterna:** kabuto (casco samurái) estilizado dentro del mismo anillo, con los
-  kanjis 先生 y 刀 a los lados (`logo-brand-1.png`).
-- **Estilo:** trazo plano, un solo color (Vermell Base), sin degradados ni rellenos
+- **Marca:** emblema circular de kabuto (casco samurái) estilizado dentro de un anillo
+  doble, con los kanjis 先生 (sensei) y 刀 (katana) a los lados y hojas en la base.
+- **Estilo:** trazo plano, un solo color, sin degradados ni rellenos
   complejos. Escala nítido desde el favicon hasta el cartel.
-- **Formato:** imagen raster definitiva (`logo-brand-2.png`); la UI usa la versión web
+- **Formato:** imagen raster definitiva (`logo-brand-1.png`); la UI usa la versión web
   optimizada (`logo-senseikatana.png`). No hay texto vivo ni fuentes externas.
 
 ### 1.2 Construcción
 
-- **Emblema completo:** círculo exterior (anillo doble + kanjis + hojas + puntos), diámetro
-  de la pieza. El centro lo ocupa la katana y el diafragma.
+- **Emblema completo:** círculo exterior (anillo doble + kanjis + hojas), diámetro
+  de la pieza. El centro lo ocupa el kabuto.
 - **Marca recortada (icono):** para tamaños pequeños se usa solo el círculo interior
-  (diafragma + katana), recortado a la zona central del emblema.
+  (kabuto + kanjis), recortado a la zona central del emblema.
 
 ### 1.3 Variantes y archivos
 
 | Archivo                            | Uso                                                        |
 | ---------------------------------- | ---------------------------------------------------------- |
-| `public/brand/logo-brand-2.png`    | Emblema definitivo (katana + kanjis), Vermell Base.        |
-| `public/brand/logo-brand-1.png`    | Emblema alterno (kabuto + kanjis), Vermell Base.           |
-| `public/brand/logo-senseikatana.png` | Recurso web optimizado (512×512 RGBA) para header/footer.  |
+| `public/brand/logo-brand-1.png`    | Maestro del emblema (kabuto + kanjis), 2048 px.             |
+| `public/brand/logo-senseikatana.png` | Recurso web optimizado (192×192 RGBA) para header/footer.  |
+| `public/icons/favicon.svg`         | Emblema vectorizado para el navegador.                     |
 | `public/brand/brand-palette.jpeg`  | Paleta definitiva (fuente de verdad de color).             |
 
-- **Fondo claro:** `logo-brand-2.png` tal cual (o `logo-senseikatana.png` en la UI).
+- **Fondo claro:** `logo-senseikatana.png` tal cual (con los filtros `.site-mark` la UI
+  lo muestra monocromo).
 - **Fondo oscuro / foto:** variante clara del mismo emblema (los kanjis y el anillo se
   leen sobre `gris-900`).
 
@@ -169,7 +166,6 @@ public/brand/
   DESIGN.md      # esta ficha (fuente de verdad del design system)
   BRAND.md       # ficha de identidad (emblema y paleta definitivos)
   brand-palette.jpeg            # paleta definitiva
-  logo-brand-2.png              # emblema definitivo (katana + kanjis)
-  logo-brand-1.png              # emblema alterno (kabuto)
-  logo-senseikatana.png         # recurso web optimizado (512×512 RGBA)
+  logo-brand-1.png              # maestro del emblema (kabuto + kanjis)
+  logo-senseikatana.png         # recurso web optimizado (192×192 RGBA)
 ```

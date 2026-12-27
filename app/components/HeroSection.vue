@@ -4,7 +4,7 @@
 import { BASED_IN_VALUE, CITY } from '~/data/contact'
 
 const { profile } = useSiteData()
-const { t } = useI18n()
+const { t, locale, localePath } = useI18n()
 
 const mx = ref(0)
 const my = ref(0)
@@ -37,7 +37,7 @@ function resetPointer() {
     @pointermove="onPointerMove"
     @pointerleave="resetPointer"
   >
-    <div class="shell pt-[clamp(2rem,5vw,4.5rem)] pb-[clamp(3.5rem,7vw,6rem)]">
+    <div class="shell relative pt-[clamp(2rem,5vw,4.5rem)] pb-[clamp(3.5rem,7vw,6rem)]">
       <div class="rise flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <p class="meta flex items-center gap-2 !text-ink-2">
           <span aria-hidden="true" class="size-2 rounded-full bg-signal" />
@@ -65,13 +65,21 @@ function resetPointer() {
           </p>
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
-            <NuxtLink to="/contact" data-testid="hero-cta-contact" class="btn group">
+            <NuxtLink
+              :to="localePath(locale, '/contact')"
+              data-testid="hero-cta-contact"
+              class="btn group"
+            >
               {{ t('ui.heroCta') }}
               <span class="btn-dot" aria-hidden="true">
                 <AppIcon name="arrow-up-right" size="size-4" />
               </span>
             </NuxtLink>
-            <NuxtLink to="/works" data-testid="hero-cta-works" class="btn btn-ghost group">
+            <NuxtLink
+              :to="localePath(locale, '/works')"
+              data-testid="hero-cta-works"
+              class="btn btn-ghost group"
+            >
               {{ t('ui.heroCtaWorks') }}
               <AppIcon
                 name="arrow-right"

@@ -16,7 +16,7 @@
     "test:ui": "vitest --ui",
     "format": "prettier --write .",
     "deploy": "bun run generate && bunx wrangler@4.145.0 pages deploy .output/public --project-name \"${PAGES_PROJECT_NAME:-senseikatana}\" --branch main",
-    "deploy:developers": "bun run generate:developers && bunx wrangler@4.145.0 pages deploy .output-developers/public --project-name \"${PAGES_PROJECT_NAME_DEVELOPERS:-senseikatana-developers}\" --branch main",
+    "deploy:developers": "bun run generate:developers && bunx wrangler@4.145.0 pages deploy .output-developers --project-name \"${PAGES_PROJECT_NAME_DEVELOPERS:-senseikatana-developers}\" --branch main",
     "generate:developers": "node scripts/build-developers.mjs",
     "release": "node scripts/release.ts",
     "release:publish": "node scripts/release.ts publish",

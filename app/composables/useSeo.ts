@@ -14,6 +14,9 @@
  *   useSeo({ title: computed(...), description: computed(...), path: '/blog' })
  */
 
+import { localeCodes } from '~/i18n/dictionaries'
+import { localePathFor, stripLocale } from '~/i18n/paths'
+
 /** Dominio canónico único del sitio. */
 export const SITE_URL = 'https://senseikatana.com'
 
@@ -80,7 +83,37 @@ export function useSeo(options: UseSeoOptions) {
     robots: options.noIndex ? 'noindex, nofollow' : undefined,
   })
 
-  useHead({
-    link: [{ rel: 'canonical', href: url }],
+  useHead(() => {
+    const path = stripLocale(toValue(options.path))
+
+    // Cada idioma tiene su propia versión de la página, así que se declara la
+    // alternativa para los tres y la variante `x-default` (el inglés).
+    const alternates: AlternateLink[] = localeCodes.map((code) => ({
+      rel: 'alternate',
+      hreflang: code,
+      href: `${SITE_URL}${localePathFor(code, path)}`,
+    }))
+    alternates.push({
+      rel: 'alternate',
+      hreflang: 'x-default',
+      href: `${SITE_URL}${localePathFor('en', path)}`,
+    })
+
+    return {
+      link: [{ rel: 'canonical', href: url.value }, ...alternates],
+    }
   })
+}
+
+/**
+ * Enlace `rel="alternate"` de unhead: declara la versión en otro idioma.
+ *
+ * Es un `type` y no una `interface` a propósito: `LinkBase` incluye una firma
+ * de índice (`data-${string}`) y solo los alias de tipo reciben firma de índice
+ * implícita, así que una interface no sería asignable al tipo de unhead.
+ */
+type AlternateLink = {
+  rel: 'alternate'
+  hreflang: 'x-default' | 'en' | 'es' | 'ca'
+  href: string
 }

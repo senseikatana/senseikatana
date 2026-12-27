@@ -28,5 +28,8 @@ useHead({
 
     <!-- Controles flotantes de tema e idioma (esquina inferior derecha). -->
     <SiteToolbar />
+
+    <!-- Puntero personalizado (círculo rojo que sigue al ratón). -->
+    <SiteCursor />
   </div>
 </template>

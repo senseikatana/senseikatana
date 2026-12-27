@@ -1,5 +1,6 @@
 # Nuxt dev/build outputs
 .output
+.output-developers
 .data
 .nuxt
 .nitro
@@ -23,3 +24,6 @@ logs
 .env
 .env.*
 !.env.example
+
+# Added by ggshield
+.cache_ggshield

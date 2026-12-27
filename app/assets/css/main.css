@@ -927,6 +927,117 @@
     color: var(--ink);
   }
 
+  /* --- Desplegables de filtro (tipo formulario) ---------------------------- */
+  .filter-select {
+    position: relative;
+  }
+
+  .filter-select-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 2.5rem;
+    padding-inline: 0.9rem;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition:
+      box-shadow 0.25s,
+      color 0.25s;
+  }
+
+  .filter-select-trigger:hover,
+  .filter-select-trigger[aria-expanded='true'] {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  .filter-select-label {
+    color: var(--mute);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .filter-select-value {
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .filter-select-panel {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    min-width: 14rem;
+    max-width: min(22rem, 80vw);
+    max-height: 18rem;
+    overflow-y: auto;
+    padding: 0.4rem;
+    border-radius: 0.6rem;
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 18px 40px -24px rgb(13 13 12 / 45%);
+    background: var(--paper);
+  }
+
+  .filter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.45rem 0.5rem;
+    border-radius: 0.35rem;
+    color: var(--ink-2);
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  .filter-option:hover {
+    background: var(--paper-2);
+    color: var(--ink);
+  }
+
+  .filter-option[aria-selected='true'],
+  .filter-option[aria-pressed='true'] {
+    color: var(--signal);
+  }
+
+  .filter-option-count {
+    margin-left: auto;
+    color: var(--mute);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+  }
+
+  .filter-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 2.5rem;
+    padding-inline: 0.8rem;
+    border-radius: 0.5rem;
+    color: var(--mute);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: color 0.25s;
+  }
+
+  .filter-clear:hover {
+    color: var(--signal);
+  }
+
   /* --- Filtros y toggle Grid/List de works --------------------------------- */
   button.chip.filter {
     cursor: pointer;
@@ -1321,6 +1432,12 @@
     border-radius: var(--radius);
   }
 
+  /* En tema oscuro la tarjeta destacada lleva un halo de marca, para que se
+     despegue del fondo de la página. */
+  .dark .stack-inner {
+    box-shadow: 0 45px 90px -55px rgb(254 77 124 / 55%);
+  }
+
   .stack-overlay {
     color: #fff;
     background: linear-gradient(
@@ -1495,120 +1612,97 @@
     white-space: nowrap;
   }
 
-  /* --- Sponsors y colaboradores (rejilla tipo Vue) ------------------------- */
-  .sponsor-values {
+  /* --- Rejilla de marcas (estilo showcase de Nuxt) ------------------------ */
+  .brand-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.5rem, 4vw, 4rem);
-  }
-
-  .sponsor-value-title {
-    color: var(--signal);
-    font-family: var(--font-display);
-    font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.55rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
-  }
-
-  .sponsor-value-body {
-    margin-top: 0.9rem;
-    max-width: 32ch;
-    color: var(--mute);
-    font-size: 0.95rem;
-    line-height: 1.65;
-  }
-
-  @media (width < 48rem) {
-    .sponsor-values {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-  }
-
-  .sponsor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
   }
 
-  .sponsor-tile {
-    position: relative;
+  @media (width >= 40rem) {
+    .brand-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .brand-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .brand-cell {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    transition: background-color 0.35s;
+  }
+
+  .brand-cell:hover {
+    background: color-mix(in oklab, var(--paper-2) 55%, transparent);
+  }
+
+  .brand-cell-link {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
-    min-height: clamp(8rem, 12vw, 10.5rem);
-    padding: 1.25rem;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    background: color-mix(in oklab, var(--paper-2) 35%, transparent);
+    gap: 0.5rem;
+    min-height: clamp(8rem, 11vw, 10rem);
+    padding: 1.5rem 1rem;
     text-align: center;
-    transition: background-color 0.35s;
   }
 
-  .sponsor-tile:hover {
-    background: var(--paper-2);
+  .brand-cell-logo {
+    max-height: 2.6rem;
+    width: auto;
+    filter: grayscale(1);
+    opacity: 0.72;
+    transition:
+      filter 0.35s,
+      opacity 0.35s;
   }
 
-  .sponsor-tile-tag {
+  .brand-cell:hover .brand-cell-logo {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+
+  .brand-cell-wordmark {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 0.95rem + 0.7vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .brand-cell-role {
+    color: var(--mute);
     font-family: var(--font-mono);
     font-size: 0.56rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--mute);
   }
 
-  .sponsor-tile-name {
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 1rem + 0.9vw, 2rem);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1;
-  }
-
-  .sponsor-tile-role {
-    font-family: var(--font-mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--mute);
-  }
-
-  .sponsor-tile--open {
-    background: transparent;
-  }
-
-  .sponsor-tile--open .sponsor-tile-tag {
-    color: var(--signal);
-  }
-
-  .sponsor-tile--open .sponsor-tile-name {
-    color: var(--mute);
-  }
-
-  .sponsor-tile--cta {
+  .brand-cell--cta {
     background: var(--signal);
     color: #0d0d0c;
   }
 
-  .sponsor-tile--cta .sponsor-tile-tag,
-  .sponsor-tile--cta .sponsor-tile-role {
-    color: #0d0d0c;
-  }
-
-  .sponsor-tile--cta:hover {
+  .brand-cell--cta:hover {
     background: var(--paper);
     color: var(--ink);
   }
 
-  .sponsor-tile--cta:hover .sponsor-tile-tag,
-  .sponsor-tile--cta:hover .sponsor-tile-role {
-    color: var(--ink-2);
+  .brand-cell--cta .brand-cell-role {
+    color: #0d0d0c;
+    opacity: 0.75;
   }
 
-  .sponsor-tile--cta:hover .sponsor-tile-name {
-    color: var(--signal);
+  .brand-cell--cta:hover .brand-cell-role {
+    color: var(--mute);
   }
 
   /* --- Cabecera fija y menú a pantalla completa --------------------------- */
@@ -1630,6 +1724,31 @@
   .dark .site-header {
     --fg: #fbfaf7;
     --bg: #0d0d0c;
+  }
+
+  /* Cristal (estilo nuxt.com): al hacer scroll, la cabecera deja pasar el
+     contenido difuminado detrás en lugar de taparlo con un color plano. */
+  .site-header[data-scrolled] {
+    background: color-mix(in oklab, var(--bg) 68%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.7);
+    backdrop-filter: blur(16px) saturate(1.7);
+  }
+
+  .site-header[data-scrolled]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: color-mix(in oklab, var(--fg) 14%, transparent);
+    pointer-events: none;
+  }
+
+  /* Con el menú móvil abierto la cabecera va opaca: el panel ocupa toda la
+     pantalla y el cristal solo añadiría ruido. */
+  .site-header[data-menu-open] {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .site-header .header-link {
@@ -1874,6 +1993,20 @@
     }
   }
 
+  /* Puntero personalizado: cuando el chip rojo está activo, el puntero del
+     sistema se oculta para que no se vean los dos a la vez. Los campos de
+     texto conservan el cursor de escritura. */
+  html.has-site-cursor,
+  html.has-site-cursor * {
+    cursor: none;
+  }
+
+  html.has-site-cursor input,
+  html.has-site-cursor textarea,
+  html.has-site-cursor [contenteditable] {
+    cursor: text;
+  }
+
   .hero-grid {
     background-image:
       linear-gradient(to right, var(--line) 1px, transparent 1px),
@@ -1984,14 +2117,17 @@
     transform: rotate(45deg);
   }
 
-  /* --- Portadas generadas para proyectos ---------------------------------- */
+  /* --- Portadas generadas para proyectos ----------------------------------
+     Las portadas usan los colores de marca (vermell · blau · groc) para que
+     las tarjetas se lean también en tema oscuro, con un borde degradado
+     animado al pasar el ratón y un toque de cristal (blur) en los chips. */
   .work-cover {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: var(--paper-2);
-    color: #0d0d0c;
+    background: linear-gradient(140deg, var(--blau-400) 0%, var(--blau-600) 100%);
+    color: #f3f1ec;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -2000,19 +2136,92 @@
   }
 
   .work-cover[data-variant='1'] {
-    background: #0d0d0c;
-    color: #f3f1ec;
+    background: linear-gradient(140deg, var(--vermell-500) 0%, var(--vermell-700) 100%);
+    color: #fff;
   }
 
   .work-cover[data-variant='2'] {
-    background: var(--signal);
+    background: linear-gradient(140deg, var(--groc-300) 0%, var(--groc-500) 100%);
     color: #0d0d0c;
   }
 
   .work-cover[data-variant='3'] {
-    background: var(--paper);
+    background: linear-gradient(140deg, var(--gris-100) 0%, var(--gris-300) 100%);
     color: #0d0d0c;
-    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  /* En tema oscuro los degradados se intensifican un poco para no fundirse
+     con el fondo de la página. */
+  .dark .work-cover {
+    background: linear-gradient(140deg, var(--blau-400) 0%, var(--blau-700) 100%);
+  }
+
+  .dark .work-cover[data-variant='1'] {
+    background: linear-gradient(140deg, var(--vermell-400) 0%, var(--vermell-800) 100%);
+  }
+
+  .dark .work-cover[data-variant='2'] {
+    background: linear-gradient(140deg, var(--groc-300) 0%, var(--groc-600) 100%);
+  }
+
+  .dark .work-cover[data-variant='3'] {
+    background: linear-gradient(140deg, var(--gris-200) 0%, var(--gris-500) 100%);
+  }
+
+  /* Borde degradado animado: el conic gira despacio mientras el ratón está
+     sobre la tarjeta. `mask-composite` recorta el degradado al anillo. */
+  .work-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--card-angle, 0deg),
+      var(--vermell-500),
+      var(--groc-400),
+      var(--blau-300),
+      var(--vermell-500)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s var(--ease-out-expo);
+  }
+
+  .work-cover:hover::after {
+    opacity: 1;
+    animation: card-angle 7s linear infinite;
+  }
+
+  .follow-float .work-cover::after {
+    display: none;
+  }
+
+  @property --card-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes card-angle {
+    to {
+      --card-angle: 360deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-cover:hover::after {
+      animation: none;
+    }
   }
 
   /* Portada con la imagen real del proyecto (miniatura de /works): la foto
@@ -2021,6 +2230,13 @@
   .work-cover.work-cover--img {
     background: #0d0d0c;
     color: #fff;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+
+  /* En tema oscuro la tarjeta con foto lleva un anillo de marca: sin él, la
+     portada se funde con el fondo de la página. */
+  .dark .work-cover.work-cover--img {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--vermell-500) 42%, transparent);
   }
 
   .work-cover--img .work-cover-img {
@@ -2044,6 +2260,20 @@
       rgb(13 13 12 / 50%) 62%,
       rgb(13 13 12 / 85%) 100%
     );
+  }
+
+  /* En tema oscuro la imagen respira más (velo más claro) y recibe un baño de
+     color de marca, para que la tarjeta no se funda con el fondo. */
+  .dark .work-cover--img .work-cover-shade {
+    background:
+      linear-gradient(
+        180deg,
+        rgb(13 13 12 / 40%) 0%,
+        rgb(13 13 12 / 8%) 38%,
+        rgb(13 13 12 / 45%) 70%,
+        rgb(13 13 12 / 82%) 100%
+      ),
+      linear-gradient(140deg, rgb(254 77 124 / 16%) 0%, rgb(26 46 76 / 34%) 100%);
   }
 
   .work-cover--img .work-cover-head,

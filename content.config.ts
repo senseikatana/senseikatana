@@ -71,6 +71,8 @@ const legalSchema = z.object({
   title: z.string(),
   description: z.string().default(''),
   kicker: z.string().default(''),
+  // Orden de los documentos en el índice legal (aviso, privacidad, cookies…).
+  order: z.number().default(99),
   draft: z.boolean().default(false),
 })
 
@@ -121,7 +123,7 @@ export default defineContentConfig({
     }),
     legal: defineCollection({
       type: 'page',
-      source: 'p/*.md',
+      source: 'legal/*.md',
       schema: legalSchema,
     }),
     legalI18n: defineCollection({

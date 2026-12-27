@@ -6,7 +6,7 @@
  */
 import { resourceProducts } from '~/data/resources'
 
-const { t, dictionary } = useI18n()
+const { t, dictionary, locale, localePath } = useI18n()
 
 const shelf = computed(() => dictionary.value.sections.resources.shelf)
 const products = computed(() => resourceProducts.slice(0, 3))
@@ -44,7 +44,11 @@ const isTesting = computed(() => products.value.length === 0)
           </div>
 
           <div class="mt-9 flex flex-wrap items-center gap-3">
-            <NuxtLink to="/resources" class="btn group" data-testid="home-resources-all">
+            <NuxtLink
+              :to="localePath(locale, '/resources')"
+              class="btn group"
+              data-testid="home-resources-all"
+            >
               <span class="roll">
                 <span :data-text="t('sections.resources.cta')">{{
                   t('sections.resources.cta')
@@ -54,7 +58,7 @@ const isTesting = computed(() => products.value.length === 0)
                 <AppIcon name="arrow-up-right" size="size-4" />
               </span>
             </NuxtLink>
-            <NuxtLink to="/resources/how-i-choose" class="btn btn-ghost group">
+            <NuxtLink :to="localePath(locale, '/resources/how-i-choose')" class="btn btn-ghost group">
               {{ t('sections.resources.criteriaCta') }}
               <AppIcon
                 name="arrow-right"

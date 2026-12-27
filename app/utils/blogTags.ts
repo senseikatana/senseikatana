@@ -1,3 +1,6 @@
+import type { LocaleCode } from '~/i18n/dictionaries'
+import { localePathFor } from '~/i18n/paths'
+
 /**
  * Convierte el nombre visible de una categoría en el slug de su URL.
  *
@@ -25,6 +28,6 @@ export function blogTagSlug(tag: string): string {
 }
 
 /** Ruta dinámica de los artículos de una categoría o tag. */
-export function blogTagPath(tag: string): string {
-  return `/blog/tag/${blogTagSlug(tag)}`
+export function blogTagPath(tag: string, locale?: LocaleCode): string {
+  return localePathFor(locale ?? 'en', `/blog/tag/${blogTagSlug(tag)}`)
 }

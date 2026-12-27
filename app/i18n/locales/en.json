@@ -273,7 +273,11 @@
     "paletteCurrent": "current",
     "hintToggleTheme": "toggle theme",
     "hintSayHi": "say hi",
-    "legal": "legal"
+    "legal": "legal",
+    "legalNotice": "Legal notice",
+    "legalPrivacy": "Privacy",
+    "legalCookies": "Cookies",
+    "legalTerms": "Terms"
   },
   "error": {
     "notFoundTitle": "Page not found",
@@ -400,73 +404,56 @@
         }
       ]
     },
-    "sponsors": {
-      "kicker": "sponsors & collaborators",
-      "title": "People and teams I want to build with.",
-      "meta": "open slots · wishlist · sponsorships",
-      "cta": "Start a conversation",
-      "values": [
+    "trusted": {
+      "kicker": "trusted by",
+      "title": "Brands and teams",
+      "titleAccent": "I work with.",
+      "lead": "Studios, platforms and products that trust the workshop with their site, their panel or their docs.",
+      "note": "Every logo here is a real relationship: a project delivered, a tool used daily or a collaboration still open.",
+      "ctaTitle": "Your brand",
+      "ctaHint": "Work together",
+      "brands": [
         {
-          "title": "Built in public",
-          "body": "KatanaKit, the journal and every project are documented in the open, trade-offs included."
+          "name": "Daath Design",
+          "role": "web design · Freiya’s studio",
+          "logo": "/img/daathdesign-logo-white.png",
+          "url": "https://daathdesign.com/"
         },
-        {
-          "title": "Technical audience",
-          "body": "People building with Nuxt, Astro, Cloudflare and Bun — readers who check before they buy."
-        },
-        {
-          "title": "Honest placement",
-          "body": "No intrusive banners. A sponsor slot sits where it belongs and is labelled as such."
-        }
-      ],
-      "gridTitle": "Sponsors & collaborators",
-      "gridMeta": "open slots + wishlist",
-      "sponsorTag": "sponsor",
-      "openSlotTag": "open slot",
-      "collaboratorTag": "wishlist",
-      "ctaTag": "your turn",
-      "becomeSponsor": "Become a sponsor",
-      "becomeSponsorHint": "Put your brand here",
-      "sponsorNote": "I am looking for brands and products that fit the workshop: no intrusive banners, only honest, well-placed sponsorships alongside KatanaKit and the journal.",
-      "collaborators": [
         {
           "name": "Nuxt",
-          "role": "framework & DX"
+          "role": "framework & DX",
+          "logo": "",
+          "url": "https://nuxt.com/"
         },
         {
           "name": "Astro",
-          "role": "content-first sites"
+          "role": "content-first sites",
+          "logo": "",
+          "url": "https://astro.build/"
         },
         {
           "name": "Cloudflare",
-          "role": "edge & pages"
+          "role": "edge & pages",
+          "logo": "",
+          "url": "https://cloudflare.com/"
         },
         {
           "name": "Bun",
-          "role": "runtime & tooling"
+          "role": "runtime & tooling",
+          "logo": "",
+          "url": "https://bun.sh/"
         },
         {
           "name": "Prisma",
-          "role": "data layer"
+          "role": "data layer",
+          "logo": "",
+          "url": "https://prisma.io/"
         },
         {
           "name": "Hotmart",
-          "role": "courses & products"
-        }
-      ],
-      "sponsors": [],
-      "sponsorSlots": [
-        {
-          "name": "Your brand",
-          "role": "slot 01"
-        },
-        {
-          "name": "Your tool",
-          "role": "slot 02"
-        },
-        {
-          "name": "Your course",
-          "role": "slot 03"
+          "role": "courses & products",
+          "logo": "",
+          "url": "https://hotmart.com/"
         }
       ]
     }
@@ -513,6 +500,7 @@
       "filterLabel": "Filter by project type",
       "layoutLabel": "Layout",
       "all": "All",
+      "clearFilters": "Clear filters",
       "grid": "Grid",
       "list": "List",
       "empty": "No projects match this filter."
@@ -553,7 +541,14 @@
       "title": "Field notes on web engineering",
       "intro": "Architecture, testing and deployments, written the day I needed them: what worked, what broke and what I would do differently.",
       "entries": "{count} entries",
-      "back": "all writing"
+      "back": "all writing",
+      "taxonomy": "topics",
+      "taxonomyFilterLabel": "Filter by topic",
+      "date": "date",
+      "dateFilterLabel": "Filter by date",
+      "all": "All",
+      "clearFilters": "Clear filters",
+      "empty": "No entries match this filter."
     },
     "contact": {
       "seoTitle": "Contact — Sergio Jurado",
@@ -735,6 +730,175 @@
       "title": "{tag}",
       "intro": "Every article filed under {tag}.",
       "entries": "{count} entries"
+    },
+    "legal": {
+      "kicker": "legal",
+      "title": "Legal, privacy and cookies.",
+      "intro": "The boring but necessary pages: who publishes this site, what data it handles, which cookies it uses and the terms that apply when you browse it.",
+      "seoTitle": "Legal notice, privacy and cookies — Sergio Jurado",
+      "seoDescription": "Legal notice, privacy policy, cookie policy and terms of use of senseikatana.com."
+    },
+    "auth": {
+      "kicker": "developers area",
+      "backToSite": "Back to senseikatana.com",
+      "loginTitle": "Sign in",
+      "loginSubtitle": "Access the developer panel, your API keys and your team.",
+      "registerTitle": "Create an account",
+      "registerSubtitle": "One account for the API, the MCP server and the panel.",
+      "forgotTitle": "Reset your password",
+      "forgotSubtitle": "Write the email of your account and I will send you a reset link.",
+      "resetTitle": "Set a new password",
+      "resetSubtitle": "Choose the new password for your account.",
+      "verifyTitle": "Email verification",
+      "verifySubtitle": "The link that arrives by email confirms the address of your account.",
+      "verifyDone": "Your email is verified. You can sign in now.",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "confirmPassword": "Repeat the new password",
+      "name": "Name",
+      "emailPlaceholder": "you@company.com",
+      "passwordPlaceholder": "At least 8 characters",
+      "namePlaceholder": "Your name",
+      "passwordHint": "Use at least 8 characters, with a number and a symbol.",
+      "working": "Working…",
+      "submitLogin": "Sign in",
+      "submitRegister": "Create account",
+      "submitForgot": "Send reset link",
+      "submitReset": "Update password",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "registerLink": "Create one",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Sign in",
+      "backToLogin": "Back to sign in",
+      "resetEmailSent": "If that email exists, I have sent a reset link to {email}.",
+      "resetDone": "Password updated. You can sign in now.",
+      "errors": {
+        "invalid": "Email or password not valid.",
+        "emailTaken": "That email is already registered.",
+        "generic": "Something went wrong. Try again.",
+        "mismatch": "The two passwords do not match.",
+        "invalidToken": "That reset link is no longer valid. Ask for a new one."
+      }
+    },
+    "admin": {
+      "kicker": "developer panel",
+      "signOut": "Sign out",
+      "signedInAs": "Signed in as {email}",
+      "nav": {
+        "aria": "Panel sections",
+        "overview": "Overview",
+        "security": "Security",
+        "members": "Members",
+        "notifications": "Notifications"
+      },
+      "overview": {
+        "title": "Overview",
+        "lead": "Everything about your account in one screen: session, organization and quick shortcuts.",
+        "session": "Session",
+        "email": "Email",
+        "verified": "Verified",
+        "yes": "Yes",
+        "no": "Not yet",
+        "sessions": "Active sessions",
+        "organization": "Organization",
+        "noOrganization": "You do not belong to any organization yet.",
+        "quick": "Shortcuts"
+      },
+      "quick": {
+        "security": "Change password and sessions",
+        "members": "Manage the team",
+        "notifications": "Notification preferences"
+      },
+      "security": {
+        "title": "Security",
+        "lead": "Password, email verification and the devices that are signed in.",
+        "password": "Password",
+        "currentPassword": "Current password",
+        "updatePassword": "Update password",
+        "passwordChanged": "Password updated. Other sessions were closed.",
+        "wrongPassword": "The current password is not correct.",
+        "email": "Email verification",
+        "emailLead": "Verify your email to receive the important notices about your keys.",
+        "sendVerification": "Send verification email",
+        "verificationSent": "Verification email sent.",
+        "sessions": "Active sessions",
+        "revoke": "Revoke",
+        "noSessions": "No other sessions.",
+        "unknownDevice": "Unknown device"
+      },
+      "members": {
+        "title": "Members",
+        "lead": "The team that shares your keys and your organization.",
+        "organizations": "Organizations",
+        "active": "active",
+        "newOrganization": "New organization",
+        "namePlaceholder": "Organization name",
+        "slugPlaceholder": "slug (optional)",
+        "create": "Create",
+        "created": "Organization created.",
+        "createError": "The organization could not be created.",
+        "noOrganizations": "No organizations yet.",
+        "people": "People",
+        "noMembers": "No members in the active organization.",
+        "invite": "Invite someone",
+        "sendInvite": "Send invitation",
+        "invited": "Invitation created.",
+        "inviteError": "The invitation could not be created."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "lead": "Choose what you want to hear about. The preferences are saved in this browser.",
+        "items": {
+          "deploys": {
+            "title": "Deployments",
+            "description": "A note when a new version of the API or the MCP server goes live."
+          },
+          "incidents": {
+            "title": "Incidents",
+            "description": "Only the problems: when something is down or slow."
+          },
+          "newsletter": {
+            "title": "Newsletter",
+            "description": "The occasional email about new work and notes."
+          }
+        }
+      }
+    },
+    "developers": {
+      "seoTitle": "Developers — Sergio Jurado",
+      "seoDescription": "API, MCP server and the developer panel: integrate what I build and manage your keys.",
+      "kicker": "developers",
+      "title": "Build on top of what I ship.",
+      "lead": "A documented API, an MCP server for editors and a panel to manage your keys, your team and your usage.",
+      "cards": {
+        "api": {
+          "title": "REST API",
+          "description": "Endpoints with JSON in and JSON out, versioned and documented.",
+          "point1": "Tokens with scopes per project",
+          "point2": "Idempotent writes and webhooks",
+          "point3": "Rate limits published in the headers"
+        },
+        "mcp": {
+          "title": "MCP server",
+          "description": "The same tools inside the editor, with a personal token.",
+          "point1": "Works with the main AI editors",
+          "point2": "Read-only tokens for reviews",
+          "point3": "One command to run it locally"
+        },
+        "panel": {
+          "title": "Developer panel",
+          "description": "Where the keys, the team and the sessions are managed.",
+          "point1": "Keys per environment",
+          "point2": "Team roles and invitations",
+          "point3": "Usage and audit trail"
+        }
+      },
+      "cta": {
+        "signIn": "Open the panel",
+        "register": "Create an account"
+      }
     }
   },
   "stackGroups": [

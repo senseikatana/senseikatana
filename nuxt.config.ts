@@ -1,6 +1,21 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
 
+// Rutas que solo existen en el despliegue SSR del subdominio de developers:
+// la web pública es estática (`nuxt generate`), así que no puede autenticar a
+// nadie. Se excluyen del prerender para no publicar páginas rotas.
+//
+// Ojo: Nitro compara estas rutas por prefijo (`path.startsWith`), así que
+// aquí van sin `/**`: el prefijo ya cubre toda la rama.
+const AUTH_ROUTES = ['login', 'register', 'forgot-password', 'reset-password', 'verify-email']
+const PRERENDER_IGNORE = [
+  ...AUTH_ROUTES.map((route) => `/${route}`),
+  ...AUTH_ROUTES.flatMap((route) => [`/es/${route}`, `/ca/${route}`]),
+  '/admin',
+  '/es/admin',
+  '/ca/admin',
+]
+
 export default defineNuxtConfig({
   // `@nuxt/image` no se activa: el sitio sirve todas las imágenes con `<img>`
   // plano y recursos estáticos de `public/`, sin transformaciones IPX. Activar
@@ -36,10 +51,31 @@ export default defineNuxtConfig({
     viewTransition: true,
   },
   runtimeConfig: {
+    // Base URL de la instancia de Neon Auth (Managed Better Auth) del proyecto
+    // `senseikatana`. Solo se usa en el servidor: el navegador siempre habla
+    // con `/api/auth/**` y el servidor reenvía las llamadas.
+    neonAuthBaseUrl: process.env.NUXT_NEON_AUTH_BASE_URL ?? '',
+    // 'site' para la web pública estática; 'developers' para el despliegue SSR
+    // del subdominio de developers (solo sirve sus rutas).
+    deployTarget: process.env.NUXT_DEPLOY_TARGET ?? 'site',
     public: {
       // Clave del CV cifrado. Si se deja vacía, la clave llega en el fragmento
       // de la URL (`/cv#<clave>`), igual que en el sitio original.
       cvKey: process.env.CV_KEY ?? '',
+      // Origen del sitio público (enlaces "volver al sitio").
+      siteOrigin: process.env.NUXT_PUBLIC_SITE_ORIGIN ?? 'https://senseikatana.com',
+      // Origen del panel de developers (subdominio con el despliegue SSR).
+      panelOrigin: process.env.NUXT_PUBLIC_PANEL_ORIGIN ?? 'https://devs.senseikatana.com',
+    },
+  },
+  nitro: {
+    // El despliegue del subdominio de developers se compila aparte para no
+    // pisar la build de la web pública.
+    output: {
+      dir: process.env.NUXT_DEPLOY_TARGET === 'developers' ? '.output-developers' : '.output',
+    },
+    prerender: {
+      ignore: PRERENDER_IGNORE,
     },
   },
   routeRules: {
@@ -52,7 +88,10 @@ export default defineNuxtConfig({
     // hosting estático de Cloudflare Pages no lee ese archivo.
     '/work': { redirect: { to: '/works', statusCode: 301 } },
     '/work/**': { redirect: { to: '/works/**', statusCode: 301 } },
-    '/privacy': { redirect: { to: '/p/privacy', statusCode: 301 } },
+    // Las páginas legales pasaron de `/p/…` a `/legal/…`.
+    '/privacy': { redirect: { to: '/legal/privacy', statusCode: 301 } },
+    '/p': { redirect: { to: '/legal', statusCode: 301 } },
+    '/p/**': { redirect: { to: '/legal/**', statusCode: 301 } },
   },
   app: {
     head: {

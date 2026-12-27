@@ -273,7 +273,11 @@
     "paletteCurrent": "actual",
     "hintToggleTheme": "cambiar tema",
     "hintSayHi": "saluda",
-    "legal": "legal"
+    "legal": "legal",
+    "legalNotice": "Aviso legal",
+    "legalPrivacy": "Privacidad",
+    "legalCookies": "Cookies",
+    "legalTerms": "Términos"
   },
   "error": {
     "notFoundTitle": "Página no encontrada",
@@ -400,73 +404,56 @@
         }
       ]
     },
-    "sponsors": {
-      "kicker": "sponsors y colaboradores",
-      "title": "Personas y equipos con los que quiero construir.",
-      "meta": "huecos abiertos · lista de deseos · patrocinios",
-      "cta": "Abrir conversación",
-      "values": [
+    "trusted": {
+      "kicker": "confían en",
+      "title": "Marcas y equipos con los que",
+      "titleAccent": "trabajo.",
+      "lead": "Estudios, plataformas y productos que confían en el taller con su web, su panel o su documentación.",
+      "note": "Cada logotipo es una relación real: un proyecto entregado, una herramienta usada a diario o una colaboración todavía abierta.",
+      "ctaTitle": "Tu marca",
+      "ctaHint": "Trabajamos juntos",
+      "brands": [
         {
-          "title": "Construido en público",
-          "body": "KatanaKit, el diario y cada proyecto se documentan en abierto, contras incluidos."
+          "name": "Daath Design",
+          "role": "diseño web · estudio de Freiya",
+          "logo": "/img/daathdesign-logo-white.png",
+          "url": "https://daathdesign.com/"
         },
-        {
-          "title": "Público técnico",
-          "body": "Gente que construye con Nuxt, Astro, Cloudflare y Bun — lectores que comprueban antes de comprar."
-        },
-        {
-          "title": "Colocación honesta",
-          "body": "Sin banners intrusivos. El hueco de patrocinio está donde corresponde y se etiqueta como tal."
-        }
-      ],
-      "gridTitle": "Sponsors y colaboradores",
-      "gridMeta": "huecos abiertos + lista de deseos",
-      "sponsorTag": "sponsor",
-      "openSlotTag": "hueco abierto",
-      "collaboratorTag": "lista de deseos",
-      "ctaTag": "tu turno",
-      "becomeSponsor": "Conviértete en sponsor",
-      "becomeSponsorHint": "Pon tu marca aquí",
-      "sponsorNote": "Busco marcas y productos que encajen con el taller: sin banners intrusivos, solo patrocinios honestos y bien colocados junto a KatanaKit y el diario.",
-      "collaborators": [
         {
           "name": "Nuxt",
-          "role": "framework y DX"
+          "role": "framework y DX",
+          "logo": "",
+          "url": "https://nuxt.com/"
         },
         {
           "name": "Astro",
-          "role": "webs content-first"
+          "role": "webs content-first",
+          "logo": "",
+          "url": "https://astro.build/"
         },
         {
           "name": "Cloudflare",
-          "role": "edge y páginas"
+          "role": "edge y páginas",
+          "logo": "",
+          "url": "https://cloudflare.com/"
         },
         {
           "name": "Bun",
-          "role": "runtime y tooling"
+          "role": "runtime y tooling",
+          "logo": "",
+          "url": "https://bun.sh/"
         },
         {
           "name": "Prisma",
-          "role": "capa de datos"
+          "role": "capa de datos",
+          "logo": "",
+          "url": "https://prisma.io/"
         },
         {
           "name": "Hotmart",
-          "role": "cursos y productos"
-        }
-      ],
-      "sponsors": [],
-      "sponsorSlots": [
-        {
-          "name": "Tu marca",
-          "role": "hueco 01"
-        },
-        {
-          "name": "Tu herramienta",
-          "role": "hueco 02"
-        },
-        {
-          "name": "Tu curso",
-          "role": "hueco 03"
+          "role": "cursos y productos",
+          "logo": "",
+          "url": "https://hotmart.com/"
         }
       ]
     }
@@ -513,6 +500,7 @@
       "filterLabel": "Filtrar por tipo de proyecto",
       "layoutLabel": "Vista",
       "all": "Todos",
+      "clearFilters": "Limpiar filtros",
       "grid": "Cuadrícula",
       "list": "Lista",
       "empty": "Ningún proyecto coincide con este filtro."
@@ -553,7 +541,14 @@
       "title": "Notas de campo sobre ingeniería web",
       "intro": "Arquitectura, pruebas y despliegues, escritos el día que los necesité: qué funcionó, qué se rompió y qué haría distinto.",
       "entries": "{count} entradas",
-      "back": "todos los artículos"
+      "back": "todos los artículos",
+      "taxonomy": "temas",
+      "taxonomyFilterLabel": "Filtrar por tema",
+      "date": "fecha",
+      "dateFilterLabel": "Filtrar por fecha",
+      "all": "Todos",
+      "clearFilters": "Limpiar filtros",
+      "empty": "Ninguna entrada coincide con este filtro."
     },
     "contact": {
       "seoTitle": "Contacto — Sergio Jurado",
@@ -735,6 +730,175 @@
       "title": "{tag}",
       "intro": "Todos los artículos archivados en {tag}.",
       "entries": "{count} entradas"
+    },
+    "legal": {
+      "kicker": "legal",
+      "title": "Legal, privacidad y cookies.",
+      "intro": "Las páginas aburridas pero necesarias: quién publica esta web, qué datos trata, qué cookies usa y qué condiciones se aplican al navegar por ella.",
+      "seoTitle": "Aviso legal, privacidad y cookies — Sergio Jurado",
+      "seoDescription": "Aviso legal, política de privacidad, política de cookies y términos de uso de senseikatana.com."
+    },
+    "auth": {
+      "kicker": "área de developers",
+      "backToSite": "Volver a senseikatana.com",
+      "loginTitle": "Iniciar sesión",
+      "loginSubtitle": "Entra al panel de developers, a tus claves de API y a tu equipo.",
+      "registerTitle": "Crear una cuenta",
+      "registerSubtitle": "Una sola cuenta para la API, el servidor MCP y el panel.",
+      "forgotTitle": "Restablecer la contraseña",
+      "forgotSubtitle": "Escribe el correo de tu cuenta y te envío un enlace para restablecerla.",
+      "resetTitle": "Pon una contraseña nueva",
+      "resetSubtitle": "Elige la contraseña nueva de tu cuenta.",
+      "verifyTitle": "Verificación del correo",
+      "verifySubtitle": "El enlace que llega por correo confirma la dirección de tu cuenta.",
+      "verifyDone": "Tu correo está verificado. Ya puedes iniciar sesión.",
+      "email": "Correo",
+      "password": "Contraseña",
+      "newPassword": "Contraseña nueva",
+      "confirmPassword": "Repite la contraseña nueva",
+      "name": "Nombre",
+      "emailPlaceholder": "tu@empresa.com",
+      "passwordPlaceholder": "Mínimo 8 caracteres",
+      "namePlaceholder": "Tu nombre",
+      "passwordHint": "Usa al menos 8 caracteres, con un número y un símbolo.",
+      "working": "Un momento…",
+      "submitLogin": "Entrar",
+      "submitRegister": "Crear cuenta",
+      "submitForgot": "Enviar enlace",
+      "submitReset": "Actualizar contraseña",
+      "forgot": "¿Olvidaste la contraseña?",
+      "noAccount": "¿Todavía no tienes cuenta?",
+      "registerLink": "Crea una",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "loginLink": "Entra",
+      "backToLogin": "Volver a iniciar sesión",
+      "resetEmailSent": "Si ese correo existe, te he enviado un enlace a {email}.",
+      "resetDone": "Contraseña actualizada. Ya puedes iniciar sesión.",
+      "errors": {
+        "invalid": "El correo o la contraseña no son correctos.",
+        "emailTaken": "Ese correo ya está registrado.",
+        "generic": "Algo ha fallado. Inténtalo de nuevo.",
+        "mismatch": "Las dos contraseñas no coinciden.",
+        "invalidToken": "Ese enlace ya no vale. Pide uno nuevo."
+      }
+    },
+    "admin": {
+      "kicker": "panel de developers",
+      "signOut": "Cerrar sesión",
+      "signedInAs": "Sesión iniciada como {email}",
+      "nav": {
+        "aria": "Secciones del panel",
+        "overview": "Resumen",
+        "security": "Seguridad",
+        "members": "Miembros",
+        "notifications": "Notificaciones"
+      },
+      "overview": {
+        "title": "Resumen",
+        "lead": "Todo lo de tu cuenta en una pantalla: sesión, organización y accesos rápidos.",
+        "session": "Sesión",
+        "email": "Correo",
+        "verified": "Verificado",
+        "yes": "Sí",
+        "no": "Todavía no",
+        "sessions": "Sesiones activas",
+        "organization": "Organización",
+        "noOrganization": "Todavía no perteneces a ninguna organización.",
+        "quick": "Accesos rápidos"
+      },
+      "quick": {
+        "security": "Cambiar contraseña y sesiones",
+        "members": "Gestionar el equipo",
+        "notifications": "Preferencias de avisos"
+      },
+      "security": {
+        "title": "Seguridad",
+        "lead": "Contraseña, verificación del correo y los dispositivos con sesión iniciada.",
+        "password": "Contraseña",
+        "currentPassword": "Contraseña actual",
+        "updatePassword": "Actualizar contraseña",
+        "passwordChanged": "Contraseña actualizada. Se han cerrado las demás sesiones.",
+        "wrongPassword": "La contraseña actual no es correcta.",
+        "email": "Verificación del correo",
+        "emailLead": "Verifica tu correo para recibir los avisos importantes sobre tus claves.",
+        "sendVerification": "Enviar correo de verificación",
+        "verificationSent": "Correo de verificación enviado.",
+        "sessions": "Sesiones activas",
+        "revoke": "Cerrar",
+        "noSessions": "No hay otras sesiones.",
+        "unknownDevice": "Dispositivo desconocido"
+      },
+      "members": {
+        "title": "Miembros",
+        "lead": "El equipo que comparte tus claves y tu organización.",
+        "organizations": "Organizaciones",
+        "active": "activa",
+        "newOrganization": "Nueva organización",
+        "namePlaceholder": "Nombre de la organización",
+        "slugPlaceholder": "slug (opcional)",
+        "create": "Crear",
+        "created": "Organización creada.",
+        "createError": "No se ha podido crear la organización.",
+        "noOrganizations": "Todavía no hay organizaciones.",
+        "people": "Personas",
+        "noMembers": "No hay miembros en la organización activa.",
+        "invite": "Invitar a alguien",
+        "sendInvite": "Enviar invitación",
+        "invited": "Invitación creada.",
+        "inviteError": "No se ha podido crear la invitación."
+      },
+      "notifications": {
+        "title": "Notificaciones",
+        "lead": "Elige de qué quieres enterarte. Las preferencias se guardan en este navegador.",
+        "items": {
+          "deploys": {
+            "title": "Despliegues",
+            "description": "Un aviso cuando sale una versión nueva de la API o del servidor MCP."
+          },
+          "incidents": {
+            "title": "Incidencias",
+            "description": "Solo los problemas: cuando algo se cae o va lento."
+          },
+          "newsletter": {
+            "title": "Boletín",
+            "description": "De vez en cuando, un correo con trabajos nuevos y notas."
+          }
+        }
+      }
+    },
+    "developers": {
+      "seoTitle": "Developers — Sergio Jurado",
+      "seoDescription": "API, servidor MCP y panel de developers: integra lo que construyo y gestiona tus claves.",
+      "kicker": "developers",
+      "title": "Construye sobre lo que entrego.",
+      "lead": "Una API documentada, un servidor MCP para los editores y un panel para gestionar tus claves, tu equipo y tu consumo.",
+      "cards": {
+        "api": {
+          "title": "API REST",
+          "description": "Endpoints con JSON de entrada y de salida, versionados y documentados.",
+          "point1": "Tokens con permisos por proyecto",
+          "point2": "Escrituras idempotentes y webhooks",
+          "point3": "Límites de uso publicados en las cabeceras"
+        },
+        "mcp": {
+          "title": "Servidor MCP",
+          "description": "Las mismas herramientas dentro del editor, con un token personal.",
+          "point1": "Funciona con los editores de IA habituales",
+          "point2": "Tokens de solo lectura para revisiones",
+          "point3": "Un comando para ejecutarlo en local"
+        },
+        "panel": {
+          "title": "Panel de developers",
+          "description": "Donde se gestionan las claves, el equipo y las sesiones.",
+          "point1": "Claves por entorno",
+          "point2": "Roles de equipo e invitaciones",
+          "point3": "Consumo y registro de actividad"
+        }
+      },
+      "cta": {
+        "signIn": "Abrir el panel",
+        "register": "Crear una cuenta"
+      }
     }
   },
   "stackGroups": [

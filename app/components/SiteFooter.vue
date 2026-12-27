@@ -13,14 +13,29 @@ import {
 // `katanakit-js`, cuyo barrel raíz arrastraba módulos de Node al cliente.
 const year = new Date().getFullYear()
 
-const { t } = useI18n()
+const { t, locale, localePath } = useI18n()
+
+/**
+ * Páginas legales del pie. Los rótulos salen del diccionario y las rutas se
+ * resuelven en el idioma activo, así que el enlace nunca cambia de versión.
+ */
+const legalLinks = computed(() => [
+  { slug: 'notice', label: t('ui.legalNotice'), to: localePath(locale.value, '/legal/notice') },
+  {
+    slug: 'privacy',
+    label: t('ui.legalPrivacy'),
+    to: localePath(locale.value, '/legal/privacy'),
+  },
+  { slug: 'cookies', label: t('ui.legalCookies'), to: localePath(locale.value, '/legal/cookies') },
+  { slug: 'terms', label: t('ui.legalTerms'), to: localePath(locale.value, '/legal/terms') },
+])
 </script>
 
 <template>
   <footer class="site-footer on-ink" data-header-tone="dark">
     <div class="shell">
       <NuxtLink
-        to="/contact"
+        :to="localePath(locale, '/contact')"
         data-testid="footer-contact"
         class="footer-cta group flex flex-col gap-8 border-b border-line py-16 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:py-24"
       >
@@ -122,12 +137,19 @@ const { t } = useI18n()
         </nav>
 
         <div class="flex flex-wrap items-start gap-3 sm:items-center lg:flex-col lg:items-end">
-          <NuxtLink
-            to="/p/privacy"
-            data-testid="footer-privacy"
-            class="footer-link meta inline-flex items-center gap-1.5 transition-colors hover:text-ink"
-            >{{ t('ui.privacy') }}</NuxtLink
-          >
+          <!-- Páginas legales: aviso legal, privacidad, cookies y términos. -->
+          <nav :aria-label="t('ui.legal')" data-testid="footer-legal">
+            <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <li v-for="item in legalLinks" :key="item.to">
+                <NuxtLink
+                  :to="item.to"
+                  :data-testid="`footer-legal-${item.slug}`"
+                  class="footer-link meta transition-colors hover:text-ink"
+                  >{{ item.label }}</NuxtLink
+                >
+              </li>
+            </ul>
+          </nav>
           <a
             href="#top"
             data-testid="footer-back-to-top"
