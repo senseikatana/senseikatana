@@ -1646,6 +1646,9 @@
      negro en claro y invert lo sube a blanco en oscuro. */
   .site-mark {
     filter: grayscale(1) contrast(1.8) brightness(0.55);
+    /* El giro vive en la propia imagen: el contenedor `.logo` y el wordmark
+       no se mueven, asi que el avatar del hero y el texto quedan quietos. */
+    transform-origin: center;
     transition: transform 900ms var(--ease-out-expo);
   }
 
