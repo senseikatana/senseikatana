@@ -7,6 +7,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.0] - 2026-12-27
+
+Highlights: feat(site): feature live projects and journal on homepage.
+
+- 🚀 feat(site): feature live projects and journal on homepage `0543dd0`
+  - `AGENTS.md`
+  - `README.md`
+  - `app/assets/css/main.css`
+  - `app/components/Counter.test.ts`
+  - `app/components/Counter.vue`
+  - `app/components/HeroSection.vue`
+  - `app/components/HomeView.vue`
+  - `app/components/JournalEntry.vue`
+  - `app/components/JournalSection.vue`
+  - `app/components/ManifestoSection.vue`
+  - `app/components/ProofSection.vue`
+  - `app/components/StackWorkCard.vue`
+  - `app/components/WorkCard.vue`
+  - `app/i18n/locales/ca.json`
+  - `app/i18n/locales/en.json`
+  - `app/i18n/locales/es.json`
+  - `content/i18n/works/eightbull.ca.md`
+  - `content/i18n/works/eightbull.es.md`
+  - `content/i18n/works/empresaplana.ca.md`
+  - `content/i18n/works/empresaplana.es.md`
+  - `content/i18n/works/erp-lite.ca.md`
+  - `content/i18n/works/erp-lite.es.md`
+  - `content/i18n/works/hueplay.ca.md`
+  - `content/i18n/works/hueplay.es.md`
+  - `content/i18n/works/katanakit-js.ca.md`
+  - `content/i18n/works/katanakit-js.es.md`
+  - `content/i18n/works/mi-suite.ca.md`
+  - `content/i18n/works/mi-suite.es.md`
+  - `content/i18n/works/numplate.ca.md`
+  - `content/i18n/works/numplate.es.md`
+  - `content/i18n/works/pos-system.ca.md`
+  - `content/i18n/works/pos-system.es.md`
+  - `content/works/eightbull.md`
+  - `content/works/empresaplana.md`
+  - `content/works/erp-lite.md`
+  - `content/works/hueplay.md`
+  - `content/works/katanakit-js.md`
+  - `content/works/mi-suite.md`
+  - `content/works/numplate.md`
+  - `content/works/pos-system.md`
+  - `nuxt.config.ts`
+  - `package.json`
+  - `public/_headers`
+  - `public/_redirects`
+  - `public/brand/BRAND.md`
+  - `public/favicon.ico`
+  - `public/icons/og-image.png`
+  - `public/robots.txt`
+  - `scripts/release.test.ts`
+  - `scripts/release.ts`
+- 💄 style(site): normalize Vue template formatting `34c50c0`
+- 🚀 feat(site): redesign portfolio with Lucenta visual system `a10d1a8`
+- 🚀 feat(site): add portfolio content, translations, and design system `8215d18`
+- 🚀 feat(components): add dev, legacy and mutable `bd544a9`
+- 🔹 ]7;file://localhost/home/senseikatana/Projects/senseikatana-vue]7;file://localhost/home/senseikatana/Projects/senseikatana-vuechore(tooling): add devtools, Vitest, and ggshield hooks `90cd89b`
+
 ## [0.1.4] - 2026-12-26
 
 Maintenance release with 1 change.
