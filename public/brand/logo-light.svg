@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title desc">
+  <title id="title">SenseiKatana — monograma K, claro</title>
+  <desc id="desc">Monograma K dentro de un anillo en Pergamino Claro, para fondos oscuros.</desc>
+  <!-- Versión positiva para fondos oscuros: anillo y K en Pergamino Claro. -->
+  <circle cx="100" cy="100" r="84" fill="none" stroke="#e6e4d1" stroke-width="14" />
+  <g stroke="#e6e4d1" stroke-width="15" stroke-linecap="round" fill="none">
+    <path d="M64 50 L64 150" />
+    <path d="M74 100 L134 52" />
+    <path d="M74 100 L134 148" />
+  </g>
+</svg>

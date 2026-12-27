@@ -11,13 +11,27 @@ const workSchema = z.object({
   role: z.string().default(''),
   client: z.string().default(''),
   category: z.string().default(''),
+  // Tipos de proyecto (filtros del índice de works). Son etiquetas estables,
+  // iguales en todos los idiomas: Web app, Platform, ERP, Tool, Open source…
+  disciplines: z.array(z.string()).default([]),
   sortOrder: z.number().default(99),
   featured: z.boolean().default(false),
+  cover: z.string().default(''),
+  coverAlt: z.string().default(''),
   sections: z
     .array(
       z.object({
         title: z.string(),
         body: z.string(),
+      }),
+    )
+    .default([]),
+  // Métricas de resultado del caso de estudio (bloque "resultados").
+  results: z
+    .array(
+      z.object({
+        label: z.string(),
+        value: z.string(),
       }),
     )
     .default([]),

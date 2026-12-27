@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title desc">
+  <title id="title">SenseiKatana — monograma K</title>
+  <desc id="desc">Monograma K dentro de un anillo, en Sol Naciente, la marca de SenseiKatana.</desc>
+  <!-- Fondo transparente; el anillo y la K usan el primario Sol Naciente. -->
+  <circle cx="100" cy="100" r="84" fill="none" stroke="#f42547" stroke-width="14" />
+  <g stroke="#f42547" stroke-width="15" stroke-linecap="round" fill="none">
+    <path d="M64 50 L64 150" />
+    <path d="M74 100 L134 52" />
+    <path d="M74 100 L134 148" />
+  </g>
+</svg>
