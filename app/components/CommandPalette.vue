@@ -155,7 +155,7 @@ watch(query, () => {
         :aria-label="t('ui.paletteClose')"
         tabindex="-1"
         @click="closePalette"
-      ></button>
+      />
 
       <div
         class="relative w-full max-w-xl overflow-hidden rounded-[var(--radius)] border border-line-strong bg-paper text-ink shadow-[0_40px_100px_-45px_rgba(0,0,0,0.75)]"

@@ -176,7 +176,7 @@ onMounted(() => {
             ref="frame"
             title="Sergio Jurado — CV"
             class="mt-6 h-[72vh] min-h-[28rem] w-full rounded-[var(--radius)] border border-line bg-paper-2"
-          ></iframe>
+          />
         </div>
       </div>
     </div>

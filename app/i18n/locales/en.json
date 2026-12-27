@@ -351,6 +351,114 @@
       "kicker": "journal",
       "title": "Notes from the workshop.",
       "all": "Read the journal"
+    },
+    "resources": {
+      "kicker": "resources · hotmart",
+      "title": "A small shelf, zero noise.",
+      "intro": "Courses, guides and tools I actually use and that survive real projects. Each recommendation states its price, its trade-offs and who it is not for.",
+      "stamp": "affiliate shelf",
+      "disclosure": "Some links are Hotmart affiliate links: you pay the same and it helps keep the workshop open.",
+      "cta": "See all resources",
+      "criteriaCta": "How I choose",
+      "affiliateTag": "affiliate link",
+      "testingTag": "in testing",
+      "openTag": "open",
+      "shelf": [
+        {
+          "id": "courses",
+          "label": "01 · courses & guides",
+          "title": "What I am testing right now",
+          "body": "When a course or tool survives a real project, it lands here with its price, trade-offs and Hotmart link.",
+          "cta": "Recommended products",
+          "to": "/resources/products"
+        },
+        {
+          "id": "criteria",
+          "label": "02 · criteria",
+          "title": "What earns a recommendation",
+          "body": "Real work first, three lenses and the reader before the commission. The rules before any link goes live.",
+          "cta": "How I choose",
+          "to": "/resources/how-i-choose"
+        },
+        {
+          "id": "faq",
+          "label": "03 · fine print",
+          "title": "Affiliate links, refunds, questions",
+          "body": "Straight answers about how Hotmart links work, what they cost you and how to suggest a course.",
+          "cta": "Read the FAQ",
+          "to": "/resources/faq"
+        }
+      ]
+    },
+    "sponsors": {
+      "kicker": "sponsors & collaborators",
+      "title": "People and teams I want to build with.",
+      "meta": "open slots · wishlist · sponsorships",
+      "cta": "Start a conversation",
+      "values": [
+        {
+          "title": "Built in public",
+          "body": "KatanaKit, the journal and every project are documented in the open, trade-offs included."
+        },
+        {
+          "title": "Technical audience",
+          "body": "People building with Nuxt, Astro, Cloudflare and Bun — readers who check before they buy."
+        },
+        {
+          "title": "Honest placement",
+          "body": "No intrusive banners. A sponsor slot sits where it belongs and is labelled as such."
+        }
+      ],
+      "gridTitle": "Sponsors & collaborators",
+      "gridMeta": "open slots + wishlist",
+      "sponsorTag": "sponsor",
+      "openSlotTag": "open slot",
+      "collaboratorTag": "wishlist",
+      "ctaTag": "your turn",
+      "becomeSponsor": "Become a sponsor",
+      "becomeSponsorHint": "Put your brand here",
+      "sponsorNote": "I am looking for brands and products that fit the workshop: no intrusive banners, only honest, well-placed sponsorships alongside KatanaKit and the journal.",
+      "collaborators": [
+        {
+          "name": "Nuxt",
+          "role": "framework & DX"
+        },
+        {
+          "name": "Astro",
+          "role": "content-first sites"
+        },
+        {
+          "name": "Cloudflare",
+          "role": "edge & pages"
+        },
+        {
+          "name": "Bun",
+          "role": "runtime & tooling"
+        },
+        {
+          "name": "Prisma",
+          "role": "data layer"
+        },
+        {
+          "name": "Hotmart",
+          "role": "courses & products"
+        }
+      ],
+      "sponsors": [],
+      "sponsorSlots": [
+        {
+          "name": "Your brand",
+          "role": "slot 01"
+        },
+        {
+          "name": "Your tool",
+          "role": "slot 02"
+        },
+        {
+          "name": "Your course",
+          "role": "slot 03"
+        }
+      ]
     }
   },
   "common": {

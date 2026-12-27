@@ -177,7 +177,7 @@ useHead({
 
     <nav :aria-label="t('pages.workDetail.moreAria')" class="border-t border-line">
       <div class="page-shell grid sm:grid-cols-2">
-        <div v-if="!previous" class="hidden sm:block"></div>
+        <div v-if="!previous" class="hidden sm:block" />
         <NuxtLink
           v-if="previous"
           :to="previous.path"

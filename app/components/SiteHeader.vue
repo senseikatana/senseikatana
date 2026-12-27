@@ -130,7 +130,7 @@ onBeforeUnmount(() => {
         :aria-label="`${profile.name} — ${profile.brand}, home`"
         class="logo header-link"
       >
-        <span aria-hidden="true" class="logo-mark"></span>
+        <span aria-hidden="true" class="logo-mark" />
         <span>senseikatana</span>
       </NuxtLink>
 
@@ -207,15 +207,12 @@ onBeforeUnmount(() => {
             <span
               :class="menuOpen ? 'translate-y-[0.56rem] rotate-45' : ''"
               class="transition-transform duration-300"
-            ></span>
-            <span
-              :class="menuOpen ? 'opacity-0' : ''"
-              class="transition-opacity duration-200"
-            ></span>
+            />
+            <span :class="menuOpen ? 'opacity-0' : ''" class="transition-opacity duration-200" />
             <span
               :class="menuOpen ? '-translate-y-[0.56rem] -rotate-45 !w-full' : ''"
               class="transition-transform duration-300"
-            ></span>
+            />
           </span>
         </button>
       </div>

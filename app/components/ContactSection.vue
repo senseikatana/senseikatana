@@ -19,7 +19,7 @@ const { t } = useI18n()
           </p>
 
           <p class="chip chip-craft mt-6 !h-auto !py-2">
-            <span aria-hidden="true" class="mr-2 size-2 rounded-full bg-signal"></span>
+            <span aria-hidden="true" class="mr-2 size-2 rounded-full bg-signal" />
             {{ t('sections.contact.availability') }} — {{ t('sections.contact.projects') }}
           </p>
 

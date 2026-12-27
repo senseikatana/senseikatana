@@ -39,7 +39,7 @@ const isNumeric = (value: string) => /^\d+$/.test(value)
     <div class="shell pt-[clamp(2rem,5vw,4.5rem)] pb-[clamp(3rem,6vw,5rem)]">
       <div class="rise flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <p class="meta flex items-center gap-2 !text-ink-2">
-          <span aria-hidden="true" class="size-2 rounded-full bg-signal"></span>
+          <span aria-hidden="true" class="size-2 rounded-full bg-signal" />
           {{ profile.availability }}
         </p>
         <p class="meta">@senseikatana · Cambrils · Tarragona</p>
@@ -88,7 +88,7 @@ const isNumeric = (value: string) => /^\d+$/.test(value)
           <figure
             class="media group relative aspect-[4/5] overflow-hidden rounded-[var(--radius)] border border-line bg-paper-2"
           >
-            <div aria-hidden="true" class="hero-grid absolute inset-0"></div>
+            <div aria-hidden="true" class="hero-grid absolute inset-0" />
             <picture
               class="relative z-10 flex h-full w-full items-center justify-center p-4 sm:p-6"
             >

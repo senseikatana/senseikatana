@@ -37,7 +37,7 @@ const variant = computed(() => String(props.index % 4))
       class="media relative block aspect-[4/3] overflow-hidden rounded-[var(--radius)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
     >
       <div class="work-cover zoom-img" :data-variant="variant">
-        <div aria-hidden="true" class="work-cover-grid"></div>
+        <div aria-hidden="true" class="work-cover-grid" />
         <div class="work-cover-head">
           <span class="work-cover-index">{{ order }}</span>
         </div>

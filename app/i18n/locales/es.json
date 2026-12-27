@@ -351,6 +351,114 @@
       "kicker": "diario",
       "title": "Notas desde el taller.",
       "all": "Leer el diario"
+    },
+    "resources": {
+      "kicker": "recursos · hotmart",
+      "title": "Una estantería pequeña, sin ruido.",
+      "intro": "Cursos, guías y herramientas que uso de verdad y que sobreviven a proyectos reales. Cada recomendación dice su precio, sus contras y para quién no es.",
+      "stamp": "estantería de afiliado",
+      "disclosure": "Algunos enlaces son de afiliado de Hotmart: a ti te cuesta lo mismo y a mí me ayuda a mantener el taller abierto.",
+      "cta": "Ver todos los recursos",
+      "criteriaCta": "Cómo elijo",
+      "affiliateTag": "enlace de afiliado",
+      "testingTag": "en pruebas",
+      "openTag": "abrir",
+      "shelf": [
+        {
+          "id": "courses",
+          "label": "01 · cursos y guías",
+          "title": "Lo que estoy probando ahora mismo",
+          "body": "Cuando un curso o una herramienta sobrevive a un proyecto real, aparece aquí con su precio, sus contras y su enlace de Hotmart.",
+          "cta": "Productos recomendados",
+          "to": "/resources/products"
+        },
+        {
+          "id": "criteria",
+          "label": "02 · criterio",
+          "title": "Qué se gana una recomendación",
+          "body": "Primero el trabajo real, tres filtros y quien lee antes que la comisión. Las reglas antes de que ningún enlace esté vivo.",
+          "cta": "Cómo elijo",
+          "to": "/resources/how-i-choose"
+        },
+        {
+          "id": "faq",
+          "label": "03 · letra pequeña",
+          "title": "Afiliación, reembolsos y preguntas",
+          "body": "Respuestas claras sobre cómo funcionan los enlaces de Hotmart, cuánto te cuestan a ti y cómo sugerir un curso.",
+          "cta": "Leer las preguntas",
+          "to": "/resources/faq"
+        }
+      ]
+    },
+    "sponsors": {
+      "kicker": "sponsors y colaboradores",
+      "title": "Personas y equipos con los que quiero construir.",
+      "meta": "huecos abiertos · lista de deseos · patrocinios",
+      "cta": "Abrir conversación",
+      "values": [
+        {
+          "title": "Construido en público",
+          "body": "KatanaKit, el diario y cada proyecto se documentan en abierto, contras incluidos."
+        },
+        {
+          "title": "Público técnico",
+          "body": "Gente que construye con Nuxt, Astro, Cloudflare y Bun — lectores que comprueban antes de comprar."
+        },
+        {
+          "title": "Colocación honesta",
+          "body": "Sin banners intrusivos. El hueco de patrocinio está donde corresponde y se etiqueta como tal."
+        }
+      ],
+      "gridTitle": "Sponsors y colaboradores",
+      "gridMeta": "huecos abiertos + lista de deseos",
+      "sponsorTag": "sponsor",
+      "openSlotTag": "hueco abierto",
+      "collaboratorTag": "lista de deseos",
+      "ctaTag": "tu turno",
+      "becomeSponsor": "Conviértete en sponsor",
+      "becomeSponsorHint": "Pon tu marca aquí",
+      "sponsorNote": "Busco marcas y productos que encajen con el taller: sin banners intrusivos, solo patrocinios honestos y bien colocados junto a KatanaKit y el diario.",
+      "collaborators": [
+        {
+          "name": "Nuxt",
+          "role": "framework y DX"
+        },
+        {
+          "name": "Astro",
+          "role": "webs content-first"
+        },
+        {
+          "name": "Cloudflare",
+          "role": "edge y páginas"
+        },
+        {
+          "name": "Bun",
+          "role": "runtime y tooling"
+        },
+        {
+          "name": "Prisma",
+          "role": "capa de datos"
+        },
+        {
+          "name": "Hotmart",
+          "role": "cursos y productos"
+        }
+      ],
+      "sponsors": [],
+      "sponsorSlots": [
+        {
+          "name": "Tu marca",
+          "role": "hueco 01"
+        },
+        {
+          "name": "Tu herramienta",
+          "role": "hueco 02"
+        },
+        {
+          "name": "Tu curso",
+          "role": "hueco 03"
+        }
+      ]
     }
   },
   "common": {

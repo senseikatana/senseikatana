@@ -188,7 +188,7 @@ async function onSubmit() {
         :aria-invalid="state === 'error'"
         data-testid="contact-form-message"
         class="field resize-y"
-      ></textarea>
+      />
     </div>
 
     <div class="hidden" aria-hidden="true">

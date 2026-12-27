@@ -28,7 +28,7 @@ const quote = computed(() => manifesto.value[3] ?? manifesto.value[0] ?? '')
         >
           <span v-for="chip in techChips" :key="`${copy}-${chip}`" class="marquee-item">
             <span class="display display-sm">{{ chip }}</span>
-            <span class="size-2 shrink-0 rounded-full bg-signal"></span>
+            <span class="size-2 shrink-0 rounded-full bg-signal" />
           </span>
         </div>
       </div>
@@ -40,7 +40,7 @@ const quote = computed(() => manifesto.value[3] ?? manifesto.value[0] ?? '')
         <p>{{ quote }}</p>
       </blockquote>
       <figcaption class="reveal mt-10 flex items-center gap-4 lg:col-span-10 lg:col-start-3">
-        <span class="h-px w-12 bg-ink"></span>
+        <span class="h-px w-12 bg-ink" />
         <span>
           <span class="block font-semibold">{{ profile.name }}</span>
           <span class="block text-mute">{{ profile.role }}</span>

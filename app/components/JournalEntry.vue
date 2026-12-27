@@ -47,7 +47,7 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
             <time v-if="post.date" :datetime="post.date">{{ published }}</time>
           </p>
           <span v-if="post.pinned" class="chip chip-sm chip-craft">
-            <span aria-hidden="true" class="mr-2 size-1.5 rounded-full bg-signal"></span>
+            <span aria-hidden="true" class="mr-2 size-1.5 rounded-full bg-signal" />
             {{ t('common.pinned') }}
           </span>
         </div>

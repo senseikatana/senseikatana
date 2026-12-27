@@ -52,7 +52,7 @@ const { t } = useI18n()
                 <span
                   aria-hidden="true"
                   class="mr-2 inline-block size-1.5 rounded-full bg-signal align-middle"
-                ></span>
+                />
                 {{ entry.org }}
               </p>
               <p class="mt-4 max-w-2xl text-[1rem] leading-relaxed text-mute">

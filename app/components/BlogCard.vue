@@ -57,7 +57,7 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
       <div class="meta flex items-center justify-between gap-3">
         <span>{{ published }}</span>
         <span v-if="post.pinned" class="chip chip-sm chip-craft">
-          <span aria-hidden="true" class="mr-2 size-1.5 rounded-full bg-signal"></span>
+          <span aria-hidden="true" class="mr-2 size-1.5 rounded-full bg-signal" />
           {{ t('common.pinned') }}
         </span>
         <span v-else-if="!featured">{{ number }}</span>

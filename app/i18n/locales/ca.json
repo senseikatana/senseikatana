@@ -351,6 +351,114 @@
       "kicker": "diari",
       "title": "Notes des del taller.",
       "all": "Llegir el diari"
+    },
+    "resources": {
+      "kicker": "recursos · hotmart",
+      "title": "Una prestatgeria petita, sense soroll.",
+      "intro": "Cursos, guies i eines que faig servir de debò i que sobreviuen a projectes reals. Cada recomanació diu el seu preu, els seus contres i per a qui no és.",
+      "stamp": "prestatgeria d'afiliat",
+      "disclosure": "Alguns enllaços són d'afiliat de Hotmart: a tu et costa el mateix i a mi m'ajuda a mantenir el taller obert.",
+      "cta": "Veure tots els recursos",
+      "criteriaCta": "Com trio",
+      "affiliateTag": "enllaç d'afiliat",
+      "testingTag": "en proves",
+      "openTag": "obrir",
+      "shelf": [
+        {
+          "id": "courses",
+          "label": "01 · cursos i guies",
+          "title": "El que estic provant ara mateix",
+          "body": "Quan un curs o una eina sobreviu a un projecte real, apareix aquí amb el seu preu, els seus contres i el seu enllaç de Hotmart.",
+          "cta": "Productes recomanats",
+          "to": "/resources/products"
+        },
+        {
+          "id": "criteria",
+          "label": "02 · criteri",
+          "title": "Què es guanya una recomanació",
+          "body": "Primer la feina real, tres filtres i qui llegeix abans que la comissió. Les regles abans que cap enllaç estigui viu.",
+          "cta": "Com trio",
+          "to": "/resources/how-i-choose"
+        },
+        {
+          "id": "faq",
+          "label": "03 · lletra petita",
+          "title": "Afiliació, reemborsaments i preguntes",
+          "body": "Respostes clares sobre com funcionen els enllaços de Hotmart, quant et costen a tu i com suggerir un curs.",
+          "cta": "Llegir les preguntes",
+          "to": "/resources/faq"
+        }
+      ]
+    },
+    "sponsors": {
+      "kicker": "sponsors i col·laboradors",
+      "title": "Persones i equips amb qui vull construir.",
+      "meta": "llocs oberts · llista de desitjos · patrocinis",
+      "cta": "Obrir conversa",
+      "values": [
+        {
+          "title": "Construït en públic",
+          "body": "KatanaKit, el diari i cada projecte es documenten en obert, contres inclosos."
+        },
+        {
+          "title": "Públic tècnic",
+          "body": "Gent que construeix amb Nuxt, Astro, Cloudflare i Bun — lectors que comproven abans de comprar."
+        },
+        {
+          "title": "Col·locació honesta",
+          "body": "Sense banners intrusius. El lloc de patrocini és on toca i s’etiqueta com a tal."
+        }
+      ],
+      "gridTitle": "Sponsors i col·laboradors",
+      "gridMeta": "llocs oberts + llista de desitjos",
+      "sponsorTag": "sponsor",
+      "openSlotTag": "lloc obert",
+      "collaboratorTag": "llista de desitjos",
+      "ctaTag": "el teu torn",
+      "becomeSponsor": "Fes-te sponsor",
+      "becomeSponsorHint": "Posa la teva marca aquí",
+      "sponsorNote": "Busco marques i productes que encaixin amb el taller: sense banners intrusius, només patrocinis honestos i ben col·locats al costat de KatanaKit i el diari.",
+      "collaborators": [
+        {
+          "name": "Nuxt",
+          "role": "framework i DX"
+        },
+        {
+          "name": "Astro",
+          "role": "webs content-first"
+        },
+        {
+          "name": "Cloudflare",
+          "role": "edge i pàgines"
+        },
+        {
+          "name": "Bun",
+          "role": "runtime i tooling"
+        },
+        {
+          "name": "Prisma",
+          "role": "capa de dades"
+        },
+        {
+          "name": "Hotmart",
+          "role": "cursos i productes"
+        }
+      ],
+      "sponsors": [],
+      "sponsorSlots": [
+        {
+          "name": "La teva marca",
+          "role": "lloc 01"
+        },
+        {
+          "name": "La teva eina",
+          "role": "lloc 02"
+        },
+        {
+          "name": "El teu curs",
+          "role": "lloc 03"
+        }
+      ]
     }
   },
   "common": {

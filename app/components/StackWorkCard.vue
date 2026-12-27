@@ -36,7 +36,7 @@ const variant = computed(() => String(props.index % 4))
     >
       <div aria-hidden="true" class="media absolute inset-0 rounded-[inherit]">
         <div class="work-cover zoom-img" :data-variant="variant">
-          <div class="work-cover-grid"></div>
+          <div class="work-cover-grid" />
         </div>
       </div>
 

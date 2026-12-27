@@ -27,7 +27,7 @@ const manifestoWords = computed(() => (manifesto.value[0] ?? '').split(/\s+/).fi
             <figure
               class="media group relative aspect-[4/5] overflow-hidden rounded-[var(--radius)] border border-line bg-paper-2"
             >
-              <div aria-hidden="true" class="hero-grid absolute inset-0"></div>
+              <div aria-hidden="true" class="hero-grid absolute inset-0" />
               <picture
                 class="relative z-10 flex h-full w-full items-center justify-center p-8 sm:p-12"
               >

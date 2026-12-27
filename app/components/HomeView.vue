@@ -98,7 +98,7 @@ const bentoWorks = computed(() => homeWorks.value.slice(1))
           class="work-cover"
           :data-variant="String(index % 4)"
         >
-          <div class="work-cover-grid"></div>
+          <div class="work-cover-grid" />
           <div class="work-cover-head">
             <span class="work-cover-index">{{ String(index + 1).padStart(2, '0') }}</span>
           </div>
@@ -139,8 +139,10 @@ const bentoWorks = computed(() => homeWorks.value.slice(1))
 
     <JournalSection :posts="posts ?? []" />
 
-    <StackSection />
-    <CurriculumSection />
-    <ContactSection />
+    <!-- La portada no repite el formulario de contacto ni el CV: eso vive en
+         sus propias páginas. Aquí van recursos de Hotmart y la banda de
+         sponsors/colaboradores. -->
+    <HomeResourcesSection />
+    <SponsorsBand />
   </div>
 </template>
