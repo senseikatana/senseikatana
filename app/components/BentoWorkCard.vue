@@ -8,6 +8,8 @@ const props = defineProps<{
     year?: string
     client?: string
     tags?: string[]
+    cover?: string
+    coverAlt?: string
   }
   index: number
 }>()
@@ -33,8 +35,22 @@ const variant = computed(() => String(props.index % 4))
       class="focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
     >
       <div class="media relative block aspect-[16/10] overflow-hidden rounded-[var(--radius)]">
-        <div class="work-cover zoom-img" :data-variant="variant">
-          <div aria-hidden="true" class="work-cover-grid" />
+        <div
+          class="work-cover zoom-img"
+          :data-variant="variant"
+          :class="{ 'work-cover--img': !!work.cover }"
+        >
+          <template v-if="work.cover">
+            <img
+              :src="work.cover"
+              :alt="work.coverAlt || work.title"
+              loading="lazy"
+              decoding="async"
+              class="work-cover-img"
+            />
+            <div aria-hidden="true" class="work-cover-shade" />
+          </template>
+          <div v-else aria-hidden="true" class="work-cover-grid" />
           <div class="work-cover-head">
             <span class="work-cover-index">{{ order }}</span>
           </div>

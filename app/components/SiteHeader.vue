@@ -131,6 +131,7 @@ onBeforeUnmount(() => {
         class="logo header-link"
       >
         <SiteMark />
+        <span class="logo-word">{{ profile.brand.toLowerCase() }}</span>
       </NuxtLink>
 
       <nav :aria-label="t('ui.navPrimary')" class="hidden lg:block">

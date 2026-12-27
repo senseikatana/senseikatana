@@ -7,14 +7,14 @@
  * (`site-mark`): negro sobre fondo claro y blanco sobre fondo oscuro, sin
  * recolorear el archivo. La forma interna se conserva con grayscale + contraste.
  */
-const props = withDefaults(defineProps<{ height?: string }>(), { height: 'h-10 sm:h-11' })
+const props = withDefaults(defineProps<{ height?: string }>(), { height: 'h-11 sm:h-12' })
 </script>
 
 <template>
   <img
     src="/brand/logo-brand-1.png"
     alt="SenseiKatana"
-    :class="['site-mark w-auto shrink-0', props.height]"
+    :class="['site-mark logo-mark w-auto shrink-0', props.height]"
     width="2048"
     height="2048"
     decoding="async"

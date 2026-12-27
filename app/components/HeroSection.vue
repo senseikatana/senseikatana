@@ -102,11 +102,13 @@ function resetPointer() {
                 class="h-full w-full scale-[1.06] object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.1]"
               />
             </picture>
-            <span class="chip chip-sm chip-solid absolute left-4 top-4 z-20">{{
-              t('common.devBadge')
-            }}</span>
+            <div aria-hidden="true" class="avatar-scrim" />
+            <span
+              class="chip chip-sm chip-on-photo absolute left-1/2 top-4 z-20 -translate-x-1/2"
+              >{{ t('common.devBadge') }}</span
+            >
             <figcaption
-              class="meta absolute inset-x-4 bottom-4 z-20 flex items-center justify-between gap-3 !text-[0.68rem]"
+              class="avatar-legend absolute inset-x-0 bottom-8 z-20 flex items-center justify-center gap-2.5 !text-[0.66rem]"
             >
               <span>// {{ profile.name }}</span>
               <span class="text-signal">{{ CITY }}</span>

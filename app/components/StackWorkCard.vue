@@ -37,7 +37,15 @@ const variant = computed(() => String(props.index % 4))
       class="stack-inner group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
     >
       <div aria-hidden="true" class="media absolute inset-0 rounded-[inherit]">
-        <div class="work-cover zoom-img" :data-variant="variant">
+        <img
+          v-if="work.cover"
+          :src="work.cover"
+          :alt="work.coverAlt || work.title"
+          loading="lazy"
+          decoding="async"
+          class="zoom-img h-full w-full object-cover"
+        />
+        <div v-else class="work-cover" :data-variant="variant">
           <div class="work-cover-grid" />
         </div>
       </div>

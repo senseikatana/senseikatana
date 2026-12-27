@@ -884,6 +884,38 @@
     background: #0d0d0c8c;
   }
 
+  /* Chip sobre la foto del avatar (circulo): la ilustracion es oscura en esa
+     zona, asi que el chip va claro para que se lea. */
+  .chip-on-photo {
+    color: #0d0d0c;
+    box-shadow: none;
+    backdrop-filter: blur(10px);
+    background: rgb(251 250 247 / 92%);
+  }
+
+  /* Velo inferior del avatar: sostiene la leyenda sobre la foto, tanto en
+     tema claro como en oscuro. */
+  .avatar-scrim {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 10;
+    height: 45%;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgb(13 13 12 / 0%) 0%,
+      rgb(13 13 12 / 42%) 55%,
+      rgb(13 13 12 / 78%) 100%
+    );
+  }
+
+  /* Leyenda del avatar: color fijo (la foto es clara en el centro y oscura en
+     el borde inferior), para que no dependa del tema. */
+  .avatar-legend {
+    color: rgb(251 250 247 / 88%);
+  }
+
   .chip-code {
     font-family: var(--font-mono);
     letter-spacing: -0.025em;
@@ -1614,12 +1646,26 @@
      negro en claro y invert lo sube a blanco en oscuro. */
   .site-mark {
     filter: grayscale(1) contrast(1.8) brightness(0.55);
+    transition: transform 900ms var(--ease-out-expo);
   }
 
   .dark .site-mark,
   .site-header[data-tone='dark'] .site-mark,
   .on-ink .site-mark {
     filter: grayscale(1) contrast(1.8) invert(1);
+  }
+
+  /* Solo gira la imagen del emblema (360 grados); el wordmark se queda quieto. */
+  .logo:hover .site-mark,
+  .logo:focus-visible .site-mark {
+    transform: rotate(360deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo:hover .site-mark,
+    .logo:focus-visible .site-mark {
+      transform: none;
+    }
   }
 
   .site-header[data-hidden] {
@@ -1634,11 +1680,22 @@
     font-family: var(--font-display);
     letter-spacing: -0.06em;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.65rem;
     font-size: 1.4rem;
     font-weight: 800;
     line-height: 1;
     display: inline-flex;
+  }
+
+  /* Wordmark de la cabecera: hereda la tipografia de `.logo` y no se anima. */
+  .logo-word {
+    white-space: nowrap;
+  }
+
+  /* El emblema se ancla un poco al borde izquierdo: compensa el margen
+     transparente del PNG y equilibra el wordmark a la derecha. */
+  .logo .logo-mark {
+    margin-left: -0.3rem;
   }
 
   .nav-link {
@@ -1953,6 +2010,43 @@
     background: var(--paper);
     color: #0d0d0c;
     box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  /* Portada con la imagen real del proyecto (miniatura de /works): la foto
+     cubre la tarjeta y el texto se lee sobre un degradado oscuro, tanto en
+     claro como en oscuro. La imagen se escala con `zoom-img` en el hover. */
+  .work-cover.work-cover--img {
+    background: #0d0d0c;
+    color: #fff;
+  }
+
+  .work-cover--img .work-cover-img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .work-cover--img .work-cover-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgb(13 13 12 / 55%) 0%,
+      rgb(13 13 12 / 15%) 35%,
+      rgb(13 13 12 / 50%) 62%,
+      rgb(13 13 12 / 85%) 100%
+    );
+  }
+
+  .work-cover--img .work-cover-head,
+  .work-cover--img .work-cover-title,
+  .work-cover--img .work-cover-tags {
+    color: #fff;
   }
 
   .work-cover-grid {

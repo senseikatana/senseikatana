@@ -42,8 +42,9 @@ const manifestoWords = computed(() => (manifesto.value[0] ?? '').split(/\s+/).fi
                   class="h-full w-full scale-[1.06] object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.1]"
                 />
               </picture>
+              <div aria-hidden="true" class="avatar-scrim" />
               <figcaption
-                class="meta absolute inset-x-5 bottom-5 z-20 flex items-center justify-between gap-3 !text-[0.7rem]"
+                class="avatar-legend absolute inset-x-0 bottom-8 z-20 flex items-center justify-center gap-2.5 !text-[0.68rem]"
               >
                 <span>// {{ profile.name }}</span>
                 <span class="text-signal">{{ CITY }}</span>
