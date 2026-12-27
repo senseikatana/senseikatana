@@ -6,6 +6,7 @@ description: 'How to apply Clean Architecture and Hexagonal Architecture princip
 tags: ['architecture', 'nuxt', 'clean-architecture', 'typescript']
 cover: '/img/blog/hexagonal-architecture.svg'
 coverAlt: "Hexagonal lattice with a highlighted domain core and connected adapters"
+pinned: false
 draft: false
 ---
 

@@ -5,6 +5,7 @@ import type {
   WorksCollectionItem,
 } from '@nuxt/content'
 import type { LocaleCode } from '~/i18n/dictionaries'
+import { blogTagSlug } from '~/utils/blogTags'
 
 /**
  * Devuelve los documentos de una colección en el idioma activo. En inglés se
@@ -76,13 +77,29 @@ export async function fetchService(
   return (await queryCollection('services').path(`/services/${slug}`).first()) ?? undefined
 }
 
-/** Entradas del journal publicadas en el idioma activo, más recientes primero. */
+/**
+ * Entradas del journal publicadas en el idioma activo: primero las fijadas
+ * (`pinned: true`) y, dentro de cada grupo, de más reciente a más antigua.
+ */
 export async function fetchBlogPosts(locale: LocaleCode): Promise<BlogCollectionItem[]> {
   const entries = await queryLocalized<{ path: string; slug: string }>('blog', locale, '/blog')
   const posts = entries as unknown as BlogCollectionItem[]
   return [...posts]
     .filter((post) => !post.draft)
-    .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')))
+    .sort((a, b) => {
+      const pinned = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))
+      if (pinned !== 0) return pinned
+      return String(b.date ?? '').localeCompare(String(a.date ?? ''))
+    })
+}
+
+/** Entradas del journal que comparten una categoría/tag (slug de URL). */
+export async function fetchBlogPostsByTag(
+  locale: LocaleCode,
+  tagSlug: string,
+): Promise<BlogCollectionItem[]> {
+  const posts = await fetchBlogPosts(locale)
+  return posts.filter((post) => (post.tags ?? []).some((tag) => blogTagSlug(tag) === tagSlug))
 }
 
 /** Entrada del journal por slug en el idioma activo, con fallback al inglés. */

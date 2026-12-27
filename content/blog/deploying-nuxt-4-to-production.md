@@ -6,6 +6,7 @@ description: 'A step-by-step guide to deploying a Nuxt 4 application on Vercel, 
 tags: ['deployment', 'nuxt', 'docker', 'vercel', 'devops']
 cover: '/img/blog/deploying-nuxt.svg'
 coverAlt: "Release pipeline connecting a build to Vercel, Railway and Docker"
+pinned: false
 draft: false
 ---
 

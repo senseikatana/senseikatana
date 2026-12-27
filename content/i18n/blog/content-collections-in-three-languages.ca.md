@@ -12,6 +12,7 @@ tags:
   - typescript
 cover: /img/blog/i18n-content-collections.svg
 coverAlt: Tres targetes de contingut superposades amb les etiquetes EN, ES i CA connectades per línies fines
+pinned: false
 draft: false
 ---
 

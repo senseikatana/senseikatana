@@ -10,6 +10,7 @@ defineProps<{
     tags?: string[]
     cover?: string
     coverAlt?: string
+    pinned?: boolean
   }>
 }>()
 

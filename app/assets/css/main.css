@@ -1082,10 +1082,47 @@
     }
   }
 
+  /* --- Expansión a ancho completo ligada al scroll ------------------------- */
+  /* Reutilizable con <ScrollExpand>: el plugin de movimiento actualiza `--p`
+     (0 → 1) y aquí se recorta el marco hasta ocupar todo el ancho. */
+  .scroll-expand {
+    --p: 1;
+    --scroll-expand-edge: calc(var(--gutter) + max(0px, (100% - 110rem) / 2));
+    --scroll-expand-pad: clamp(0.75rem, 2vw, 2rem);
+    --scroll-expand-inset: calc((1 - var(--p)) * var(--scroll-expand-edge));
+    clip-path: inset(
+      0 var(--scroll-expand-inset) 0 var(--scroll-expand-inset) round
+        calc((1 - var(--p)) * var(--radius))
+    );
+    will-change: clip-path;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-expand {
+      clip-path: none;
+      will-change: auto;
+    }
+  }
+
   /* --- Proyectos apilados en la portada ------------------------------------ */
   .stack-card {
     position: relative;
     aspect-ratio: 4 / 5;
+  }
+
+  @media (width >= 48rem) {
+    .scroll-expand .stack-card {
+      aspect-ratio: auto;
+      height: clamp(26rem, 72svh, 46rem);
+    }
+  }
+
+  .scroll-expand .stack-inner {
+    border-radius: 0;
+  }
+
+  .scroll-expand .stack-overlay {
+    padding-inline: calc(var(--scroll-expand-edge) + (1 - var(--p)) * var(--scroll-expand-pad));
   }
 
   @media (width >= 48rem) {

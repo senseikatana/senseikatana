@@ -8,6 +8,14 @@ export default defineNuxtConfig({
   // resuelve los `@import` antes de que Tailwind pueda expandir sus directivas.
   vite: {
     plugins: [tailwindcss()],
+    // DevTools flotante en la esquina inferior izquierda para no tapar los
+    // controles de idioma y tema del sitio, fijados abajo a la derecha.
+    devtools: {
+      dockPreferences: {
+        defaultMode: 'float',
+        defaultPosition: 'left',
+      },
+    },
   },
   devtools: { enabled: true },
   // Fecha de compatibilidad recomendada para Nuxt 4.7 (ver fallback en nuxt/dist).

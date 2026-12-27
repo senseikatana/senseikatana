@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Bento grids with clear hierarchy</title>
+  <desc id="desc">One large featured project panel above two smaller bento tiles on a dark grid.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="80%">
+      <stop offset="0%" stop-color="#23210f"/>
+      <stop offset="60%" stop-color="#12110a"/>
+      <stop offset="100%" stop-color="#080805"/>
+    </radialGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a2924"/>
+      <stop offset="100%" stop-color="#141310"/>
+    </linearGradient>
+    <linearGradient id="tileB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a1a10"/>
+      <stop offset="100%" stop-color="#1c0c07"/>
+    </linearGradient>
+    <linearGradient id="tileC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8d60"/>
+      <stop offset="100%" stop-color="#f04c17"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <circle cx="1020" cy="110" r="240" fill="#ff4f1a" opacity="0.12"/>
+
+  <g transform="translate(110 88)">
+    <rect width="980" height="238" rx="28" fill="url(#hero)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+    <rect x="30" y="30" width="112" height="32" rx="16" fill="#0d0c0a" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="86" y="51" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#f3f1ec">featured</text>
+    <text x="30" y="120" font-family="ui-sans-serif, system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="-2.5" fill="#f3f1ec">Mi Suite</text>
+    <rect x="30" y="146" width="420" height="11" rx="5" fill="#ffffff" opacity="0.26"/>
+    <rect x="30" y="168" width="330" height="11" rx="5" fill="#ffffff" opacity="0.16"/>
+    <text x="30" y="214" font-family="ui-display, system-ui, sans-serif" font-size="58" font-weight="800" fill="#ffffff" opacity="0.9">01</text>
+    <circle cx="882" cy="166" r="38" fill="#f3f1ec"/>
+    <path d="M868 180l28-28m0 0h-17m17 0v17" stroke="#0d0d0c" stroke-width="3" fill="none"/>
+  </g>
+
+  <g transform="translate(110 352)">
+    <rect width="476" height="236" rx="26" fill="url(#tileB)" stroke="#ff8d60" stroke-opacity="0.4" stroke-width="2"/>
+    <text x="28" y="68" font-family="ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="800" fill="#f3f1ec">02</text>
+    <text x="28" y="184" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="800" fill="#f3f1ec">EightBull</text>
+    <rect x="28" y="202" width="160" height="8" rx="4" fill="#ffffff" opacity="0.22"/>
+    <circle cx="410" cy="180" r="30" fill="#1e0f0a" stroke="#ff8d60" stroke-opacity="0.5"/>
+    <path d="M399 191l22-22m0 0h-13m13 0v13" stroke="#ffb392" stroke-width="2.5" fill="none"/>
+  </g>
+
+  <g transform="translate(614 352)">
+    <rect width="476" height="236" rx="26" fill="url(#tileC)"/>
+    <text x="28" y="68" font-family="ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="800" fill="#1a0903">03</text>
+    <text x="28" y="184" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="800" fill="#1a0903">NumPlate</text>
+    <rect x="28" y="202" width="160" height="8" rx="4" fill="#1a0903" opacity="0.35"/>
+    <circle cx="410" cy="180" r="30" fill="#f3f1ec"/>
+    <path d="M399 191l22-22m0 0h-13m13 0v13" stroke="#1a0903" stroke-width="2.5" fill="none"/>
+  </g>
+</svg>

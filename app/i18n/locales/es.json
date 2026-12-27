@@ -378,7 +378,8 @@
     "notFoundService": "Servicio no encontrado",
     "notFoundPost": "Artículo no encontrado",
     "notFoundPage": "Página no encontrada",
-    "devBadge": "dev"
+    "devBadge": "dev",
+    "notFoundTag": "Etiqueta no encontrada"
   },
   "pages": {
     "works": {
@@ -601,6 +602,14 @@
       "openPdf": "Abrir PDF",
       "downloadCv": "Descargar CV",
       "note": "El PDF se descifró en este navegador y no se ha subido nada a ningún sitio. Puedes cerrar esta pestaña cuando termines."
+    },
+    "blogTag": {
+      "seoTitle": "{tag} — Blog — Sergio Jurado",
+      "seoDescription": "Artículos sobre {tag}: arquitectura, pruebas, despliegues y notas de producto.",
+      "kicker": "etiqueta",
+      "title": "{tag}",
+      "intro": "Todos los artículos archivados en {tag}.",
+      "entries": "{count} entradas"
     }
   },
   "stackGroups": [

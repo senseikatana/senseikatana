@@ -36,18 +36,16 @@ const quote = computed(() => manifesto.value[3] ?? manifesto.value[0] ?? '')
 
     <figure class="shell mt-[clamp(4rem,8vw,8rem)] grid gap-4 lg:grid-cols-12 lg:gap-10">
       <span aria-hidden="true" class="quote-mark reveal lg:col-span-2">“</span>
-      <div class="lg:col-span-10">
-        <blockquote class="quote reveal">
-          <p>{{ quote }}</p>
-        </blockquote>
-        <figcaption class="reveal mt-10 flex items-center gap-4">
-          <span class="h-px w-12 bg-ink"></span>
-          <span>
-            <span class="block font-semibold">{{ profile.name }}</span>
-            <span class="block text-mute">{{ profile.role }}</span>
-          </span>
-        </figcaption>
-      </div>
+      <blockquote class="quote reveal lg:col-span-10">
+        <p>{{ quote }}</p>
+      </blockquote>
+      <figcaption class="reveal mt-10 flex items-center gap-4 lg:col-span-10 lg:col-start-3">
+        <span class="h-px w-12 bg-ink"></span>
+        <span>
+          <span class="block font-semibold">{{ profile.name }}</span>
+          <span class="block text-mute">{{ profile.role }}</span>
+        </span>
+      </figcaption>
     </figure>
   </section>
 </template>

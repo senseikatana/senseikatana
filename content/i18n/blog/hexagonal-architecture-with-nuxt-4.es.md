@@ -13,6 +13,7 @@ tags:
 - typescript
 cover: '/img/blog/hexagonal-architecture.svg'
 coverAlt: "Retícula hexagonal con un núcleo de dominio destacado y adaptadores conectados"
+pinned: false
 draft: false
 ---
 

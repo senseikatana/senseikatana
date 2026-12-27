@@ -11,6 +11,7 @@ const props = withDefaults(
       tags?: string[]
       cover?: string
       coverAlt?: string
+      pinned?: boolean
     }
     index: number
     featured?: boolean
@@ -55,11 +56,11 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
     >
       <div class="meta flex items-center justify-between gap-3">
         <span>{{ published }}</span>
-        <span v-if="featured" class="chip chip-sm chip-craft">
+        <span v-if="post.pinned" class="chip chip-sm chip-craft">
           <span aria-hidden="true" class="mr-2 size-1.5 rounded-full bg-signal"></span>
           {{ t('common.pinned') }}
         </span>
-        <span v-else>{{ number }}</span>
+        <span v-else-if="!featured">{{ number }}</span>
       </div>
 
       <h2
@@ -82,7 +83,13 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
       </p>
 
       <ul v-if="post.tags?.length" class="mt-5 flex flex-wrap gap-1.5">
-        <li v-for="tag in post.tags" :key="tag" class="chip chip-sm chip-code">{{ tag }}</li>
+        <li v-for="tag in post.tags" :key="tag" class="relative z-20">
+          <NuxtLink
+            :to="blogTagPath(tag)"
+            class="chip chip-sm chip-code transition-colors hover:border-signal hover:text-ink"
+            >{{ tag }}</NuxtLink
+          >
+        </li>
       </ul>
 
       <div class="mt-6 flex items-center justify-between gap-3 border-t border-line pt-4">

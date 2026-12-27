@@ -14,6 +14,7 @@ tags:
 - devops
 cover: '/img/blog/deploying-nuxt.svg'
 coverAlt: "Pipeline de despliegue que conecta un build con Vercel, Railway y Docker"
+pinned: false
 draft: false
 ---
 

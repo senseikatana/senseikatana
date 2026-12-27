@@ -17,8 +17,9 @@ const { data: posts } = await useAsyncData('blog-index', () => fetchBlogPosts(lo
 })
 
 /**
- * Journal: la entrada más reciente va destacada a todo el ancho (portada y
- * texto lado a lado en escritorio) y el resto se reparte en dos columnas.
+ * Journal: la primera entrada (la fijada con `pinned: true` o, si no hay
+ * ninguna, la más reciente) va destacada a todo el ancho y el resto se reparte
+ * en dos columnas.
  */
 const featured = computed(() => posts.value?.[0])
 const rest = computed(() => posts.value?.slice(1) ?? [])

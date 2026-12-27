@@ -378,7 +378,8 @@
     "notFoundService": "Servei no trobat",
     "notFoundPost": "Article no trobat",
     "notFoundPage": "Pàgina no trobada",
-    "devBadge": "dev"
+    "devBadge": "dev",
+    "notFoundTag": "Etiqueta no trobada"
   },
   "pages": {
     "works": {
@@ -601,6 +602,14 @@
       "openPdf": "Obrir PDF",
       "downloadCv": "Descarregar CV",
       "note": "El PDF es va desxifrar en aquest navegador i no s’ha pujat res enlloc. Pots tancar aquesta pestanya quan acabis."
+    },
+    "blogTag": {
+      "seoTitle": "{tag} — Blog — Sergio Jurado",
+      "seoDescription": "Articles sobre {tag}: arquitectura, proves, desplegaments i notes de producte.",
+      "kicker": "etiqueta",
+      "title": "{tag}",
+      "intro": "Tots els articles arxivats a {tag}.",
+      "entries": "{count} entrades"
     }
   },
   "stackGroups": [

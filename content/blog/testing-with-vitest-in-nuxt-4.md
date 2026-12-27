@@ -6,6 +6,7 @@ description: 'A complete guide to writing unit and integration tests in Nuxt 4 p
 tags: ['testing', 'vitest', 'nuxt', 'typescript']
 cover: '/img/blog/testing-vitest.svg'
 coverAlt: "Terminal-style test report with passing checks and a large check mark"
+pinned: false
 draft: false
 ---
 

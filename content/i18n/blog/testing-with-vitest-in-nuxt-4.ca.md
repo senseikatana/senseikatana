@@ -13,6 +13,7 @@ tags:
 - typescript
 cover: '/img/blog/testing-vitest.svg'
 coverAlt: "Informe de proves en estil terminal amb checks superats i una gran marca de verificació"
+pinned: false
 draft: false
 ---
 

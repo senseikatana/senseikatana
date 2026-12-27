@@ -378,7 +378,8 @@
     "notFoundService": "Service not found",
     "notFoundPost": "Post not found",
     "notFoundPage": "Page not found",
-    "devBadge": "dev"
+    "devBadge": "dev",
+    "notFoundTag": "Tag not found"
   },
   "pages": {
     "works": {
@@ -601,6 +602,14 @@
       "openPdf": "Open PDF",
       "downloadCv": "Download CV",
       "note": "The PDF was decrypted in this browser and nothing was uploaded anywhere. You can close this tab when you are done."
+    },
+    "blogTag": {
+      "seoTitle": "{tag} — Blog — Sergio Jurado",
+      "seoDescription": "Articles about {tag}: architecture, testing, deployments and product notes.",
+      "kicker": "tag",
+      "title": "{tag}",
+      "intro": "Every article filed under {tag}.",
+      "entries": "{count} entries"
     }
   },
   "stackGroups": [

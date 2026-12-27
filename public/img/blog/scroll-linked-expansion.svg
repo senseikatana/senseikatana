@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Scroll-linked expansion without a motion library</title>
+  <desc id="desc">A rounded card frame opening into a full-bleed panel while a scroll progress marker advances.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="80%">
+      <stop offset="0%" stop-color="#34231c"/>
+      <stop offset="58%" stop-color="#17100d"/>
+      <stop offset="100%" stop-color="#0b0706"/>
+    </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff976c"/>
+      <stop offset="100%" stop-color="#d63d0d"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff8a5c" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ffb08d"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity="0.075"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <circle cx="1000" cy="560" r="260" fill="#ff4f1a" opacity="0.11"/>
+
+  <g transform="translate(95 120)">
+    <text x="0" y="-22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2" fill="#d6a894">SCROLL PROGRESS · --p</text>
+    <rect x="0" y="0" width="900" height="12" rx="6" fill="#ffffff" opacity="0.1"/>
+    <rect x="0" y="0" width="610" height="12" rx="6" fill="url(#line)"/>
+    <circle cx="610" cy="6" r="11" fill="#ff4f1a" stroke="#1b100c" stroke-width="4"/>
+    <text x="590" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#ffb694">p = 0.68</text>
+  </g>
+
+  <g transform="translate(110 210)">
+    <rect x="34" y="18" width="916" height="326" rx="20" fill="none" stroke="#ff8a5c" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 12"/>
+    <text x="34" y="-4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#c3927e">FULL BLEED TARGET</text>
+
+    <rect x="88" y="38" width="808" height="286" rx="34" fill="url(#panel)"/>
+    <rect x="88" y="38" width="808" height="286" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <g opacity="0.85">
+      <path d="M88 250C220 186 348 286 480 224C612 162 760 238 896 176V324H88Z" fill="#5e1c08" opacity="0.42"/>
+      <circle cx="704" cy="132" r="34" fill="#fff2ea" opacity="0.86"/>
+    </g>
+    <rect x="128" y="84" width="92" height="28" rx="14" fill="#2a0f07" opacity="0.62"/>
+    <text x="174" y="103" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#ffe5d8">featured</text>
+    <text x="128" y="274" font-family="ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="800" letter-spacing="-2" fill="#1f0b05">Built to grow with scroll</text>
+  </g>
+
+  <g transform="translate(1025 110)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#d6b4a4">
+    <rect x="0" y="0" width="110" height="452" rx="55" fill="#ffffff" opacity="0.07"/>
+    <rect x="14" y="14" width="82" height="424" rx="41" fill="#120b08" stroke="#ffffff" stroke-opacity="0.12"/>
+    <g fill="none" stroke="#ff8a5c" stroke-width="2">
+      <rect x="30" y="36" width="50" height="62" rx="10" stroke-opacity="0.35"/>
+      <rect x="25" y="136" width="60" height="76" rx="10" stroke-opacity="0.55"/>
+      <rect x="18" y="252" width="74" height="94" rx="12" stroke-opacity="0.85"/>
+    </g>
+    <path d="M44 298h22m0 0-8-8m8 8-8 8M44 330h22m0 0-8-8m8 8-8 8" stroke="#ff8a5c" stroke-width="2" fill="none"/>
+  </g>
+</svg>

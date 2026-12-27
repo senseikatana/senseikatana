@@ -11,6 +11,7 @@ tags:
 - introduction
 cover: '/img/blog/welcome-journal.svg'
 coverAlt: "Portada editorial amb el monograma (sk): i anells concèntrics"
+pinned: false
 draft: false
 ---
 

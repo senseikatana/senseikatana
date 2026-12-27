@@ -12,6 +12,7 @@ tags:
   - typescript
 cover: /img/blog/i18n-content-collections.svg
 coverAlt: Tres tarjetas de contenido superpuestas con las etiquetas EN, ES y CA conectadas por líneas finas
+pinned: false
 draft: false
 ---
 

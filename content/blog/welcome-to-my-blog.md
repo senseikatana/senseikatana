@@ -6,6 +6,7 @@ description: 'First post of my new blog built with Nuxt Content v3.'
 tags: [nuxt, vue, introduction]
 cover: '/img/blog/welcome-journal.svg'
 coverAlt: 'Editorial cover with the (sk): monogram and concentric rings'
+pinned: false
 draft: false
 ---
 

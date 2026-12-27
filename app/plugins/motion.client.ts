@@ -29,7 +29,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
-  /* --- Tareas ligadas al scroll (manifiesto y showcase) ------------------- */
+  /* --- Tareas ligadas al scroll (expansión, manifiesto y showcase) -------- */
   let scrollTasks: Array<(viewportHeight: number) => void> = []
   let scrollFrame = 0
 

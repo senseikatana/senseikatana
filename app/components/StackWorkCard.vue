@@ -42,9 +42,12 @@ const variant = computed(() => String(props.index % 4))
 
       <div class="stack-overlay">
         <div class="flex flex-wrap items-start justify-between gap-3">
-          <p class="stack-index" aria-hidden="true">
-            {{ order }}<span>/{{ totalLabel }}</span>
-          </p>
+          <div class="flex flex-col items-start gap-3">
+            <span class="chip chip-sm chip-solid">{{ t('common.featured') }}</span>
+            <p class="stack-index" aria-hidden="true">
+              {{ order }}<span>/{{ totalLabel }}</span>
+            </p>
+          </div>
           <ul class="flex flex-wrap justify-end gap-1.5">
             <li
               v-for="tag in (work.tags ?? []).slice(0, 3)"

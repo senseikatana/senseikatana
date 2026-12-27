@@ -23,6 +23,10 @@ const homeWorks = computed(() =>
     HOME_WORK_SLUGS.has(work.path.split('/').filter(Boolean).pop() ?? ''),
   ),
 )
+
+/** Un único proyecto destacado; el resto se reparte en el grid bento. */
+const featuredWork = computed(() => homeWorks.value[0] ?? null)
+const bentoWorks = computed(() => homeWorks.value.slice(1))
 </script>
 
 <template>
@@ -59,14 +63,19 @@ const homeWorks = computed(() =>
             </NuxtLink>
           </div>
         </div>
+      </div>
 
-        <div class="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-[clamp(1rem,2vw,1.5rem)]">
-          <StackWorkCard
-            v-for="(work, index) in homeWorks"
+      <ScrollExpand v-if="featuredWork" class="mt-[clamp(2.5rem,5vw,4.5rem)]">
+        <StackWorkCard :work="featuredWork" :index="0" :total="homeWorks.length" />
+      </ScrollExpand>
+
+      <div v-if="bentoWorks.length" class="page-shell mt-[clamp(1rem,2vw,1.5rem)]">
+        <div class="grid gap-[clamp(1rem,2vw,1.5rem)] sm:grid-cols-2">
+          <BentoWorkCard
+            v-for="(work, index) in bentoWorks"
             :key="work.path"
             :work="work"
-            :index="index"
-            :total="homeWorks.length"
+            :index="index + 1"
           />
         </div>
       </div>

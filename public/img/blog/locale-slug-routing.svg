@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Predictable slugs across locales</title>
+  <desc id="desc">Three language nodes mapping through thin lines into a single canonical slug route.</desc>
+  <defs>
+    <radialGradient id="bg" cx="45%" cy="50%" r="82%">
+      <stop offset="0%" stop-color="#1f2638"/>
+      <stop offset="60%" stop-color="#0e121d"/>
+      <stop offset="100%" stop-color="#07090f"/>
+    </radialGradient>
+    <linearGradient id="node" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8f62"/>
+      <stop offset="100%" stop-color="#e84616"/>
+    </linearGradient>
+    <linearGradient id="nodeTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#84ddd5"/>
+      <stop offset="100%" stop-color="#1f8c94"/>
+    </linearGradient>
+    <linearGradient id="nodeBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8c0ff"/>
+      <stop offset="100%" stop-color="#4c68dc"/>
+    </linearGradient>
+    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#ffffff" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <circle cx="160" cy="520" r="250" fill="#e84616" opacity="0.1"/>
+  <circle cx="1010" cy="120" r="230" fill="#4c68dc" opacity="0.12"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <g transform="translate(90 118)">
+      <rect width="280" height="120" rx="24" fill="#131a28" stroke="#84ddd5" stroke-opacity="0.5" stroke-width="2"/>
+      <rect x="22" y="24" width="74" height="42" rx="12" fill="url(#nodeTeal)"/>
+      <text x="59" y="53" text-anchor="middle" font-size="22" font-weight="700" fill="#061316">EN</text>
+      <text x="116" y="42" font-size="14" fill="#e6f4f2" opacity="0.86">/blog/predictable-</text>
+      <text x="116" y="64" font-size="14" fill="#e6f4f2" opacity="0.86">slugs-across-locales</text>
+      <text x="22" y="96" font-size="12" fill="#9bbfbd" opacity="0.7">content/blog/predictable-slugs-across-locales.md</text>
+    </g>
+    <g transform="translate(90 277)">
+      <rect width="280" height="120" rx="24" fill="#141c36" stroke="#a8c0ff" stroke-opacity="0.5" stroke-width="2"/>
+      <rect x="22" y="24" width="74" height="42" rx="12" fill="url(#nodeBlue)"/>
+      <text x="59" y="53" text-anchor="middle" font-size="22" font-weight="700" fill="#071018">ES</text>
+      <text x="116" y="42" font-size="14" fill="#e8edff" opacity="0.88">/blog/predictable-</text>
+      <text x="116" y="64" font-size="14" fill="#e8edff" opacity="0.88">slugs-across-locales</text>
+      <text x="22" y="96" font-size="12" fill="#9ba9cc" opacity="0.7">content/i18n/blog/…es.md · slug: …</text>
+    </g>
+    <g transform="translate(90 436)">
+      <rect width="280" height="120" rx="24" fill="#231813" stroke="#ff8f62" stroke-opacity="0.55" stroke-width="2"/>
+      <rect x="22" y="24" width="74" height="42" rx="12" fill="url(#node)"/>
+      <text x="59" y="53" text-anchor="middle" font-size="22" font-weight="700" fill="#160a06">CA</text>
+      <text x="116" y="42" font-size="14" fill="#ffe6dc" opacity="0.88">/blog/predictable-</text>
+      <text x="116" y="64" font-size="14" fill="#ffe6dc" opacity="0.88">slugs-across-locales</text>
+      <text x="22" y="96" font-size="12" fill="#d8ad9d" opacity="0.7">content/i18n/blog/…ca.md · slug: …</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#ffb694" stroke-opacity="0.45" stroke-width="2">
+    <path d="M370 178C520 178 500 337 650 337"/>
+    <path d="M370 337C500 337 510 337 650 337"/>
+    <path d="M370 496C520 496 500 337 650 337"/>
+  </g>
+  <g fill="#ff4f1a">
+    <circle cx="650" cy="337" r="7"/>
+  </g>
+
+  <g transform="translate(675 218)">
+    <rect width="430" height="238" rx="28" fill="#111827" stroke="#ff8f62" stroke-opacity="0.55" stroke-width="2"/>
+    <text x="30" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2" fill="#ff9f78">CANONICAL ROUTE</text>
+    <rect x="30" y="78" width="370" height="58" rx="14" fill="#0a0f1a" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="52" y="115" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="600" fill="#f3f1ec">/blog/predictable-slugs</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#9b9891">
+      <text x="30" y="172">301 · canonical</text>
+      <text x="158" y="172">sitemap</text>
+      <text x="252" y="172">analytics</text>
+    </g>
+    <g fill="#ff4f1a">
+      <circle cx="30" cy="198" r="4"/>
+      <circle cx="158" cy="198" r="4" opacity="0.7"/>
+      <circle cx="252" cy="198" r="4" opacity="0.45"/>
+    </g>
+  </g>
+</svg>

@@ -6,6 +6,7 @@ description: 'How to model, query and render translated content in Nuxt Content 
 tags: ['nuxt', 'content', 'i18n', 'typescript']
 cover: '/img/blog/i18n-content-collections.svg'
 coverAlt: "Three overlapping content cards labelled EN, ES and CA connected by thin lines"
+pinned: true
 draft: false
 ---
 

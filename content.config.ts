@@ -49,6 +49,7 @@ const blogSchema = z.object({
   tags: z.array(z.string()).default([]),
   cover: z.string().default(''),
   coverAlt: z.string().default(''),
+  pinned: z.boolean().default(false),
   draft: z.boolean().default(false),
 })
 

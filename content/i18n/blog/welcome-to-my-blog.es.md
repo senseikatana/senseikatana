@@ -11,6 +11,7 @@ tags:
 - introduction
 cover: '/img/blog/welcome-journal.svg'
 coverAlt: "Portada editorial con el monograma (sk): y anillos concéntricos"
+pinned: false
 draft: false
 ---
 

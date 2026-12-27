@@ -1,5 +1,6 @@
 <script setup lang="ts">
 /** Pie del sitio: CTA gigante, marca, copyright, privacidad, redes y vuelta arriba. */
+import { useNow } from 'katanakit-js'
 import {
   CONTACT_EMAIL,
   GITHUB_URL,
@@ -8,7 +9,7 @@ import {
   whatsappLink,
 } from '~/data/contact'
 
-const year = new Date().getFullYear()
+const year = useNow().slice(0, 4)
 
 const { t } = useI18n()
 </script>

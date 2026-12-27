@@ -10,6 +10,7 @@ const props = defineProps<{
     tags?: string[]
     cover?: string
     coverAlt?: string
+    pinned?: boolean
   }
   index: number
 }>()
@@ -39,11 +40,17 @@ const published = computed(() => formatPostDate(props.post.date, locale.value))
         />
       </div>
       <div class="pt-5">
-        <p class="meta flex items-center gap-3">
-          <span v-if="category" class="!text-ink">{{ category }}</span>
-          <span v-if="category" aria-hidden="true">·</span>
-          <time v-if="post.date" :datetime="post.date">{{ published }}</time>
-        </p>
+        <div class="flex items-center justify-between gap-3">
+          <p class="meta flex items-center gap-3">
+            <span v-if="category" class="!text-ink">{{ category }}</span>
+            <span v-if="category" aria-hidden="true">·</span>
+            <time v-if="post.date" :datetime="post.date">{{ published }}</time>
+          </p>
+          <span v-if="post.pinned" class="chip chip-sm chip-craft">
+            <span aria-hidden="true" class="mr-2 size-1.5 rounded-full bg-signal"></span>
+            {{ t('common.pinned') }}
+          </span>
+        </div>
         <h3 class="entry-title mt-3">
           <span class="link">{{ post.title }}</span>
         </h3>
