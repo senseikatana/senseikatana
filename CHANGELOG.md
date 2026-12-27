@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.2] - 2026-12-27
+
+Highlights: feat(site): refine homepage and contact experiences.
+
+- 🚀 feat(site): refine homepage and contact experiences `8635cb8`
+  - `app/assets/css/main.css`
+  - `app/components/AboutPanel.vue`
+  - `app/components/BlogCard.vue`
+  - `app/components/ContactForm.vue`
+  - `app/components/ContactSection.vue`
+  - `app/components/HeroSection.vue`
+  - `app/components/HomeView.vue`
+  - `app/components/SiteFooter.vue`
+  - `app/components/SocialLogosBand.vue`
+  - `app/components/SponsorsBand.vue`
+  - `app/data/contact.json`
+  - `app/data/contact.ts`
+  - `app/data/resources.json`
+  - `app/data/resources.ts`
+  - `app/i18n/locales/ca.json`
+  - `app/i18n/locales/en.json`
+  - `app/i18n/locales/es.json`
+  - `app/pages/blog/[slug].vue`
+  - `app/pages/contact.vue`
+  - `app/plugins/motion.client.ts`
+- 🚀 feat(site): add homepage resources and sponsor sections `2f442e0`
+- 🚀 feat(site): add tagged journal archives and featured work layouts `0ad04c4`
+- 🚀 feat(site): feature live projects and journal on homepage `0543dd0`
+- 💄 style(site): normalize Vue template formatting `34c50c0`
+- 🚀 feat(site): redesign portfolio with Lucenta visual system `a10d1a8`
+
 ## [0.2.1] - 2026-12-27
 
 Highlights: feat(site): add homepage resources and sponsor sections, plus 1 more change.
