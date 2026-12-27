@@ -7,6 +7,111 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.1] - 2026-12-27
+
+Highlights: feat(site): add homepage resources and sponsor sections, plus 1 more change.
+
+- 🚀 feat(site): add homepage resources and sponsor sections `2f442e0`
+  - `AGENTS.md`
+  - `app/assets/css/main.css`
+  - `app/assets/svg/github.ts`
+  - `app/assets/svg/linkedin.ts`
+  - `app/assets/svg/sk-mark.ts`
+  - `app/components/AboutPanel.vue`
+  - `app/components/AppIcon.vue`
+  - `app/components/BentoWorkCard.vue`
+  - `app/components/BlogCard.vue`
+  - `app/components/CommandPalette.vue`
+  - `app/components/ContactForm.vue`
+  - `app/components/ContactSection.vue`
+  - `app/components/CurriculumSection.vue`
+  - `app/components/GitHubIcon.vue`
+  - `app/components/HeroSection.vue`
+  - `app/components/HomeResourcesSection.vue`
+  - `app/components/HomeView.vue`
+  - `app/components/JournalEntry.vue`
+  - `app/components/LinkedInIcon.vue`
+  - `app/components/ProofSection.vue`
+  - `app/components/SiteHeader.vue`
+  - `app/components/SiteMark.vue`
+  - `app/components/SponsorsBand.vue`
+  - `app/components/StackWorkCard.vue`
+  - `app/components/WorkCard.vue`
+  - `app/i18n/locales/ca.json`
+  - `app/i18n/locales/en.json`
+  - `app/i18n/locales/es.json`
+  - `app/pages/cv.vue`
+  - `app/pages/works/[slug].vue`
+- 🚀 feat(site): add tagged journal archives and featured work layouts `0ad04c4`
+  - `app/assets/css/main.css`
+  - `app/components/BentoWorkCard.vue`
+  - `app/components/BlogCard.vue`
+  - `app/components/HomeView.vue`
+  - `app/components/JournalEntry.vue`
+  - `app/components/JournalSection.vue`
+  - `app/components/ProofSection.vue`
+  - `app/components/ScrollExpand.vue`
+  - `app/components/SiteFooter.vue`
+  - `app/components/StackWorkCard.vue`
+  - `app/composables/useLocalizedContent.ts`
+  - `app/i18n/locales/ca.json`
+  - `app/i18n/locales/en.json`
+  - `app/i18n/locales/es.json`
+  - `app/pages/blog/[slug].vue`
+  - `app/pages/blog/index.vue`
+  - `app/pages/blog/tag/[tag].vue`
+  - `app/plugins/devtools.client.ts`
+  - `app/plugins/motion.client.ts`
+  - `app/utils/blogTags.ts`
+  - `app/utils/formatPostDate.ts`
+  - `bun.lock`
+  - `content.config.ts`
+  - `content/blog/bento-grids-with-clear-hierarchy.md`
+  - `content/blog/content-collections-in-three-languages.md`
+  - `content/blog/deploying-nuxt-4-to-production.md`
+  - `content/blog/hexagonal-architecture-with-nuxt-4.md`
+  - `content/blog/locale-aware-cache-keys-nuxt.md`
+  - `content/blog/predictable-slugs-across-locales.md`
+  - `content/blog/runtime-css-islands-nuxt.md`
+  - `content/blog/scroll-linked-expansion-without-a-motion-library.md`
+  - `content/blog/static-nuxt-on-cloudflare-pages.md`
+  - `content/blog/testing-with-vitest-in-nuxt-4.md`
+  - `content/blog/welcome-to-my-blog.md`
+  - `content/i18n/blog/bento-grids-with-clear-hierarchy.ca.md`
+  - `content/i18n/blog/bento-grids-with-clear-hierarchy.es.md`
+  - `content/i18n/blog/content-collections-in-three-languages.ca.md`
+  - `content/i18n/blog/content-collections-in-three-languages.es.md`
+  - `content/i18n/blog/deploying-nuxt-4-to-production.ca.md`
+  - `content/i18n/blog/deploying-nuxt-4-to-production.es.md`
+  - `content/i18n/blog/hexagonal-architecture-with-nuxt-4.ca.md`
+  - `content/i18n/blog/hexagonal-architecture-with-nuxt-4.es.md`
+  - `content/i18n/blog/locale-aware-cache-keys-nuxt.ca.md`
+  - `content/i18n/blog/locale-aware-cache-keys-nuxt.es.md`
+  - `content/i18n/blog/predictable-slugs-across-locales.ca.md`
+  - `content/i18n/blog/predictable-slugs-across-locales.es.md`
+  - `content/i18n/blog/runtime-css-islands-nuxt.ca.md`
+  - `content/i18n/blog/runtime-css-islands-nuxt.es.md`
+  - `content/i18n/blog/scroll-linked-expansion-without-a-motion-library.ca.md`
+  - `content/i18n/blog/scroll-linked-expansion-without-a-motion-library.es.md`
+  - `content/i18n/blog/static-nuxt-on-cloudflare-pages.ca.md`
+  - `content/i18n/blog/static-nuxt-on-cloudflare-pages.es.md`
+  - `content/i18n/blog/testing-with-vitest-in-nuxt-4.ca.md`
+  - `content/i18n/blog/testing-with-vitest-in-nuxt-4.es.md`
+  - `content/i18n/blog/welcome-to-my-blog.ca.md`
+  - `content/i18n/blog/welcome-to-my-blog.es.md`
+  - `nuxt.config.ts`
+  - `package.json`
+  - `public/img/blog/bento-hierarchy.svg`
+  - `public/img/blog/cloudflare-pages-nuxt.svg`
+  - `public/img/blog/locale-cache-keys.svg`
+  - `public/img/blog/locale-slug-routing.svg`
+  - `public/img/blog/scroll-linked-expansion.svg`
+  - `public/img/blog/zero-runtime-islands.png`
+- 🚀 feat(site): feature live projects and journal on homepage `0543dd0`
+- 💄 style(site): normalize Vue template formatting `34c50c0`
+- 🚀 feat(site): redesign portfolio with Lucenta visual system `a10d1a8`
+- 🚀 feat(site): add portfolio content, translations, and design system `8215d18`
+
 ## [0.2.0] - 2026-12-27
 
 Highlights: feat(site): feature live projects and journal on homepage.
