@@ -109,6 +109,10 @@ const ICONS: Record<string, readonly SvgPart[]> = {
     ['path', { d: 'M4 12h16' }],
     ['path', { d: 'M4 19h16' }],
   ],
+  mouse: [
+    ['rect', { width: '20', height: '16', x: '4', y: '6', rx: '2' }],
+    ['circle', { cx: '12', cy: '8', r: '1.1', class: 'hero-scroll-wheel' }],
+  ],
   monitor: [
     ['rect', { width: '20', height: '14', x: '2', y: '3', rx: '2' }],
     ['line', { x1: '8', x2: '16', y1: '21', y2: '21' }],

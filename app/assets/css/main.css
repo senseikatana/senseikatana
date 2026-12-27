@@ -2009,13 +2009,17 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      100deg,
-      var(--paper) 0%,
-      color-mix(in oklab, var(--paper) 78%, transparent) 28%,
-      color-mix(in oklab, var(--paper) 30%, transparent) 46%,
-      transparent 62%
-    );
+    /* Dos capas: un velo uniforme que baja el protagonismo de la ilustración
+       y un degradado desde la izquierda para que el titular se lea siempre. */
+    background:
+      linear-gradient(
+        100deg,
+        var(--paper) 0%,
+        color-mix(in oklab, var(--paper) 78%, transparent) 28%,
+        color-mix(in oklab, var(--paper) 30%, transparent) 46%,
+        transparent 62%
+      ),
+      color-mix(in oklab, var(--paper) 34%, transparent);
   }
 
   .dark .hero-cover {
@@ -2030,12 +2034,58 @@
     }
 
     .hero-cover::after {
-      background: linear-gradient(
-        180deg,
-        color-mix(in oklab, var(--paper) 88%, transparent) 0%,
-        color-mix(in oklab, var(--paper) 55%, transparent) 45%,
-        transparent 75%
-      );
+      background:
+        linear-gradient(
+          180deg,
+          color-mix(in oklab, var(--paper) 88%, transparent) 0%,
+          color-mix(in oklab, var(--paper) 55%, transparent) 45%,
+          transparent 75%
+        ),
+        color-mix(in oklab, var(--paper) 34%, transparent);
+    }
+  }
+
+  /* Indicador de scroll del hero: un botón centrado abajo con icono de ratón
+     cuya rueda se desplaza, invitando a continuar hacia abajo. */
+  .hero-scroll {
+    animation: hero-scroll-bob 2.8s var(--ease-out-expo) infinite;
+  }
+
+  .hero-scroll-icon {
+    animation: hero-scroll-wheel 1.8s ease-in-out infinite;
+  }
+
+  .hero-scroll .hero-scroll-wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scroll,
+    .hero-scroll-icon {
+      animation: none;
+    }
+  }
+
+  @keyframes hero-scroll-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(5px);
+    }
+  }
+
+  @keyframes hero-scroll-wheel {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(4px);
+      opacity: 0.35;
     }
   }
 
