@@ -1,6 +1,5 @@
 <script setup lang="ts">
 /** Pie del sitio: CTA gigante, marca, copyright, privacidad, redes y vuelta arriba. */
-import { useNow } from 'katanakit-js'
 import {
   BASED_IN_VALUE,
   CONTACT_EMAIL,
@@ -10,7 +9,9 @@ import {
   whatsappLink,
 } from '~/data/contact'
 
-const year = useNow().slice(0, 4)
+// Año en curso. Se calcula con `Date` nativo para no depender de
+// `katanakit-js`, cuyo barrel raíz arrastraba módulos de Node al cliente.
+const year = new Date().getFullYear()
 
 const { t } = useI18n()
 </script>
