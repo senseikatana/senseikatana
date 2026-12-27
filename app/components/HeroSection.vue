@@ -1,6 +1,8 @@
 <script setup lang="ts">
 /** Hero de la portada: presentación y retrato. Las cifras viven en el
  *  manifiesto, donde se animan al entrar en pantalla. */
+import { BASED_IN_VALUE, CITY } from '~/data/contact'
+
 const { profile } = useSiteData()
 const { t } = useI18n()
 
@@ -35,13 +37,13 @@ function resetPointer() {
     @pointermove="onPointerMove"
     @pointerleave="resetPointer"
   >
-    <div class="shell pt-[clamp(2rem,5vw,4.5rem)] pb-[clamp(3rem,6vw,5rem)]">
+    <div class="shell pt-[clamp(2rem,5vw,4.5rem)] pb-[clamp(3.5rem,7vw,6rem)]">
       <div class="rise flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <p class="meta flex items-center gap-2 !text-ink-2">
           <span aria-hidden="true" class="size-2 rounded-full bg-signal" />
           {{ profile.availability }}
         </p>
-        <p class="meta">@senseikatana · {{ t('profile.locationShort') }}</p>
+        <p class="meta">@senseikatana · {{ BASED_IN_VALUE }}</p>
       </div>
 
       <div
@@ -110,20 +112,10 @@ function resetPointer() {
               class="meta absolute inset-x-4 bottom-4 z-20 flex items-center justify-between gap-3 !text-[0.68rem]"
             >
               <span>// {{ profile.name }}</span>
-              <span class="text-signal">{{ t('profile.city') }}</span>
+              <span class="text-signal">{{ CITY }}</span>
             </figcaption>
           </figure>
         </div>
-      </div>
-
-      <!-- Cinta de logos de redes sociales: gris → color al pasar el ratón. -->
-      <div
-        class="social-logos-band mt-[clamp(2.5rem,5vw,4rem)] border-t border-line pt-[clamp(1.25rem,2.5vw,2rem)]"
-      >
-        <p class="meta !text-[0.66rem] uppercase tracking-[0.14em] text-mute">
-          {{ t('ui.findMe') }}
-        </p>
-        <SocialLogosBand />
       </div>
     </div>
   </section>

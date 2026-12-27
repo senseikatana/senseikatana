@@ -476,7 +476,7 @@
   }
 
   .section {
-    padding-block: clamp(5rem, 3rem + 8vw, 11rem);
+    padding-block: clamp(4.5rem, 2.75rem + 7vw, 9.5rem);
     position: relative;
   }
 
@@ -560,43 +560,6 @@
     color: var(--ink-2);
     font-size: clamp(1rem, 0.94rem + 0.32vw, 1.14rem);
     line-height: 1.55;
-  }
-
-  /* --- Cinta de logos de redes sociales del hero --------------------------- */
-  .social-logos-band {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: clamp(1.25rem, 3vw, 2.5rem);
-  }
-
-  .social-logos {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: clamp(1rem, 3vw, 2.25rem);
-  }
-
-  .social-logos li {
-    display: inline-flex;
-  }
-
-  .social-logo {
-    color: var(--brand);
-    display: inline-flex;
-    opacity: 0.5;
-    filter: grayscale(1);
-    transition:
-      filter 0.35s,
-      opacity 0.35s,
-      transform 0.35s var(--ease-out-expo);
-  }
-
-  .social-logo:hover,
-  .social-logo:focus-visible {
-    filter: grayscale(0);
-    opacity: 1;
-    transform: translateY(-2px);
   }
 
   .meta {

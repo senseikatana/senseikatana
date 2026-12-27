@@ -6,17 +6,16 @@
  * foco automático en el primer campo al entrar) y, como secciones extra, los
  * canales directos y los datos de residencia/idiomas/disponibilidad.
  */
+import { BASED_IN_VALUE } from '~/data/contact'
+
 const { t } = useI18n()
 
-useHead({
+const basedInValue = BASED_IN_VALUE
+
+useSeo({
   title: computed(() => t('pages.contact.seoTitle')),
-  meta: [
-    {
-      name: 'description',
-      content: computed(() => t('pages.contact.seoDescription')),
-    },
-  ],
-  link: [{ rel: 'canonical', href: 'https://senseikatana.com/contact' as const }],
+  description: computed(() => t('pages.contact.seoDescription')),
+  path: '/contact',
 })
 </script>
 
@@ -35,33 +34,39 @@ useHead({
       </div>
     </header>
 
-    <!-- Formulario: compacto y con foco automático en el primer campo. -->
+    <!-- Formulario: compacto y con foco automático en el primer campo. A su
+         lado, un panel de apoyo para que no quede hueco vacío. -->
     <section class="page-shell pb-14 sm:pb-20">
-      <div
-        class="reveal max-w-3xl self-start rounded-[var(--radius)] border border-line bg-paper-2/45 p-5 sm:p-8"
-      >
-        <ContactForm />
+      <div class="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start">
+        <div
+          class="reveal rounded-[var(--radius)] border border-line bg-paper-2/45 p-5 sm:p-8"
+        >
+          <ContactForm />
+        </div>
+        <aside class="reveal flex flex-col gap-5 lg:sticky lg:top-28 lg:pt-2">
+          <p class="kicker">
+            <span class="kicker-mark">//</span>{{ t('sections.contact.channelsTitle') }}
+          </p>
+          <p class="max-w-md text-[0.95rem] leading-relaxed text-mute">
+            {{ t('sections.contact.channelsIntro') }}
+          </p>
+          <p class="meta flex items-center gap-2 !text-[0.68rem]">
+            <AppIcon name="clock" size="size-3.5" />
+            {{ t('sections.contact.responseTime') }}
+          </p>
+        </aside>
       </div>
     </section>
 
     <!-- Canales directos, como sección extra. -->
     <section class="section border-t border-line">
       <div class="page-shell">
-        <div
-          class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-line pb-7"
-        >
+        <div class="border-b border-line pb-7">
           <h2 class="display display-md">{{ t('sections.contact.channelsTitle') }}</h2>
-          <p class="meta max-w-xs !text-[0.68rem] sm:text-right">
-            {{ t('sections.contact.channelsIntro') }}
-          </p>
         </div>
         <div class="mt-7">
           <ContactChannels />
         </div>
-        <p class="meta mt-5 flex items-center gap-2 !text-[0.68rem]">
-          <AppIcon name="clock" size="size-3.5" />
-          {{ t('sections.contact.responseTime') }}
-        </p>
       </div>
     </section>
 
@@ -71,7 +76,7 @@ useHead({
         <dl class="grid gap-5 sm:grid-cols-3">
           <div class="flex flex-col gap-1.5 border-l border-line pl-4">
             <dt class="meta !text-[0.66rem]">{{ t('sections.contact.basedIn') }}</dt>
-            <dd class="text-[0.95rem] text-ink-2">{{ t('sections.contact.basedInValue') }}</dd>
+            <dd class="text-[0.95rem] text-ink-2">{{ basedInValue }}</dd>
           </div>
           <div class="flex flex-col gap-1.5 border-l border-line pl-4">
             <dt class="meta !text-[0.66rem]">{{ t('sections.contact.languages') }}</dt>

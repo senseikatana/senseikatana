@@ -12,10 +12,18 @@ if (!post.value) {
   throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
 }
 
-useHead({
+/**
+ * Imagen Open Graph del artículo: la versión raster 1200×630 generada en
+ * `/img/blog/og/<slug>.png`, porque los crawlers no aceptan los covers SVG.
+ */
+const postOgImage = computed(() => `/img/blog/og/${slug.value}.png`)
+
+useSeo({
   title: computed(() => `${post.value?.title ?? ''} — Sergio Jurado`),
-  meta: [{ name: 'description', content: computed(() => post.value?.description ?? '') }],
-  link: [{ rel: 'canonical', href: `https://senseikatana.com${route.path}` }],
+  description: computed(() => post.value?.description ?? ''),
+  path: route.path,
+  type: 'article',
+  image: postOgImage,
 })
 </script>
 

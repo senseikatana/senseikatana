@@ -2,6 +2,7 @@
 /** Pie del sitio: CTA gigante, marca, copyright, privacidad, redes y vuelta arriba. */
 import { useNow } from 'katanakit-js'
 import {
+  BASED_IN_VALUE,
   CONTACT_EMAIL,
   GITHUB_URL,
   LINKEDIN_URL,
@@ -141,7 +142,7 @@ const { t } = useI18n()
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6">
-        <p class="meta !text-[0.66rem]">SenseiKatana · {{ t('profile.locationShort') }}</p>
+        <p class="meta !text-[0.66rem]">SenseiKatana · {{ BASED_IN_VALUE }}</p>
         <p class="meta !text-[0.66rem]">{{ t('ui.builtIn') }}</p>
       </div>
     </div>

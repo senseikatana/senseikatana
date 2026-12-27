@@ -22,15 +22,10 @@ const tagLabel = computed(() => {
   return tagSlug.value
 })
 
-useHead({
+useSeo({
   title: computed(() => t('pages.blogTag.seoTitle', { tag: tagLabel.value })),
-  meta: [
-    {
-      name: 'description',
-      content: computed(() => t('pages.blogTag.seoDescription', { tag: tagLabel.value })),
-    },
-  ],
-  link: [{ rel: 'canonical', href: `https://senseikatana.com${route.path}` }],
+  description: computed(() => t('pages.blogTag.seoDescription', { tag: tagLabel.value })),
+  path: route.path,
 })
 
 /**

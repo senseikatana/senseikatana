@@ -3,15 +3,10 @@ import { resourceProducts } from '~/data/resources'
 
 const { t } = useI18n()
 
-useHead({
+useSeo({
   title: computed(() => t('pages.resources.products.seoTitle')),
-  meta: [
-    {
-      name: 'description',
-      content: computed(() => t('pages.resources.products.seoDescription')),
-    },
-  ],
-  link: [{ rel: 'canonical', href: 'https://senseikatana.com/resources/products' as const }],
+  description: computed(() => t('pages.resources.products.seoDescription')),
+  path: '/resources/products',
 })
 </script>
 

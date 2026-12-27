@@ -3,15 +3,10 @@ import { secondHandItems, type Platform } from '~/data/resources'
 
 const { t } = useI18n()
 
-useHead({
+useSeo({
   title: computed(() => t('pages.resources.secondHand.seoTitle')),
-  meta: [
-    {
-      name: 'description',
-      content: computed(() => t('pages.resources.secondHand.seoDescription')),
-    },
-  ],
-  link: [{ rel: 'canonical', href: 'https://senseikatana.com/resources/second-hand' as const }],
+  description: computed(() => t('pages.resources.secondHand.seoDescription')),
+  path: '/resources/second-hand',
 })
 
 function platformLabel(platform: Platform): string {

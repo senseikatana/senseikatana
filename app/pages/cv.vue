@@ -7,13 +7,11 @@
 const config = useRuntimeConfig()
 const { t } = useI18n()
 
-useHead({
+useSeo({
   title: computed(() => t('pages.cv.seoTitle')),
-  meta: [
-    { name: 'description', content: computed(() => t('pages.cv.seoDescription')) },
-    { name: 'robots', content: 'noindex, nofollow' },
-  ],
-  link: [{ rel: 'canonical', href: 'https://senseikatana.com/cv' }],
+  description: computed(() => t('pages.cv.seoDescription')),
+  path: '/cv',
+  noIndex: true,
 })
 
 const statusKey = ref('pages.cv.statusChecking')

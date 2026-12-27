@@ -12,10 +12,10 @@ if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-useHead({
+useSeo({
   title: computed(() => `${page.value?.title ?? ''} — Sergio Jurado`),
-  meta: [{ name: 'description', content: computed(() => page.value?.description ?? '') }],
-  link: [{ rel: 'canonical', href: `https://senseikatana.com${route.path}` }],
+  description: computed(() => page.value?.description ?? ''),
+  path: route.path,
 })
 </script>
 

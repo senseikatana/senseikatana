@@ -44,6 +44,12 @@ export const GITHUB_URL = contact.githubUrl
 /** Número de WhatsApp como se muestra al usuario. */
 export const WHATSAPP_DISPLAY = contact.whatsappDisplay
 
+/** Dirección/residencia mostrada en contacto, hero y pie. */
+export const BASED_IN_VALUE = contact.basedInValue
+
+/** Ciudad, para los rótulos cortos (retrato, panel "sobre mí"). */
+export const CITY = contact.city
+
 /**
  * Enlace de WhatsApp con el mensaje ya escrito. `wa.me` abre el chat
  * directo con el número y deja el texto en el campo de mensaje.

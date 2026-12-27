@@ -8,6 +8,13 @@ export default defineNuxtConfig({
   // resuelve los `@import` antes de que Tailwind pueda expandir sus directivas.
   vite: {
     plugins: [tailwindcss()],
+    // Permite acceder al dev server desde los túneles efímeros de Cloudflare
+    // (`*.trycloudflare.com`), que cambian de subdominio en cada arranque. Sin
+    // esto Vite bloquea la petición con "Blocked request. This host ... is not
+    // allowed". El punto inicial cubre cualquier subdominio de trycloudflare.com.
+    server: {
+      allowedHosts: ['.trycloudflare.com'],
+    },
     // DevTools flotante en la esquina inferior izquierda para no tapar los
     // controles de idioma y tema del sitio, fijados abajo a la derecha.
     devtools: {

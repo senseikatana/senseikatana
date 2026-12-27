@@ -1,15 +1,10 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
 
-useHead({
+useSeo({
   title: computed(() => t('pages.works.seoTitle')),
-  meta: [
-    {
-      name: 'description',
-      content: computed(() => t('pages.works.seoDescription')),
-    },
-  ],
-  link: [{ rel: 'canonical', href: 'https://senseikatana.com/works' }],
+  description: computed(() => t('pages.works.seoDescription')),
+  path: '/works',
 })
 
 const { data: works } = await useAsyncData('works', () => fetchWorks(locale.value), {

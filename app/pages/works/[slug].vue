@@ -21,10 +21,12 @@ const total = computed(() => (allWorks.value ?? []).length)
 const previous = computed(() => (allWorks.value ?? [])[index.value - 1])
 const next = computed(() => (allWorks.value ?? [])[index.value + 1])
 
-useHead({
+useSeo({
   title: computed(() => `${work.value?.title ?? ''} — Sergio Jurado`),
-  meta: [{ name: 'description', content: computed(() => work.value?.summary ?? '') }],
-  link: [{ rel: 'canonical', href: `https://senseikatana.com${route.path}` }],
+  description: computed(() => work.value?.summary ?? ''),
+  path: route.path,
+  type: 'article',
+  image: computed(() => rasterOgImage(work.value?.shots?.[0]?.src)),
 })
 </script>
 

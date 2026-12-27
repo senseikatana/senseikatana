@@ -14,7 +14,7 @@
  * Al añadir una entrada basta con añadirla al array correspondiente del JSON:
  * las páginas se encargan de pintar el estado vacío cuando no hay ninguna.
  */
-import data from './resources.json'
+import resource from './resources.json'
 
 export type Platform = 'hotmart' | 'wallapop' | 'vinted' | 'direct' | 'other'
 
@@ -53,10 +53,10 @@ export interface SecondHandItem {
 }
 
 /** Productos de Hotmart recomendados. Vacío = "en pruebas". */
-export const resourceProducts: ResourceProduct[] = data.resourceProducts
+export const resourceProducts: ResourceProduct[] = resource.resourceProducts
 
 /** Material de segunda mano. Vacío = "nada listado ahora mismo". */
-export const secondHandItems: SecondHandItem[] = data.secondHandItems
+export const secondHandItems: SecondHandItem[] = resource.secondHandItems
 
 /** Texto de estado de la lista de productos. */
 export const productListMeta = (count: number) =>

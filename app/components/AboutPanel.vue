@@ -1,5 +1,7 @@
 <script setup lang="ts">
 /** Panel "about" de la portada: retrato, manifiesto y datos clave. */
+import { CITY } from '~/data/contact'
+
 const { manifesto, facts, profile } = useSiteData()
 const { t } = useI18n()
 
@@ -47,7 +49,7 @@ const manifestoWords = computed(() => (manifesto.value[0] ?? '').split(/\s+/).fi
                 class="meta absolute inset-x-5 bottom-5 z-20 flex items-center justify-between gap-3 !text-[0.7rem]"
               >
                 <span>// {{ profile.name }}</span>
-                <span class="text-signal">{{ t('profile.city') }}</span>
+                <span class="text-signal">{{ CITY }}</span>
               </figcaption>
             </figure>
           </div>

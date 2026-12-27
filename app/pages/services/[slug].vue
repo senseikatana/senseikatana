@@ -12,10 +12,10 @@ if (!service.value) {
   throw createError({ statusCode: 404, statusMessage: 'Service not found', fatal: true })
 }
 
-useHead({
+useSeo({
   title: computed(() => `${service.value?.title ?? ''} — Sergio Jurado`),
-  meta: [{ name: 'description', content: computed(() => service.value?.description ?? '') }],
-  link: [{ rel: 'canonical', href: `https://senseikatana.com${route.path}` }],
+  description: computed(() => service.value?.description ?? ''),
+  path: route.path,
 })
 </script>
 

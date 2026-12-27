@@ -5,15 +5,10 @@ const filters = computed(() => dictionary.value.pages.resources.howIChoose.filte
 const steps = computed(() => dictionary.value.pages.resources.howIChoose.steps)
 const checklist = computed(() => dictionary.value.pages.resources.howIChoose.checklist)
 
-useHead({
+useSeo({
   title: computed(() => t('pages.resources.howIChoose.seoTitle')),
-  meta: [
-    {
-      name: 'description',
-      content: computed(() => t('pages.resources.howIChoose.seoDescription')),
-    },
-  ],
-  link: [{ rel: 'canonical', href: 'https://senseikatana.com/resources/how-i-choose' as const }],
+  description: computed(() => t('pages.resources.howIChoose.seoDescription')),
+  path: '/resources/how-i-choose',
 })
 </script>
 

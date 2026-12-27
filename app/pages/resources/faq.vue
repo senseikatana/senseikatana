@@ -3,15 +3,10 @@ const { t, dictionary } = useI18n()
 
 const faqItems = computed(() => dictionary.value.pages.resources.faq.items)
 
-useHead({
+useSeo({
   title: computed(() => t('pages.resources.faq.seoTitle')),
-  meta: [
-    {
-      name: 'description',
-      content: computed(() => t('pages.resources.faq.seoDescription')),
-    },
-  ],
-  link: [{ rel: 'canonical', href: 'https://senseikatana.com/resources/faq' as const }],
+  description: computed(() => t('pages.resources.faq.seoDescription')),
+  path: '/resources/faq',
 })
 </script>
 
