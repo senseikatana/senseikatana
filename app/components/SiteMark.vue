@@ -4,7 +4,9 @@
  *
  * Es monocroma y hereda el color del contexto (`currentColor`), así se tiñe
  * con `text-signal` en el header o con el color del pie sobre fondo oscuro.
- * La construcción exacta vive en `public/brand/logo.svg` (fuente de verdad).
+ * El emblema definitivo (katana + kanjis) vive en
+ * `public/brand/logo-senseikatana-06.png` (fuente de verdad de la marca);
+ * este monograma K se mantiene como mark mínimo para el header/pie.
  */
 const props = withDefaults(defineProps<{ height?: string }>(), { height: 'h-7' })
 </script>

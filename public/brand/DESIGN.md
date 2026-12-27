@@ -1,12 +1,14 @@
 # SenseiKatana — Design System
 
 Marca personal de **Sergio Jurado** (SenseiKatana). Sistema **sobrio y de código**, definido
-íntegramente en **OKLCH**. El monograma **K** (nacido para el dominio katanakami) pasa a ser la
-marca de todo el proyecto, incluido `senseikatana.com`. Paleta de materiales: **Sol Naciente**
-(primario), **Sombra de Acero** (secundario), **Oro Sensei** (acento) y cuatro neutros derivados.
+por un **emblema circular de katana** y una paleta **Tailwind Spec v3 de 9 sombras** por
+familia. Paleta definitiva: **Vermell Base** (principal), **Blau Capsule** (secundario),
+**Groc Senyera** (acento) y **Escala de Grisos** (neutros).
 
-> Fuente de verdad de la marca. Los tokens se exponen como variables CSS en `:root` de
-> `app/assets/css/main.css` (`--primary-color`, `--accent-color`, `--neutral-1…4`, …).
+> Fuente de verdad de la marca: `public/brand/branding-senseikatana-02.jpeg`. Logotipo
+> definitivo: `public/brand/logo-senseikatana-06.png`. Los tokens se exponen como variables
+> CSS en `:root` de `app/assets/css/main.css` (`--vermell-*`, `--blau-*`, `--groc-*`,
+> `--gris-*`) y como utilidades Tailwind (`bg-vermell-500`, `text-gris-900`, …).
 
 ---
 
@@ -14,84 +16,104 @@ marca de todo el proyecto, incluido `senseikatana.com`. Paleta de materiales: **
 
 ### 1.1 Descripción
 
-- **Marca:** monograma **K** (katana) dentro de un **anillo**. Lectura: una K de trazo
-  geométrico y redondeado, con el filo sugerido por el corte diagonal de los brazos.
-- **Estilo:** trazo uniforme con extremos redondeados, sin rellenos complejos ni degradados:
-  escala y se reproduce nítido desde el favicon hasta el cartel.
+- **Marca:** emblema circular de katana. Una katana estilizada ocupa el centro, con un
+  diafragma/iris circular rematando el conjunto. Alrededor, un anillo doble con ocho hojas
+  (cuatro pares) y puntos de remate; en los puntos cardinales, cuatro kanjis — 先生 (sensei),
+  発達 (desarrollo), 刀 (katana) y デザイン (diseño) — con puntos ornamentales.
+- **Estilo:** trazo plano, un solo color (Vermell Base), sin degradados ni rellenos
+  complejos. Escala nítido desde el favicon hasta el cartel.
+- **Formato:** imagen raster definitiva (`logo-senseikatana-06.png`). No hay texto vivo ni
+  fuentes externas: el emblema se sirve como imagen.
 
 ### 1.2 Construcción
 
-Todo el arte vive en un `viewBox="0 0 200 200"` con centro en `(100, 100)`:
-
-- **Anillo:** círculo `r="84"` con `stroke-width="14"`, sin relleno. El hueco interior deja un
-  radio libre de `77`.
-- **Monograma K** (`stroke-width="15"`, `stroke-linecap="round"`, sin relleno):
-  - Fuste (vertical): `M64 50 L64 150`.
-  - Brazo superior: `M74 100 L134 52`.
-  - Brazo inferior: `M74 100 L134 148`.
-
-La K queda centrada en el anillo con un margen interior uniforme de ~5 unidades. No hay texto
-vivo ni fuentes externas: se editan nodos en cualquier editor SVG.
+- **Emblema completo:** círculo exterior (anillo doble + kanjis + hojas + puntos), diámetro
+  de la pieza. El centro lo ocupa la katana y el diafragma.
+- **Marca recortada (icono):** para tamaños pequeños se usa solo el círculo interior
+  (diafragma + katana), recortado a la zona central del emblema.
 
 ### 1.3 Variantes y archivos
 
 | Archivo                            | Uso                                                        |
 | ---------------------------------- | ---------------------------------------------------------- |
-| `public/brand/logo.svg`            | Versión principal (anillo + K) en **Sol Naciente**.        |
-| `public/brand/logo-light.svg`      | Versión positiva (anillo + K) en **Pergamino Claro** (fondos oscuros). |
-| `public/brand/mark.svg`            | Solo la K, **monocroma** (`currentColor`): se tiñe con CSS. |
+| `public/brand/logo-senseikatana-06.png` | Emblema definitivo (Vermell Base) sobre fondo neutro claro. |
+| `public/brand/branding-senseikatana-02.jpeg` | Paleta definitiva (fuente de verdad de color). |
 
-- **Fondo claro:** `logo.svg` (Sol Naciente sobre el fondo del sitio).
-- **Fondo oscuro / foto:** `logo-light.svg` (Pergamino Claro).
-- **Inline / tintable:** `mark.svg` con `color` CSS (p. ej. `color: var(--primary-color)`).
+- **Fondo claro:** `logo-senseikatana-06.png` tal cual.
+- **Fondo oscuro / foto:** variante clara del mismo emblema (los kanjis y el anillo se
+  leen sobre `gris-900`).
 
 ### 1.4 Área de seguridad y tamaños
 
-- **Área de seguridad:** deja un margen de al menos **un grosor de anillo (14 u)** alrededor del
-  círculo. No acerques texto ni bordes a menos de ese margen.
-- **Tamaño mínimo:** marca sola ≥ **24 px**; anillo + K completo ≥ **40 px** de alto.
+- **Área de seguridad:** deja un margen de al menos un radio del anillo exterior alrededor
+  del emblema. No acerques texto ni bordes a menos de ese margen.
+- **Tamaño mínimo:** emblema completo ≥ **40 px** de ancho; para iconos usar el recorte
+  circular interior.
 
 ### 1.5 Usos correctos e incorrectos
 
-- ✅ Monocromo o en un solo color de la paleta; variante clara sobre fondos oscuros.
+- ✅ Emblema en Vermell Base sobre fondos claros; variante clara sobre fondos oscuros.
 - ✅ Mantener la proporción 1:1 (cuadrada). No estirar.
 - ❌ No rotar, ni reflejar, ni cambiar el grosor de trazo.
-- ❌ No añadir sombras, degradados ni contornos; no rellenar el interior del anillo.
-- ❌ No usar la versión roja sobre un fondo del mismo tono (bajo contraste).
+- ❌ No añadir sombras, degradados ni contornos; no recolorar fuera de la paleta.
+- ❌ No usar el emblema sobre un fondo del mismo tono (bajo contraste).
 
 ---
 
-## 2. Paleta — OKLCH
+## 2. Paleta — Tailwind Spec v3 (9 sombras, base 500)
 
-Paleta de **7 colores** en formato **OKLCH** (perceptualmente uniforme). Los nombres de material
-se usan en documentación; las variables semánticas, en código.
+Sistema de **4 familias × 9 sombras (100–900)**. Base = `500`. Los nombres de familia se usan
+en documentación; las variables semánticas, en código. Todas las sombras están en
+`branding-senseikatana-02.jpeg`.
 
-| Variable            | Material          | OKLCH                    | Hex        | Uso                                             |
-| ------------------- | ----------------- | ------------------------ | ---------- | ----------------------------------------------- |
-| `--primary-color`   | **Sol Naciente**  | `oklch(0.623 0.234 20.1)`| `#f42547`  | Marca, CTA, enlaces activos, acentos de color.  |
-| `--secondary-color` | **Sombra de Acero** | `oklch(0.358 0.024 264.2)`| `#363d49` | Textos secundarios, bordes fuertes, pie.        |
-| `--accent-color`    | **Oro Sensei**    | `oklch(0.820 0.139 90.4)`| `#e7c04b`  | Destacados cálidos, etiquetas, badges.          |
-| `--neutral-1`       | **Pergamino Claro** | `oklch(0.916 0.026 102.7)`| `#e6e4d1` | Fondo principal (papel).                        |
-| `--neutral-2`       | **Tatami Suave**  | `oklch(0.891 0.020 67.6)`| `#e4d9cd`  | Superficies elevadas, tarjetas.                 |
-| `--neutral-3`       | **Niebla de Bambú** | `oklch(0.840 0.016 331.1)`| `#d1c7cf` | Bordes, divisores, estados hover.               |
-| `--neutral-4`       | **Tinta Sumi-e**  | `oklch(0.216 0.000 89.9)`| `#1a1a1a`  | Texto principal, botones sólidos.               |
+### 2.1 Vermell Base — Principal (`#FE4D7C`)
 
-### 2.1 Contraste (WCAG)
+Color corporativo e identidad web principal. Marca, CTA, enlaces activos, acentos de color.
 
-- **Tinta Sumi-e sobre Pergamino Claro:** contraste alto (≈ 15:1) → texto principal.
-- **Sol Naciente sobre Pergamino Claro:** ≈ 3.4:1 → adecuado para **texto grande, iconos y
-  elementos de marca**; para texto pequeño usa **Tinta Sumi-e** o **Sombra de Acero**.
-- **Oro Sensei:** solo sobre **Tinta Sumi-e** (≈ 8:1) para texto; sobre fondos claros, úsalo como
+| Sombra | 100 | 200 | 300 | 400 | **500 (BASE)** | 600 | 700 | 800 | 900 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Hex | `#FFF0F3` | `#FED2DC` | `#FEA6BC` | `#FE799B` | **`#FE4D7C`** | `#E42C5D` | `#B81442` | `#8C0A2D` | `#5E031A` |
+
+### 2.2 Blau Capsule — Secundario (`#1A2E4C`)
+
+Confianza, rigor técnico y solidez B2B. Etiquetas, navegación tipo código, detalles secundarios.
+
+| Sombra | 100 | 200 | 300 | 400 | **500 (BASE)** | 600 | 700 | 800 | 900 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Hex | `#E4F0F7` | `#C1D3E6` | `#8EAFD1` | `#4F7FB0` | **`#1A2E4C`** | `#14253F` | `#101D32` | `#0C1525` | `#080E1A` |
+
+### 2.3 Groc Senyera — Acento (`#F5B014`)
+
+Identidad local, luz y chispa tecnológica. Detalles, badges, números destacados, toques cálidos.
+
+| Sombra | 100 | 200 | 300 | 400 | **500 (BASE)** | 600 | 700 | 800 | 900 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Hex | `#FEF6DE` | `#FDE6A6` | `#FBD268` | `#F8C138` | **`#F5B014`** | `#D49308` | `#A67003` | `#7A5001` | `#523400` |
+
+### 2.4 Escala de Grisos — Neutros (`#F3F1EC` → `#0D0D0D`)
+
+Interfaz, textos, fondos y Dark Theme (sin blancos ni negros puros).
+
+| Sombra | 100 | 200 | 300 | 400 | **500 (BASE)** | 600 | 700 | 800 | 900 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Hex | `#F3F1EC` | `#D5D5D3` | `#A6A9AD` | `#6C727D` | **`#374151`** | `#2D3440` | `#22272F` | `#181A1E` | `#0D0D0D` |
+
+### 2.5 Contraste (WCAG)
+
+- **`gris-900` sobre `gris-100`:** contraste alto (≈ 15:1) → texto principal.
+- **`vermell-500` sobre `gris-100`:** adecuado para texto grande, iconos y elementos de
+  marca; para texto pequeño usa `gris-900` o `gris-500`.
+- **`groc-500`:** solo sobre `gris-900` (≈ 8:1) para texto; sobre fondos claros, úsalo como
   acento visual (bordes, rellenos) sin texto pequeño encima.
-- **Blanco sobre Sol Naciente:** ≈ 4.5:1 → válido para botones y CTA.
+- **Blanco sobre `vermell-500`:** válido para botones y CTA.
 
-### 2.2 Uso recomendado
+### 2.6 Uso recomendado
 
-- **Primario (Sol Naciente):** marca, botones principales, estados activos, subrayados. Máximo
-  ~10 % de una vista para no saturar.
-- **Secundario (Sombra de Acero):** cuerpo secundario, tablas, footers, código sobre fondo claro.
-- **Acento (Oro Sensei):** detalles, badges, números destacados, pequeños toques cálidos.
-- **Neutros:** estructura de la interfaz (fondos, tarjetas, bordes, texto).
+- **Primario (Vermell Base):** marca, botones principales, estados activos, subrayados.
+  Máximo ~10 % de una vista para no saturar.
+- **Secundario (Blau Capsule):** cuerpo secundario, tablas, footers, código sobre fondo claro.
+- **Acento (Groc Senyera):** detalles, badges, números destacados, pequeños toques cálidos.
+- **Neutros (Escala de Grisos):** estructura de la interfaz (fondos, tarjetas, bordes, texto).
 
 ---
 
@@ -128,11 +150,11 @@ semánticos existentes.
 
 | Token actual  | Valor sugerido (marca)              |
 | ------------- | ----------------------------------- |
-| `--paper`     | `var(--neutral-1)` (Pergamino Claro)|
-| `--paper-2`   | `var(--neutral-2)` (Tatami Suave)   |
-| `--ink`       | `var(--neutral-4)` (Tinta Sumi-e)   |
-| `--signal`    | `var(--primary-color)` (Sol Naciente)|
-| `--brand`     | `var(--primary-color)`              |
+| `--paper`     | `var(--gris-100)`                   |
+| `--paper-2`   | `var(--gris-200)`                   |
+| `--ink`       | `var(--gris-900)`                   |
+| `--signal`    | `var(--vermell-500)`                |
+| `--brand`     | `var(--vermell-500)`                |
 
 ---
 
@@ -140,9 +162,8 @@ semánticos existentes.
 
 ```
 public/brand/
-  DESIGN.md      # esta ficha (fuente de verdad de la marca)
-  BRAND.md       # ficha anterior (identidad (SK:) original; queda como referencia)
-  logo.svg       # anillo + K — Sol Naciente (fondo claro)
-  logo-light.svg # anillo + K — Pergamino Claro (fondo oscuro)
-  mark.svg       # K monocroma (currentColor), para tintar con CSS
+  DESIGN.md      # esta ficha (fuente de verdad del design system)
+  BRAND.md       # ficha de identidad (emblema y paleta definitivos)
+  branding-senseikatana-02.jpeg   # paleta definitiva
+  logo-senseikatana-06.png        # emblema definitivo
 ```

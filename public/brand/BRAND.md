@@ -1,37 +1,45 @@
 # SenseiKatana — identidad visual
 
-Marca personal de **Sergio Jurado** (SenseiKatana). Sistema sobrio, con lectura de código
-y definido íntegramente en **OKLCH** y **HSLA**: anagrama **`(SK:)`**, primario **verde petróleo**,
-secundario **azul** complementario, acento **terracota** y neutros derivados de esos tres
-tonos (más blanco y negro puros). Tipografía monoespaciada de desarrollador y versiones
-positivas/negativas de todo el arte gráfico.
+Marca personal de **Sergio Jurado** (SenseiKatana). Sistema sobrio y de lectura técnica,
+definido por un **emblema circular de katana** y una paleta **Tailwind de 9 sombras** por
+familia, con base en `500`. Paleta definitiva: **Vermell Base** (principal), **Blau Capsule**
+(secundario), **Groc Senyera** (acento) y **Escala de Grisos** (neutros).
+
+> Fuente de verdad: `public/brand/branding-senseikatana-02.jpeg`. El logotipo definitivo es
+> `public/brand/logo-senseikatana-06.png`.
 
 ## Logotipo
 
-- **Anagrama:** `(.sk)` de SenseiKatana entre paréntesis balanceados `( )`, con los dos
-  puntos `:` alineados a la derecha del monograma. La lectura es la de una anotación de
-  tipo de TypeScript: `(SK:)`.
-- **Construcción:** las letras, los paréntesis y los dos puntos salen de **Lato Black**
-  convertidos a curvas vectoriales. Las letras van en `ink` (fondo claro) o `paper`
-  (fondo oscuro); los paréntesis en `petrol` / `petrol-soft` y los dos puntos en
-  `terracotta` / `terracotta-soft`.
-- **Versión principal clara:** letras en `ink` + paréntesis en `petrol` + dos puntos en
-  `terracotta`.
-- **Versión principal oscura:** letras en `paper` + paréntesis en `petrol-soft` + dos
-  puntos en `terracotta-soft`.
-- **Versiones positivas/negativas:** par con fondo opaco y contraste puro — positivo
-  fondo `white` con marca `black`, negativo fondo `black` con marca `white` — para
-  favicons, tarjetas sociales y usos donde se necesita un bloque cerrado.
-- **Versiones monocromas:** una por cada tono de la paleta, con fondo transparente, para
-  un solo color.
-- **Lockups horizontales:** anagrama `(SK:)` + wordmark `senseikatana` en JetBrains Mono
-  Medium, también vectorizados en variantes light, dark, positive y negative.
-- Los SVG están construidos con **formas vectoriales** (`<path>`), sin texto vivo ni
-  fuentes externas: se pueden editar colores, nodos y tamaños en Figma, Inkscape,
-  Illustrator o cualquier editor SVG. Los PNG son RGBA con fondo transparente, salvo las
-  variantes positive/negative que incluyen su fondo opaco.
+- **Emblema:** katana estilizada en el centro, rodeada por un anillo doble con ocho hojas
+  (cuatro pares) y puntos de remate. Alrededor del anillo, cuatro kanjis en los puntos
+  cardinales — 先生 (sensei) arriba, 発達 (desarrollo) a la derecha, 刀 (katana) abajo y
+  デザイン (diseño) a la izquierda — junto a puntos ornamentales.
+- **Centro:** un diafragma/iris circular dentro de la katana, que remata el emblema.
+- **Color:** el emblema completo se dibuja en el **Vermell Base** (`#FE4D7C`) sobre fondo
+  claro/neutro; es el rojo corporativo e identidad web principal. La marca se sirve como
+  imagen raster (`logo-senseikatana-06.png`) y no como texto vivo ni formas vectoriales.
+- **Fondo:** la variante definitiva se presenta sobre fondo neutro claro (gris `100` de la
+  escala), listo para insertarse en fondos `paper`; para fondos oscuros se aplica la variante
+  clara derivada del mismo emblema.
+- **Uso:** la marca se usa a tamaño legible (emblema completo con kanjis) en el header,
+  footer y piezas de identidad. Para iconos pequeños se usa el emblema recortado al círculo
+  interior (diafragma + katana) en `public/icons/`.
 
-## Paleta — OKLCH
+## Paleta — Tailwind Spec v3 (9 sombras, base 500)
+
+Sistema de **4 familias × 9 sombras (100–900)**. La base de cada familia es la sombra `500`,
+que es la que se usa como color corporativo. Los nombres de familia y su propósito:
+
+| Familia | Base (500) | Propósito |
+| --- | --- | --- |
+| **Vermell Base** | `#FE4D7C` | Color corporativo e identidad web principal. |
+| **Blau Capsule** | `#1A2E4C` | Confianza, rigor técnico y solidez B2B. |
+| **Groc Senyera** | `#F5B014` | Identidad local, luz y chispa tecnológica. |
+| **Escala de Grisos** | `#F3F1EC → #0D0D0D` | Interfaz, textos, fondos y Dark Theme (sin blancos ni negros puros). |
+
+La escala completa está en `branding-senseikatana-02.jpeg` y se expone como variables CSS en
+`:root` de `app/assets/css/main.css` (`--vermell-100…900`, `--blau-100…900`,
+`--groc-100…900`, `--gris-100…900`) y como utilidades Tailwind (`bg-vermell-500`, etc.).
 
 ## Tipografía
 
@@ -42,98 +50,42 @@ Inspirada en el CV de Sergio (`public/cv/cv_sergiojurado.pdf`), que combina etiq
   una lectura de código y desarrollador sin perder jerarquía.
 - **Interfaz, etiquetas y código:** JetBrains Mono (400–500).
 - **Cuerpo de texto:** Instrument Sans (400–600) para lectura cómoda.
-- **Logotipo:** Lato Black convertido a curvas.
-- **Referencia del CV:** Liberation Mono en etiquetas y metadatos, negritas sans para
-  títulos. El logotipo no depende de fuentes instaladas al estar en curvas.
+- **Logotipo:** imagen raster del emblema; no depende de fuentes instaladas.
 
 ## Archivos
 
-Todo en `public/brand/` (el ZIP del brand kit queda pendiente de confirmación y permiso explícito):
+Todo en `public/brand/`:
 
 ```
 public/brand/
   BRAND.md                        # esta ficha
-  brand-sheet.png                 # alias de la vista general positiva
-  brand-sheet-positive.png        # hoja de marca positiva (fondo white)
-  brand-sheet-negative.png        # hoja de marca negativa (fondo black)
-  palette.json                    # paleta y ficha de marca en JSON
-  palette.css                     # variables CSS de la paleta OKLCH
-  sk-mark-light.svg               # anagrama principal para fondo claro
-  sk-mark-dark.svg                # anagrama principal para fondo oscuro
-  sk-mark-positive.svg            # anagrama positivo: fondo white, marca black
-  sk-mark-negative.svg            # anagrama negativo: fondo black, marca white
-  sk-mark-{black,white,ink,ash,stone,sand,paper,petrol,petrol-soft,blue,blue-soft,terracotta,terracotta-soft}.svg
-  sk-lockup-light.svg             # horizontal para fondo claro
-  sk-lockup-dark.svg              # horizontal para fondo oscuro
-  sk-lockup-positive.svg          # horizontal con fondo white
-  sk-lockup-negative.svg          # horizontal con fondo black
-  og-image.svg                    # tarjeta social editable (alias negativa)
-  og-image-positive.svg / .png
-  og-image-negative.svg / .png
-  png/
-    sk-mark-*-512.png             # RGBA transparente (salvo positive/negative)
-    sk-mark-*-1024.png
-    sk-lockup-*-512.png
-    sk-lockup-*-1024.png
-    icon-{brand,negative,positive}-{32,180,192,512}.png
-```
-
-Iconos de sitio en `public/icons/`:
-
-```
-favicon.svg (alias brand) · favicon-brand.svg · favicon-positive.svg · favicon-negative.svg
-favicon-32.png · favicon-192.png · favicon.ico
-apple-touch-icon.png · icon-512.png · icon-positive-512.png · icon-negative-512.png
-favicon-positive-192.png · favicon-negative-192.png
-og-image.png (alias negativa) · og-image-positive.png · og-image-negative.png
-```
-
-Retrato en `public/img/`:
-
-```
-20260418_0958_fotocv_169704.png   # original
-portrait-cutout.png               # recorte transparente B/N
-portrait-circle.png               # recorte circular transparente 720×720
-portrait-circle-720.avif / .webp  # derivados optimizados
-portrait-cutout-479.avif / .webp
+  DESIGN.md                       # design system (tokens y componentes)
+  branding-senseikatana-02.jpeg   # paleta definitiva (fuente de verdad de color)
+  logo-senseikatana-06.png        # emblema definitivo (logotipo final)
 ```
 
 ## Uso
 
-- **Espacio libre:** dejá al menos la altura del paréntesis `(` alrededor del anagrama.
-- **Tamaño mínimo:** 24 px de ancho en pantalla; por debajo usar el icono cuadrado de
-  `public/icons/`. En impresión, 12 mm de ancho.
-- **Contraste:** sobre fondos claros usar `sk-mark-light`; sobre oscuros, `sk-mark-dark`.
-  Para un bloque cerrado, usar `sk-mark-positive` (fondo `white`) o `sk-mark-negative`
-  (fondo `black`). Si el fondo es una foto o color medio, usar una versión monocroma de
-  alto contraste.
-- **Combinación de color:** `petrol` conduce la interfaz y el foco; `blue` ordena
-  etiquetas, navegación tipo código y detalles secundarios; `terracotta` queda como
-  acento puntual (colon del logo, subrayados, cifras). Los neutros derivados sostienen
-  superficies y texto.
-- **No** recolorear fuera de esta paleta OKLCH, no deformar el anagrama, no agregar
-  sombras ni degradados al logotipo, no separar los paréntesis ni los dos puntos de las
-  letras.
-- **Fotografía:** retrato en blanco y negro, recortado sin fondo y presentado en un
-  círculo. La web sirve `portrait-circle-720.avif` / `.webp` (con `portrait-circle.png`
-  como respaldo) y usa el recorte para el hero, About, brand sheets y tarjetas sociales.
-- **Versionado positivo/negativo:** todo el arte gráfico principal (anagrama, lockup,
-  favicon/iconos, hoja de marca y tarjetas OG) tiene su par positiva y negativa.
+- **Espacio libre:** deja al menos el radio del anillo exterior alrededor del emblema.
+- **Tamaño mínimo:** 40 px de ancho en pantalla; por debajo usar el icono de
+  `public/icons/`. En impresión, 15 mm de ancho.
+- **Contraste:** sobre fondos claros usar el emblema en Vermell Base; sobre oscuros, la
+  variante clara del mismo emblema. No recolorear fuera de la paleta definitiva.
+- **Combinación de color:** `vermell-500` conduce la interfaz y el foco; `blau-500` ordena
+  etiquetas, navegación tipo código y detalles secundarios; `groc-500` queda como acento
+  puntual (detalles, badges, cifras). Los grises sostienen superficies y texto.
+- **No** recolorear fuera de esta paleta, no deformar ni estirar el emblema, no añadir
+  sombras ni degradados al logotipo, no separar el anillo, las hojas ni los kanjis.
 
 ## Aplicación actual
 
-- Header, footer y barra de admin usan el componente `src/components/sk-mark.tsx` con la
-  geometría `(SK:)`, adaptado al tema claro/oscuro. El header de escritorio toma la
+- Header, footer y barra de admin usan el emblema definitivo (`logo-senseikatana-06.png`)
+  como imagen, con la variante clara sobre fondo oscuro. El header de escritorio toma la
   navegación tipo código de jonmircha.com (`code-nav` entre corchetes); en pantallas
   chicas es una barra fija abajo con panel desplegable.
-- El hero usa una pantalla partida `paper` / `ink` con tipografía gigante JetBrains Mono,
-  retrato circular en blanco y negro con anillos y marcas de encuadre en `petrol`, stack
-  en formato código y las cifras repartidas entre las dos mitades.
-- La sección About se presenta como una ficha de perfil enmarcada, con barra de los 10
-  tonos de marca, retrato circular, manifiesto, datos y servicios.
-- Tema claro: fondo `paper`, superficies derivadas de `paper`, texto `ink`/`ash`,
-  primario `petrol`, secundario `blue`, acento `terracotta`. Tema oscuro: fondo `ink`,
-  superficies derivadas de `ink`, texto `paper`/`stone`, primario `petrol-soft`,
-  secundario `blue-soft`, acento `terracotta-soft`.
-- `public/icons/og-image.png` usa la tarjeta negativa con retrato circular y paleta
-  OKLCH; `public/icons/og-image-positive.png` es su par positiva.
+- Tema claro: fondo `gris-100`, superficies derivadas, texto `gris-900`, primario
+  `vermell-500`, secundario `blau-500`, acento `groc-500`. Tema oscuro: fondo `gris-900`,
+  superficies derivadas, texto claro, primario/acento con las sombras claras
+  (`vermell-400`, `groc-400`) y secundario `blau-400`.
+- `public/icons/og-image.png` usa el emblema con retrato circular y la paleta definitiva;
+  `public/icons/og-image-positive.png` es su par positiva.

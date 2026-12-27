@@ -1,0 +1,94 @@
+name: Infra · apex DNS
+
+# Smoke-tests the deployed site and, by default, re-deploys `main` to the
+# Cloudflare Pages project that owns the public domain. The custom domain
+# (senseikatana.com) and its TLS are attached to the Pages project in the
+# dashboard, so deploying here is what keeps the canonical origin serving the
+# latest build; this workflow re-applies that deploy and verifies it is live.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only build (no deploy or verification)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-apex
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned by SHA: this job holds a Cloudflare token, so the ref is part of
+      # the trust boundary and must not be a mutable tag.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Check Cloudflare credentials
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit) or CLOUDFLARE_ACCOUNT_ID repository secret."
+            exit 1
+          fi
+          if [ -z "${PAGES_PROJECT_NAME}" ]; then
+            echo "::error::Missing PAGES_PROJECT_NAME repository variable (name of the Cloudflare Pages project to deploy to)."
+            exit 1
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_PROJECT_NAME: ${{ vars.PAGES_PROJECT_NAME }}
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      # Static build: `nuxt generate` emits the prerendered site to
+      # `.output/public`, which is what Cloudflare Pages hosts. `CV_KEY` is the
+      # only build-time env this Nuxt app reads (runtimeConfig.public.cvKey).
+      - name: Build static site
+        run: bun run generate
+        env:
+          CV_KEY: ${{ secrets.CV_KEY }}
+
+      - name: Deploy to Cloudflare Pages
+        if: ${{ inputs.dry_run != true }}
+        run: bunx wrangler@4.145.0 pages deploy .output/public --project-name "$PAGES_PROJECT_NAME" --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_PROJECT_NAME: ${{ vars.PAGES_PROJECT_NAME }}
+
+      - name: Verify canonical origin
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 24); do
+            html=$(curl -s --max-time 10 https://senseikatana.com/ || true)
+            if echo "${html}" | grep -q 'rel="canonical" href="https://senseikatana.com/"'; then
+              echo "canonical apex served after $((i*5))s"
+              break
+            fi
+            [ "$i" = "24" ] && { echo "::error::senseikatana.com is not serving the canonical build"; exit 1; }
+            sleep 5
+          done
+
+          echo "== canonical / www =="
+          curl -s -o /dev/null -w 'apex %{http_code} %{url_effective}\n' --max-time 10 https://senseikatana.com/
+          curl -s -o /dev/null -w 'www  %{http_code} -> %{redirect_url}\n' --max-time 10 https://www.senseikatana.com/
+
+          echo "== routes =="
+          for path in / /works /works/empresaplana /about /services /contact /affiliate /p/privacy; do
+            printf '%-26s %s\n' "${path}" \
+              "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 10 "https://senseikatana.com${path}")"
+          done

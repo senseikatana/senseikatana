@@ -236,26 +236,68 @@
 :root {
   color-scheme: light;
 
-  /* --- Tokens de marca SenseiKatana (paleta íntegra en OKLCH) -------------
-     Fuente de verdad: public/brand/DESIGN.md. La paleta se nombra por
-     materiales (Sol Naciente, Sombra de Acero, Oro Sensei) y se expone como
-     variables semánticas para usar en cualquier componente. */
-  --primary-color: oklch(0.623 0.234 20.1); /* Sol Naciente   — rojo katana */
-  --secondary-color: oklch(0.358 0.024 264.2); /* Sombra de Acero — gris acero */
-  --accent-color: oklch(0.82 0.139 90.4); /* Oro Sensei     — dorado */
-  --neutral-1: oklch(0.916 0.026 102.7); /* Pergamino Claro */
-  --neutral-2: oklch(0.891 0.02 67.6); /* Tatami Suave */
-  --neutral-3: oklch(0.84 0.016 331.1); /* Niebla de Bambú */
-  --neutral-4: oklch(0.216 0 89.9); /* Tinta Sumi-e */
+  /* --- Paleta definitiva SenseiKatana (Tailwind Spec v3, 9 sombras) -------
+     Fuente de verdad: public/brand/branding-senseikatana-02.jpeg.
+     Cuatro familias × 9 sombras (100–900); la base es la sombra 500.
+     Vermell Base (principal) · Blau Capsule (secundario) · Groc Senyera
+     (acento) · Escala de Grisos (neutros, sin blancos ni negros puros). */
+  --vermell-100: #fff0f3;
+  --vermell-200: #fed2dc;
+  --vermell-300: #fea6bc;
+  --vermell-400: #fe799b;
+  --vermell-500: #fe4d7c; /* BASE — principal */
+  --vermell-600: #e42c5d;
+  --vermell-700: #b81442;
+  --vermell-800: #8c0a2d;
+  --vermell-900: #5e031a;
 
-  --paper: #f3f1ec;
-  --paper-2: #e8e5de;
-  --ink: #0d0d0c;
-  --ink-2: #353431;
-  --mute: #66645f;
+  --blau-100: #e4f0f7;
+  --blau-200: #c1d3e6;
+  --blau-300: #8eafd1;
+  --blau-400: #4f7fb0;
+  --blau-500: #1a2e4c; /* BASE — secundario */
+  --blau-600: #14253f;
+  --blau-700: #101d32;
+  --blau-800: #0c1525;
+  --blau-900: #080e1a;
+
+  --groc-100: #fef6de;
+  --groc-200: #fde6a6;
+  --groc-300: #fbd268;
+  --groc-400: #f8c138;
+  --groc-500: #f5b014; /* BASE — acento */
+  --groc-600: #d49308;
+  --groc-700: #a67003;
+  --groc-800: #7a5001;
+  --groc-900: #523400;
+
+  --gris-100: #f3f1ec;
+  --gris-200: #d5d5d3;
+  --gris-300: #a6a9ad;
+  --gris-400: #6c727d;
+  --gris-500: #374151; /* BASE */
+  --gris-600: #2d3440;
+  --gris-700: #22272f;
+  --gris-800: #181a1e;
+  --gris-900: #0d0d0d;
+
+  /* Aliases semánticos de la paleta definitiva */
+  --primary-color: var(--vermell-500);
+  --secondary-color: var(--blau-500);
+  --accent-color: var(--groc-500);
+  --neutral-1: var(--gris-100);
+  --neutral-2: var(--gris-200);
+  --neutral-3: var(--gris-300);
+  --neutral-4: var(--gris-900);
+
+  --paper: var(--gris-100);
+  --paper-2: var(--gris-200);
+  --ink: var(--gris-900);
+  --ink-2: var(--gris-500);
+  --mute: var(--gris-400);
   --line: #0d0d0c21;
   --line-strong: #0d0d0c4d;
-  --signal: #ff4f1a;
+  --signal: var(--vermell-500);
   --header-h: 4.5rem;
   --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
   --radius: clamp(0.75rem, 0.4rem + 1vw, 1.5rem);
@@ -285,11 +327,11 @@
 .dark {
   color-scheme: dark;
 
-  --paper: #0d0d0c;
-  --paper-2: #1a1a18;
-  --ink: #f3f1ec;
-  --ink-2: #cfccc5;
-  --mute: #9b9891;
+  --paper: var(--gris-900);
+  --paper-2: var(--gris-800);
+  --ink: var(--gris-100);
+  --ink-2: var(--gris-200);
+  --mute: var(--gris-400);
   --line: #f3f1ec24;
   --line-strong: #f3f1ec52;
 
@@ -316,11 +358,11 @@
 /* Bloque invertido local (secciones oscuras, footer, showcase): mismo esquema
    que `.on-ink` de Lucenta, tanto en tema claro como oscuro. */
 .on-ink {
-  --paper: #0d0d0c;
-  --paper-2: #1a1a18;
-  --ink: #f3f1ec;
-  --ink-2: #cfccc5;
-  --mute: #9b9891;
+  --paper: var(--gris-900);
+  --paper-2: var(--gris-800);
+  --ink: var(--gris-100);
+  --ink-2: var(--gris-200);
+  --mute: var(--gris-400);
   --line: #f3f1ec24;
   --line-strong: #f3f1ec52;
 
@@ -381,17 +423,57 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
 
-  /* Alias heredados del sistema anterior: se resuelven a la paleta Lucenta
+  /* Alias heredados del sistema anterior: se resuelven a la paleta definitiva
      para que cualquier pieza antigua mantenga contraste y coherencia. */
-  --color-petrol: var(--ink);
-  --color-petrol-soft: var(--ink-2);
-  --color-blue: var(--signal);
-  --color-blue-soft: var(--signal);
-  --color-terracotta: var(--signal);
-  --color-terracotta-soft: var(--signal);
-  --color-sand: var(--paper-2);
-  --color-ash: var(--muted-foreground);
-  --color-stone: var(--muted-foreground);
+  --color-vermell-100: var(--vermell-100);
+  --color-vermell-200: var(--vermell-200);
+  --color-vermell-300: var(--vermell-300);
+  --color-vermell-400: var(--vermell-400);
+  --color-vermell-500: var(--vermell-500);
+  --color-vermell-600: var(--vermell-600);
+  --color-vermell-700: var(--vermell-700);
+  --color-vermell-800: var(--vermell-800);
+  --color-vermell-900: var(--vermell-900);
+
+  --color-blau-100: var(--blau-100);
+  --color-blau-200: var(--blau-200);
+  --color-blau-300: var(--blau-300);
+  --color-blau-400: var(--blau-400);
+  --color-blau-500: var(--blau-500);
+  --color-blau-600: var(--blau-600);
+  --color-blau-700: var(--blau-700);
+  --color-blau-800: var(--blau-800);
+  --color-blau-900: var(--blau-900);
+
+  --color-groc-100: var(--groc-100);
+  --color-groc-200: var(--groc-200);
+  --color-groc-300: var(--groc-300);
+  --color-groc-400: var(--groc-400);
+  --color-groc-500: var(--groc-500);
+  --color-groc-600: var(--groc-600);
+  --color-groc-700: var(--groc-700);
+  --color-groc-800: var(--groc-800);
+  --color-groc-900: var(--groc-900);
+
+  --color-gris-100: var(--gris-100);
+  --color-gris-200: var(--gris-200);
+  --color-gris-300: var(--gris-300);
+  --color-gris-400: var(--gris-400);
+  --color-gris-500: var(--gris-500);
+  --color-gris-600: var(--gris-600);
+  --color-gris-700: var(--gris-700);
+  --color-gris-800: var(--gris-800);
+  --color-gris-900: var(--gris-900);
+
+  --color-petrol: var(--vermell-500);
+  --color-petrol-soft: var(--vermell-300);
+  --color-blue: var(--blau-500);
+  --color-blue-soft: var(--blau-300);
+  --color-terracotta: var(--groc-500);
+  --color-terracotta-soft: var(--groc-300);
+  --color-sand: var(--gris-200);
+  --color-ash: var(--gris-400);
+  --color-stone: var(--gris-300);
 }
 
 /* ---------------------------------------------------------------------------
@@ -2007,16 +2089,20 @@
   .blog-hero-overlay {
     background: linear-gradient(
       180deg,
-      rgb(13 13 12 / 66%) 0%,
-      rgb(13 13 12 / 32%) 34%,
-      rgb(13 13 12 / 26%) 56%,
-      rgb(13 13 12 / 82%) 100%
+      rgb(13 13 12 / 82%) 0%,
+      rgb(13 13 12 / 58%) 34%,
+      rgb(13 13 12 / 52%) 56%,
+      rgb(13 13 12 / 92%) 100%
     );
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .blog-hero-overlay {
-      background: rgb(13 13 12 / 55%);
+      background: rgb(13 13 12 / 72%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
   }
 
