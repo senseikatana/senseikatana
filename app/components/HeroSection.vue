@@ -13,7 +13,7 @@ const { t, locale, localePath } = useI18n()
     data-page-hero
     data-header-tone="light"
     aria-labelledby="hero-title"
-    class="relative isolate overflow-hidden bg-paper"
+    class="relative isolate flex min-h-[clamp(32rem,78svh,52rem)] items-center overflow-hidden bg-paper"
   >
     <div aria-hidden="true" class="hero-cover" />
 

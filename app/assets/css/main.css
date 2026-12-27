@@ -1993,6 +1993,16 @@
     background-repeat: no-repeat;
     background-position: right center;
     background-size: 88% auto;
+    /* Los bordes superior e inferior se desvanecen para que la ilustración
+       se funda con el fondo (negro o blanco) en lugar de cortarse en seco. */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 14%,
+      #000 58%,
+      transparent 92%
+    );
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 58%, transparent 92%);
   }
 
   .hero-cover::after {
