@@ -9,7 +9,7 @@ year: '2026'
 role: 'Architecture & full-stack development'
 client: 'ERP-Lite · ERP / operations'
 category: 'ERP / operations'
-sortOrder: 2
+sortOrder: 5
 featured: true
 sections:
   - title: 'the challenge'

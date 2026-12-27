@@ -19,7 +19,7 @@ year: '2026'
 role: Diseño técnico e implementación fullstack
 client: Empresa Plana · transporte y logística
 category: transporte y logística
-sortOrder: 1
+sortOrder: 4
 featured: true
 sections:
 - title: el reto

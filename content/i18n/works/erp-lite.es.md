@@ -19,7 +19,7 @@ year: '2026'
 role: Arquitectura y desarrollo fullstack
 client: ERP-Lite · ERP / operaciones
 category: ERP / operaciones
-sortOrder: 2
+sortOrder: 5
 featured: true
 sections:
 - title: el reto

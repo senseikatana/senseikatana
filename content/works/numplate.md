@@ -1,37 +1,42 @@
 ---
-title: 'Plate Numerology'
-summary: 'Numerology plate generator, built as a side project.'
-description: 'Numerology plate generator, built as a side project.'
-tags: ['side project', 'typescript', 'open source']
-liveUrl: ''
+title: 'NumPlate'
+summary: 'Spanish plate numerology calculator: type a plate (4 numbers + 3 letters) and read its number at a glance.'
+description: 'Spanish plate numerology calculator: type a plate (4 numbers + 3 letters) and read its number at a glance.'
+tags: ['astro', 'typescript', 'cloudflare', 'calculator']
+liveUrl: 'https://numplate.senseikatana.com'
 sourceUrl: 'https://github.com/senseikatana/numplate'
 year: '2026'
 role: 'Build'
-client: 'Personal project'
-category: ''
-sortOrder: 6
-featured: false
+client: 'Plate calculator'
+category: 'Side project / tool'
+sortOrder: 3
+featured: true
 sections:
   - title: 'the brief'
-    body: 'A numerology plate generator built for the fun of shipping something small from start to finish.'
+    body: 'A simple calculator for reading the number of a Spanish plate from its four numbers and three letters.'
   - title: 'the challenge'
-    body: 'A small experiment in turning a playful idea into a working generator without over-engineering it.'
+    body: 'Turning a playful idea into a clear, fast tool without adding more interface than it needs.'
   - title: 'the approach'
-    body: 'A focused side project with a small domain model and a simple interface, built to stay maintainable.'
+    body: 'A small domain model, one direct input and a result you can read at a glance.'
   - title: 'the outcome'
-    body: 'A working generator released as an open-source side project.'
+    body: 'NumPlate is live at numplate.senseikatana.com and open source on GitHub.'
 shots: []
 ---
 
 ## Context
 
-Plate Numerology is a side project: a numerology plate generator built for the fun of shipping something small from start to finish.
+NumPlate is a numerology calculator for Spanish plates: four numbers and three letters go in, and the plate's number comes out.
 
 ## Decision
 
-Keep the scope narrow, the domain model explicit and the interface direct. Side projects are a good place to test whether a small idea can stay small.
+Keep the scope narrow, the domain model explicit and the interface direct. A side project is a good place to test whether a small idea can stay small.
 
 ## Technical details
 
-- TypeScript implementation.
-- Open source, maintained on GitHub.
+- Astro front end built and deployed for production.
+- TypeScript implementation, open source on GitHub.
+- Live at [numplate.senseikatana.com](https://numplate.senseikatana.com).
+
+## What I learned
+
+The fastest tools are the ones that ask for one thing and answer immediately.

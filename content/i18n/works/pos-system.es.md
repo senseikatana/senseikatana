@@ -19,7 +19,7 @@ year: '2026'
 role: Arquitectura y desarrollo fullstack
 client: POS System · retail / punto de venta
 category: retail / punto de venta
-sortOrder: 3
+sortOrder: 6
 featured: true
 sections:
 - title: el reto

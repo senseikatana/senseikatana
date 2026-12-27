@@ -1,6 +1,6 @@
 <script setup lang="ts">
-/** Hero de la portada: presentación, retrato, stack, oficios y cifras. */
-const { profile, stats, techChips, craftChips } = useSiteData()
+/** Hero de la portada: presentación, retrato y cifras. */
+const { profile, stats } = useSiteData()
 const { t } = useI18n()
 
 const mx = ref(0)
@@ -42,11 +42,11 @@ const isNumeric = (value: string) => /^\d+$/.test(value)
           <span aria-hidden="true" class="size-2 rounded-full bg-signal"></span>
           {{ profile.availability }}
         </p>
-        <p class="meta">{{ profile.brand }} · @senseikatana · Cambrils · Tarragona</p>
+        <p class="meta">@senseikatana · Cambrils · Tarragona</p>
       </div>
 
       <div
-        class="mt-10 grid gap-x-10 gap-y-10 sm:mt-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(17rem,22rem)] lg:items-center lg:gap-x-14"
+        class="mt-10 grid gap-x-10 gap-y-10 sm:mt-12 md:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)] md:items-center md:gap-x-12 lg:grid-cols-[minmax(0,1fr)_minmax(25rem,31rem)] lg:gap-x-16"
       >
         <div class="rise min-w-0">
           <h1 id="hero-title" class="display hero-title">
@@ -82,7 +82,7 @@ const isNumeric = (value: string) => /^\d+$/.test(value)
         </div>
 
         <div
-          class="hero-visual relative mx-auto w-full max-w-[20rem] self-start sm:max-w-[23rem] lg:mx-0 lg:max-w-none lg:justify-self-end"
+          class="hero-visual relative hidden w-full self-start md:mx-0 md:block md:max-w-none md:justify-self-end"
           :style="visualStyle"
         >
           <figure
@@ -90,7 +90,7 @@ const isNumeric = (value: string) => /^\d+$/.test(value)
           >
             <div aria-hidden="true" class="hero-grid absolute inset-0"></div>
             <picture
-              class="relative z-10 flex h-full w-full items-center justify-center p-6 sm:p-8"
+              class="relative z-10 flex h-full w-full items-center justify-center p-4 sm:p-6"
             >
               <source type="image/avif" srcset="/img/portrait-circle-720.avif" />
               <source type="image/webp" srcset="/img/portrait-circle-720.webp" />
@@ -117,29 +117,8 @@ const isNumeric = (value: string) => /^\d+$/.test(value)
         </div>
       </div>
 
-      <div class="mt-10 grid gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] sm:mt-12">
-        <section
-          class="rounded-[var(--radius)] border border-line bg-paper-2 p-5 sm:p-6"
-          :aria-label="t('ui.stack')"
-        >
-          <p class="meta mb-4">{{ t('ui.stack') }}</p>
-          <ul :aria-label="t('ui.stack')" class="flex flex-wrap gap-2">
-            <li v-for="chip in techChips" :key="chip" class="chip chip-code">{{ chip }}</li>
-          </ul>
-        </section>
-        <section
-          class="rounded-[var(--radius)] border border-line bg-paper-2 p-5 sm:p-6"
-          :aria-label="t('ui.craft')"
-        >
-          <p class="meta mb-4">{{ t('ui.craft') }}</p>
-          <ul :aria-label="t('ui.craft')" class="flex flex-wrap gap-2">
-            <li v-for="chip in craftChips" :key="chip" class="chip chip-craft">{{ chip }}</li>
-          </ul>
-        </section>
-      </div>
-
       <dl
-        class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius)] border border-line bg-line sm:mt-6 md:grid-cols-4"
+        class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius)] border border-line bg-line sm:mt-12 md:grid-cols-4"
       >
         <div
           v-for="(stat, index) in stats"

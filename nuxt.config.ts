@@ -29,6 +29,11 @@ export default defineNuxtConfig({
     '/affiliate': { redirect: { to: '/resources', statusCode: 301 } },
     '/affiliate/why': { redirect: { to: '/resources/how-i-choose', statusCode: 301 } },
     '/affiliate/**': { redirect: { to: '/resources/**', statusCode: 301 } },
+    // Equivalentes a `public/_redirects` para servidores Nitro/Node, donde el
+    // hosting estático de Cloudflare Pages no lee ese archivo.
+    '/work': { redirect: { to: '/works', statusCode: 301 } },
+    '/work/**': { redirect: { to: '/works/**', statusCode: 301 } },
+    '/privacy': { redirect: { to: '/p/privacy', statusCode: 301 } },
   },
   app: {
     head: {

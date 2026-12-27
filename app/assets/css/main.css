@@ -1082,6 +1082,112 @@
     }
   }
 
+  /* --- Proyectos apilados en la portada ------------------------------------ */
+  .stack-card {
+    position: relative;
+    aspect-ratio: 4 / 5;
+  }
+
+  @media (width >= 48rem) {
+    .stack-card {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  .stack-inner {
+    color: #fff;
+    height: 100%;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .stack-overlay {
+    color: #fff;
+    background: linear-gradient(
+      180deg,
+      rgb(13 13 12 / 78%) 0%,
+      rgb(13 13 12 / 42%) 34%,
+      rgb(13 13 12 / 68%) 62%,
+      rgb(13 13 12 / 94%) 100%
+    );
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1.1rem, 2.6vw, 2.5rem);
+    display: flex;
+    position: absolute;
+    inset: 0;
+  }
+
+  .stack-index {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 1.4rem + 3.2vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.8;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+    gap: 0.15em;
+  }
+
+  .stack-index span {
+    font-family: var(--font-mono);
+    font-size: 0.24em;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: rgb(255 255 255 / 70%);
+  }
+
+  .stack-arrow {
+    color: #0d0d0c;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .group:hover .stack-arrow {
+    background: var(--signal);
+    transform: rotate(45deg);
+  }
+
+  /* --- Cita de principios -------------------------------------------------- */
+  .quote-mark {
+    height: 0.5em;
+    color: var(--signal);
+    font-size: clamp(7rem, 5rem + 10vw, 16rem);
+    line-height: 0.7;
+  }
+
+  .quote {
+    font-family: var(--font-display);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    font-size: clamp(1.6rem, 0.9rem + 2vw, 3rem);
+    font-weight: 700;
+    line-height: 1.08;
+  }
+
+  /* --- Entradas del diario en la portada ----------------------------------- */
+  .entry-link {
+    color: inherit;
+  }
+
+  .entry-media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .entry-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    font-size: clamp(1.15rem, 1rem + 0.5vw, 1.5rem);
+    text-wrap: balance;
+  }
+
   /* --- Cabecera fija y menú a pantalla completa --------------------------- */
   .site-header {
     --fg: #0d0d0c;
@@ -1485,25 +1591,6 @@
     font-weight: 800;
     letter-spacing: -0.05em;
     line-height: 0.85;
-  }
-
-  .work-cover-mark {
-    width: clamp(2.4rem, 5vw, 3.6rem);
-    aspect-ratio: 1;
-    border-radius: 999px;
-    background: var(--signal);
-    box-shadow: inset -0.28em 0 0 0 currentColor;
-    transform: rotate(-18deg);
-  }
-
-  .work-cover[data-variant='2'] .work-cover-mark {
-    background: var(--signal);
-    color: #0d0d0c;
-  }
-
-  .work-cover[data-variant='1'] .work-cover-mark {
-    background: #f3f1ec;
-    color: #0d0d0c;
   }
 
   .work-cover-title {

@@ -2,14 +2,14 @@
 title: 'KatanaKit JS'
 summary: 'Framework-agnostic TypeScript service toolkit built on hexagonal architecture, with safe results and adapter subpath exports.'
 description: 'Framework-agnostic TypeScript service toolkit built on hexagonal architecture, with safe results and adapter subpath exports.'
-tags: ['typescript', 'bun', 'architecture', 'open source']
-liveUrl: ''
+tags: ['typescript', 'bun', 'architecture', 'open source', 'npm']
+liveUrl: https://www.npmjs.com/package/katanakit-js
 sourceUrl: 'https://github.com/senseikatana/katanakit-js'
 year: '2026'
 role: 'Author & maintainer'
 client: 'Open source · KatanaKit'
 category: 'KatanaKit'
-sortOrder: 4
+sortOrder: 7
 featured: false
 sections:
   - title: 'the brief'

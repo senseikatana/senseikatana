@@ -40,7 +40,6 @@ const variant = computed(() => String(props.index % 4))
         <div aria-hidden="true" class="work-cover-grid"></div>
         <div class="work-cover-head">
           <span class="work-cover-index">{{ order }}</span>
-          <span aria-hidden="true" class="work-cover-mark"></span>
         </div>
         <div class="relative z-[1] flex items-end justify-between gap-4">
           <div>

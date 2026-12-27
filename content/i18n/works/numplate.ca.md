@@ -1,39 +1,37 @@
 ---
 locale: ca
 slug: numplate
-title: Numerologia de matrícules
-summary: Generador de numerologia de matrícules, fet com a projecte paral·lel.
-description: Generador de numerologia de matrícules, fet com a projecte paral·lel.
+title: NumPlate
+summary: 'Calculadora de numerologia de matrícules espanyoles: escriu una matrícula (4 números + 3 lletres) i descobreix el seu número d’un cop d’ull.'
+description: 'Calculadora de numerologia de matrícules espanyoles: escriu una matrícula (4 números + 3 lletres) i descobreix el seu número d’un cop d’ull.'
 tags:
-- side project
+- astro
 - typescript
-- open source
-liveUrl: ''
+- cloudflare
+- calculator
+liveUrl: https://numplate.senseikatana.com
 sourceUrl: https://github.com/senseikatana/numplate
 year: '2026'
 role: Desenvolupament
-client: Projecte personal
-category: ''
-sortOrder: 6
-featured: false
+client: Calculadora de matrícules
+category: Projecte personal / eina
+sortOrder: 3
+featured: true
 sections:
 - title: l’encàrrec
-  body: Un generador de numerologia de matrícules fet pel gust de publicar alguna
-    cosa petita de cap a fi.
+  body: Una calculadora senzilla per llegir el número d’una matrícula espanyola a partir dels seus quatre números i tres lletres.
 - title: el repte
-  body: Un petit experiment per convertir una idea lúdica en un generador funcional
-    sense sobreenginyeria.
+  body: Convertir una idea lúdica en una eina clara i ràpida, sense afegir més interfície de la necessària.
 - title: l’enfocament
-  body: Un projecte paral·lel enfocat, amb un model de domini petit i una interfície
-    senzilla, construït per continuar sent mantenible.
+  body: Un model de domini petit, una entrada directa i un resultat llegible d’un cop d’ull.
 - title: el resultat
-  body: Un generador funcional publicat com a projecte paral·lel de codi obert.
+  body: NumPlate és en producció a numplate.senseikatana.com i publicada com a codi obert a GitHub.
 shots: []
 ---
 
 ## Context
 
-Numerologia de matrícules és un projecte paral·lel: un generador de numerologia de matrícules fet pel gust de publicar alguna cosa petita de cap a fi.
+NumPlate és una calculadora de numerologia per a matrícules espanyoles: hi entren quatre números i tres lletres, i en surt el número de la matrícula.
 
 ## Decisió
 
@@ -41,5 +39,10 @@ Mantenir l’abast estret, el model de domini explícit i la interfície directa
 
 ## Detalls tècnics
 
-- Implementació en TypeScript.
-- Codi obert, mantingut a GitHub.
+- Front end en Astro construït i desplegat per a producció.
+- Implementació en TypeScript, codi obert a GitHub.
+- En producció a [numplate.senseikatana.com](https://numplate.senseikatana.com).
+
+## Què vaig aprendre
+
+Les eines més ràpides són les que demanen una sola cosa i responen a l’instant.

@@ -9,7 +9,7 @@ year: '2026'
 role: 'Technical design & full-stack implementation'
 client: 'Empresa Plana · transport and logistics'
 category: 'transport and logistics'
-sortOrder: 1
+sortOrder: 4
 featured: true
 sections:
   - title: 'the challenge'

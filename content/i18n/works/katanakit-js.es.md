@@ -12,13 +12,14 @@ tags:
 - bun
 - architecture
 - open source
-liveUrl: ''
+- npm
+liveUrl: https://www.npmjs.com/package/katanakit-js
 sourceUrl: https://github.com/senseikatana/katanakit-js
 year: '2026'
 role: Autor y mantenedor
 client: Código abierto · KatanaKit
 category: KatanaKit
-sortOrder: 4
+sortOrder: 7
 featured: false
 sections:
 - title: el encargo

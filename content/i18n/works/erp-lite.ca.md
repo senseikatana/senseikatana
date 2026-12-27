@@ -19,7 +19,7 @@ year: '2026'
 role: Arquitectura i desenvolupament fullstack
 client: ERP-Lite · ERP / operacions
 category: ERP / operacions
-sortOrder: 2
+sortOrder: 5
 featured: true
 sections:
 - title: el repte

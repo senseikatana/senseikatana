@@ -277,9 +277,9 @@
   },
   "sections": {
     "work": {
-      "kicker": "selected work",
-      "title": "Six things I made, and what they changed.",
-      "meta": "2021 — 2026 · software for operations",
+      "kicker": "recent projects",
+      "title": "Three live products, built end to end.",
+      "meta": "2026 · AI tools, tournaments and calculators",
       "all": "all works · project pages"
     },
     "services": {
@@ -339,6 +339,18 @@
         "mailSubject": "Project enquiry for Sergio Jurado",
         "directGreeting": "Hi Sergio, I'm {name}."
       }
+    },
+    "about": {
+      "cta": "More about me"
+    },
+    "proof": {
+      "kicker": "principles",
+      "title": "Reliability, in plain sight."
+    },
+    "journal": {
+      "kicker": "journal",
+      "title": "Notes from the workshop.",
+      "all": "Read the journal"
     }
   },
   "common": {

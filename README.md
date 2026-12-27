@@ -2,6 +2,18 @@
 
 Look at the [Nuxt Content documentation](https://content.nuxt.com) to learn more.
 
+## Proyectos
+
+Aplicaciones en producción bajo `senseikatana.com`. Son proyectos independientes
+(no viven en este repositorio), están hechos con **Astro** y funcionan hoy; se
+mantienen como candidatos a mejoras de rendimiento, diseño y accesibilidad.
+
+| Proyecto  | URL                                | Stack | Notas                                                |
+| --------- | ---------------------------------- | ----- | ---------------------------------------------------- |
+| Mi Suite  | https://suite.senseikatana.com     | Astro | Suite de herramientas de IA; requiere iniciar sesión |
+| EightBull | https://eightbull.senseikatana.com | Astro | Torneos con premios en USDC                          |
+| NumPlate  | https://numplate.senseikatana.com  | Astro | Calculadora de numerología de matrículas españolas   |
+
 ## Setup
 
 Make sure to install dependencies:
@@ -83,6 +95,18 @@ bun run typecheck   # vue-tsc sobre los tipos generados por Nuxt
 bun run lint        # eslint
 bun run format      # prettier
 ```
+
+## Versiones y despliegue
+
+```bash
+bun run release         # analiza los commits y prepara la siguiente versión
+bun run release:publish # publica la release en GitHub
+bun run release:check   # comprueba package, changelog, tag y release
+```
+
+La configuración de despliegue estático vive en `public/_headers`, `public/_redirects`
+y `public/robots.txt`; las redirecciones también están en `routeRules` de
+`nuxt.config.ts`. La identidad de marca de referencia está en `public/brand/BRAND.md`.
 
 ## Tailwind CSS
 

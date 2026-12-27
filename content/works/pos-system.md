@@ -9,7 +9,7 @@ year: '2026'
 role: 'Architecture & full-stack development'
 client: 'POS System · retail / point of sale'
 category: 'retail / point of sale'
-sortOrder: 3
+sortOrder: 6
 featured: true
 sections:
   - title: 'the challenge'

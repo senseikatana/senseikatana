@@ -15,7 +15,7 @@ year: '2026'
 role: Desarrollo
 client: Código abierto · herramienta personal
 category: herramienta personal
-sortOrder: 5
+sortOrder: 8
 featured: false
 sections:
 - title: el reto

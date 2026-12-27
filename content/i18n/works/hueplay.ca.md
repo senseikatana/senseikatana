@@ -15,7 +15,7 @@ year: '2026'
 role: Desenvolupament
 client: Codi obert · eina personal
 category: eina personal
-sortOrder: 5
+sortOrder: 8
 featured: false
 sections:
 - title: el repte

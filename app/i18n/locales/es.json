@@ -277,9 +277,9 @@
   },
   "sections": {
     "work": {
-      "kicker": "trabajo seleccionado",
-      "title": "Seis cosas que hice, y qué cambió.",
-      "meta": "2021 — 2026 · software para operaciones",
+      "kicker": "proyectos recientes",
+      "title": "Tres productos en producción, de principio a fin.",
+      "meta": "2026 · herramientas de IA, torneos y calculadoras",
       "all": "todos los proyectos · páginas de proyecto"
     },
     "services": {
@@ -339,6 +339,18 @@
         "mailSubject": "Consulta de proyecto para Sergio Jurado",
         "directGreeting": "Hola Sergio, soy {name}."
       }
+    },
+    "about": {
+      "cta": "Más sobre mí"
+    },
+    "proof": {
+      "kicker": "principios",
+      "title": "Fiabilidad, a la vista."
+    },
+    "journal": {
+      "kicker": "diario",
+      "title": "Notas desde el taller.",
+      "all": "Leer el diario"
     }
   },
   "common": {

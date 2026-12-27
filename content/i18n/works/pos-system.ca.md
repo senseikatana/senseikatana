@@ -19,7 +19,7 @@ year: '2026'
 role: Arquitectura i desenvolupament fullstack
 client: POS System · retail / punt de venda
 category: retail / punt de venda
-sortOrder: 3
+sortOrder: 6
 featured: true
 sections:
 - title: el repte

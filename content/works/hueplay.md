@@ -9,7 +9,7 @@ year: '2026'
 role: 'Build'
 client: 'Open source · personal tool'
 category: 'personal tool'
-sortOrder: 5
+sortOrder: 8
 featured: false
 sections:
   - title: 'the challenge'

@@ -1,39 +1,37 @@
 ---
 locale: es
 slug: numplate
-title: Numerología de matrículas
-summary: Generador de numerología de matrículas, hecho como proyecto paralelo.
-description: Generador de numerología de matrículas, hecho como proyecto paralelo.
+title: NumPlate
+summary: 'Calculadora de numerología de matrículas españolas: escribe una matrícula (4 números + 3 letras) y descubre su número de un vistazo.'
+description: 'Calculadora de numerología de matrículas españolas: escribe una matrícula (4 números + 3 letras) y descubre su número de un vistazo.'
 tags:
-- side project
+- astro
 - typescript
-- open source
-liveUrl: ''
+- cloudflare
+- calculator
+liveUrl: https://numplate.senseikatana.com
 sourceUrl: https://github.com/senseikatana/numplate
 year: '2026'
 role: Desarrollo
-client: Proyecto personal
-category: ''
-sortOrder: 6
-featured: false
+client: Calculadora de matrículas
+category: Proyecto personal / herramienta
+sortOrder: 3
+featured: true
 sections:
 - title: el encargo
-  body: Un generador de numerología de matrículas hecho por el gusto de publicar algo
-    pequeño de principio a fin.
+  body: Una calculadora sencilla para leer el número de una matrícula española a partir de sus cuatro números y tres letras.
 - title: el reto
-  body: Un pequeño experimento para convertir una idea lúdica en un generador funcional
-    sin sobreingeniería.
+  body: Convertir una idea lúdica en una herramienta clara y rápida, sin añadir más interfaz de la necesaria.
 - title: el enfoque
-  body: Un proyecto paralelo enfocado, con un modelo de dominio pequeño y una interfaz
-    sencilla, construido para seguir siendo mantenible.
+  body: Un modelo de dominio pequeño, una entrada directa y un resultado legible de un vistazo.
 - title: el resultado
-  body: Un generador funcional publicado como proyecto paralelo de código abierto.
+  body: NumPlate está en producción en numplate.senseikatana.com y publicada como código abierto en GitHub.
 shots: []
 ---
 
 ## Contexto
 
-Numerología de matrículas es un proyecto paralelo: un generador de numerología de matrículas hecho por el gusto de publicar algo pequeño de principio a fin.
+NumPlate es una calculadora de numerología para matrículas españolas: entran cuatro números y tres letras, y sale el número de la matrícula.
 
 ## Decisión
 
@@ -41,5 +39,10 @@ Mantener el alcance estrecho, el modelo de dominio explícito y la interfaz dire
 
 ## Detalles técnicos
 
-- Implementación en TypeScript.
-- Código abierto, mantenido en GitHub.
+- Front end en Astro construido y desplegado para producción.
+- Implementación en TypeScript, código abierto en GitHub.
+- En producción en [numplate.senseikatana.com](https://numplate.senseikatana.com).
+
+## Qué aprendí
+
+Las herramientas más rápidas son las que piden una sola cosa y responden al momento.

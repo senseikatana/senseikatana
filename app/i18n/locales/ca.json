@@ -277,9 +277,9 @@
   },
   "sections": {
     "work": {
-      "kicker": "treball seleccionat",
-      "title": "Sis coses que he fet, i què ha canviat.",
-      "meta": "2021 — 2026 · software per a operacions",
+      "kicker": "projectes recents",
+      "title": "Tres productes en producció, de principi a fi.",
+      "meta": "2026 · eines d’IA, tornejos i calculadores",
       "all": "tots els projectes · pàgines de projecte"
     },
     "services": {
@@ -339,6 +339,18 @@
         "mailSubject": "Consulta de projecte per a Sergio Jurado",
         "directGreeting": "Hola Sergio, soc {name}."
       }
+    },
+    "about": {
+      "cta": "Més sobre mi"
+    },
+    "proof": {
+      "kicker": "principis",
+      "title": "Fiabilitat, a la vista."
+    },
+    "journal": {
+      "kicker": "diari",
+      "title": "Notes des del taller.",
+      "all": "Llegir el diari"
     }
   },
   "common": {

@@ -19,7 +19,7 @@ year: '2026'
 role: Disseny tècnic i implementació fullstack
 client: Empresa Plana · transport i logística
 category: transport i logística
-sortOrder: 1
+sortOrder: 4
 featured: true
 sections:
 - title: el repte

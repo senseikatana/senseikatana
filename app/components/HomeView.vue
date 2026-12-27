@@ -4,7 +4,9 @@
  * traducidas (`/es`, `/ca`).
  */
 const { t, locale } = useI18n()
-const { techChips } = useSiteData()
+
+/** Proyectos nuevos que se muestran apilados en la portada. */
+const HOME_WORK_SLUGS = new Set(['mi-suite', 'eightbull', 'numplate'])
 
 const { data: works } = await useAsyncData('home-works', () => fetchWorks(locale.value), {
   watch: [locale],
@@ -12,6 +14,15 @@ const { data: works } = await useAsyncData('home-works', () => fetchWorks(locale
 const { data: services } = await useAsyncData('home-services', () => fetchServices(locale.value), {
   watch: [locale],
 })
+const { data: posts } = await useAsyncData('home-journal', () => fetchBlogPosts(locale.value), {
+  watch: [locale],
+})
+
+const homeWorks = computed(() =>
+  (works.value ?? []).filter((work) =>
+    HOME_WORK_SLUGS.has(work.path.split('/').filter(Boolean).pop() ?? ''),
+  ),
+)
 </script>
 
 <template>
@@ -21,24 +32,7 @@ const { data: services } = await useAsyncData('home-services', () => fetchServic
 
     <HeroSection />
 
-    <!-- Cinta infinita con las tecnologías del stack. -->
-    <div aria-hidden="true" class="marquee border-y border-line bg-paper-2" data-marquee>
-      <div class="marquee-track" data-marquee-track>
-        <div
-          v-for="copy in 2"
-          :key="copy"
-          class="flex shrink-0 items-center"
-          :class="copy === 2 ? 'motion-reduce:hidden' : undefined"
-        >
-          <span v-for="chip in techChips" :key="`${copy}-${chip}`" class="marquee-item !py-4">
-            <span class="display display-sm !tracking-[-0.03em]">{{ chip }}</span>
-            <span class="size-2 shrink-0 rounded-full bg-signal"></span>
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <section id="work" aria-labelledby="work-title" class="section">
+    <section id="work" aria-labelledby="work-title" class="section pb-0">
       <div class="page-shell">
         <div
           class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-line pb-7"
@@ -66,11 +60,19 @@ const { data: services } = await useAsyncData('home-services', () => fetchServic
           </div>
         </div>
 
-        <div class="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          <WorkCard v-for="(work, index) in works" :key="work.path" :work="work" :index="index" />
+        <div class="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-[clamp(1rem,2vw,1.5rem)]">
+          <StackWorkCard
+            v-for="(work, index) in homeWorks"
+            :key="work.path"
+            :work="work"
+            :index="index"
+            :total="homeWorks.length"
+          />
         </div>
       </div>
     </section>
+
+    <ManifestoSection />
 
     <section
       id="services"
@@ -90,7 +92,6 @@ const { data: services } = await useAsyncData('home-services', () => fetchServic
           <div class="work-cover-grid"></div>
           <div class="work-cover-head">
             <span class="work-cover-index">{{ String(index + 1).padStart(2, '0') }}</span>
-            <span class="work-cover-mark"></span>
           </div>
           <div>
             <p class="work-cover-title">{{ service.title }}</p>
@@ -125,7 +126,10 @@ const { data: services } = await useAsyncData('home-services', () => fetchServic
       </div>
     </section>
 
-    <AboutPanel />
+    <ProofSection />
+
+    <JournalSection :posts="posts ?? []" />
+
     <StackSection />
     <CurriculumSection />
     <ContactSection />
