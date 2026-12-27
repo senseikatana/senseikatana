@@ -7,6 +7,103 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.4] - 2026-12-27
+
+Highlights: feat: refresh brand identity and deployment infrastructure, plus 3 more changes.
+
+- 🚀 feat: refresh brand identity and deployment infrastructure `8843da2`
+  - `.env.example`
+  - `.github/workflows/deploy.yml`
+  - `.github/workflows/infra-domain.yml`
+  - `.github/workflows/sync-main.yml`
+  - `.gitignore`
+  - `AGENTS.md`
+  - `app/assets/css/main.css`
+  - `app/components/SiteMark.vue`
+  - `content/p/privacy.md`
+  - `content/privacy/privacy.md`
+  - `public/brand/BRAND.md`
+  - `public/brand/DESIGN.md`
+  - `public/brand/brand-palette.jpeg`
+  - `public/brand/logo-brand-1.png`
+  - `public/brand/logo-brand-2.png`
+  - `public/brand/logo-light.svg`
+  - `public/brand/logo.svg`
+  - `public/brand/mark.svg`
+- 🔹 Add new SVG logos and icons for SenseiKatana branding `73f853b`
+  - `content.config.ts`
+  - `public/brand/DESIGN.md`
+  - `public/brand/logo-light.svg`
+  - `public/brand/logo.svg`
+  - `public/brand/mark.svg`
+  - `public/icons/apple-touch-icon.png`
+  - `public/icons/favicon-192.png`
+  - `public/icons/favicon-32.png`
+  - `public/icons/favicon.ico`
+  - `public/icons/favicon.svg`
+  - `public/img/20260418_0958_fotocv_169704.png`
+  - `public/img/works/eightbull.png`
+  - `public/img/works/empresaplana.png`
+  - `public/img/works/erp-lite.png`
+  - `public/img/works/erp-lite.svg`
+  - `public/img/works/hueplay.png`
+  - `public/img/works/hueplay.svg`
+  - `public/img/works/katanakit-js.png`
+  - `public/img/works/katanakit-js.svg`
+  - `public/img/works/mi-suite.png`
+  - `public/img/works/numplate.png`
+  - `public/img/works/pos-system.png`
+  - `public/img/works/pos-system.svg`
+- 🚀 feat: update content and visuals across multiple services and works, add privacy policy, and remove contact API endpoint `abaf2bf`
+  - `content/i18n/services/content-and-visual-production.ca.md`
+  - `content/i18n/services/content-and-visual-production.es.md`
+  - `content/i18n/works/eightbull.ca.md`
+  - `content/i18n/works/eightbull.es.md`
+  - `content/i18n/works/empresaplana.ca.md`
+  - `content/i18n/works/empresaplana.es.md`
+  - `content/i18n/works/erp-lite.ca.md`
+  - `content/i18n/works/erp-lite.es.md`
+  - `content/i18n/works/hueplay.ca.md`
+  - `content/i18n/works/hueplay.es.md`
+  - `content/i18n/works/katanakit-js.ca.md`
+  - `content/i18n/works/katanakit-js.es.md`
+  - `content/i18n/works/mi-suite.ca.md`
+  - `content/i18n/works/mi-suite.es.md`
+  - `content/i18n/works/numplate.ca.md`
+  - `content/i18n/works/numplate.es.md`
+  - `content/i18n/works/pos-system.ca.md`
+  - `content/i18n/works/pos-system.es.md`
+  - `content/p/privacy.md`
+  - `content/privacy/privacy.md`
+  - `content/services/content-and-visual-production.md`
+  - `content/works/eightbull.md`
+  - `content/works/empresaplana.md`
+  - `content/works/erp-lite.md`
+  - `content/works/hueplay.md`
+  - `content/works/katanakit-js.md`
+  - `content/works/mi-suite.md`
+  - `content/works/numplate.md`
+  - `content/works/pos-system.md`
+  - `server/api/contact.post.ts`
+- 🚀 feat: enhance project listing with new WorkListRow component and improved WorkCard layout `ba4ed07`
+  - `app/assets/css/main.css`
+  - `app/components/AppIcon.vue`
+  - `app/components/ContactForm.vue`
+  - `app/components/SiteHeader.vue`
+  - `app/components/SiteMark.vue`
+  - `app/components/WorkCard.vue`
+  - `app/components/WorkListRow.vue`
+  - `app/data/contact.json`
+  - `app/data/contact.ts`
+  - `app/error.vue`
+  - `app/i18n/locales/ca.json`
+  - `app/i18n/locales/en.json`
+  - `app/i18n/locales/es.json`
+  - `app/pages/works/[slug].vue`
+  - `app/pages/works/index.vue`
+- 🚀 feat(seo): centralize metadata and add social preview images `fa938b8`
+- 🧹 chore(release): change package.json data `58f44fb`
+
 ## [0.2.3] - 2026-12-27
 
 Highlights: feat(seo): centralize metadata and add social preview images, plus 1 more change.
