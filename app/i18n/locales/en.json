@@ -275,6 +275,14 @@
     "hintSayHi": "say hi",
     "legal": "legal"
   },
+  "error": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist or has moved.",
+    "notFoundCta": "Back to home",
+    "notFoundSeo": "Page not found — Sergio Jurado",
+    "genericTitle": "Something went wrong",
+    "genericBody": "An unexpected error occurred. Try again or go back to the home page."
+  },
   "sections": {
     "work": {
       "kicker": "recent projects",
@@ -304,6 +312,8 @@
       "telegramHint": "Quick questions and files. Usually the fastest way to reach me.",
       "whatsapp": "WhatsApp Business",
       "whatsappHint": "Voice notes, photos and documents. Good for quick briefs.",
+      "signal": "Signal",
+      "signalHint": "Private encrypted chat. Good for quick, secure conversations.",
       "email": "Email",
       "emailHint": "Best for detailed briefs, proposals and anything with attachments.",
       "linkedin": "LinkedIn",
@@ -499,7 +509,13 @@
       "cta": "Start a project",
       "count": "{count} projects",
       "gridTitle": "all work",
-      "gridMeta": "internal project pages"
+      "gridMeta": "internal project pages",
+      "filterLabel": "Filter by project type",
+      "layoutLabel": "Layout",
+      "all": "All",
+      "grid": "Grid",
+      "list": "List",
+      "empty": "No projects match this filter."
     },
     "workDetail": {
       "kicker": "works · case study",
@@ -514,7 +530,8 @@
       "talk": "talk about a project like this",
       "moreAria": "More case studies",
       "previous": "previous",
-      "next": "next"
+      "next": "next",
+      "resultsTitle": "the results"
     },
     "services": {
       "seoTitle": "Services — Sergio Jurado",

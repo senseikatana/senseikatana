@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const route = useRoute()
+const router = useRouter()
 const { t, locale } = useI18n()
 
 useSeo({
@@ -10,6 +12,48 @@ useSeo({
 const { data: works } = await useAsyncData('works', () => fetchWorks(locale.value), {
   watch: [locale],
 })
+
+// ---- Filtros por tipo de proyecto -------------------------------------------
+const disciplines = computed(() => {
+  const counts = new Map<string, number>()
+  for (const work of works.value ?? []) {
+    for (const discipline of work.disciplines ?? []) {
+      counts.set(discipline, (counts.get(discipline) ?? 0) + 1)
+    }
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+})
+
+const activeDiscipline = ref<string>(
+  typeof route.query.discipline === 'string' ? route.query.discipline : 'all',
+)
+
+const filteredWorks = computed(() => {
+  const all = works.value ?? []
+  if (activeDiscipline.value === 'all') return all
+  return all.filter((work) => (work.disciplines ?? []).includes(activeDiscipline.value))
+})
+
+function selectDiscipline(discipline: string) {
+  activeDiscipline.value = discipline
+  const query = { ...route.query }
+  if (discipline === 'all') delete query.discipline
+  else query.discipline = discipline
+  router.replace({ query })
+}
+
+// ---- Vista Grid / List (persistida) -----------------------------------------
+const STORAGE_KEY = 'sk-works-view'
+const view = ref<'grid' | 'list'>('grid')
+
+if (import.meta.client) {
+  view.value = localStorage.getItem(STORAGE_KEY) === 'list' ? 'list' : 'grid'
+}
+
+function setView(next: 'grid' | 'list') {
+  view.value = next
+  if (import.meta.client) localStorage.setItem(STORAGE_KEY, next)
+}
 </script>
 
 <template>
@@ -38,20 +82,96 @@ const { data: works } = await useAsyncData('works', () => fetchWorks(locale.valu
       </div>
     </header>
 
-    <section aria-labelledby="works-grid-title" class="page-shell mt-10 pb-20 sm:mt-14">
-      <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-5">
-        <h2 id="works-grid-title" class="kicker !text-ink">
-          <span class="mr-2 text-signal" aria-hidden="true">//</span
-          >{{ t('pages.works.gridTitle') }}
-        </h2>
-        <span class="meta !text-[0.68rem]">{{ t('pages.works.gridMeta') }}</span>
+    <!-- Barra de filtros: tipo de proyecto + vista Grid/List. -->
+    <section aria-label="Works controls" class="page-shell">
+      <div
+        class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line py-6"
+      >
+        <div
+          role="group"
+          :aria-label="t('pages.works.filterLabel')"
+          class="flex flex-wrap items-center gap-2"
+        >
+          <button
+            type="button"
+            class="chip filter gap-1.5"
+            :aria-pressed="activeDiscipline === 'all'"
+            @click="selectDiscipline('all')"
+          >
+            {{ t('pages.works.all') }}
+            <span class="text-mute">{{ works?.length ?? 0 }}</span>
+          </button>
+          <button
+            v-for="[discipline, count] in disciplines"
+            :key="discipline"
+            type="button"
+            class="chip filter gap-1.5"
+            :aria-pressed="activeDiscipline === discipline"
+            @click="selectDiscipline(discipline)"
+          >
+            {{ discipline }}
+            <span class="text-mute">{{ count }}</span>
+          </button>
+        </div>
+
+        <div
+          role="group"
+          :aria-label="t('pages.works.layoutLabel')"
+          class="flex gap-1 rounded-full p-1 shadow-[inset_0_0_0_1px_var(--line-strong)]"
+        >
+          <button
+            type="button"
+            class="view-toggle rounded-full px-4 text-[0.85rem] font-medium transition-colors"
+            :aria-pressed="view === 'grid'"
+            @click="setView('grid')"
+          >
+            {{ t('pages.works.grid') }}
+          </button>
+          <button
+            type="button"
+            class="view-toggle rounded-full px-4 text-[0.85rem] font-medium transition-colors"
+            :aria-pressed="view === 'list'"
+            @click="setView('list')"
+          >
+            {{ t('pages.works.list') }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="works-grid-title" class="page-shell mt-6 pb-20">
+      <p class="sr-only" aria-live="polite">
+        {{ t('pages.works.count', { count: String(filteredWorks.length) }) }}
+      </p>
+
+      <p v-if="filteredWorks.length === 0" class="py-16 text-center text-mute">
+        {{ t('pages.works.empty') }}
+      </p>
+
+      <!-- Vista Grid -->
+      <div
+        v-if="view === 'grid'"
+        data-testid="works-grid"
+        class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        <WorkCard
+          v-for="(work, index) in filteredWorks"
+          :key="work.path"
+          :work="work"
+          :index="index"
+        />
       </div>
 
-      <div
-        data-testid="works-grid"
-        class="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        <WorkCard v-for="(work, index) in works" :key="work.path" :work="work" :index="index" />
+      <!-- Vista List -->
+      <div v-else data-testid="works-list">
+        <ul class="border-t border-line">
+          <WorkListRow
+            v-for="(work, index) in filteredWorks"
+            :key="work.path"
+            :work="work"
+            :index="index"
+          />
+        </ul>
       </div>
     </section>
   </div>

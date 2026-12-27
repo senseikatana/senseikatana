@@ -236,6 +236,18 @@
 :root {
   color-scheme: light;
 
+  /* --- Tokens de marca SenseiKatana (paleta íntegra en OKLCH) -------------
+     Fuente de verdad: public/brand/DESIGN.md. La paleta se nombra por
+     materiales (Sol Naciente, Sombra de Acero, Oro Sensei) y se expone como
+     variables semánticas para usar en cualquier componente. */
+  --primary-color: oklch(0.623 0.234 20.1); /* Sol Naciente   — rojo katana */
+  --secondary-color: oklch(0.358 0.024 264.2); /* Sombra de Acero — gris acero */
+  --accent-color: oklch(0.82 0.139 90.4); /* Oro Sensei     — dorado */
+  --neutral-1: oklch(0.916 0.026 102.7); /* Pergamino Claro */
+  --neutral-2: oklch(0.891 0.02 67.6); /* Tatami Suave */
+  --neutral-3: oklch(0.84 0.016 331.1); /* Niebla de Bambú */
+  --neutral-4: oklch(0.216 0 89.9); /* Tinta Sumi-e */
+
   --paper: #f3f1ec;
   --paper-2: #e8e5de;
   --ink: #0d0d0c;
@@ -799,6 +811,43 @@
   .chip-craft {
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--signal) 45%, transparent);
     color: var(--ink);
+  }
+
+  /* --- Filtros y toggle Grid/List de works --------------------------------- */
+  button.chip.filter {
+    cursor: pointer;
+    color: var(--ink-2);
+  }
+
+  button.chip.filter[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: none;
+  }
+
+  button.chip.filter[aria-pressed='true'] .text-mute {
+    color: inherit;
+    opacity: 0.6;
+  }
+
+  button.chip.filter:not([aria-pressed='true']):hover {
+    box-shadow: inset 0 0 0 1px var(--ink);
+    color: var(--ink);
+  }
+
+  .view-toggle {
+    cursor: pointer;
+    color: var(--ink-2);
+    height: 2.25rem;
+  }
+
+  .view-toggle:hover {
+    color: var(--ink);
+  }
+
+  .view-toggle[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
   }
 
   /* --- Medios, zoom, parallax y revelados --------------------------------- */
@@ -1495,20 +1544,6 @@
     font-weight: 800;
     line-height: 1;
     display: inline-flex;
-  }
-
-  .logo-mark {
-    width: 0.62em;
-    height: 0.62em;
-    box-shadow: inset -0.2em 0 0 0 var(--signal);
-    transition: box-shadow 0.6s var(--ease-out-expo);
-    background: currentColor;
-    border-radius: 999px;
-  }
-
-  a:hover .logo-mark,
-  a:focus-visible .logo-mark {
-    box-shadow: inset -0.62em 0 0 0 var(--signal);
   }
 
   .nav-link {

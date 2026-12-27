@@ -2,12 +2,12 @@
 /**
  * Formulario de contacto con varios canales.
  *
- * El visitante elige por dónde quiere escribir: el formulario de correo
- * (que llega al endpoint `/api/contact`) o un mensaje preescrito que se
- * abre en WhatsApp o Telegram. Mantiene el campo honeypot y el contador de
- * caracteres del sitio original.
+ * El visitante elige por dónde quiere escribir: el canal de correo abre un
+ * borrador `mailto:` con asunto y cuerpo ya redactados, o un mensaje
+ * preescrito que se abre en WhatsApp o Telegram. Mantiene el campo honeypot
+ * y el contador de caracteres del sitio original.
  */
-import { directMessage, mailtoLink, telegramShareLink, whatsappLink } from '~/data/contact'
+import { contactEmailMessage, directMessage, mailtoLink, telegramShareLink, whatsappLink } from '~/data/contact'
 
 type Channel = 'email' | 'whatsapp' | 'telegram'
 
@@ -21,8 +21,7 @@ const form = reactive({
 })
 
 const channel = ref<Channel>('email')
-const state = ref<'idle' | 'sending' | 'sent' | 'error' | 'opened'>('idle')
-const errorMessage = ref('')
+const state = ref<'idle' | 'opened'>('idle')
 
 /** Primer campo; recibe el foco al entrar en la página. */
 const nameInput = ref<HTMLInputElement | null>(null)
@@ -53,23 +52,18 @@ const isValid = computed(() => {
 })
 
 const statusText = computed(() => {
-  if (state.value === 'sent') return t('sections.contact.form.sent')
   if (state.value === 'opened') return t('sections.contact.form.opened')
-  if (state.value === 'error') return errorMessage.value
   return t('sections.contact.form.note')
 })
 
 const submitLabel = computed(() => {
-  if (state.value === 'sending') return t('sections.contact.form.sending')
   if (channel.value === 'whatsapp') return t('sections.contact.form.submitWhatsapp')
   if (channel.value === 'telegram') return t('sections.contact.form.submitTelegram')
   return t('sections.contact.form.submit')
 })
 
-async function onSubmit() {
-  if (!isValid.value || state.value === 'sending') return
-  state.value = 'sending'
-  errorMessage.value = ''
+function onSubmit() {
+  if (!isValid.value) return
 
   const name = form.name.trim()
   const message = form.message.trim()
@@ -86,21 +80,13 @@ async function onSubmit() {
     return
   }
 
-  try {
-    await $fetch('/api/contact', {
-      method: 'POST',
-      body: { ...form },
-    })
-    state.value = 'sent'
-    form.name = ''
-    form.email = ''
-    form.message = ''
-  } catch (error) {
-    state.value = 'error'
-    errorMessage.value =
-      (error as { data?: { statusMessage?: string } })?.data?.statusMessage ??
-      t('sections.contact.form.error')
-  }
+  // Canal email: se abre el gestor del visitante con un borrador ya escrito.
+  // En el despliegue estático (Cloudflare Pages) no hay backend `/api/contact`,
+  // así que el envío se hace por `mailto:` con el correo de contacto.
+  const body = contactEmailMessage(name, form.email.trim(), message)
+  const href = mailtoLink(t('sections.contact.form.mailSubject'), body)
+  state.value = 'opened'
+  window.location.href = href
 }
 </script>
 
@@ -150,7 +136,6 @@ async function onSubmit() {
         maxlength="120"
         autocomplete="name"
         :placeholder="t('sections.contact.form.namePlaceholder')"
-        :aria-invalid="state === 'error'"
         data-testid="contact-form-name"
         class="field"
         name="name"
@@ -170,7 +155,6 @@ async function onSubmit() {
         maxlength="254"
         autocomplete="email"
         :placeholder="t('sections.contact.form.emailPlaceholder')"
-        :aria-invalid="state === 'error'"
         data-testid="contact-form-email"
         class="field"
         name="email"
@@ -193,7 +177,6 @@ async function onSubmit() {
         rows="4"
         maxlength="4000"
         :placeholder="t('sections.contact.form.messagePlaceholder')"
-        :aria-invalid="state === 'error'"
         data-testid="contact-form-message"
         class="field resize-y"
       />
@@ -222,8 +205,7 @@ async function onSubmit() {
       </p>
       <button
         type="submit"
-        :aria-busy="state === 'sending'"
-        :disabled="state === 'sending' || !isValid"
+        :disabled="!isValid"
         data-testid="contact-form-submit"
         class="btn group disabled:cursor-not-allowed disabled:opacity-60"
       >

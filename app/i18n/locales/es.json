@@ -275,6 +275,14 @@
     "hintSayHi": "saluda",
     "legal": "legal"
   },
+  "error": {
+    "notFoundTitle": "Página no encontrada",
+    "notFoundBody": "La página que buscas no existe o se ha movido.",
+    "notFoundCta": "Volver al inicio",
+    "notFoundSeo": "Página no encontrada — Sergio Jurado",
+    "genericTitle": "Algo ha fallado",
+    "genericBody": "Ha ocurrido un error inesperado. Inténtalo de nuevo o vuelve al inicio."
+  },
   "sections": {
     "work": {
       "kicker": "proyectos recientes",
@@ -304,6 +312,8 @@
       "telegramHint": "Preguntas rápidas y archivos. Es la vía más rápida.",
       "whatsapp": "WhatsApp Business",
       "whatsappHint": "Notas de voz, fotos y documentos. Ideal para briefings rápidos.",
+      "signal": "Signal",
+      "signalHint": "Chat privado cifrado. Bueno para conversaciones rápidas y seguras.",
       "email": "Correo",
       "emailHint": "Lo mejor para briefings detallados, propuestas y adjuntos.",
       "linkedin": "LinkedIn",
@@ -499,7 +509,13 @@
       "cta": "Empezar un proyecto",
       "count": "{count} proyectos",
       "gridTitle": "todo el trabajo",
-      "gridMeta": "páginas internas de proyecto"
+      "gridMeta": "páginas internas de proyecto",
+      "filterLabel": "Filtrar por tipo de proyecto",
+      "layoutLabel": "Vista",
+      "all": "Todos",
+      "grid": "Cuadrícula",
+      "list": "Lista",
+      "empty": "Ningún proyecto coincide con este filtro."
     },
     "workDetail": {
       "kicker": "proyectos · caso de estudio",
@@ -514,7 +530,8 @@
       "talk": "hablar de un proyecto así",
       "moreAria": "Más casos de estudio",
       "previous": "anterior",
-      "next": "siguiente"
+      "next": "siguiente",
+      "resultsTitle": "los resultados"
     },
     "services": {
       "seoTitle": "Servicios — Sergio Jurado",

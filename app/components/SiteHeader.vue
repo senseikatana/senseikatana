@@ -130,7 +130,7 @@ onBeforeUnmount(() => {
         :aria-label="`${profile.name} — ${profile.brand}, home`"
         class="logo header-link"
       >
-        <span aria-hidden="true" class="logo-mark" />
+        <SiteMark height="h-5" class="text-signal" />
         <span>senseikatana</span>
       </NuxtLink>
 

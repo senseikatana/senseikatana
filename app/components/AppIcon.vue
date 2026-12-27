@@ -162,6 +162,9 @@ const ICONS: Record<string, readonly SvgPart[]> = {
     ],
     ['path', { d: 'M20.7 3.3 9.34 14.66' }],
   ],
+  signal: [
+    ['path', { d: 'M7.9 20A9 9 0 1 0 4 16.1L2 22Z' }],
+  ],
   sun: [
     ['circle', { cx: '12', cy: '12', r: '4' }],
     ['path', { d: 'M12 2v2' }],

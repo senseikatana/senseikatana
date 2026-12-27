@@ -275,6 +275,14 @@
     "hintSayHi": "saluda",
     "legal": "legal"
   },
+  "error": {
+    "notFoundTitle": "Pàgina no trobada",
+    "notFoundBody": "La pàgina que cerques no existe o s'ha mogut.",
+    "notFoundCta": "Torna a l'inici",
+    "notFoundSeo": "Pàgina no trobada — Sergio Jurado",
+    "genericTitle": "Alguna cosa ha fallat",
+    "genericBody": "Ha passat un error inesperat. Torna-ho a provar o torna a l'inici."
+  },
   "sections": {
     "work": {
       "kicker": "projectes recents",
@@ -304,6 +312,8 @@
       "telegramHint": "Preguntes ràpides i fitxers. És la via més ràpida.",
       "whatsapp": "WhatsApp Business",
       "whatsappHint": "Notes de veu, fotos i documents. Ideal per a briefings ràpids.",
+      "signal": "Signal",
+      "signalHint": "Xat privat xifrat. Bo per a converses ràpides i segures.",
       "email": "Correu",
       "emailHint": "El millor per a briefings detallats, propostes i adjunts.",
       "linkedin": "LinkedIn",
@@ -499,7 +509,13 @@
       "cta": "Començar un projecte",
       "count": "{count} projectes",
       "gridTitle": "tot el treball",
-      "gridMeta": "pàgines internes de projecte"
+      "gridMeta": "pàgines internes de projecte",
+      "filterLabel": "Filtra per tipus de projecte",
+      "layoutLabel": "Vista",
+      "all": "Tots",
+      "grid": "Quadrícula",
+      "list": "Llista",
+      "empty": "Cap projecte coincideix amb aquest filtre."
     },
     "workDetail": {
       "kicker": "projectes · cas d’estudi",
@@ -514,7 +530,8 @@
       "talk": "parlar d’un projecte així",
       "moreAria": "Més casos d’estudi",
       "previous": "anterior",
-      "next": "següent"
+      "next": "següent",
+      "resultsTitle": "els resultats"
     },
     "services": {
       "seoTitle": "Serveis — Sergio Jurado",

@@ -12,7 +12,7 @@
  */
 import contact from './contact.json'
 
-export type ContactChannelId = 'telegram' | 'whatsapp' | 'email' | 'linkedin' | 'github'
+export type ContactChannelId = 'telegram' | 'whatsapp' | 'signal' | 'email' | 'linkedin' | 'github'
 
 export interface ContactChannel {
   id: ContactChannelId
@@ -40,6 +40,9 @@ export const CONTACT_EMAIL = contact.contactEmail
 
 export const LINKEDIN_URL = contact.linkedinUrl
 export const GITHUB_URL = contact.githubUrl
+
+/** Enlace de Signal (invitación por enlace seguro de `signal.me`). */
+export const SIGNAL_URL = contact.signalUrl
 
 /** Número de WhatsApp como se muestra al usuario. */
 export const WHATSAPP_DISPLAY = contact.whatsappDisplay
@@ -87,6 +90,22 @@ export function directMessage(name: string, message: string): string {
   return parts.join('\n')
 }
 
+/**
+ * Cuerpo del correo que se abre en el gestor del visitante (canal email).
+ *
+ * Incluye la identidad de quien escribe y su dirección de respuesta, para
+ * que el mensaje llegue completo al abrir el borrador con `mailto:`.
+ */
+export function contactEmailMessage(name: string, email: string, message: string): string {
+  const parts = [
+    `Hi Sergio,${name ? ` I'm ${name}.` : ''}`,
+    `Reply-to: ${email}`,
+    '',
+    message.trim(),
+  ]
+  return parts.join('\n')
+}
+
 /** Canales de contacto, en el orden en que se muestran. */
 export const contactChannels: ContactChannel[] = [
   {
@@ -108,6 +127,16 @@ export const contactChannels: ContactChannel[] = [
     testId: 'contact-channel-whatsapp',
     labelKey: 'sections.contact.whatsapp',
     hintKey: 'sections.contact.whatsappHint',
+  },
+  {
+    id: 'signal',
+    value: contact.signalAlias,
+    href: SIGNAL_URL,
+    icon: 'signal',
+    external: true,
+    testId: 'contact-channel-signal',
+    labelKey: 'sections.contact.signal',
+    hintKey: 'sections.contact.signalHint',
   },
   {
     id: 'email',

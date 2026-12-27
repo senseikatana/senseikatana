@@ -140,6 +140,32 @@ useSeo({
       </div>
     </section>
 
+    <!-- Resultados: métricas clave del caso de estudio (estructura tipo Lucenta). -->
+    <section
+      v-if="work.results?.length"
+      :aria-label="t('pages.workDetail.resultsTitle')"
+      class="border-t border-line"
+    >
+      <div
+        class="page-shell grid gap-5 py-10 sm:py-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16"
+      >
+        <h2 class="kicker leading-relaxed !text-ink lg:pt-1">
+          <span aria-hidden="true" class="mr-2 text-signal">//</span
+          >{{ t('pages.workDetail.resultsTitle') }}
+        </h2>
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+          <div v-for="result in work.results" :key="result.label">
+            <dd
+              class="font-display text-[clamp(1.8rem,1.4rem + 2vw,2.8rem)] font-extrabold leading-none tracking-[-0.04em]"
+            >
+              {{ result.value }}
+            </dd>
+            <dt class="meta mt-3 !text-[0.66rem]">{{ result.label }}</dt>
+          </div>
+        </dl>
+      </div>
+    </section>
+
     <section :aria-label="t('pages.workDetail.linksAria')" class="border-t border-line">
       <div class="page-shell flex flex-wrap items-center gap-4 py-10">
         <div data-testid="case-study-actions" class="flex flex-wrap items-center gap-3">
