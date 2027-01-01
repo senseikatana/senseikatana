@@ -68,8 +68,8 @@ jobs:
           NUXT_NEON_AUTH_BASE_URL: ${{ secrets.NUXT_NEON_AUTH_BASE_URL }}
 
       # Cloudflare Pages hosts the build (`nuxt build` with the
-      # `cloudflare_pages` preset -> `.output`): las páginas públicas
-      # prerenderizadas y el worker que atiende `/api/auth/**` y el panel.
+      # `cloudflare_pages` preset -> `.output`): el worker renderiza el sitio
+      # SSR y atiende `/api/auth/**`, el panel y el contenido dinámico de Neon.
       # The custom domain (senseikatana.com) and its TLS are attached to the Pages
       # project in the dashboard, so a deploy here is what serves the site.
       - name: Deploy to Cloudflare Pages

@@ -10,12 +10,11 @@
  * foco automático en el primer campo al entrar) y, como secciones extra, los
  * canales directos y los datos de residencia/idiomas/disponibilidad.
  */
-import { BASED_IN_VALUE } from '~/data/contact'
-
 const route = useRoute()
 const { t } = useI18n()
+const { info } = useContact()
 
-const basedInValue = BASED_IN_VALUE
+const basedInValue = computed(() => info.value.basedInValue)
 
 useSeo({
   title: computed(() => t('pages.contact.seoTitle')),

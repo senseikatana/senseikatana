@@ -3,10 +3,14 @@
  * Vista compartida de la página. La usan las rutas del inglés y las de
  * sus versiones traducidas: el idioma lo marca el prefijo de la URL.
  */
-import { resourceProducts } from '~/data/resources'
+import type { ResourceProduct } from '~/data/content/types'
 
 const route = useRoute()
-const { t, locale, localePath } = useI18n()
+const { t, locale, localePath, dictionary } = useI18n()
+
+const resourceProducts = computed(
+  () => dictionary.value.resourceCatalog.products as ResourceProduct[],
+)
 
 useSeo({
   title: computed(() => t('pages.resources.index.seoTitle')),

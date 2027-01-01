@@ -123,7 +123,24 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-/** Fusiona en profundidad dos fragmentos de copia. */
+/** Copia profunda de un valor (objetos y arrays vienen de JSON). */
+function cloneDeep(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(cloneDeep)
+  if (isPlainObject(value)) {
+    const copy: Record<string, unknown> = {}
+    for (const [key, child] of Object.entries(value)) copy[key] = cloneDeep(child)
+    return copy
+  }
+  return value
+}
+
+/**
+ * Fusiona en profundidad dos fragmentos de copia.
+ *
+ * Los valores se clonan: el diccionario fusionado no comparte objetos con los
+ * fragmentos originales. Así una edición en Neon (o una fusión posterior) no
+ * muta los documentos empaquetados ni deja claves viejas entre peticiones.
+ */
 function mergeDeep(
   target: Record<string, unknown>,
   source: Record<string, unknown>,
@@ -133,7 +150,7 @@ function mergeDeep(
     if (isPlainObject(current) && isPlainObject(value)) {
       mergeDeep(current, value)
     } else {
-      target[key] = value
+      target[key] = cloneDeep(value)
     }
   }
 
@@ -141,12 +158,19 @@ function mergeDeep(
 }
 
 /** Fusiona la copia de los ficheros de un idioma. */
-function buildDictionary(
+export function buildDictionary(
   parts: ReadonlyArray<Record<string, unknown>>,
 ): Record<string, unknown> {
   const merged: Record<string, unknown> = {}
   for (const part of parts) mergeDeep(merged, part)
   return merged
+}
+
+/** Fusiona una lista de fragmentos de copia y la tipa como diccionario. */
+export function mergeDictionaryParts(
+  parts: ReadonlyArray<Record<string, unknown>>,
+): Dictionary {
+  return buildDictionary(parts) as Dictionary
 }
 
 /**

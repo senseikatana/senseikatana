@@ -15,6 +15,7 @@
     "test:ui": "vitest --ui",
     "format": "prettier --write .",
     "deploy": "bun run build && bunx wrangler@4.145.0 pages deploy .output --project-name \"${PAGES_PROJECT_NAME:-senseikatana}\" --branch main",
+    "seed:neon": "bun scripts/seed-neon.ts",
     "release": "node scripts/release.ts",
     "release:publish": "node scripts/release.ts publish",
     "release:check": "node scripts/release.ts check",
@@ -22,9 +23,11 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@nuxt/eslint": "1.17.0",
     "@nuxt/image": "2.2.1",
     "@nuxtjs/mdc": "^0.23.7",
+    "aws4fetch": "^1.0.20",
     "eslint": "^10.17.0",
     "katanakit-js": "^7.2.0",
     "lucide-vue-next": "1.0.0",

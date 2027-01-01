@@ -52,7 +52,7 @@ const texts = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
 
 /** Normaliza un servicio. */
-function toService(raw: Record<string, unknown>): ServiceEntry {
+export function toService(raw: Record<string, unknown>): ServiceEntry {
   return {
     slug: text(raw.slug),
     title: text(raw.title),
@@ -65,7 +65,7 @@ function toService(raw: Record<string, unknown>): ServiceEntry {
 }
 
 /** Normaliza un caso de estudio. */
-function toWork(raw: Record<string, unknown>): WorkEntry {
+export function toWork(raw: Record<string, unknown>): WorkEntry {
   const results = Array.isArray(raw.results) ? raw.results : []
   const sections = Array.isArray(raw.sections) ? raw.sections : []
   const shots = Array.isArray(raw.shots) ? raw.shots : []
@@ -104,7 +104,7 @@ function toWork(raw: Record<string, unknown>): WorkEntry {
 }
 
 /** Normaliza una entrada del journal. */
-function toBlog(raw: Record<string, unknown>): BlogEntry {
+export function toBlog(raw: Record<string, unknown>): BlogEntry {
   return {
     slug: text(raw.slug),
     title: text(raw.title),
@@ -121,7 +121,7 @@ function toBlog(raw: Record<string, unknown>): BlogEntry {
 }
 
 /** Normaliza un documento legal. */
-function toLegal(raw: Record<string, unknown>): LegalEntry {
+export function toLegal(raw: Record<string, unknown>): LegalEntry {
   return {
     slug: text(raw.slug),
     title: text(raw.title),
@@ -136,6 +136,32 @@ function toLegal(raw: Record<string, unknown>): LegalEntry {
 /* ---------------------------------------------------------------------------
  * Colecciones
  * ------------------------------------------------------------------------- */
+
+/** Normaliza las colecciones de un idioma a partir de los documentos JSON. */
+export function normalizeCollections(raw: {
+  services?: unknown
+  works?: unknown
+  blog?: unknown
+  legal?: unknown
+}): Collections {
+  const list = (value: unknown): Record<string, unknown>[] =>
+    Array.isArray(value)
+      ? value.filter((item): item is Record<string, unknown> =>
+          Boolean(item) && typeof item === 'object' && !Array.isArray(item),
+        )
+      : []
+  const itemsOf = (doc: unknown): unknown => {
+    if (!doc || typeof doc !== 'object') return []
+    return (doc as { items?: unknown }).items
+  }
+
+  return {
+    services: list(itemsOf(raw.services)).map(toService),
+    works: list(itemsOf(raw.works)).map(toWork),
+    blog: list(itemsOf(raw.blog)).map(toBlog),
+    legal: list(itemsOf(raw.legal)).map(toLegal),
+  }
+}
 
 /** Colecciones de cada idioma. */
 export const collections: Record<LocaleCode, Collections> = {

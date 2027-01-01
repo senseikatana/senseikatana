@@ -10,7 +10,9 @@
           "overview": "Resum",
           "security": "Seguretat",
           "members": "Membres",
-          "notifications": "Notificacions"
+          "notifications": "Notificacions",
+          "content": "Contingut",
+          "files": "Arxius"
         },
         "overview": {
           "title": "Resum",
@@ -28,7 +30,9 @@
         "quick": {
           "security": "Canviar contrasenya i sessions",
           "members": "Gestionar l'equip",
-          "notifications": "Preferències d'avisos"
+          "notifications": "Preferències d'avisos",
+          "content": "Editar el contingut JSON del lloc",
+          "files": "Pujar imatges i PDFs"
         },
         "security": {
           "title": "Seguretat",
@@ -83,6 +87,63 @@
               "description": "De tant en tant, un correu amb treballs nous i notes."
             }
           }
+        },
+        "content": {
+          "title": "Contingut",
+          "lead": "Edita els fitxers JSON d'app/data/content de cada idioma. Els canvis es guarden a Neon i es serveixen al lloc sense reconstruir-lo.",
+          "sidebarAria": "Carpetes i fitxers de contingut",
+          "developersTitle": "Secció developers",
+          "developersHint": "La pàgina de developers viu a developers.json de cada idioma.",
+          "openDevelopers": "Obrir /developers",
+          "filesCount": "{count} fitxers",
+          "folder": "Carpeta",
+          "editedNeon": "Editat a Neon",
+          "builtIn": "Inclòs al build",
+          "updatedAt": "Actualitzat {date} per {email}",
+          "neverUpdated": "Encara no s'ha editat des del panell",
+          "selected": "Fitxer seleccionat",
+          "viewPage": "Veure pàgina",
+          "format": "Formatar JSON",
+          "reset": "Descartar canvis",
+          "save": "Guardar a Neon",
+          "saving": "Guardant…",
+          "saved": "Guardat. El lloc mostrarà el canvi en uns segons.",
+          "saveError": "No s'ha pogut guardar el fitxer.",
+          "loadError": "No s'ha pogut carregar el fitxer.",
+          "invalidJson": "El JSON no és vàlid.",
+          "mustBeObject": "L'arrel del JSON ha de ser un objecte.",
+          "unsaved": "Canvis sense guardar",
+          "discardConfirm": "Descartar els canvis sense guardar?",
+          "editorLabel": "Contingut JSON de {path}",
+          "empty": "Tria un fitxer de la barra lateral per editar-lo.",
+          "lines": "{count} línies"
+        },
+        "files": {
+          "title": "Arxius",
+          "lead": "Puja PDFs i imatges a Neon Object Storage i fes servir la seva URL pública al contingut (projectes, portades del blog, galeries…).",
+          "upload": "Pujar arxiu",
+          "uploadHint": "Imatges (PNG, JPG, WebP, AVIF, GIF) o PDF, fins a 10 MB.",
+          "chooseFile": "Tria un arxiu",
+          "noFile": "Cap arxiu seleccionat",
+          "uploading": "Pujant…",
+          "uploaded": "Arxiu pujat.",
+          "uploadError": "No s'ha pogut pujar l'arxiu.",
+          "badType": "Només s'admeten imatges PNG, JPG, WebP, AVIF, GIF o PDFs.",
+          "tooLarge": "L'arxiu supera el límit de 10 MB.",
+          "missingFile": "Tria primer un arxiu.",
+          "listTitle": "Arxius pujats",
+          "empty": "Encara no hi ha arxius pujats.",
+          "storage": "Emmagatzematge",
+          "copyUrl": "Copiar URL",
+          "copied": "Copiada",
+          "open": "Obrir",
+          "delete": "Esborrar",
+          "deleting": "Esborrant…",
+          "deleted": "Arxiu esborrat.",
+          "deleteError": "No s'ha pogut esborrar l'arxiu.",
+          "deleteConfirm": "Esborrar {name}? No es pot desfer.",
+          "loadError": "No s'ha pogut carregar la llista d'arxius.",
+          "uploadedAt": "Pujat {date}"
         }
       }
     }

@@ -43,6 +43,11 @@ async function loadCollection<K extends CollectionName>(
   name: K,
 ): Promise<Collections[K]> {
   if (import.meta.server) {
+    // El middleware `site-content` deja aquí las colecciones leídas de Neon.
+    const event = useRequestEvent()
+    const runtime = event?.context?.siteCollections as Record<LocaleCode, Collections> | undefined
+    if (runtime) return runtime[locale]?.[name] ?? ([] as Collections[K])
+
     const { collections } = await import('~/data/content/collections')
     return collections[locale]?.[name] ?? ([] as Collections[K])
   }

@@ -1,5 +1,5 @@
-import { collections } from '~/data/content/collections'
-import { collectionNames, type CollectionName, type LocaleCode } from '~/data/content/types'
+import { collectionNames, localeCodes, type CollectionName, type LocaleCode } from '~/data/content/types'
+import { getCollections } from '../../utils/contentRepository'
 
 /**
  * Elementos de una coleccion del contenido, en un idioma.
@@ -14,13 +14,15 @@ import { collectionNames, type CollectionName, type LocaleCode } from '~/data/co
  * El resultado es el mismo que ve el servidor al renderizar: la respuesta es
  * la coleccion completa, ya normalizada.
  */
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const name = getRouterParam(event, 'collection') ?? ''
   if (!collectionNames.includes(name as CollectionName)) {
     throw createError({ statusCode: 404, statusMessage: 'Colección desconocida' })
   }
 
-  const locale = (getQuery(event).locale ?? 'en') as LocaleCode
+  const requested = String(getQuery(event).locale ?? 'en')
+  const locale = ((localeCodes as readonly string[]).includes(requested) ? requested : 'en') as LocaleCode
+  const collections = await getCollections()
   const collection = collections[locale]
 
   return collection ? collection[name as CollectionName] : []

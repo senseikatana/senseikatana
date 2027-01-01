@@ -1,95 +1,15 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
-
-// Rutas que no se pueden prerenderizar: el panel comprueba la sesión en el
-// servidor y, durante el build, no hay cookie; el middleware redirigiría al
-// acceso y se publicaría una página rota en `/admin`.
-//
-// Ojo: Nitro compara estas rutas por prefijo (`path.startsWith`), así que
-// aquí van sin `/**`: el prefijo ya cubre toda la rama.
-const PROTECTED_ROUTES = ['/admin', '/es/admin', '/ca/admin']
-
-/** Secciones del sitio, en los tres idiomas. */
-const SITE_SECTIONS = [
-  'about',
-  'blog',
-  'contact',
-  'cv',
-  'developers',
-  'legal',
-  'resources',
-  'services',
-  'works',
-]
-
-/** Secciones con páginas hijas (entradas, detalles, subpáginas). */
-const SITE_SECTIONS_WITH_CHILDREN = ['blog', 'legal', 'resources', 'services']
-
-/**
- * Slugs de los casos de estudio.
- *
- * Se leen del propio contenido (el JSON de works) para que la lista de rutas
- * que se sirven de forma estática no se quede atrás cuando se añada un
- * proyecto nuevo.
- */
-function projectSlugs(): string[] {
-  const file = fileURLToPath(new URL('./app/data/content/en/works.json', import.meta.url))
-  try {
-    const { items } = JSON.parse(readFileSync(file, 'utf8')) as { items: Array<{ slug: string }> }
-    return items.map((item) => item.slug).sort()
-  } catch {
-    return []
-  }
-}
-
-/**
- * Rutas que Cloudflare Pages sirve como HTML prerenderizado, sin invocar el
- * worker.
- *
- * El sitio es una aplicación SSR (el panel necesita el servidor para la
- * sesión), pero todas las páginas públicas se prerenderizan en el build. La
- * lista se declara a mano en lugar de dejar que Nitro la genere porque Cloud
- *flare Pages admite un máximo de 100 reglas en `_routes.json` y la generación
- * automática se truncaba (y dejaba fuera los recursos estáticos).
- *
- * Lo que no esté en la lista no se rompe: lo atiende el worker, que renderiza
- * la misma página. Y lo que sí está en la lista siempre tiene su archivo
- * prerenderizado.
- */
-function prerenderedRoutes(): string[] {
-  const routes = ['/', '/es', '/ca']
-
-  for (const prefix of ['', '/es', '/ca']) {
-    for (const section of SITE_SECTIONS) {
-      routes.push(`${prefix}/${section}`)
-    }
-    for (const section of SITE_SECTIONS_WITH_CHILDREN) {
-      routes.push(`${prefix}/${section}/*`)
-    }
-    routes.push(`${prefix}/auth/*`)
-  }
-
-  // Los casos de estudio llevan el idioma en la URL: en inglés cuelgan de
-  // `/en/*` y en los demás idiomas van uno a uno (los proyectos en español y
-  // catalán comparten el prefijo con las secciones del sitio).
-  routes.push('/en/*')
-  for (const prefix of ['/es', '/ca']) {
-    for (const slug of projectSlugs()) {
-      routes.push(`${prefix}/${slug}`)
-    }
-  }
-
-  return routes
-}
 
 /**
  * Recursos estáticos que Pages sirve desde su propio servidor de archivos.
  *
  * El worker también sabe servirlos (los lleva en su manifiesto y usa el
  * binding `ASSETS`), pero excluirlos del `_routes.json` evita una invocación
- * por cada imagen, fuente o icono.
+ * por cada imagen, fuente o icono. El resto de rutas (incluidas todas las
+ * páginas públicas) las renderiza el worker en cada petición para leer el
+ * contenido actualizado de Neon sin necesidad de reconstruir el sitio.
  */
 const STATIC_ASSET_ROUTES = [
   '/_nuxt/*',
@@ -151,10 +71,10 @@ export default defineNuxtConfig({
   // View Transitions nativas de Nuxt (API del navegador) para el cambio de página.
   experimental: {
     viewTransition: true,
-    // La página de error 404 se prerenderiza a `404.html`: las páginas
-    // públicas se sirven como archivos estáticos y, cuando una ruta no
-    // existe, Pages necesita un `404.html` en el despliegue (si no, devuelve
-    // la portada con un 200).
+    // La página de error 404 se prerenderiza a `404.html`: el resto de
+    // páginas se renderizan en el worker (para leer el contenido de Neon) y,
+    // cuando una ruta no existe, Pages necesita un `404.html` en el
+    // despliegue (si no, devuelve la portada con un 200).
     prerenderErrorPages: [404],
   },
   runtimeConfig: {
@@ -162,6 +82,22 @@ export default defineNuxtConfig({
     // `senseikatana`. Solo se usa en el servidor: el navegador siempre habla
     // con `/api/auth/**` y el servidor reenvía las llamadas.
     neonAuthBaseUrl: process.env.NUXT_NEON_AUTH_BASE_URL ?? '',
+    // Neon (Lakebase Postgres) para el contenido dinámico y los metadatos de
+    // los archivos subidos. Los valores se dejan vacíos a propósito: Nitro los
+    // lee en runtime desde `NUXT_DATABASE_URL` (Cloudflare Pages) sin hornear
+    // secretos en el worker durante el build. En local, los helpers de
+    // servidor caen a `DATABASE_URL`.
+    databaseUrl: '',
+    // Correo(s) del propietario del panel, separados por coma.
+    adminEmails: '',
+    // Neon Object Storage (compatible con S3, path-style). En Cloudflare
+    // Pages se configuran como `NUXT_S3_*` en runtime; en local se leen de
+    // `AWS_*` y `S3_BUCKET` (ver `server/utils/storage.ts`).
+    s3Endpoint: '',
+    s3Region: '',
+    s3AccessKeyId: '',
+    s3SecretAccessKey: '',
+    s3Bucket: '',
     public: {
       // Clave del CV cifrado. Si se deja vacía, la clave llega en el fragmento
       // de la URL (`/cv#<clave>`), igual que en el sitio original.
@@ -184,22 +120,18 @@ export default defineNuxtConfig({
         defaultRoutes: false,
         routes: {
           include: ['/*'],
-          exclude: [...STATIC_ASSET_ROUTES, ...prerenderedRoutes()],
+          exclude: STATIC_ASSET_ROUTES,
         },
       },
     },
     prerender: {
-      // El sitio es una aplicación SSR (el panel necesita servidor para la
-      // sesión), pero las páginas públicas se prerenderizan: se sirven como
-      // HTML estático desde el edge y solo el worker atiende `/api/auth/**`
-      // y el panel.
+      // El sitio entero es SSR dinámico: el contenido se lee de Neon en cada
+      // petición para que los cambios del panel se vean sin reconstruir.
       //
-      // `/404.html` se prerenderiza a propósito: Pages lo necesita para
-      // devolver un 404 real cuando una ruta no existe (si no, sirve la
-      // portada con un 200).
-      crawlLinks: true,
-      routes: ['/', '/404.html'],
-      ignore: PROTECTED_ROUTES,
+      // Solo se prerenderiza `/404.html`: Pages lo necesita para devolver un
+      // 404 real cuando una ruta no existe (si no, sirve la portada con 200).
+      crawlLinks: false,
+      routes: ['/404.html'],
     },
   },
   routeRules: {

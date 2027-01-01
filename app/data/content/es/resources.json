@@ -154,6 +154,10 @@
         },
         "openPage": "abrir página"
       }
+    },
+    "resourceCatalog": {
+      "products": [],
+      "secondHand": []
     }
   }
 }

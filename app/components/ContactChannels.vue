@@ -4,9 +4,8 @@
  * LinkedIn y GitHub. Cada tarjeta explica para qué sirve ese canal, para
  * que el visitante elija sin adivinar.
  */
-import { contactChannels } from '~/data/contact'
-
 const { t } = useI18n()
+const { contactChannels } = useContact()
 </script>
 
 <template>

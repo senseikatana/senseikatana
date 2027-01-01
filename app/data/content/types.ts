@@ -76,6 +76,49 @@ export interface LegalEntry {
   body: string
 }
 
+/** Datos de contacto y enlaces del sitio (editables desde el panel). */
+export interface ContactInfo {
+  telegramUsername: string
+  whatsappNumber: string
+  whatsappDisplay: string
+  contactEmail: string
+  linkedinUrl: string
+  linkedinHandle: string
+  githubUrl: string
+  githubHandle: string
+  signalUrl: string
+  signalAlias: string
+  basedInValue: string
+  city: string
+}
+
+/** Producto recomendado en `/resources` (Hotmart u otro enlace de afiliado). */
+export interface ResourceProduct {
+  id: string
+  title: string
+  category: string
+  summary: string
+  price?: string
+  url?: string
+  affiliate?: boolean
+  materialsUrl?: string
+}
+
+/** Pieza de segunda mano en `/resources/second-hand`. */
+export interface SecondHandItem {
+  slug: string
+  title: string
+  condition: string
+  price?: string
+  note?: string
+  platform: 'hotmart' | 'wallapop' | 'vinted' | 'direct' | 'other'
+  url?: string
+  image?: string
+  sold?: boolean
+}
+
+export type Platform = SecondHandItem['platform']
+
 /** Colecciones de un idioma. */
 export interface Collections {
   services: ServiceEntry[]

@@ -1,3 +1,4 @@
+import type { Dictionary } from '~/data/content/dictionaries'
 import {
   dictionaries,
   htmlLang,
@@ -39,11 +40,23 @@ export function useI18n() {
     hasLocalePrefix.value ? resolveLocale(route.path) : 'en',
   )
 
-  const dictionary = computed(() => dictionaries[locale.value] ?? dictionaries.en)
+  // Diccionarios cargados en el servidor desde Neon (si los hay). Si Neon no
+  // responde o no está configurado, se usa la copia empaquetada en el build.
+  const runtimeDictionaries = useState<Partial<Record<LocaleCode, Dictionary>> | null>(
+    'site:dictionaries',
+    () => null,
+  )
+
+  const dictionary = computed(
+    () =>
+      runtimeDictionaries.value?.[locale.value] ?? dictionaries[locale.value] ?? dictionaries.en,
+  )
+
+  const englishDictionary = computed(() => runtimeDictionaries.value?.en ?? dictionaries.en)
 
   /** Texto del idioma activo; si falta la clave, se usa el inglés. */
   function t(key: string, values?: Record<string, string>): string {
-    const value = resolve(dictionary.value, key) ?? resolve(dictionaries.en, key)
+    const value = resolve(dictionary.value, key) ?? resolve(englishDictionary.value, key)
     if (typeof value !== 'string') return key
     if (!values) return value
     return value.replace(/\{(\w+)\}/g, (match, name: string) => values[name] ?? match)

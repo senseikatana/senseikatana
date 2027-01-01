@@ -3,10 +3,14 @@
  * Vista compartida de la página. La usan las rutas del inglés y las de
  * sus versiones traducidas: el idioma lo marca el prefijo de la URL.
  */
-import { secondHandItems, type Platform } from '~/data/resources'
+import type { Platform, SecondHandItem } from '~/data/content/types'
 
 const route = useRoute()
-const { t, locale, localePath } = useI18n()
+const { t, locale, localePath, dictionary } = useI18n()
+
+const secondHandItems = computed(
+  () => dictionary.value.resourceCatalog.secondHand as SecondHandItem[],
+)
 
 useSeo({
   title: computed(() => t('pages.resources.secondHand.seoTitle')),

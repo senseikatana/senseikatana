@@ -24,6 +24,8 @@ const { data: organizations } = await useAsyncData('admin-organizations', async 
 })
 
 const quickLinks = computed(() => [
+  { label: t('pages.admin.quick.content'), to: '/admin/content', icon: 'file-json' },
+  { label: t('pages.admin.quick.files'), to: '/admin/files', icon: 'folder' },
   { label: t('pages.admin.quick.security'), to: '/admin/security', icon: 'shield' },
   { label: t('pages.admin.quick.members'), to: '/admin/members', icon: 'users' },
   { label: t('pages.admin.quick.notifications'), to: '/admin/notifications', icon: 'bell' },

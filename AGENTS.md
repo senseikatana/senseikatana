@@ -13,6 +13,7 @@ Contexto para agentes que trabajen en `senseikatana-vue` (Nuxt 4).
 - `bun run format` — Prettier
 - `bun run release` / `release:publish` / `release:check` — flujo de versión y changelog (`scripts/release.ts`)
 - `bun run deploy` — despliegue en Cloudflare Pages (`.output` → proyecto `senseikatana`)
+- `bun run seed:neon` — prepara esquema y propietario en Neon (idempotente)
 
 ## Un solo despliegue: SSR en Cloudflare Pages
 
@@ -20,25 +21,36 @@ Contexto para agentes que trabajen en `senseikatana-vue` (Nuxt 4).
 | ------------------ | ---- | --------------------------- | -------------- |
 | `senseikatana.com` | SSR  | `bun run build` → `.output` | `senseikatana` |
 
-- El sitio es **SSR**, no estático: el panel y la autenticación necesitan
-  servidor. `nuxt.config.ts` fija `nitro.output.dir: '.output'` y el preset
-  `cloudflare_pages`; el despliegue es `wrangler pages deploy .output`.
+- El sitio es **SSR dinámico**, no estático: el panel, la autenticación y el
+  contenido editado en Neon necesitan servidor. `nuxt.config.ts` fija
+  `nitro.output.dir: '.output'` y el preset `cloudflare_pages`; el despliegue
+  es `wrangler pages deploy .output`. Solo se prerenderiza `/404.html`; todas
+  las páginas públicas las renderiza el worker en cada petición.
 - El subdominio `devs.senseikatana.com` **ya no existe** (borrados el CNAME y
   el proyecto de Pages `senseikatana-developers`). La página `/developers` vive
   ahora en el dominio principal.
-- Las rutas estáticas que Cloudflare sirve desde el sistema de archivos y las
-  prerenderizadas se declaran a mano en `nitro.cloudflare.pages.routes`
-  (`defaultRoutes: false`, porque la lista automática de Nitro se truncaba a 100
-  reglas). `experimental.prerenderErrorPages: [404]` + `/404.html` en
+- Los recursos estáticos que Cloudflare sirve desde el sistema de archivos se
+  declaran a mano en `nitro.cloudflare.pages.routes` (`defaultRoutes: false`,
+  porque la lista automática de Nitro se truncaba a 100 reglas);
+  `experimental.prerenderErrorPages: [404]` + `/404.html` en
   `prerender.routes` para que Pages sirva una 404 real.
 - La autenticación usa **Neon Auth (Managed Better Auth)** del proyecto Neon
   `senseikatana`. El navegador nunca habla con el proveedor: todo pasa por el
   proxy `server/api/auth/[...path].ts` → `/api/auth/**`, que reenvía las cookies
   httpOnly a nuestro dominio. Configuración: `NUXT_NEON_AUTH_BASE_URL`,
-  `NUXT_PUBLIC_SITE_ORIGIN`, `NUXT_PUBLIC_PANEL_ORIGIN` (ver `.env.example`).
+  `NUXT_PUBLIC_SITE_ORIGIN` (ver `.env.example`).
+- **Contenido y archivos en Neon**: `server/middleware/site-content.ts` lee
+  `public.site_documents` en cada petición SSR (caché de 10 s con fallback a
+  los JSON empaquetados); `/api/admin/content` y `/api/admin/files` editan el
+  contenido y suben PDFs/imágenes a Neon Object Storage (`S3_BUCKET`, bucket
+  `site-media`). El propietario se autoriza por `NUXT_ADMIN_EMAILS` o
+  `public.admin_owner` (`server/utils/admin.ts`); cualquier otra sesión recibe
+  403 también en el middleware `auth`.
 - Rutas y vistas: `/admin/**` usa el layout `panel` (sidebar) y el middleware
   `auth`; las páginas de auth usan el layout por defecto (con la cabecera del
-  sitio, no una aplicación aparte). Todo está en en/es/ca.
+  sitio, no una aplicación aparte). El panel tiene Resumen, Contenido, Archivos,
+  Seguridad, Miembros y Notificaciones; el editor de Contenido incluye
+  `developers.json` y enlaza a `/developers`. Todo está en en/es/ca.
 
 ## Estructura de rutas
 
@@ -84,8 +96,9 @@ cualquier cambio debe ser incremental y verificado: no se rompe lo que ya funcio
   Las **colecciones** (servicios, works, blog y legal) son los `items` de los
   JSON de esa página, normalizados en `app/data/content/collections.ts`: es un
   módulo de servidor y el navegador las pide a `/api/content/<coleccion>`.
-  `app/data/` conserva además los módulos TS de contacto y recursos
-  (`contact.ts`, `resources.ts`, `stack.ts`).
+  Los canales de contacto y el catálogo de recursos ya viven en
+  `contact.json` (`copy.sections.contact.info`, leído con `useContact()`) y
+  `resources.json` (`copy.resourceCatalog`); `app/data/` solo contiene `content/`.
 - Los proyectos y el blog viven en esos JSON (los cuerpos son Markdown como
   array de líneas). `content/` solo conserva el clon local de
   `content/works/katanakit-js/`, que es otro repositorio (ignorado por git).

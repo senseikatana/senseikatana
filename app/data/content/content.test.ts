@@ -2,7 +2,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { collections } from './collections'
-import { dictionaries, localeCodes } from './dictionaries'
+import { buildDictionary, dictionaries, localeCodes } from './dictionaries'
+import { bundledContentDocuments, contentDocumentPaths, contentPageNames } from './registry'
 
 /**
  * El contenido del sitio son los ficheros JSON de `app/data/content`. Estos
@@ -131,6 +132,41 @@ describe('contenido estatico', () => {
           expect(item.title, `${code}/${collection}/${item.slug}`).not.toBe('')
           expect(item.body.length, `${code}/${collection}/${item.slug}`).toBeGreaterThan(0)
         }
+      }
+    }
+  })
+
+  it('fusionar diccionarios clona los fragmentos y no deja claves viejas', () => {
+    const first = {
+      pages: { home: { title: 'Hola', nested: { keep: true } } },
+      list: ['a', 'b'],
+    }
+    const second = { pages: { about: { title: 'About' } }, list: ['c'] }
+    const merged = buildDictionary([first, second]) as {
+      pages: { home: { title: string }; about: { title: string } }
+      list: string[]
+    }
+
+    expect(merged.pages).toEqual({
+      home: { title: 'Hola', nested: { keep: true } },
+      about: { title: 'About' },
+    })
+    expect(merged.list).toEqual(['c'])
+    expect(first.pages).toEqual({ home: { title: 'Hola', nested: { keep: true } } })
+    expect(second.pages).toEqual({ about: { title: 'About' } })
+
+    merged.pages.home.title = 'Cambiado'
+    expect(first.pages.home.title).toBe('Hola')
+  })
+
+  it('el registro de servidor incluye los 39 JSON editables', () => {
+    expect(contentDocumentPaths).toHaveLength(localeCodes.length * contentPageNames.length)
+
+    for (const code of localeCodes) {
+      for (const page of contentPageNames) {
+        const path = `content/${code}/${page}.json`
+        expect(contentDocumentPaths, path).toContain(path)
+        expect(bundledContentDocuments[path], path).toBeTypeOf('object')
       }
     }
   })

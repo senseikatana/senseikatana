@@ -25,6 +25,7 @@ app/data/content/
 ├── dictionaries.ts           importa el apartado `copy` de cada JSON y fusiona los tres idiomas
 ├── collections.ts            importa el apartado `items` y normaliza las colecciones (servidor)
 ├── types.ts                  las formas de los datos (copy, items, colecciones)
+├── registry.ts               registro servidor de los 39 JSON (fallback y lista del panel admin)
 └── content.test.ts           vigila que los tres idiomas no se desincronicen
 ```
 
@@ -78,22 +79,42 @@ activo) y con `slug` (la parte final de la URL).
 
 ### Dónde vive cada cosa en el navegador
 
-- La **copia** (los textos) viaja en el bundle: `dictionaries.ts` importa solo
-  el apartado `copy` de cada JSON, así que el empaquetador descarta los
-  `items` (que son pesados: cada elemento lleva su Markdown).
+- El **contenido empaquetado** (`dictionaries.ts`, `collections.ts` y
+  `registry.ts`) es el respaldo del build: se usa si Neon no está configurado
+  o falla. Las páginas públicas son SSR dinámico y el middleware
+  `server/middleware/site-content.ts` lee de Neon en cada petición el
+  contenido vigente, con una caché de 10 segundos y fallback a los JSON.
+- La **copia** del idioma activo (y el inglés como respaldo) se inyecta en el
+  payload de la página; al cambiar de idioma en el navegador se pide el
+  diccionario a `/api/site-dictionary`. El resto de idiomas no viaja en cada
+  HTML.
 - Las **colecciones** las sirve el servidor en `/api/content/<coleccion>`:
-  las lee `server/api/content/[collection].get.ts` de `collections.ts`. El
-  navegador las pide al navegar (por ejemplo, al ir del índice del journal a
-  una entrada sin recargar).
+  las lee `server/api/content/[collection].get.ts` del repositorio Neon
+  (`server/utils/contentRepository.ts`). El navegador las pide al navegar (por
+  ejemplo, al ir del índice del journal a una entrada sin recargar).
 
 ## Cómo se edita
 
-1. Edita el JSON del idioma y de la página.
+1. Edita el JSON del idioma y de la página en el repositorio, o desde el panel
+   privado en `/admin/content` (guardar allí escribe en `public.site_documents`
+   de Neon y el sitio lo sirve sin reconstruir).
 2. `bun run dev` y mira la página.
 3. `bun run test` — el test `app/data/content/content.test.ts` avisa si:
    - un idioma tiene una clave que otro no tiene,
    - la app pide una clave que no existe,
    - un idioma tiene un servicio o un proyecto que otro no tiene.
+
+### Panel admin y archivos
+
+- `/admin/content` lista los 39 JSON por idioma y permite editarlos; los
+  guardados viven en Neon (`site_documents`) por encima del contenido del
+  build, y `bun run seed:neon` prepara las tablas.
+- `/admin/files` sube imágenes y PDFs a Neon Object Storage (bucket
+  `site-media`, claves `uploads/<año>/<mes>/...`) y los registra en
+  `site_files`. La URL pública se copia desde el panel y se puede pegar en
+  cualquier JSON (`cover`, galerías, enlaces…).
+- Solo el propietario configurado en `NUXT_ADMIN_EMAILS`/`ADMIN_EMAILS` o en
+  `public.admin_owner` puede abrir `/admin/**` y llamar a `/api/admin/**`.
 
 ## Reglas
 
@@ -153,9 +174,10 @@ Al pulsar una miniatura se abre un visor a pantalla completa con navegación
 con flechas, botones, contador y gesto de deslizar. Usa el `<dialog>` nativo
 del navegador, así que no añade ninguna librería al bundle.
 
-## Datos que no son de una página
+## Datos de contacto y recursos
 
-- `app/data/contact.json` — canales de contacto (Telegram, WhatsApp, Signal,
-  correo, LinkedIn, GitHub). Los enlaces se montan en `app/data/contact.ts`.
-- `app/data/resources.json` — cursos, infoproductos y material de segunda
-  mano de la sección de recursos.
+- Los canales de contacto (Telegram, WhatsApp, Signal, correo, LinkedIn,
+  GitHub) viven en `contact.json`, dentro de `copy.sections.contact.info`, y
+  se leen con `useContact()` (`app/composables/useContact.ts`).
+- Los cursos, infoproductos y material de segunda mano viven en
+  `resources.json`, dentro de `copy.resourceCatalog`.

@@ -25,6 +25,18 @@ const nav = computed<NavItem[]>(() => [
     path: localePath(locale.value, '/admin'),
   },
   {
+    key: 'content',
+    label: t('pages.admin.nav.content'),
+    icon: 'file-json',
+    path: localePath(locale.value, '/admin/content'),
+  },
+  {
+    key: 'files',
+    label: t('pages.admin.nav.files'),
+    icon: 'folder',
+    path: localePath(locale.value, '/admin/files'),
+  },
+  {
     key: 'security',
     label: t('pages.admin.nav.security'),
     icon: 'shield',

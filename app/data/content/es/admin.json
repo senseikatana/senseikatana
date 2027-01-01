@@ -10,7 +10,9 @@
           "overview": "Resumen",
           "security": "Seguridad",
           "members": "Miembros",
-          "notifications": "Notificaciones"
+          "notifications": "Notificaciones",
+          "content": "Contenido",
+          "files": "Archivos"
         },
         "overview": {
           "title": "Resumen",
@@ -28,7 +30,9 @@
         "quick": {
           "security": "Cambiar contraseña y sesiones",
           "members": "Gestionar el equipo",
-          "notifications": "Preferencias de avisos"
+          "notifications": "Preferencias de avisos",
+          "content": "Editar el contenido JSON del sitio",
+          "files": "Subir imágenes y PDFs"
         },
         "security": {
           "title": "Seguridad",
@@ -83,6 +87,63 @@
               "description": "De vez en cuando, un correo con trabajos nuevos y notas."
             }
           }
+        },
+        "content": {
+          "title": "Contenido",
+          "lead": "Edita los ficheros JSON de app/data/content de cada idioma. Los cambios se guardan en Neon y se sirven en el sitio sin reconstruirlo.",
+          "sidebarAria": "Carpetas y archivos de contenido",
+          "developersTitle": "Sección developers",
+          "developersHint": "La página de developers vive en developers.json de cada idioma.",
+          "openDevelopers": "Abrir /developers",
+          "filesCount": "{count} archivos",
+          "folder": "Carpeta",
+          "editedNeon": "Editado en Neon",
+          "builtIn": "Incluido en el build",
+          "updatedAt": "Actualizado {date} por {email}",
+          "neverUpdated": "Todavía no se ha editado desde el panel",
+          "selected": "Archivo seleccionado",
+          "viewPage": "Ver página",
+          "format": "Formatear JSON",
+          "reset": "Descartar cambios",
+          "save": "Guardar en Neon",
+          "saving": "Guardando…",
+          "saved": "Guardado. El sitio mostrará el cambio en unos segundos.",
+          "saveError": "No se pudo guardar el archivo.",
+          "loadError": "No se pudo cargar el archivo.",
+          "invalidJson": "El JSON no es válido.",
+          "mustBeObject": "La raíz del JSON debe ser un objeto.",
+          "unsaved": "Cambios sin guardar",
+          "discardConfirm": "¿Descartar los cambios sin guardar?",
+          "editorLabel": "Contenido JSON de {path}",
+          "empty": "Elige un archivo de la barra lateral para editarlo.",
+          "lines": "{count} líneas"
+        },
+        "files": {
+          "title": "Archivos",
+          "lead": "Sube PDFs e imágenes a Neon Object Storage y usa su URL pública en el contenido (proyectos, portadas del blog, galerías…).",
+          "upload": "Subir archivo",
+          "uploadHint": "Imágenes (PNG, JPG, WebP, AVIF, GIF) o PDF, hasta 10 MB.",
+          "chooseFile": "Elegir archivo",
+          "noFile": "Ningún archivo seleccionado",
+          "uploading": "Subiendo…",
+          "uploaded": "Archivo subido.",
+          "uploadError": "No se pudo subir el archivo.",
+          "badType": "Solo se admiten imágenes PNG, JPG, WebP, AVIF, GIF o PDFs.",
+          "tooLarge": "El archivo supera el límite de 10 MB.",
+          "missingFile": "Elige primero un archivo.",
+          "listTitle": "Archivos subidos",
+          "empty": "Todavía no hay archivos subidos.",
+          "storage": "Almacenamiento",
+          "copyUrl": "Copiar URL",
+          "copied": "Copiada",
+          "open": "Abrir",
+          "delete": "Borrar",
+          "deleting": "Borrando…",
+          "deleted": "Archivo borrado.",
+          "deleteError": "No se pudo borrar el archivo.",
+          "deleteConfirm": "¿Borrar {name}? No se puede deshacer.",
+          "loadError": "No se pudo cargar la lista de archivos.",
+          "uploadedAt": "Subido {date}"
         }
       }
     }

@@ -1,19 +1,11 @@
 <script setup lang="ts">
 /** Pie del sitio: CTA gigante, marca, copyright, privacidad, redes y vuelta arriba. */
-import {
-  BASED_IN_VALUE,
-  CONTACT_EMAIL,
-  GITHUB_URL,
-  LINKEDIN_URL,
-  telegramShareLink,
-  whatsappLink,
-} from '~/data/contact'
-
 // Año en curso. Se calcula con `Date` nativo para no depender de
 // `katanakit-js`, cuyo barrel raíz arrastraba módulos de Node al cliente.
 const year = new Date().getFullYear()
 
 const { t, locale, localePath } = useI18n()
+const { info, telegramShareLink, whatsappLink } = useContact()
 
 /**
  * Páginas legales del pie. Los rótulos salen del diccionario y las rutas se
@@ -60,9 +52,9 @@ const legalLinks = computed(() => [
           </p>
           <p class="meta mt-3 !text-[0.68rem]">© {{ year }} · {{ t('ui.builtIn') }}</p>
           <a
-            :href="`mailto:${CONTACT_EMAIL}`"
+            :href="`mailto:${info.contactEmail}`"
             class="footer-link mt-4 inline-block text-[0.95rem] break-all underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal"
-            >{{ CONTACT_EMAIL }}</a
+            >{{ info.contactEmail }}</a
           >
         </div>
 
@@ -71,7 +63,7 @@ const legalLinks = computed(() => [
           <ul class="flex flex-wrap gap-2.5">
             <li>
               <a
-                :href="GITHUB_URL"
+                :href="info.githubUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-social-github"
@@ -84,7 +76,7 @@ const legalLinks = computed(() => [
             </li>
             <li>
               <a
-                :href="LINKEDIN_URL"
+                :href="info.linkedinUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-social-linkedin"
@@ -97,7 +89,7 @@ const legalLinks = computed(() => [
             </li>
             <li>
               <a
-                :href="`mailto:${CONTACT_EMAIL}`"
+                :href="`mailto:${info.contactEmail}`"
                 rel="noopener noreferrer"
                 data-testid="footer-social-email"
                 :aria-label="t('ui.email')"
@@ -165,7 +157,7 @@ const legalLinks = computed(() => [
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6">
-        <p class="meta !text-[0.66rem]">SenseiKatana · {{ BASED_IN_VALUE }}</p>
+        <p class="meta !text-[0.66rem]">SenseiKatana · {{ info.basedInValue }}</p>
         <p class="meta !text-[0.66rem]">{{ t('ui.builtIn') }}</p>
       </div>
     </div>

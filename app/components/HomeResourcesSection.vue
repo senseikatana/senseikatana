@@ -4,12 +4,14 @@
  * que recomiendo y, mientras la lista esté en pruebas, enseña las tres
  * entradas reales de /resources (recomendados, criterio y preguntas).
  */
-import { resourceProducts } from '~/data/resources'
+import type { ResourceProduct } from '~/data/content/types'
 
 const { t, dictionary, locale, localePath } = useI18n()
 
 const shelf = computed(() => dictionary.value.sections.resources.shelf)
-const products = computed(() => resourceProducts.slice(0, 3))
+const products = computed(() =>
+  (dictionary.value.resourceCatalog.products as ResourceProduct[]).slice(0, 3),
+)
 const isTesting = computed(() => products.value.length === 0)
 </script>
 

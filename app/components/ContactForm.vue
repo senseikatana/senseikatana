@@ -7,11 +7,11 @@
  * preescrito que se abre en WhatsApp o Telegram. Mantiene el campo honeypot
  * y el contador de caracteres del sitio original.
  */
-import { contactEmailMessage, directMessage, mailtoLink, telegramShareLink, whatsappLink } from '~/data/contact'
-
 type Channel = 'email' | 'whatsapp' | 'telegram'
 
 const { t } = useI18n()
+const { contactEmailMessage, directMessage, mailtoLink, telegramShareLink, whatsappLink } =
+  useContact()
 
 const form = reactive({
   name: '',

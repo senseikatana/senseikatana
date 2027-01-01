@@ -1,9 +1,10 @@
 <script setup lang="ts">
 /** Panel "about" de la portada: retrato, manifiesto y datos clave. */
-import { CITY } from '~/data/contact'
-
 const { manifesto, facts, profile } = useSiteData()
 const { t } = useI18n()
+const { info } = useContact()
+
+const city = computed(() => info.value.city)
 
 /**
  * En la página "about" este panel es el hero: la navegación se encoge
@@ -47,7 +48,7 @@ const manifestoWords = computed(() => (manifesto.value[0] ?? '').split(/\s+/).fi
                 class="avatar-legend absolute inset-x-0 bottom-8 z-20 flex items-center justify-center gap-2.5 !text-[0.68rem]"
               >
                 <span>// {{ profile.name }}</span>
-                <span class="text-signal">{{ CITY }}</span>
+                <span class="text-signal">{{ city }}</span>
               </figcaption>
             </figure>
           </div>

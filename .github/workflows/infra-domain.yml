@@ -53,10 +53,11 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
-      # Build: `nuxt build` with the `cloudflare_pages` preset writes the
-      # prerendered pages and the worker to `.output`, which is what Cloudflare
-      # Pages hosts. `CV_KEY` y `NUXT_NEON_AUTH_BASE_URL` son las variables que
-      # la app lee en tiempo de build.
+      # Build: `nuxt build` with the `cloudflare_pages` preset writes the 404
+      # page and the worker to `.output`, which is what Cloudflare Pages hosts.
+      # Las credenciales de Neon/S3 del panel NO se pasan aquí: se configuran
+      # como variables del proyecto en Cloudflare Pages y Nitro las lee en
+      # runtime, sin hornear secretos en el worker.
       - name: Build site
         run: bun run build
         env:

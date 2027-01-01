@@ -48,6 +48,20 @@
           "mailFallback": "Obrir l'esborrany",
           "mailSubject": "Consulta de projecte per a Sergio Jurado",
           "directGreeting": "Hola Sergio, soc {name}."
+        },
+        "info": {
+          "telegramUsername": "senseikatana",
+          "whatsappNumber": "34637723747",
+          "whatsappDisplay": "+34 637 723 747",
+          "contactEmail": "workjourney759@protonmail.com",
+          "linkedinUrl": "https://www.linkedin.com/in/senseijurado/",
+          "linkedinHandle": "senseijurado",
+          "githubUrl": "https://github.com/senseikatana",
+          "githubHandle": "senseikatana",
+          "signalUrl": "https://signal.me/#eu/2QEW3LhpvvHWadJkvQO3hGdChs_aH2Rd7qLz97OWupXWef-eQ6dOs6BysUw7RLRW",
+          "signalAlias": "senseikatana.20",
+          "basedInValue": "Tarragona, Spain",
+          "city": "Salou - Tarragona"
         }
       }
     },
