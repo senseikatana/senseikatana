@@ -270,7 +270,7 @@
     "heroCta": "let's talk",
     "heroCtaWorks": "see the work",
     "signIn": "Sign in",
-    "signUp": "Sign up",
+    "signUp": "Create account",
     "email": "Email",
     "paletteCurrent": "current",
     "hintToggleTheme": "toggle theme",
@@ -510,19 +510,19 @@
     "workDetail": {
       "kicker": "works · case study",
       "back": "all works",
-      "live": "Visit live site",
-      "source": "View source",
+      "live": "Live demo",
+      "source": "View code",
       "role": "role",
       "period": "period",
       "client": "client",
       "stack": "stack",
       "linksAria": "Project links",
       "talk": "talk about a project like this",
+      "talkCta": "Let's talk",
       "moreAria": "More case studies",
       "previous": "previous",
       "next": "next",
-      "resultsTitle": "the results",
-      "onThisPage": "on this page"
+      "resultsTitle": "the results"
     },
     "services": {
       "seoTitle": "Services — Sergio Jurado",

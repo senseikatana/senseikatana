@@ -21,6 +21,16 @@ featured: false
 results:
   - label: 'Models de color'
     value: '2'
+sections:
+- title: el repte
+  body: HSL és familiar però perceptivament desigual, mentre que OKLCH és més coherent
+    però costa raonar-hi quan véns de valors HSL.
+- title: l’enfocament
+  body: Un pati de proves interactiu que posa tots dos models de color costat a costat
+    perquè moguis un color i vegis com canvien els números i el resultat percebut.
+- title: el resultat
+  body: Una eina petita perquè dissenyadors i desenvolupadors comparin HSL i OKLCH
+    a la pràctica en lloc de llegir definicions.
 shots: []
 ---
 

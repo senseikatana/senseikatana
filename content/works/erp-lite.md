@@ -19,6 +19,13 @@ results:
     value: '3'
   - label: 'Modules'
     value: '4'
+sections:
+  - title: 'the challenge'
+    body: 'Several companies, one ERP: sales, purchasing, warehouse and transport without mixing data between legal entities.'
+  - title: 'the approach'
+    body: 'A FastAPI API with SQLAlchemy and JWT, a Nuxt front end with Pinia and i18n, Docker Compose for development and versioned migrations.'
+  - title: 'the outcome'
+    body: 'A multi-company base with separated modules and one front end for sales, purchasing and stock operations.'
 shots: []
 ---
 

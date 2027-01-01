@@ -1,21 +1,15 @@
 <script setup lang="ts">
 /**
- * Vista de un caso de estudio (`/[lang]/[projectSlug]` y sus versiones
- * traducidas).
- *
- * La ficha se lee como documentación: el cuerpo del proyecto (Markdown) vive
- * a la derecha y, a la izquierda, un índice lateral con los apartados que
- * genera Nuxt Content a partir de los encabezados del documento.
+ * Vista de un caso de estudio (`/[lang]/[projectSlug]` y sus versiones traducidas).
  */
-import { buildDocToc } from '~/utils/docToc'
-
 const route = useRoute()
 const { t, locale, localePath } = useI18n()
 
 const slug = computed(() => String(route.params.projectSlug ?? ''))
 
-const { data: work } = await useAsyncData(`work-${route.path}-${locale.value}`, () =>
-  fetchWork(locale.value, slug.value),
+const { data: work } = await useAsyncData(
+  `work-${route.path}-${locale.value}`,
+  () => fetchWork(locale.value, slug.value),
 )
 
 if (!work.value) {
@@ -28,13 +22,12 @@ const { data: allWorks } = await useAsyncData(
   { watch: [locale] },
 )
 
-const index = computed(() => (allWorks.value ?? []).findIndex((item) => item.path === route.path))
+const index = computed(() =>
+  (allWorks.value ?? []).findIndex((item) => item.path === route.path),
+)
 const total = computed(() => (allWorks.value ?? []).length)
 const previous = computed(() => (allWorks.value ?? [])[index.value - 1])
 const next = computed(() => (allWorks.value ?? [])[index.value + 1])
-
-/** Índice del documento: los apartados y subapartados de la documentación. */
-const toc = computed(() => buildDocToc(work.value?.body?.toc?.links ?? []))
 
 useSeo({
   title: computed(() => `${work.value?.title ?? ''} — Sergio Jurado`),
@@ -135,33 +128,22 @@ useSeo({
       </dl>
     </header>
 
-    <!-- Documentación: índice lateral (apartados del documento) y cuerpo. -->
-    <section class="border-t border-line">
+    <section
+      v-for="(section, sectionIndex) in work.sections"
+      :key="section.title"
+      :aria-labelledby="`case-section-${sectionIndex}`"
+      class="border-t border-line"
+    >
       <div
-        class="page-shell grid gap-x-12 gap-y-8 py-10 sm:py-14 lg:grid-cols-[15rem_minmax(0,1fr)]"
+        class="page-shell grid gap-5 py-10 sm:py-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16"
       >
-        <aside class="hidden lg:block">
-          <div class="sticky top-[calc(var(--header-h)+1.5rem)]">
-            <ProjectToc :entries="toc" :label="t('pages.workDetail.onThisPage')" />
-          </div>
-        </aside>
-
-        <div class="min-w-0">
-          <!-- En móvil el índice va plegado, encima del texto. -->
-          <details class="docs-index lg:hidden">
-            <summary class="docs-index__summary">
-              <span class="meta !text-[0.62rem] uppercase tracking-[0.16em] text-mute">
-                <span class="kicker-mark" aria-hidden="true">//</span
-                >{{ t('pages.workDetail.onThisPage') }}
-              </span>
-              <AppIcon name="chevron-down" size="size-3.5" class="docs-index__chevron" />
-            </summary>
-            <div class="mt-4">
-              <ProjectToc :entries="toc" :label="t('pages.workDetail.onThisPage')" />
-            </div>
-          </details>
-
-          <ContentRenderer :value="work" class="post-body docs-body" />
+        <h2 :id="`case-section-${sectionIndex}`" class="kicker leading-relaxed !text-ink lg:pt-1">
+          <span aria-hidden="true" class="mr-2 text-signal">{{
+            String(sectionIndex + 1).padStart(2, '0')
+          }}</span>{{ section.title }}
+        </h2>
+        <div class="max-w-3xl">
+          <p class="text-[1.05rem] leading-[1.75] text-ink-2">{{ section.body }}</p>
         </div>
       </div>
     </section>
@@ -194,37 +176,17 @@ useSeo({
 
     <section :aria-label="t('pages.workDetail.linksAria')" class="border-t border-line">
       <div class="page-shell flex flex-wrap items-center gap-4 py-10">
-        <div data-testid="case-study-actions" class="flex flex-wrap items-center gap-3">
-          <a
-            v-if="work.liveUrl"
-            :href="work.liveUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="case-study-live"
-            class="btn group"
-          >
-            {{ t('pages.workDetail.live') }}
-            <span class="btn-dot" aria-hidden="true">
-              <AppIcon name="arrow-up-right" size="size-4" />
-            </span>
-          </a>
-          <a
-            v-if="work.sourceUrl"
-            :href="work.sourceUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="case-study-source"
-            class="btn btn-ghost"
-          >
-            <GitHubIcon />
-            {{ t('pages.workDetail.source') }}
-          </a>
-        </div>
+        <p class="max-w-2xl text-[1.02rem] leading-[1.7] text-ink-2">
+          {{ t('pages.workDetail.talk') }}
+        </p>
         <NuxtLink
           :to="localePath(locale, '/contact')"
-          class="link-under ml-auto text-[0.95rem] font-semibold text-ink transition-colors hover:text-signal"
+          class="btn ml-auto"
         >
-          {{ t('pages.workDetail.talk') }}
+          {{ t('pages.workDetail.talkCta') }}
+          <span class="btn-dot" aria-hidden="true">
+            <AppIcon name="arrow-right" size="size-4" />
+          </span>
         </NuxtLink>
       </div>
     </section>

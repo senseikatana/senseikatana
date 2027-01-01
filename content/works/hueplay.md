@@ -17,6 +17,13 @@ featured: false
 results:
   - label: 'Colour models'
     value: '2'
+sections:
+  - title: 'the challenge'
+    body: 'HSL is familiar but perceptually uneven, while OKLCH is more consistent but harder to reason about when you are coming from HSL values.'
+  - title: 'the approach'
+    body: 'An interactive playground that puts both colour models side by side so you can move a colour and see how the numbers and the perceived result change.'
+  - title: 'the outcome'
+    body: 'A small tool for designers and developers to compare HSL and OKLCH in practice instead of reading definitions.'
 shots: []
 ---
 

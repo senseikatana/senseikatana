@@ -111,18 +111,6 @@ export default defineNuxtConfig({
   // arquitectura `linux-x64`) sin que ninguna ruta los use.
   modules: ['@nuxt/content', '@nuxt/eslint'],
   css: ['~/assets/css/main.css'],
-  // Índice de la documentación: los encabezados de nivel 3 cuelgan del nivel 2
-  // en el índice lateral de los casos de estudio (como en la documentación).
-  content: {
-    build: {
-      markdown: {
-        toc: {
-          depth: 3,
-          searchDepth: 3,
-        },
-      },
-    },
-  },
   // Tailwind v4 se integra como plugin de Vite: con el plugin de PostCSS, Vite 8
   // resuelve los `@import` antes de que Tailwind pueda expandir sus directivas.
   vite: {

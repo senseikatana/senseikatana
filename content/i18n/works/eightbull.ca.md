@@ -24,6 +24,15 @@ results:
     value: '3'
   - label: "Moneda d'inscripció"
     value: 'USDC'
+sections:
+- title: l’encàrrec
+  body: Tornejos de billar i dards amb quotes d’inscripció i premis en USDC sobre Base, publicats de manera que els jugadors puguin comprovar-los abans d’apuntar-s’hi.
+- title: el repte
+  body: Explicar el premi, els pagaments i les regles sense el soroll habitual dels productes cripto.
+- title: l’enfocament
+  body: Un front end en Astro que posa tornejos, premi i regles de pagament en primer pla, amb l’API al darrere encarregada de la comptabilitat.
+- title: el resultat
+  body: EightBull és en producció a eightbull.senseikatana.com amb el calendari de tornejos, quotes en USDC i pagaments verificables.
 shots: []
 ---
 

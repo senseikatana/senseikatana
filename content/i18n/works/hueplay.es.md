@@ -21,6 +21,16 @@ featured: false
 results:
   - label: 'Modelos de color'
     value: '2'
+sections:
+- title: el reto
+  body: HSL es familiar pero perceptualmente desigual, mientras que OKLCH es más coherente
+    pero cuesta razonarlo cuando vienes de valores HSL.
+- title: el enfoque
+  body: Un patio de pruebas interactivo que pone ambos modelos de color lado a lado
+    para que muevas un color y veas cómo cambian los números y el resultado percibido.
+- title: el resultado
+  body: Una herramienta pequeña para que diseñadores y desarrolladores comparen HSL
+    y OKLCH en la práctica en lugar de leer definiciones.
 shots: []
 ---
 

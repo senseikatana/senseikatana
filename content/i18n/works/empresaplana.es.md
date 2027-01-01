@@ -27,6 +27,17 @@ results:
     value: 'ES / CA'
   - label: 'Editores de contenido'
     value: '1'
+sections:
+- title: el reto
+  body: 'La web pública y la gestión de contenidos interna vivían en dos mundos: contenido
+    duplicado, cambios a mano y ninguna fuente única de verdad.'
+- title: el enfoque
+  body: 'Una web Astro con i18n ES/CA y un panel privado sobre el mismo modelo de
+    datos (Prisma + InsForge): autenticación en servidor, gestión de contenidos y
+    despliegue en Cloudflare.'
+- title: el resultado
+  body: 'Un modelo para web y back office: el equipo publica desde el panel mientras
+    la web sirve contenido estático, sin recompilaciones manuales.'
 shots: []
 ---
 

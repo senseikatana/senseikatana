@@ -269,7 +269,7 @@
     "aboutDesc": "De la nave del almacén al código, con el currículum en medio.",
     "heroCta": "hablemos",
     "heroCtaWorks": "ver el trabajo",
-    "signIn": "Entrar",
+    "signIn": "Iniciar sesión",
     "signUp": "Crear cuenta",
     "email": "Correo",
     "paletteCurrent": "actual",
@@ -510,7 +510,7 @@
     "workDetail": {
       "kicker": "proyectos · caso de estudio",
       "back": "todos los proyectos",
-      "live": "Visitar sitio en vivo",
+      "live": "Ver demo en vivo",
       "source": "Ver código",
       "role": "rol",
       "period": "periodo",
@@ -518,11 +518,11 @@
       "stack": "stack",
       "linksAria": "Enlaces del proyecto",
       "talk": "hablar de un proyecto así",
+      "talkCta": "Hablemos",
       "moreAria": "Más casos de estudio",
       "previous": "anterior",
       "next": "siguiente",
-      "resultsTitle": "los resultados",
-      "onThisPage": "en esta página"
+      "resultsTitle": "los resultados"
     },
     "services": {
       "seoTitle": "Servicios — Sergio Jurado",

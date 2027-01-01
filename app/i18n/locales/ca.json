@@ -269,7 +269,7 @@
     "aboutDesc": "De la nau del magatzem al codi, amb el currículum al mig.",
     "heroCta": "parlem",
     "heroCtaWorks": "veure el treball",
-    "signIn": "Entra",
+    "signIn": "Inicia la sessió",
     "signUp": "Crea un compte",
     "email": "Correu",
     "paletteCurrent": "actual",
@@ -510,7 +510,7 @@
     "workDetail": {
       "kicker": "projectes · cas d’estudi",
       "back": "tots els projectes",
-      "live": "Visitar el lloc en directe",
+      "live": "Veure la demo en directe",
       "source": "Veure codi",
       "role": "rol",
       "period": "període",
@@ -518,11 +518,11 @@
       "stack": "stack",
       "linksAria": "Enllaços del projecte",
       "talk": "parlar d’un projecte així",
+      "talkCta": "Parlem-ne",
       "moreAria": "Més casos d’estudi",
       "previous": "anterior",
       "next": "següent",
-      "resultsTitle": "els resultats",
-      "onThisPage": "en aquesta pàgina"
+      "resultsTitle": "els resultats"
     },
     "services": {
       "seoTitle": "Serveis — Sergio Jurado",

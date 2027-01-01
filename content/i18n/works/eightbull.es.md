@@ -24,6 +24,15 @@ results:
     value: '3'
   - label: 'Moneda de inscripción'
     value: 'USDC'
+sections:
+- title: el encargo
+  body: Torneos de billar y dardos con cuotas de inscripción y premios en USDC sobre Base, publicados de forma que los jugadores puedan comprobarlos antes de apuntarse.
+- title: el reto
+  body: Explicar el bote, los pagos y las reglas sin el ruido habitual de los productos cripto.
+- title: el enfoque
+  body: Un front end en Astro que pone torneos, bote y reglas de pago en primer plano, con la API detrás encargada de la contabilidad.
+- title: el resultado
+  body: EightBull está en producción en eightbull.senseikatana.com con el calendario de torneos, cuotas en USDC y pagos verificables.
 shots: []
 ---
 

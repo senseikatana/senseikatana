@@ -23,6 +23,15 @@ results:
     value: '1'
   - label: 'Temps de resultat'
     value: '<1s'
+sections:
+- title: l’encàrrec
+  body: Una calculadora senzilla per llegir el número d’una matrícula espanyola a partir dels seus quatre números i tres lletres.
+- title: el repte
+  body: Convertir una idea lúdica en una eina clara i ràpida, sense afegir més interfície de la necessària.
+- title: l’enfocament
+  body: Un model de domini petit, una entrada directa i un resultat llegible d’un cop d’ull.
+- title: el resultat
+  body: NumPlate és en producció a numplate.senseikatana.com i publicada com a codi obert a GitHub.
 shots: []
 ---
 
