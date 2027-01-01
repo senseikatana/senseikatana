@@ -15,7 +15,7 @@ const error = ref('')
 useSeo({
   title: computed(() => `${t('pages.auth.forgotTitle')} — ${t('pages.admin.kicker')}`),
   description: computed(() => t('pages.auth.forgotSubtitle')),
-  path: '/forgot-password',
+  path: '/auth/forgot-password',
   noIndex: true,
 })
 
@@ -24,7 +24,10 @@ async function onSubmit() {
   pending.value = true
 
   try {
-    await requestPasswordReset(email.value, `${publicConfig.panelOrigin}${localePath(locale.value, '/reset-password')}`)
+    await requestPasswordReset(
+      email.value,
+      `${publicConfig.siteOrigin}${localePath(locale.value, '/auth/reset-password')}`,
+    )
     sent.value = true
   } catch {
     error.value = t('pages.auth.errors.generic')
@@ -41,42 +44,45 @@ async function onSubmit() {
 
     <div class="auth-wrap">
       <section class="auth-card">
-      <h1 class="display text-3xl sm:text-4xl">{{ t('pages.auth.forgotTitle') }}</h1>
-      <p class="mt-3 text-ink-2">{{ t('pages.auth.forgotSubtitle') }}</p>
+        <h1 class="display text-3xl sm:text-4xl">{{ t('pages.auth.forgotTitle') }}</h1>
+        <p class="mt-3 text-ink-2">{{ t('pages.auth.forgotSubtitle') }}</p>
 
-      <div v-if="sent" class="mt-8">
-        <p class="auth-note">{{ t('pages.auth.resetEmailSent', { email }) }}</p>
-      </div>
+        <div v-if="sent" class="mt-8">
+          <p class="auth-note">{{ t('pages.auth.resetEmailSent', { email }) }}</p>
+        </div>
 
-      <form v-else class="mt-8 flex flex-col gap-5" novalidate @submit.prevent="onSubmit">
-        <label class="flex flex-col gap-2">
-          <span class="meta">{{ t('pages.auth.email') }}</span>
-          <input
-            v-model="email"
-            class="field"
-            type="email"
-            name="email"
-            autocomplete="email"
-            :placeholder="t('pages.auth.emailPlaceholder')"
-            required
+        <form v-else class="mt-8 flex flex-col gap-5" novalidate @submit.prevent="onSubmit">
+          <label class="flex flex-col gap-2">
+            <span class="meta">{{ t('pages.auth.email') }}</span>
+            <input
+              v-model="email"
+              class="field"
+              type="email"
+              name="email"
+              autocomplete="email"
+              :placeholder="t('pages.auth.emailPlaceholder')"
+              required
+            >
+          </label>
+
+          <p v-if="error" class="auth-error" role="alert">{{ error }}</p>
+
+          <button class="btn justify-center" type="submit" :disabled="pending">
+            <span>{{ pending ? t('pages.auth.working') : t('pages.auth.submitForgot') }}</span>
+            <span class="btn-dot" aria-hidden="true">
+              <AppIcon name="arrow-right" size="size-4" />
+            </span>
+          </button>
+        </form>
+
+        <div class="mt-8 border-t border-[var(--line)] pt-6 text-sm">
+          <NuxtLink
+            class="link-underline w-fit text-ink-2 hover:text-ink"
+            :to="localePath(locale, '/auth/signin')"
           >
-        </label>
-
-        <p v-if="error" class="auth-error" role="alert">{{ error }}</p>
-
-        <button class="btn justify-center" type="submit" :disabled="pending">
-          <span>{{ pending ? t('pages.auth.working') : t('pages.auth.submitForgot') }}</span>
-          <span class="btn-dot" aria-hidden="true">
-            <AppIcon name="arrow-right" size="size-4" />
-          </span>
-        </button>
-      </form>
-
-      <div class="mt-8 border-t border-[var(--line)] pt-6 text-sm">
-        <NuxtLink class="link-underline w-fit text-ink-2 hover:text-ink" :to="localePath(locale, '/login')">
-          {{ t('pages.auth.backToLogin') }}
-        </NuxtLink>
-      </div>
+            {{ t('pages.auth.backToLogin') }}
+          </NuxtLink>
+        </div>
       </section>
     </div>
   </div>

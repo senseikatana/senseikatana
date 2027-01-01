@@ -23,15 +23,6 @@ results:
     value: '1'
   - label: 'Tiempo de resultado'
     value: '<1s'
-sections:
-- title: el encargo
-  body: Una calculadora sencilla para leer el número de una matrícula española a partir de sus cuatro números y tres letras.
-- title: el reto
-  body: Convertir una idea lúdica en una herramienta clara y rápida, sin añadir más interfaz de la necesaria.
-- title: el enfoque
-  body: Un modelo de dominio pequeño, una entrada directa y un resultado legible de un vistazo.
-- title: el resultado
-  body: NumPlate está en producción en numplate.senseikatana.com y publicada como código abierto en GitHub.
 shots: []
 ---
 

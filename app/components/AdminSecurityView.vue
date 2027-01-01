@@ -24,13 +24,16 @@ interface SessionInfo {
   ipAddress?: string | null
 }
 
-const { data: sessions, refresh: refreshSessions } = await useAsyncData('security-sessions', async () => {
-  try {
-    return await requestFetch<SessionInfo[]>('/api/auth/list-sessions')
-  } catch {
-    return [] as SessionInfo[]
-  }
-})
+const { data: sessions, refresh: refreshSessions } = await useAsyncData(
+  'security-sessions',
+  async () => {
+    try {
+      return await requestFetch<SessionInfo[]>('/api/auth/list-sessions')
+    } catch {
+      return [] as SessionInfo[]
+    }
+  },
+)
 
 useSeo({
   title: computed(() => `${t('pages.admin.security.title')} — ${t('pages.admin.kicker')}`),
@@ -68,7 +71,10 @@ async function onVerifyEmail() {
   error.value = ''
   const { public: publicConfig } = useRuntimeConfig()
   try {
-    await sendVerificationEmail(user.value?.email ?? '', `${publicConfig.panelOrigin}/verify-email`)
+    await sendVerificationEmail(
+      user.value?.email ?? '',
+      `${publicConfig.siteOrigin}/auth/verify-email`,
+    )
     notice.value = t('pages.admin.security.verificationSent')
   } catch {
     error.value = t('pages.auth.errors.generic')
@@ -79,7 +85,10 @@ async function onVerifyEmail() {
 async function onRevoke(sessionToken: string) {
   error.value = ''
   try {
-    await requestFetch('/api/auth/revoke-session', { method: 'POST', body: { token: sessionToken } })
+    await requestFetch('/api/auth/revoke-session', {
+      method: 'POST',
+      body: { token: sessionToken },
+    })
     await refreshSessions()
   } catch {
     error.value = t('pages.auth.errors.generic')
@@ -107,24 +116,44 @@ const formatDate = (value?: string) =>
         <form class="mt-5 flex flex-col gap-4" novalidate @submit.prevent="onChangePassword">
           <label class="flex flex-col gap-2">
             <span class="meta">{{ t('pages.admin.security.currentPassword') }}</span>
-            <input v-model="currentPassword" class="field" type="password" autocomplete="current-password" required>
+            <input
+              v-model="currentPassword"
+              class="field"
+              type="password"
+              autocomplete="current-password"
+              required
+            >
           </label>
 
           <label class="flex flex-col gap-2">
             <span class="meta">{{ t('pages.auth.newPassword') }}</span>
-            <input v-model="newPassword" class="field" type="password" autocomplete="new-password" required>
+            <input
+              v-model="newPassword"
+              class="field"
+              type="password"
+              autocomplete="new-password"
+              required
+            >
           </label>
 
           <label class="flex flex-col gap-2">
             <span class="meta">{{ t('pages.auth.confirmPassword') }}</span>
-            <input v-model="confirmation" class="field" type="password" autocomplete="new-password" required>
+            <input
+              v-model="confirmation"
+              class="field"
+              type="password"
+              autocomplete="new-password"
+              required
+            >
           </label>
 
           <p v-if="notice" class="panel-note" role="status">{{ notice }}</p>
           <p v-if="error" class="panel-error" role="alert">{{ error }}</p>
 
           <button class="btn justify-center" type="submit" :disabled="pending">
-            <span>{{ pending ? t('pages.auth.working') : t('pages.admin.security.updatePassword') }}</span>
+            <span>{{
+              pending ? t('pages.auth.working') : t('pages.admin.security.updatePassword')
+            }}</span>
             <span class="btn-dot" aria-hidden="true">
               <AppIcon name="arrow-right" size="size-4" />
             </span>
@@ -144,7 +173,9 @@ const formatDate = (value?: string) =>
             <span class="font-medium">{{ user?.email }}</span>
             <span class="text-ink-2"> · </span>
             <span class="text-ink-2">
-              {{ user?.emailVerified ? t('pages.admin.overview.yes') : t('pages.admin.overview.no') }}
+              {{
+                user?.emailVerified ? t('pages.admin.overview.yes') : t('pages.admin.overview.no')
+              }}
             </span>
           </p>
           <button
@@ -171,7 +202,9 @@ const formatDate = (value?: string) =>
               class="flex items-center justify-between gap-4 rounded-[calc(var(--radius)*0.5)] border border-[var(--line)] px-3 py-2 text-sm"
             >
               <span class="min-w-0">
-                <span class="block truncate">{{ session.userAgent || t('pages.admin.security.unknownDevice') }}</span>
+                <span class="block truncate">{{
+                  session.userAgent || t('pages.admin.security.unknownDevice')
+                }}</span>
                 <span class="text-ink-2">
                   {{ formatDate(session.createdAt) }}
                   <template v-if="session.ipAddress"> · {{ session.ipAddress }}</template>

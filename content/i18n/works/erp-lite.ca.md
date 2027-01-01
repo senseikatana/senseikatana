@@ -27,16 +27,6 @@ results:
     value: '3'
   - label: 'Mòduls'
     value: '4'
-sections:
-- title: el repte
-  body: 'Diverses empreses, un sol ERP: vendes, compres, magatzem i transport sense
-    barrejar dades entre entitats legals.'
-- title: l’enfocament
-  body: Una API FastAPI amb SQLAlchemy i JWT, un front end Nuxt amb Pinia i i18n,
-    Docker Compose per al desenvolupament i migracions versionades.
-- title: el resultat
-  body: Una base multicompanyia amb mòduls separats i un sol front end per a vendes,
-    compres i operacions d’estoc.
 shots: []
 ---
 

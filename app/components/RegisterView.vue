@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Registro de una cuenta de developers.
+ * Registro de una cuenta de usuario.
  *
  * El alta la gestiona el proveedor de autenticación: si el correo ya existe
  * devuelve un error y se muestra en el formulario.
@@ -17,7 +17,7 @@ const error = ref('')
 useSeo({
   title: computed(() => `${t('pages.auth.registerTitle')} — ${t('pages.admin.kicker')}`),
   description: computed(() => t('pages.auth.registerSubtitle')),
-  path: '/register',
+  path: '/auth/signup',
   noIndex: true,
 })
 
@@ -43,69 +43,69 @@ async function onSubmit() {
 
     <div class="auth-wrap">
       <section class="auth-card">
-      <h1 class="display text-3xl sm:text-4xl">{{ t('pages.auth.registerTitle') }}</h1>
-      <p class="mt-3 text-ink-2">{{ t('pages.auth.registerSubtitle') }}</p>
+        <h1 class="display text-3xl sm:text-4xl">{{ t('pages.auth.registerTitle') }}</h1>
+        <p class="mt-3 text-ink-2">{{ t('pages.auth.registerSubtitle') }}</p>
 
-      <form class="mt-8 flex flex-col gap-5" novalidate @submit.prevent="onSubmit">
-        <label class="flex flex-col gap-2">
-          <span class="meta">{{ t('pages.auth.name') }}</span>
-          <input
-            v-model="name"
-            class="field"
-            type="text"
-            name="name"
-            autocomplete="name"
-            :placeholder="t('pages.auth.namePlaceholder')"
-            required
-          >
-        </label>
+        <form class="mt-8 flex flex-col gap-5" novalidate @submit.prevent="onSubmit">
+          <label class="flex flex-col gap-2">
+            <span class="meta">{{ t('pages.auth.name') }}</span>
+            <input
+              v-model="name"
+              class="field"
+              type="text"
+              name="name"
+              autocomplete="name"
+              :placeholder="t('pages.auth.namePlaceholder')"
+              required
+            >
+          </label>
 
-        <label class="flex flex-col gap-2">
-          <span class="meta">{{ t('pages.auth.email') }}</span>
-          <input
-            v-model="email"
-            class="field"
-            type="email"
-            name="email"
-            autocomplete="email"
-            :placeholder="t('pages.auth.emailPlaceholder')"
-            required
-          >
-        </label>
+          <label class="flex flex-col gap-2">
+            <span class="meta">{{ t('pages.auth.email') }}</span>
+            <input
+              v-model="email"
+              class="field"
+              type="email"
+              name="email"
+              autocomplete="email"
+              :placeholder="t('pages.auth.emailPlaceholder')"
+              required
+            >
+          </label>
 
-        <label class="flex flex-col gap-2">
-          <span class="meta">{{ t('pages.auth.password') }}</span>
-          <input
-            v-model="password"
-            class="field"
-            type="password"
-            name="password"
-            autocomplete="new-password"
-            :placeholder="t('pages.auth.passwordPlaceholder')"
-            required
-          >
-        </label>
+          <label class="flex flex-col gap-2">
+            <span class="meta">{{ t('pages.auth.password') }}</span>
+            <input
+              v-model="password"
+              class="field"
+              type="password"
+              name="password"
+              autocomplete="new-password"
+              :placeholder="t('pages.auth.passwordPlaceholder')"
+              required
+            >
+          </label>
 
-        <p class="text-xs text-ink-2">{{ t('pages.auth.passwordHint') }}</p>
+          <p class="text-xs text-ink-2">{{ t('pages.auth.passwordHint') }}</p>
 
-        <p v-if="error" class="auth-error" role="alert">{{ error }}</p>
+          <p v-if="error" class="auth-error" role="alert">{{ error }}</p>
 
-        <button class="btn justify-center" type="submit" :disabled="pending">
-          <span>{{ pending ? t('pages.auth.working') : t('pages.auth.submitRegister') }}</span>
-          <span class="btn-dot" aria-hidden="true">
-            <AppIcon name="arrow-right" size="size-4" />
-          </span>
-        </button>
-      </form>
+          <button class="btn justify-center" type="submit" :disabled="pending">
+            <span>{{ pending ? t('pages.auth.working') : t('pages.auth.submitRegister') }}</span>
+            <span class="btn-dot" aria-hidden="true">
+              <AppIcon name="arrow-right" size="size-4" />
+            </span>
+          </button>
+        </form>
 
-      <div class="mt-8 border-t border-[var(--line)] pt-6 text-sm">
-        <p class="text-ink-2">
-          {{ t('pages.auth.haveAccount') }}
-          <NuxtLink class="link-underline text-ink" :to="localePath(locale, '/login')">
-            {{ t('pages.auth.loginLink') }}
-          </NuxtLink>
-        </p>
-      </div>
+        <div class="mt-8 border-t border-[var(--line)] pt-6 text-sm">
+          <p class="text-ink-2">
+            {{ t('pages.auth.haveAccount') }}
+            <NuxtLink class="link-underline text-ink" :to="localePath(locale, '/auth/signin')">
+              {{ t('pages.auth.loginLink') }}
+            </NuxtLink>
+          </p>
+        </div>
       </section>
     </div>
   </div>

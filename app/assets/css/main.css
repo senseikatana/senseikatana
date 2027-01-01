@@ -2,7 +2,12 @@
 
 /* Tailwind v4 no autodetecta fuentes cuando se usa `source(none)`. */
 @source '../../../app/**/*.{vue,ts}';
-@source '../../../content/**/*.md';
+/* Solo el contenido del sitio: las colecciones de `content/` y sus variantes
+   traducidas en `content/i18n/`. El clon local de KatanaKit JS vive dentro de
+   `content/works/` pero es otro repositorio, así que queda fuera. */
+@source '../../../content/*.md';
+@source '../../../content/*/*.md';
+@source '../../../content/i18n/*/*.md';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -1815,7 +1820,7 @@
   }
 
   /* El emblema se ancla un poco al borde izquierdo: compensa el margen
-     transparente del PNG y equilibra el wordmark a la derecha. */
+     transparente del PNG para que la figura quede pegada al gutter. */
   .logo .logo-mark {
     margin-left: -0.3rem;
   }
@@ -2056,45 +2061,6 @@
           transparent 75%
         ),
         color-mix(in oklab, var(--paper) 34%, transparent);
-    }
-  }
-
-  /* Indicador de scroll del hero: un botón centrado abajo con icono de ratón
-     cuya rueda se desplaza, invitando a continuar hacia abajo. */
-  .hero-scroll {
-    animation: hero-scroll-bob 2.8s var(--ease-out-expo) infinite;
-  }
-
-  .hero-scroll-icon {
-    animation: hero-scroll-wheel 1.8s ease-in-out infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-scroll,
-    .hero-scroll-icon {
-      animation: none;
-    }
-  }
-
-  @keyframes hero-scroll-bob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(5px);
-    }
-  }
-
-  @keyframes hero-scroll-wheel {
-    0%,
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    50% {
-      transform: translateY(4px);
-      opacity: 0.35;
     }
   }
 
@@ -2747,6 +2713,133 @@
     color: #7f848e;
     user-select: none;
     pointer-events: none;
+  }
+
+  /* --- Documentación de los casos de estudio ------------------------------- */
+  /* Cuerpo de la ficha: misma prosa que el journal, algo más compacta y con
+     el ancho de lectura de una columna de documentación. */
+  .docs-body {
+    font-size: clamp(1rem, 0.97rem + 0.2vw, 1.09rem);
+    line-height: 1.72;
+    max-width: 68ch;
+  }
+
+  /* Los encabezados son el destino de los enlaces del índice: el margen
+     deja que la cabecera fija no los tape al saltar. */
+  .docs-body h2,
+  .docs-body h3,
+  .docs-body h4 {
+    scroll-margin-top: calc(var(--header-h) + 1.75rem);
+  }
+
+  .docs-body h2 {
+    margin-top: 2.6em;
+    padding-top: 0.2em;
+  }
+
+  .docs-body > h2:first-child {
+    margin-top: 0;
+  }
+
+  .docs-body h3 {
+    margin-top: 2em;
+    font-size: 1.22rem;
+  }
+
+  /* Los encabezados enlazan consigo mismos (como en la documentación): sin
+     subrayado permanente y con la marca visible al pasar por encima. */
+  .docs-body h2 > a,
+  .docs-body h3 > a,
+  .docs-body h4 > a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .docs-body h2 > a::after,
+  .docs-body h3 > a::after {
+    content: '#';
+    margin-left: 0.4em;
+    color: var(--signal);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .docs-body h2:hover > a::after,
+  .docs-body h3:hover > a::after {
+    opacity: 0.65;
+  }
+
+  /* Índice lateral: apartados y subapartados del documento. */
+  .toc-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    padding: 0.28rem 0.6rem 0.28rem 0.85rem;
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+    font-size: 0.86rem;
+    line-height: 1.35;
+    color: var(--ink-2);
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .toc-link:hover {
+    color: var(--ink);
+  }
+
+  .toc-link.is-active {
+    color: var(--signal);
+    border-left-color: var(--signal);
+  }
+
+  .toc-link__num {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    color: var(--mute);
+  }
+
+  .toc-link.is-active .toc-link__num {
+    color: var(--signal);
+  }
+
+  .toc-link--child {
+    padding-left: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--mute);
+  }
+
+  /* Índice plegado (móvil). */
+  .docs-index {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.75rem;
+    background: color-mix(in oklab, var(--paper-2) 45%, transparent);
+  }
+
+  .docs-index__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .docs-index__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .docs-index__chevron {
+    color: var(--mute);
+    transition: transform 0.25s ease;
+  }
+
+  .docs-index[open] .docs-index__chevron {
+    transform: rotate(180deg);
   }
 
   /* --- Nav heredada tipo código (se conserva por si alguna página la usa) -- */

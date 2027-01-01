@@ -5,16 +5,6 @@ import { BASED_IN_VALUE } from '~/data/contact'
 
 const { profile } = useSiteData()
 const { t, locale, localePath } = useI18n()
-
-/** Lleva al usuario a la primera sección de contenido (proyectos). */
-function scrollToContent() {
-  const target = document.querySelector('#work')
-  if (target) {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    return
-  }
-  window.scrollTo({ top: window.innerHeight * 0.9, behavior: 'smooth' })
-}
 </script>
 
 <template>
@@ -78,21 +68,6 @@ function scrollToContent() {
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Indicador de scroll: centro abajo del hero. -->
-    <div class="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center">
-      <button
-        type="button"
-        class="hero-scroll pointer-events-auto group inline-flex items-center gap-2.5 rounded-full border border-line bg-paper/60 px-5 py-3 text-ink/70 backdrop-blur-md transition-colors duration-300 hover:border-signal hover:text-signal"
-        :aria-label="t('ui.scrollDownLabel')"
-        @click="scrollToContent"
-      >
-        <AppIcon name="mouse" size="size-4" class="hero-scroll-icon" />
-        <span class="meta !text-[0.62rem] uppercase tracking-[0.18em]">{{
-          t('ui.scrollDown')
-        }}</span>
-      </button>
     </div>
   </section>
 </template>

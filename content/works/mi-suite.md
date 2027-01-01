@@ -19,15 +19,6 @@ results:
     value: '6'
   - label: 'Login gate'
     value: '1'
-sections:
-  - title: 'the brief'
-    body: 'A single entry point for a growing set of AI tools aimed at businesses, with a private workspace behind a login.'
-  - title: 'the challenge'
-    body: 'Keeping the suite coherent as tools are added, without turning the entry point into a loose list of links.'
-  - title: 'the approach'
-    body: 'An Astro front end with a login-gated panel and a shared layout, so every tool sits inside the same visual and interaction system.'
-  - title: 'the outcome'
-    body: 'Mi Suite is live at suite.senseikatana.com: the root sends visitors to the login and the workspace opens behind it.'
 shots: []
 ---
 

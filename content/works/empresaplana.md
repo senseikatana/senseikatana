@@ -19,13 +19,6 @@ results:
     value: 'ES / CA'
   - label: 'Content editors'
     value: '1'
-sections:
-  - title: 'the challenge'
-    body: 'The public site and internal content management lived in two worlds: duplicated content, hand-made changes and no single source of truth.'
-  - title: 'the approach'
-    body: 'An Astro site with ES/CA i18n and a private panel over the same data model (Prisma + InsForge): server-side auth, content management and deployment on Cloudflare.'
-  - title: 'the outcome'
-    body: 'One model for site and back office: the team publishes from the panel while the site serves static content, with no manual rebuilds.'
 shots: []
 ---
 

@@ -27,16 +27,6 @@ results:
     value: '3'
   - label: 'Módulos'
     value: '4'
-sections:
-- title: el reto
-  body: 'Varias empresas, un solo ERP: ventas, compras, almacén y transporte sin mezclar
-    datos entre entidades legales.'
-- title: el enfoque
-  body: Una API FastAPI con SQLAlchemy y JWT, un front end Nuxt con Pinia e i18n,
-    Docker Compose para desarrollo y migraciones versionadas.
-- title: el resultado
-  body: Una base multicompañía con módulos separados y un solo front end para ventas,
-    compras y operaciones de stock.
 shots: []
 ---
 

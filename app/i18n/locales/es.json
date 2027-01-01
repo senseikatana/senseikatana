@@ -271,8 +271,6 @@
     "heroCtaWorks": "ver el trabajo",
     "signIn": "Entrar",
     "signUp": "Crear cuenta",
-    "scrollDown": "desliza",
-    "scrollDownLabel": "Desliza hacia abajo para ver más contenido",
     "email": "Correo",
     "paletteCurrent": "actual",
     "hintToggleTheme": "cambiar tema",
@@ -523,7 +521,8 @@
       "moreAria": "Más casos de estudio",
       "previous": "anterior",
       "next": "siguiente",
-      "resultsTitle": "los resultados"
+      "resultsTitle": "los resultados",
+      "onThisPage": "en esta página"
     },
     "services": {
       "seoTitle": "Servicios — Sergio Jurado",

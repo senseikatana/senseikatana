@@ -5,7 +5,7 @@ import type {
   WorksCollectionItem,
 } from '@nuxt/content'
 import type { LocaleCode } from '~/i18n/dictionaries'
-import { localePathFor } from '~/i18n/paths'
+import { localePathFor, projectPathFor } from '~/i18n/paths'
 import { blogTagSlug } from '~/utils/blogTags'
 
 /**
@@ -24,46 +24,147 @@ function slugFromPath(path: string): string {
 }
 
 /**
+ * Campos del proyecto que necesita el índice.
+ *
+ * El cuerpo del documento (la documentación en Markdown) no viaja en el
+ * índice: solo lo necesita la ficha del proyecto, que lo pide aparte. Así el
+ * payload de `/works` no arrastra el texto de todos los casos de estudio.
+ */
+const WORK_SUMMARY_FIELDS = [
+  'path',
+  'title',
+  'summary',
+  'description',
+  'tags',
+  'liveUrl',
+  'sourceUrl',
+  'year',
+  'role',
+  'client',
+  'category',
+  'disciplines',
+  'sortOrder',
+  'featured',
+  'cover',
+  'coverAlt',
+  'results',
+  'shots',
+] as const
+
+/**
  * Devuelve los documentos de una colección en el idioma activo. En inglés se
  * leen las colecciones originales; en español y catalán se leen las variantes
- * `*I18n` y se les devuelve la ruta traducida (`/es/works/slug`), de forma que
+ * `*I18n` y se les devuelve la ruta traducida (`/es/blog/slug`), de forma que
  * los enlaces apunten siempre a la versión del idioma que se está viendo.
+ *
+ * `pathFor` permite cambiar la forma de la URL: los proyectos no cuelgan de
+ * `/works`, sino de `/[lang]/[projectSlug]`.
+ *
+ * `select` acota los campos devueltos: es lo que mantiene fuera del payload
+ * del índice el cuerpo Markdown de cada documento.
  */
 async function queryLocalized<T extends { path: string; slug?: string }>(
   collection: 'works' | 'services' | 'blog' | 'legal',
   locale: LocaleCode,
   base: string,
+  pathFor?: (locale: LocaleCode, slug: string) => string,
+  select?: readonly string[],
 ): Promise<Array<Record<string, unknown>>> {
   if (locale === 'en') {
-    const rows = (await queryCollection(collection).all()) as unknown as Array<
-      Record<string, unknown> & { path: string }
-    >
-    return rows.map((row) => ({
-      ...row,
-      slug: slugFromPath(row.path),
-      stem: row.path.replace(/^\//, ''),
-    }))
+    const query = queryCollection(collection) as unknown as {
+      select: (...fields: string[]) => unknown
+      all: () => Promise<unknown[]>
+    }
+    const rows = (await (
+      select ? (query.select(...select) as { all: () => Promise<unknown[]> }) : query
+    ).all()) as Array<Record<string, unknown> & { path: string }>
+    return rows.map((row) => {
+      const slug = slugFromPath(row.path)
+      return {
+        ...row,
+        slug,
+        path: pathFor ? pathFor(locale, slug) : row.path,
+        stem: row.path.replace(/^\//, ''),
+      }
+    })
   }
 
-  const rows = (await queryCollection(
+  const builder = queryCollection(
     `${collection}I18n` as 'worksI18n' | 'servicesI18n' | 'blogI18n' | 'legalI18n',
-  )
-    .where('locale', '=', locale)
-    .all()) as unknown as T[]
+  ) as unknown as {
+    where: (
+      field: string,
+      op: string,
+      value: unknown,
+    ) => {
+      select: (...fields: string[]) => {
+        all: () => Promise<unknown[]>
+      }
+      all: () => Promise<unknown[]>
+    }
+    select: (...fields: string[]) => { all: () => Promise<unknown[]> }
+  }
 
-  return rows.map((row) => ({
-    ...row,
-    slug: row.slug ?? slugFromPath(row.path),
-    path: localePathFor(locale, `${base}/${row.slug ?? slugFromPath(row.path)}`),
-    stem: `${base}/${row.slug ?? slugFromPath(row.path)}`,
-  }))
+  const filtered = builder.where('locale', '=', locale)
+  const rows = (await (
+    select ? filtered.select(...select, 'locale', 'slug') : filtered
+  ).all()) as T[]
+
+  return rows.map((row) => {
+    const slug = row.slug ?? slugFromPath(row.path)
+    return {
+      ...row,
+      slug,
+      path: pathFor ? pathFor(locale, slug) : localePathFor(locale, `${base}/${slug}`),
+      stem: `${base}/${slug}`,
+    }
+  })
 }
 
 /** Lista de proyectos en el idioma activo, ordenados como en el original. */
 export async function fetchWorks(locale: LocaleCode): Promise<WithSlug<WorksCollectionItem>[]> {
-  const entries = await queryLocalized<{ path: string; slug?: string }>('works', locale, '/works')
+  const entries = await queryLocalized<{ path: string; slug?: string }>(
+    'works',
+    locale,
+    '/works',
+    projectPathFor,
+    WORK_SUMMARY_FIELDS,
+  )
   const works = entries as unknown as WithSlug<WorksCollectionItem>[]
   return [...works].sort((a, b) => Number(a.sortOrder ?? 99) - Number(b.sortOrder ?? 99))
+}
+
+/**
+ * Documento completo de un proyecto: incluye el cuerpo Markdown (la
+ * documentación) que el índice no necesita.
+ */
+async function queryWorkDocument(
+  locale: LocaleCode,
+  slug: string,
+): Promise<WithSlug<WorksCollectionItem> | undefined> {
+  if (locale === 'en') {
+    const row = await queryCollection('works').path(`/works/${slug}`).first()
+    return row
+      ? ({
+          ...row,
+          slug,
+          path: projectPathFor(locale, slug),
+        } as WithSlug<WorksCollectionItem>)
+      : undefined
+  }
+
+  const row = await queryCollection('worksI18n')
+    .where('locale', '=', locale)
+    .where('slug', '=', slug)
+    .first()
+
+  return row
+    ? ({
+        ...row,
+        slug,
+        path: projectPathFor(locale, slug),
+      } as WithSlug<WorksCollectionItem>)
+    : undefined
 }
 
 /** Proyecto por slug en el idioma activo, con fallback al inglés. */
@@ -71,14 +172,10 @@ export async function fetchWork(
   locale: LocaleCode,
   slug: string,
 ): Promise<WithSlug<WorksCollectionItem> | undefined> {
-  const entries = await fetchWorks(locale)
-  const match = entries.find((entry) => entry.slug === slug)
+  const match = await queryWorkDocument(locale, slug)
   if (match) return match
   if (locale === 'en') return undefined
-  const fallback = (await queryCollection('works').path(`/works/${slug}`).first()) ?? undefined
-  return fallback
-    ? ({ ...fallback, slug: slugFromPath(fallback.path) } as WithSlug<WorksCollectionItem>)
-    : undefined
+  return queryWorkDocument('en', slug)
 }
 
 /** Servicios en el idioma activo, ordenados como en el original. */

@@ -19,15 +19,6 @@ results:
     value: '3'
   - label: 'Entry currency'
     value: 'USDC'
-sections:
-  - title: 'the brief'
-    body: 'Pool and darts tournaments with entry fees and prizes in USDC on Base, published in a way players can check before joining.'
-  - title: 'the challenge'
-    body: 'Explaining prize pools, payouts and rules without the usual noise around crypto products.'
-  - title: 'the approach'
-    body: 'A clear Astro front end that puts tournaments, prize pools and payout rules on the surface, with the API behind it doing the accounting.'
-  - title: 'the outcome'
-    body: 'EightBull is live at eightbull.senseikatana.com with the tournament ladder, entry fees in USDC and verifiable payouts.'
 shots: []
 ---
 

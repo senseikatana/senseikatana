@@ -7,7 +7,7 @@
  * (⌘K), el CTA de contacto y el menú móvil a pantalla completa con los
  * mismos `data-testid` que el sitio anterior.
  */
-import { isAppRoute as isPanelRoute } from '~/utils/panelRoutes'
+import { isAppRoute as isPanelRoute } from '~/utils/routes'
 
 const route = useRoute()
 
@@ -15,7 +15,6 @@ const { theme } = useTheme()
 const { locale, t, localePath } = useI18n()
 const { profile } = useSiteData()
 const { sections } = useNavigation()
-const { public: publicConfig } = useRuntimeConfig()
 
 const menuOpen = ref(false)
 const hidden = ref(false)
@@ -29,18 +28,17 @@ let ticking = false
 
 const homePath = computed(() => localePath(locale.value, '/'))
 
-// En la zona protegida (devs, login, registro y panel) la cabecera no muestra
-// la navegación del sitio público: es un subdominio aparte y solo enlaza al
-// panel. El logotipo sigue llevando al home y se conservan el buscador, el
-// idioma, el theme y los accesos Sign in / Sign up.
+// En la zona protegida (acceso y panel) la cabecera no muestra la navegación
+// del sitio público: el flujo de autenticación y el panel son pantallas de la
+// aplicación, no secciones del sitio. El logotipo sigue llevando al home y se
+// conservan el buscador, el idioma, el theme y los accesos Sign in / Sign up.
 const inPanel = computed(() => isPanelRoute(route.path))
 const showNav = computed(() => !inPanel.value)
 
-// Acceso directo al panel de developers (subdominio SSR): la web pública es
-// estática y no puede autenticar, así que los enlaces son absolutos hacia
-// `panelOrigin` con la ruta traducida del login/registro.
-const signInHref = computed(() => `${publicConfig.panelOrigin}${localePath(locale.value, '/login')}`)
-const signUpHref = computed(() => `${publicConfig.panelOrigin}${localePath(locale.value, '/register')}`)
+// Acceso y registro viven en el mismo dominio (`/auth/**`), así que los
+// enlaces son rutas internas y no hay que saltar a otro origen.
+const signInHref = computed(() => localePath(locale.value, '/auth/signin'))
+const signUpHref = computed(() => localePath(locale.value, '/auth/signup'))
 
 const isCurrent = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
 
@@ -153,8 +151,7 @@ onBeforeUnmount(() => {
         :aria-label="`${profile.name} — ${profile.brand}, home`"
         class="logo header-link"
       >
-        <SiteMark />
-        <span class="logo-word">{{ profile.brand.toLowerCase() }}</span>
+        <SiteMark height="h-12 sm:h-14" />
       </NuxtLink>
 
       <nav v-if="showNav" :aria-label="t('ui.navPrimary')" class="hidden lg:block">
@@ -206,23 +203,23 @@ onBeforeUnmount(() => {
       <div class="flex shrink-0 items-center gap-2">
         <PaletteTrigger />
 
-        <a :href="signInHref" class="header-cta header-cta--ghost hidden sm:inline-flex">
+        <NuxtLink :to="signInHref" class="header-cta header-cta--ghost hidden sm:inline-flex">
           <span class="roll"
             ><span :data-text="t('ui.signIn')">{{ t('ui.signIn') }}</span></span
           >
           <span class="header-cta-dot" aria-hidden="true">
             <AppIcon name="log-in" size="size-3.5" />
           </span>
-        </a>
+        </NuxtLink>
 
-        <a :href="signUpHref" class="header-cta hidden sm:inline-flex">
+        <NuxtLink :to="signUpHref" class="header-cta hidden sm:inline-flex">
           <span class="roll"
             ><span :data-text="t('ui.signUp')">{{ t('ui.signUp') }}</span></span
           >
           <span class="header-cta-dot" aria-hidden="true">
             <AppIcon name="user-plus" size="size-3.5" />
           </span>
-        </a>
+        </NuxtLink>
 
         <button
           ref="toggleBtn"
@@ -305,16 +302,16 @@ onBeforeUnmount(() => {
           </nav>
 
           <div class="flex flex-wrap items-center gap-4 border-t border-line pt-6">
-            <a :href="signInHref" class="btn btn-ghost" @click="closeMenu">
+            <NuxtLink :to="signInHref" class="btn btn-ghost" @click="closeMenu">
               {{ t('ui.signIn') }}
               <AppIcon name="log-in" size="size-4" />
-            </a>
-            <a :href="signUpHref" class="btn" @click="closeMenu">
+            </NuxtLink>
+            <NuxtLink :to="signUpHref" class="btn" @click="closeMenu">
               {{ t('ui.signUp') }}
               <span class="btn-dot" aria-hidden="true">
                 <AppIcon name="user-plus" size="size-4" />
               </span>
-            </a>
+            </NuxtLink>
             <span class="meta">{{ profile.availability }}</span>
           </div>
         </div>

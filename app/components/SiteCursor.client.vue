@@ -15,6 +15,8 @@
 const enabled = ref(false)
 const hovering = ref(false)
 const pressed = ref(false)
+/** El puntero personalizado está en pantalla (y el del sistema, oculto). */
+const visible = ref(false)
 
 const dot = ref<HTMLElement | null>(null)
 const ring = ref<HTMLElement | null>(null)
@@ -28,13 +30,46 @@ let ringY = 0
 
 let frame = 0
 let lastTarget: EventTarget | null = null
+/** El círculo grande ya tiene posición: no debe volar desde la esquina. */
+let placed = false
 
 const INTERACTIVE = 'a, button, summary, input, textarea, select, label, [role="button"]'
+
+/**
+ * Enseña las dos piezas del puntero.
+ *
+ * Al entrar o recargar, el ratón ya está sobre la página pero no se dispara
+ * ningún `pointerenter`: por eso el cursor se muestra con el primer
+ * `pointermove`, que es justo cuando el usuario mueve el ratón. Hasta entonces
+ * se ve el puntero del sistema, para no quedarse sin ningún puntero visible.
+ */
+function show() {
+  if (visible.value) return
+  visible.value = true
+  document.documentElement.classList.add('has-site-cursor')
+}
+
+function hide() {
+  if (!visible.value) return
+  visible.value = false
+  document.documentElement.classList.remove('has-site-cursor')
+}
 
 function onPointerMove(event: PointerEvent) {
   targetX = event.clientX
   targetY = event.clientY
   lastTarget = event.target
+
+  // El círculo grande arranca en la posición real del puntero: si no,
+  // aparecería volando desde la esquina superior izquierda.
+  if (!placed) {
+    ringX = targetX
+    ringY = targetY
+    placed = true
+  }
+
+  show()
+
   if (dot.value) {
     dot.value.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`
   }
@@ -50,13 +85,12 @@ function onPointerUp() {
 
 function onPointerLeave() {
   // Al salir de la ventana se ocultan las dos piezas.
-  dot.value?.classList.remove('is-visible')
-  ring.value?.classList.remove('is-visible')
+  hide()
+  placed = false
 }
 
 function onPointerEnter() {
-  dot.value?.classList.add('is-visible')
-  ring.value?.classList.add('is-visible')
+  show()
 }
 
 function tick() {
@@ -81,7 +115,6 @@ onMounted(() => {
   if (!finePointer || reduceMotion) return
 
   enabled.value = true
-  document.documentElement.classList.add('has-site-cursor')
 
   window.addEventListener('pointermove', onPointerMove, { passive: true })
   window.addEventListener('pointerdown', onPointerDown, { passive: true })
@@ -109,7 +142,11 @@ onBeforeUnmount(() => {
       v-if="enabled"
       aria-hidden="true"
       class="site-cursor"
-      :class="{ 'is-hovering': hovering, 'is-pressed': pressed }"
+      :class="{
+        'is-visible': visible,
+        'is-hovering': hovering,
+        'is-pressed': pressed,
+      }"
     >
       <span ref="ring" class="site-cursor__ring" />
       <span ref="dot" class="site-cursor__dot" />
@@ -132,7 +169,7 @@ onBeforeUnmount(() => {
   left: 0;
   opacity: 0;
   transition:
-    opacity 0.25s ease,
+    opacity 0.18s ease,
     width 0.35s var(--ease-out-expo),
     height 0.35s var(--ease-out-expo),
     background-color 0.25s ease,
@@ -154,8 +191,8 @@ onBeforeUnmount(() => {
   background: var(--signal);
 }
 
-.site-cursor__ring.is-visible,
-.site-cursor__dot.is-visible {
+.site-cursor.is-visible .site-cursor__ring,
+.site-cursor.is-visible .site-cursor__dot {
   opacity: 1;
 }
 

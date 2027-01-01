@@ -27,17 +27,6 @@ results:
     value: '3'
   - label: 'Transaccions atòmiques'
     value: 'Sí'
-sections:
-- title: el repte
-  body: Un punt de venda que funcioni igual de bé per a ferreteria, retail i electrònica
-    sense bifurcar el codi per a cada client.
-- title: l’enfocament
-  body: Un nucli de domini agnòstic de framework, ports i adaptadors, Prisma amb transaccions
-    atòmiques, RBAC i esdeveniments de domini. Lector de codis de barres i crèdit
-    al compte del client.
-- title: el resultat
-  body: Un nucli configurable mitjançant metadades de producte i unitat, amb vendes,
-    deute de client i tancament de caixa a la mateixa transacció.
 shots: []
 ---
 

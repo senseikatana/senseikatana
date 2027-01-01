@@ -27,17 +27,6 @@ results:
     value: 'ES / CA'
   - label: 'Editors de contingut'
     value: '1'
-sections:
-- title: el repte
-  body: 'La web pública i la gestió de continguts interna vivien en dos mons: contingut
-    duplicat, canvis a mà i cap font única de veritat.'
-- title: l’enfocament
-  body: 'Una web Astro amb i18n ES/CA i un panell privat sobre el mateix model de
-    dades (Prisma + InsForge): autenticació al servidor, gestió de continguts i desplegament
-    a Cloudflare.'
-- title: el resultat
-  body: 'Un model per a web i back office: l’equip publica des del panell mentre la
-    web serveix contingut estàtic, sense recompilacions manuals.'
 shots: []
 ---
 

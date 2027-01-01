@@ -27,17 +27,6 @@ results:
     value: '3'
   - label: 'Transacciones atómicas'
     value: 'Sí'
-sections:
-- title: el reto
-  body: Un punto de venta que funcione igual de bien para ferretería, retail y electrónica
-    sin bifurcar el código para cada cliente.
-- title: el enfoque
-  body: Un núcleo de dominio agnóstico de framework, puertos y adaptadores, Prisma
-    con transacciones atómicas, RBAC y eventos de dominio. Lector de códigos de barras
-    y crédito en cuenta de cliente.
-- title: el resultado
-  body: Un núcleo configurable mediante metadatos de producto y unidad, con ventas,
-    deuda de cliente y cierre de caja en la misma transacción.
 shots: []
 ---
 

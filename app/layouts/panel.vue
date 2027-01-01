@@ -18,9 +18,24 @@ interface NavItem {
 }
 
 const nav = computed<NavItem[]>(() => [
-  { key: 'overview', label: t('pages.admin.nav.overview'), icon: 'layout-dashboard', path: localePath(locale.value, '/admin') },
-  { key: 'security', label: t('pages.admin.nav.security'), icon: 'shield', path: localePath(locale.value, '/admin/security') },
-  { key: 'members', label: t('pages.admin.nav.members'), icon: 'users', path: localePath(locale.value, '/admin/members') },
+  {
+    key: 'overview',
+    label: t('pages.admin.nav.overview'),
+    icon: 'layout-dashboard',
+    path: localePath(locale.value, '/admin'),
+  },
+  {
+    key: 'security',
+    label: t('pages.admin.nav.security'),
+    icon: 'shield',
+    path: localePath(locale.value, '/admin/security'),
+  },
+  {
+    key: 'members',
+    label: t('pages.admin.nav.members'),
+    icon: 'users',
+    path: localePath(locale.value, '/admin/members'),
+  },
   {
     key: 'notifications',
     label: t('pages.admin.nav.notifications'),
@@ -41,7 +56,7 @@ const signingOut = ref(false)
 async function onSignOut() {
   signingOut.value = true
   await signOut()
-  await navigateTo(localePath(locale.value, '/login'))
+  await navigateTo(localePath(locale.value, '/auth/signin'))
 }
 </script>
 
@@ -51,13 +66,12 @@ async function onSignOut() {
          es una aplicación aparte. -->
     <SiteHeader />
 
-    <div class="mx-auto flex w-full max-w-7xl gap-0 px-(--gutter) pb-6 pt-[calc(var(--header-h)+1.5rem)] lg:gap-10">
+    <div
+      class="mx-auto flex w-full max-w-7xl gap-0 px-(--gutter) pb-6 pt-[calc(var(--header-h)+1.5rem)] lg:gap-10"
+    >
       <!-- Barra lateral -->
       <aside class="panel-sidebar shrink-0 lg:w-64">
-        <NuxtLink
-          :to="localePath(locale, '/developers')"
-          class="mb-8 flex items-center gap-3"
-        >
+        <NuxtLink :to="localePath(locale, '/developers')" class="mb-8 flex items-center gap-3">
           <SiteMark height="h-9" />
           <span class="meta !text-ink">{{ t('pages.admin.kicker') }}</span>
         </NuxtLink>
@@ -76,8 +90,15 @@ async function onSignOut() {
         </nav>
 
         <div class="panel-sidebar-foot mt-8">
-          <p class="meta text-ink-2">{{ t('pages.admin.signedInAs', { email: user?.email ?? '' }) }}</p>
-          <button type="button" class="btn btn-ghost mt-3 w-full justify-center" :disabled="signingOut" @click="onSignOut">
+          <p class="meta text-ink-2">
+            {{ t('pages.admin.signedInAs', { email: user?.email ?? '' }) }}
+          </p>
+          <button
+            type="button"
+            class="btn btn-ghost mt-3 w-full justify-center"
+            :disabled="signingOut"
+            @click="onSignOut"
+          >
             <AppIcon name="log-out" size="size-4" />
             <span>{{ t('pages.admin.signOut') }}</span>
           </button>

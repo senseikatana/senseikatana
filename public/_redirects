@@ -2,6 +2,11 @@
 /work /works 301
 /work/* /works/:splat 301
 
+# Case studies now live at /<lang>/<slug> (the language is always explicit).
+# The redirect itself is in `server/middleware/legacy-project-redirects.ts`:
+# a wildcard here would also catch the `_payload.json` that Nuxt generates for
+# each prerendered page (`/works/_payload.json`) and break client navigation.
+
 # Legal pages moved from /p/<slug> to /legal/<slug>.
 /privacy /legal/privacy 301
 /p /legal 301

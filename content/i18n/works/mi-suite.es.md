@@ -23,15 +23,6 @@ results:
     value: '6'
   - label: 'Puerta de acceso'
     value: '1'
-sections:
-- title: el encargo
-  body: Un único punto de entrada para un conjunto creciente de herramientas de IA pensadas para negocios, con un espacio privado tras el inicio de sesión.
-- title: el reto
-  body: Mantener la suite coherente a medida que se añaden herramientas, sin convertir la entrada en una lista dispersa de enlaces.
-- title: el enfoque
-  body: Un front end en Astro con panel protegido por login y una estructura compartida, para que cada herramienta viva dentro del mismo sistema visual y de interacción.
-- title: el resultado
-  body: Mi Suite está en producción en suite.senseikatana.com: la raíz lleva al login y el espacio de trabajo se abre después.
 shots: []
 ---
 

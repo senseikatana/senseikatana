@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * register · en.
+ * signin · ca.
  *
- * La vista vive en `app/components/RegisterView.vue`: el idioma y la URL canónica
+ * La vista vive en `app/components/LoginView.vue`: el idioma y la URL canónica
  * los decide el prefijo de la ruta.
  */
 definePageMeta({
@@ -11,5 +11,5 @@ definePageMeta({
 </script>
 
 <template>
-  <RegisterView />
+  <LoginView />
 </template>

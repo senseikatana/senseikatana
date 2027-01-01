@@ -18,14 +18,9 @@ const workSchema = z.object({
   featured: z.boolean().default(false),
   cover: z.string().default(''),
   coverAlt: z.string().default(''),
-  sections: z
-    .array(
-      z.object({
-        title: z.string(),
-        body: z.string(),
-      }),
-    )
-    .default([]),
+  // El cuerpo del documento (Markdown) es la documentación del caso de
+  // estudio: se renderiza con `ContentRenderer` y sus encabezados alimentan
+  // el índice lateral. No hay `sections` en el frontmatter.
   // Métricas de resultado del caso de estudio (bloque "resultados").
   results: z
     .array(

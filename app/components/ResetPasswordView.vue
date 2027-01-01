@@ -20,7 +20,7 @@ const token = computed(() => (typeof route.query.token === 'string' ? route.quer
 useSeo({
   title: computed(() => `${t('pages.auth.resetTitle')} — ${t('pages.admin.kicker')}`),
   description: computed(() => t('pages.auth.resetSubtitle')),
-  path: '/reset-password',
+  path: '/auth/reset-password',
   noIndex: true,
 })
 
@@ -54,57 +54,59 @@ async function onSubmit() {
 
     <div class="auth-wrap">
       <section class="auth-card">
-      <h1 class="display text-3xl sm:text-4xl">{{ t('pages.auth.resetTitle') }}</h1>
-      <p class="mt-3 text-ink-2">{{ t('pages.auth.resetSubtitle') }}</p>
+        <h1 class="display text-3xl sm:text-4xl">{{ t('pages.auth.resetTitle') }}</h1>
+        <p class="mt-3 text-ink-2">{{ t('pages.auth.resetSubtitle') }}</p>
 
-      <div v-if="done" class="mt-8">
-        <p class="auth-note">{{ t('pages.auth.resetDone') }}</p>
-        <NuxtLink class="btn mt-6 justify-center" :to="localePath(locale, '/login')">
-          <span>{{ t('pages.auth.backToLogin') }}</span>
-          <span class="btn-dot" aria-hidden="true">
-            <AppIcon name="arrow-right" size="size-4" />
-          </span>
-        </NuxtLink>
-      </div>
+        <div v-if="done" class="mt-8">
+          <p class="auth-note">{{ t('pages.auth.resetDone') }}</p>
+          <NuxtLink class="btn mt-6 justify-center" :to="localePath(locale, '/auth/signin')">
+            <span>{{ t('pages.auth.backToLogin') }}</span>
+            <span class="btn-dot" aria-hidden="true">
+              <AppIcon name="arrow-right" size="size-4" />
+            </span>
+          </NuxtLink>
+        </div>
 
-      <form v-else class="mt-8 flex flex-col gap-5" novalidate @submit.prevent="onSubmit">
-        <p v-if="!token" class="auth-error" role="alert">{{ t('pages.auth.errors.invalidToken') }}</p>
+        <form v-else class="mt-8 flex flex-col gap-5" novalidate @submit.prevent="onSubmit">
+          <p v-if="!token" class="auth-error" role="alert">
+            {{ t('pages.auth.errors.invalidToken') }}
+          </p>
 
-        <label class="flex flex-col gap-2">
-          <span class="meta">{{ t('pages.auth.newPassword') }}</span>
-          <input
-            v-model="password"
-            class="field"
-            type="password"
-            name="password"
-            autocomplete="new-password"
-            :placeholder="t('pages.auth.passwordPlaceholder')"
-            required
-          >
-        </label>
+          <label class="flex flex-col gap-2">
+            <span class="meta">{{ t('pages.auth.newPassword') }}</span>
+            <input
+              v-model="password"
+              class="field"
+              type="password"
+              name="password"
+              autocomplete="new-password"
+              :placeholder="t('pages.auth.passwordPlaceholder')"
+              required
+            >
+          </label>
 
-        <label class="flex flex-col gap-2">
-          <span class="meta">{{ t('pages.auth.confirmPassword') }}</span>
-          <input
-            v-model="confirmation"
-            class="field"
-            type="password"
-            name="confirmation"
-            autocomplete="new-password"
-            :placeholder="t('pages.auth.passwordPlaceholder')"
-            required
-          >
-        </label>
+          <label class="flex flex-col gap-2">
+            <span class="meta">{{ t('pages.auth.confirmPassword') }}</span>
+            <input
+              v-model="confirmation"
+              class="field"
+              type="password"
+              name="confirmation"
+              autocomplete="new-password"
+              :placeholder="t('pages.auth.passwordPlaceholder')"
+              required
+            >
+          </label>
 
-        <p v-if="error" class="auth-error" role="alert">{{ error }}</p>
+          <p v-if="error" class="auth-error" role="alert">{{ error }}</p>
 
-        <button class="btn justify-center" type="submit" :disabled="pending || !token">
-          <span>{{ pending ? t('pages.auth.working') : t('pages.auth.submitReset') }}</span>
-          <span class="btn-dot" aria-hidden="true">
-            <AppIcon name="arrow-right" size="size-4" />
-          </span>
-        </button>
-      </form>
+          <button class="btn justify-center" type="submit" :disabled="pending || !token">
+            <span>{{ pending ? t('pages.auth.working') : t('pages.auth.submitReset') }}</span>
+            <span class="btn-dot" aria-hidden="true">
+              <AppIcon name="arrow-right" size="size-4" />
+            </span>
+          </button>
+        </form>
       </section>
     </div>
   </div>

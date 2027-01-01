@@ -4,7 +4,7 @@
  *
  * Toda la tarjeta es un enlace al detalle: portada, título y tags. No lleva
  * botón propio: el botón "View project" y los enlaces live/source viven solo
- * dentro del detalle (`/works/[slug]`), para no duplicar contenido.
+ * dentro del detalle (`/[lang]/[projectSlug]`), para no duplicar contenido.
  */
 const props = defineProps<{
   work: {
@@ -47,13 +47,12 @@ const meta = computed(() =>
         :alt="work.coverAlt || work.title"
         loading="lazy"
         decoding="async"
-        class="zoom-img h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]">
-
-      <span
-        v-if="work.featured"
-        class="chip chip-sm chip-solid absolute left-3 top-3 z-10"
-        >{{ t('common.featured') }}</span
+        class="zoom-img h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
       >
+
+      <span v-if="work.featured" class="chip chip-sm chip-solid absolute left-3 top-3 z-10">{{
+        t('common.featured')
+      }}</span>
 
       <span
         aria-hidden="true"

@@ -19,15 +19,6 @@ results:
     value: '1'
   - label: 'Result time'
     value: '<1s'
-sections:
-  - title: 'the brief'
-    body: 'A simple calculator for reading the number of a Spanish plate from its four numbers and three letters.'
-  - title: 'the challenge'
-    body: 'Turning a playful idea into a clear, fast tool without adding more interface than it needs.'
-  - title: 'the approach'
-    body: 'A small domain model, one direct input and a result you can read at a glance.'
-  - title: 'the outcome'
-    body: 'NumPlate is live at numplate.senseikatana.com and open source on GitHub.'
 shots: []
 ---
 

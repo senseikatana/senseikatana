@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * register · es.
+ * signup · en.
  *
  * La vista vive en `app/components/RegisterView.vue`: el idioma y la URL canónica
  * los decide el prefijo de la ruta.

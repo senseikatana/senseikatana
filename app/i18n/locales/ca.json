@@ -271,8 +271,6 @@
     "heroCtaWorks": "veure el treball",
     "signIn": "Entra",
     "signUp": "Crea un compte",
-    "scrollDown": "desliza",
-    "scrollDownLabel": "Deslitza cap avall per veure més contingut",
     "email": "Correu",
     "paletteCurrent": "actual",
     "hintToggleTheme": "canviar tema",
@@ -523,7 +521,8 @@
       "moreAria": "Més casos d’estudi",
       "previous": "anterior",
       "next": "següent",
-      "resultsTitle": "els resultats"
+      "resultsTitle": "els resultats",
+      "onThisPage": "en aquesta pàgina"
     },
     "services": {
       "seoTitle": "Serveis — Sergio Jurado",

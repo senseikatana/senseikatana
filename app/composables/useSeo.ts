@@ -15,7 +15,7 @@
  */
 
 import { localeCodes } from '~/i18n/dictionaries'
-import { localePathFor, stripLocale } from '~/i18n/paths'
+import { localePathFor } from '~/i18n/paths'
 
 /** Dominio canónico único del sitio. */
 export const SITE_URL = 'https://senseikatana.com'
@@ -84,7 +84,10 @@ export function useSeo(options: UseSeoOptions) {
   })
 
   useHead(() => {
-    const path = stripLocale(toValue(options.path))
+    // La ruta se usa tal cual: `localePathFor` es idempotente con los
+    // prefijos de idioma y sabe traducir las rutas de proyecto, que ya los
+    // llevan (`/en/numplate` → `/es/numplate`).
+    const path = toValue(options.path)
 
     // Cada idioma tiene su propia versión de la página, así que se declara la
     // alternativa para los tres y la variante `x-default` (el inglés).

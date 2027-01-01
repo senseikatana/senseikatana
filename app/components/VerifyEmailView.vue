@@ -14,7 +14,7 @@ const failed = computed(() => Boolean(route.query.error))
 useSeo({
   title: computed(() => `${t('pages.auth.verifyTitle')} — ${t('pages.admin.kicker')}`),
   description: computed(() => t('pages.auth.verifySubtitle')),
-  path: '/verify-email',
+  path: '/auth/verify-email',
   noIndex: true,
 })
 </script>
@@ -34,7 +34,7 @@ useSeo({
         </p>
         <p v-else class="auth-note mt-8">{{ t('pages.auth.verifyDone') }}</p>
 
-        <NuxtLink class="btn mt-6 justify-center" :to="localePath(locale, '/login')">
+        <NuxtLink class="btn mt-6 justify-center" :to="localePath(locale, '/auth/signin')">
           <span>{{ t('pages.auth.backToLogin') }}</span>
           <span class="btn-dot" aria-hidden="true">
             <AppIcon name="arrow-right" size="size-4" />

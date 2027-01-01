@@ -4,7 +4,7 @@ import { localePathFor, resolveLocale } from '~/i18n/paths'
  * Middleware de rutas protegidas: `/admin/**`.
  *
  * La sesión se resuelve en el servidor (cookie httpOnly reenviada al
- * proveedor de autenticación). Si no hay sesión, se manda al login con la
+ * proveedor de autenticación). Si no hay sesión, se manda al acceso con la
  * ruta de destino para volver a ella después de entrar.
  *
  * El idioma se saca de la ruta (`to.path`) en vez de `useI18n()`: dentro de
@@ -19,7 +19,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   const locale = resolveLocale(to.path)
   return navigateTo({
-    path: localePathFor(locale, '/login'),
+    path: localePathFor(locale, '/auth/signin'),
     query: { redirect: to.fullPath },
   })
 })
