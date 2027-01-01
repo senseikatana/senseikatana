@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.6] - 2027-01-01
+
+Maintenance release with 1 change.
+
+- 💄 style: normaliza las etiquetas de imagen del panel About `b32322e`
+  - `app/components/AboutPanel.vue`
+- 🚀 feat: accesos al panel en la cabecera (Sign in/Sign up con iconos Lucide) y navegación oculta en la zona protegida `7f1788f`
+- 🚀 feat: botón de scroll en el hero y velo sobre la ilustración de fondo `e20f2c6`
+- 💄 style: hero más alto con la ilustración fundida en los bordes superior e inferior `45d001f`
+- 🚀 feat: ilustración de fondo en el hero y cursor que no crece al hover `40f1a51`
+- 🚀 feat: rediseño visual, panel de developers con Neon Auth y subdominio devs `e5decea`
+
 ## [0.2.5] - 2026-12-27
 
 Highlights: feat: accesos al panel en la cabecera (Sign in/Sign up con iconos Lucide) y navegación oculta en la zona protegida and fix: el emblema de la cabecera vuelve a girar 360 grados al hover, plus 10 more changes.
