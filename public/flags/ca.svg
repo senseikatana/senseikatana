@@ -1,0 +1,10 @@
+<svg width="810" height="540" viewBox="45 0 810 540" xmlns="http://www.w3.org/2000/svg">
+  <!-- Senyera: cuatro barras rojas sobre fondo amarillo. Proporción 3:2, la
+     misma que las banderas de España y Estados Unidos, para que todas se
+     vean del mismo tamaño en el selector de idioma. -->
+  <rect x="45" width="810" height="540" fill="#FCDD09"/>
+  <rect x="45" y="60" width="810" height="60" fill="#DA2128"/>
+  <rect x="45" y="180" width="810" height="60" fill="#DA2128"/>
+  <rect x="45" y="300" width="810" height="60" fill="#DA2128"/>
+  <rect x="45" y="420" width="810" height="60" fill="#DA2128"/>
+</svg>

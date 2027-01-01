@@ -28,6 +28,8 @@ const localeEntries = computed<PaletteAction[]>(() =>
     label: localeLabels[code],
     group: t('ui.paletteLanguage'),
     hint: code === locale.value ? t('ui.paletteCurrent') : undefined,
+    // La bandera del idioma, para reconocerlo de un vistazo.
+    flag: code,
     // Todo el sitio está traducido: se navega a la misma página en el idioma
     // pedido.
     to: switchLocalePath(code),
@@ -188,6 +190,7 @@ watch(query, () => {
               >
                 {{ entry.group }}
               </span>
+              <LocaleFlag v-if="entry.flag" :locale="entry.flag" :size="16" />
               <span class="min-w-0 flex-1 truncate text-[0.9rem] text-ink">
                 {{ entry.label }}
               </span>

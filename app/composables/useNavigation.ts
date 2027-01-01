@@ -42,6 +42,8 @@ export interface PaletteAction {
   to?: string
   hint?: string
   run?: () => void
+  /** Codigo de idioma, para pintar su bandera en la paleta. */
+  flag?: string
 }
 
 export function useNavigation() {

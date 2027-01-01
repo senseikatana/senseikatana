@@ -1,10 +1,11 @@
 <script setup lang="ts">
 /**
- * Selector de idioma: botón con el código actual y menú con los idiomas
- * disponibles. En la variante `inline` se muestran los tres códigos en línea;
- * en la variante `compact` solo el icono. `placement` decide si el menú se
- * abre hacia abajo o hacia arriba (en la barra flotante, hacia arriba, para
- * que no se salga de la pantalla).
+ * Selector de idioma: botón con la bandera y el código del idioma actual, y
+ * menú con los tres idiomas (bandera, código, nombre y marca del activo).
+ * En la variante `inline` se muestran las tres banderas en línea; en la
+ * variante `compact` solo la bandera. `placement` decide si el menú se abre
+ * hacia abajo o hacia arriba (en la barra flotante, hacia arriba, para que
+ * no se salga de la pantalla).
  */
 import { NuxtLink } from '#components'
 
@@ -74,7 +75,7 @@ function onSelect() {
           :lang="item.code"
           :aria-current="item.active ? 'true' : undefined"
           :data-testid="`language-option-${item.code}`"
-          class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] transition-colors"
+          class="inline-flex items-center gap-1.5 rounded-full border px-2 py-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] transition-colors"
           :class="
             item.active
               ? 'border-signal bg-signal/10 text-ink'
@@ -82,8 +83,8 @@ function onSelect() {
           "
           @click="onSelect"
         >
+          <LocaleFlag :locale="item.code" :size="12" />
           {{ item.code }}
-          <AppIcon v-if="item.active" name="check" size="size-3" />
         </component>
       </li>
     </ul>
@@ -97,11 +98,11 @@ function onSelect() {
       :aria-label="t('ui.language')"
       :title="t('ui.language')"
       data-testid="language-switcher"
-      class="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-line-strong bg-paper/85 px-4 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-2 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:border-signal hover:text-signal"
+      class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-line-strong bg-paper/85 px-4 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-2 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:border-signal hover:text-signal"
       :class="props.variant === 'compact' ? 'size-11 justify-center px-0' : ''"
       @click="open = !open"
     >
-      <AppIcon name="globe" size="size-4" />
+      <LocaleFlag :locale="locale" :size="16" />
       <span v-if="props.variant !== 'compact'">{{ locale }}</span>
       <AppIcon
         v-if="props.variant !== 'compact'"
@@ -115,7 +116,7 @@ function onSelect() {
     <div
       v-if="open"
       role="menu"
-      class="absolute right-0 z-50 min-w-52 overflow-hidden rounded-[calc(var(--radius)*0.6)] border border-line-strong bg-paper p-1.5 text-ink shadow-[0_28px_60px_-30px_rgba(0,0,0,0.55)]"
+      class="absolute right-0 z-50 min-w-56 overflow-hidden rounded-[calc(var(--radius)*0.6)] border border-line-strong bg-paper p-1.5 text-ink shadow-[0_28px_60px_-30px_rgba(0,0,0,0.55)]"
       :class="props.placement === 'up' ? 'bottom-full mb-2' : 'top-full mt-2'"
     >
       <ul>
@@ -128,9 +129,10 @@ function onSelect() {
             :lang="item.code"
             :aria-current="item.active ? 'true' : undefined"
             :data-testid="`language-option-${item.code}`"
-            class="flex w-full items-center gap-2 rounded-[calc(var(--radius)*0.4)] px-3 py-2 text-left text-[0.78rem] font-medium text-ink transition-colors hover:bg-paper-2 hover:text-signal"
+            class="flex w-full items-center gap-2.5 rounded-[calc(var(--radius)*0.4)] px-3 py-2 text-left text-[0.82rem] font-medium text-ink transition-colors hover:bg-paper-2 hover:text-signal"
             @click="onSelect"
           >
+            <LocaleFlag :locale="item.code" :size="18" />
             <span class="font-mono text-[0.64rem] uppercase text-signal">{{ item.code }}</span>
             <span>{{ item.label }}</span>
             <AppIcon v-if="item.active" name="check" size="size-3.5" class="ml-auto text-signal" />
