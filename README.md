@@ -1,6 +1,38 @@
-# Nuxt Content Starter
+# senseikatana
 
-Look at the [Nuxt Content documentation](https://content.nuxt.com) to learn more.
+Sitio de Sergio Jurado (SenseiKatana). Nuxt 4 + Nuxt Content + Tailwind v4,
+desplegado como una única aplicación SSR en Cloudflare Pages.
+
+## Arquitectura
+
+Un solo despliegue para `senseikatana.com` (y `www`):
+
+- **Build**: `nuxt build` con el preset `cloudflare_pages` → `.output`
+  (páginas prerenderizadas + worker de Nitro).
+- **Despliegue**: `wrangler pages deploy .output` al proyecto `senseikatana`.
+- **SSR obligatorio**: el panel `/admin/**` y las rutas de autenticación
+  necesitan servidor; por eso el sitio ya no es un build estático puro.
+
+Rutas de interés:
+
+| Ruta                           | Qué es                                              |
+| ------------------------------ | --------------------------------------------------- |
+| `/`                            | Portada (inglés); `/es` y `/ca` para los idiomas    |
+| `/[lang]/[slug]`               | Ficha de un proyecto, con formato de documentación  |
+| `/blog`, `/blog/[slug]`        | Journal                                             |
+| `/auth/signin`, `/auth/signup` | Autenticación (Neon Auth vía proxy)                 |
+| `/admin/**`                    | Panel privado (`layout: panel`, `middleware: auth`) |
+| `/developers`                  | API, servidor MCP y panel de developers             |
+
+Los idiomas siguen el modelo _inglés en la raíz_: `/es/...` y `/ca/...`.
+
+### Casos de estudio como documentación
+
+La ficha de cada proyecto (`app/components/WorkDetailView.vue`) se lee como
+documentación: el cuerpo Markdown del archivo de `content/works/` se renderiza
+con `ContentRenderer` y sus encabezados alimentan el índice lateral
+(`app/components/ProjectToc.vue`). El cuerpo es la única fuente de verdad: no
+hay `sections` en el frontmatter.
 
 ## Proyectos
 
@@ -104,9 +136,14 @@ bun run release:publish # publica la release en GitHub
 bun run release:check   # comprueba package, changelog, tag y release
 ```
 
-La configuración de despliegue estático vive en `public/_headers`, `public/_redirects`
-y `public/robots.txt`; las redirecciones también están en `routeRules` de
-`nuxt.config.ts`. La identidad de marca de referencia está en `public/brand/BRAND.md`.
+La configuración de borde (cabeceras, redirecciones y robots) vive en
+`public/_headers`, `public/_redirects` y `public/robots.txt`; las redirecciones
+también están en `routeRules` de `nuxt.config.ts`, y hay que mantener ambos
+sitios en sincronía (Pages usa la sintaxis `:splat`, Nitro usa `**`). La
+identidad de marca de referencia está en `public/brand/BRAND.md`.
+
+Variables de entorno: `NUXT_NEON_AUTH_BASE_URL`, `NUXT_PUBLIC_SITE_ORIGIN`,
+`NUXT_PUBLIC_PANEL_ORIGIN` y `CV_KEY` (ver `.env.example`).
 
 ## Tailwind CSS
 

@@ -5,34 +5,32 @@ Contexto para agentes que trabajen en `senseikatana-vue` (Nuxt 4).
 ## Comandos
 
 - `bun run dev` — servidor en http://localhost:3000
-- `bun run build` — build de producción
-- `bun run preview` — preview del build
+- `bun run build` — build de producción (preset `cloudflare_pages` → `.output`)
+- `bun run preview` — preview del build (sirve `.output` con `wrangler pages dev`)
 - `bun run test` / `test:watch` — Vitest
 - `bun run typecheck` — vue-tsc
 - `bun run lint` / `lint:fix`
 - `bun run format` — Prettier
 - `bun run release` / `release:publish` / `release:check` — flujo de versión y changelog (`scripts/release.ts`)
-- `bun run generate` — build estático de la web pública (Cloudflare Pages)
-- `bun run generate:developers` — build SSR del subdominio de developers (`.output-developers/`)
-- `bun run deploy` / `deploy:developers` — despliegue en Cloudflare Pages de cada proyecto
+- `bun run deploy` — despliegue en Cloudflare Pages (`.output` → proyecto `senseikatana`)
 
-## Dos despliegues: web pública y developers
+## Un solo despliegue: SSR en Cloudflare Pages
 
-| Sitio                   | Tipo     | Build                                                | Proyecto Pages            |
-| ----------------------- | -------- | ---------------------------------------------------- | ------------------------- |
-| `senseikatana.com`      | Estático | `bun run generate` → `.output/public`                | `senseikatana`            |
-| `devs.senseikatana.com` | SSR      | `bun run generate:developers` → `.output-developers` | `senseikatana-developers` |
+| Sitio              | Tipo | Build                       | Proyecto Pages |
+| ------------------ | ---- | --------------------------- | -------------- |
+| `senseikatana.com` | SSR  | `bun run build` → `.output` | `senseikatana` |
 
-- La web pública es estática: **no puede autenticar a nadie**. Por eso las rutas
-  de auth y de panel (`/login`, `/register`, `/forgot-password`, `/reset-password`,
-  `/verify-email`, `/admin/**` en los tres idiomas) se excluyen del prerender con
-  `nitro.prerender.ignore` en `nuxt.config.ts` (Ojo: Nitro compara por prefijo,
-  sin `/**`).
-- El subdominio de developers se compila aparte con `NUXT_DEPLOY_TARGET=developers`.
-  Con esa variable, `server/middleware/deploy-target.ts` limita el subdominio a
-  `/developers`, las rutas de auth y `/admin/**` (el resto responde 404 y la raíz
-  redirige a `/developers`). La lógica está en `server/utils/deploy-target.ts`
-  y tiene tests.
+- El sitio es **SSR**, no estático: el panel y la autenticación necesitan
+  servidor. `nuxt.config.ts` fija `nitro.output.dir: '.output'` y el preset
+  `cloudflare_pages`; el despliegue es `wrangler pages deploy .output`.
+- El subdominio `devs.senseikatana.com` **ya no existe** (borrados el CNAME y
+  el proyecto de Pages `senseikatana-developers`). La página `/developers` vive
+  ahora en el dominio principal.
+- Las rutas estáticas que Cloudflare sirve desde el sistema de archivos y las
+  prerenderizadas se declaran a mano en `nitro.cloudflare.pages.routes`
+  (`defaultRoutes: false`, porque la lista automática de Nitro se truncaba a 100
+  reglas). `experimental.prerenderErrorPages: [404]` + `/404.html` en
+  `prerender.routes` para que Pages sirva una 404 real.
 - La autenticación usa **Neon Auth (Managed Better Auth)** del proyecto Neon
   `senseikatana`. El navegador nunca habla con el proveedor: todo pasa por el
   proxy `server/api/auth/[...path].ts` → `/api/auth/**`, que reenvía las cookies
@@ -41,6 +39,26 @@ Contexto para agentes que trabajen en `senseikatana-vue` (Nuxt 4).
 - Rutas y vistas: `/admin/**` usa el layout `panel` (sidebar) y el middleware
   `auth`; las páginas de auth usan el layout por defecto (con la cabecera del
   sitio, no una aplicación aparte). Todo está en en/es/ca.
+
+## Estructura de rutas
+
+`app/pages/` está dividido en dos grupos:
+
+- `(publics)` — todo lo público: portada, about, blog, contact, cv, developers,
+  legal, resources, services, works y sus variantes `es/`/`ca/`. La URL pública
+  no cambia: el grupo es invisible en la URL.
+- `(dashboard)` — lo privado: `auth/**` (signin, signup, forgot/reset password,
+  verify-email) y `admin/**`, con sus variantes `es/`/`ca/`.
+
+Herramientas:
+
+- `app/utils/routes.ts` — `TOP_LEVEL_ROUTES`, `APP_ROUTES`, `stripLocalePrefix`,
+  `isAppRoute`. Sirve para distinguir un proyecto (`/[lang]/[slug]`) de una
+  sección del sitio (`/es/about`).
+- `app/i18n/paths.ts` — `localePathFor`, `projectPathFor`, `parseProjectPath`.
+- `server/middleware/legacy-project-redirects.ts` — 301 de `/works/<slug>` (y
+  `/es|ca/works/<slug>`) a `/[lang]/<slug>`. El regex es solo de slugs para no
+  capturar los `_payload.json`.
 
 ## Proyectos en producción
 
@@ -61,6 +79,12 @@ cualquier cambio debe ser incremental y verificado: no se rompe lo que ya funcio
 - Comentarios y textos de UI en español; el sitio es multiidioma (`en`, `es`, `ca`) en `app/i18n/locales`.
 - Los diccionarios de `app/i18n/locales` son la fuente de verdad de los datos de perfil y la UI. `app/data/` solo contiene los módulos TS que importa la app (`contact.ts`, `resources.ts`, `stack.ts`).
 - Los proyectos y el blog viven en `content/` (fuente en inglés + variantes `es`/`ca` en `content/i18n/`).
+- **La ficha de proyecto se lee como documentación**: el cuerpo Markdown de
+  `content/works/*.md` es la única fuente de verdad (no hay `sections` en el
+  frontmatter). Se renderiza con `ContentRenderer` y sus encabezados alimentan
+  el índice lateral (`app/components/ProjectToc.vue` + `app/utils/docToc.ts`).
+  El índice no viaja en el payload de `/works`: `fetchWorks` usa `.select()` y
+  el cuerpo solo se pide en la ficha (`fetchWork`).
 - Dominio canónico único: `https://senseikatana.com`.
 
 ## Identidad y despliegue
@@ -75,4 +99,4 @@ cualquier cambio debe ser incremental y verificado: no se rompe lo que ya funcio
 - Iconos del navegador y tarjeta social en `public/icons/` (`favicon.svg`, `favicon.ico`,
   `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` e `og-image.png`, usado en
   los metadatos de la portada). La portada mantiene el sistema visual Lucenta definido en `app/assets/css/main.css`.
-- `public/_headers`, `public/_redirects` y `public/robots.txt` son la configuración de despliegue estático (Cloudflare Pages). Las redirecciones de `_redirects` están replicadas en `routeRules` de `nuxt.config.ts` para servidores Nitro/Node.
+- `public/_headers`, `public/_redirects` y `public/robots.txt` son la configuración de borde de Cloudflare Pages. Las redirecciones de `_redirects` están replicadas en `routeRules` de `nuxt.config.ts` para servidores Nitro/Node: mantén ambos en sincronía (Pages usa `:splat`, Nitro usa `**`).

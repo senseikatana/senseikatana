@@ -28,3 +28,9 @@ logs
 
 # Added by ggshield
 .cache_ggshield
+
+# Clon local del proyecto KatanaKit JS (repo propio: senseikatana/katanakit-js).
+# Vive dentro de `content/works/` para tener la fuente a mano al escribir el
+# caso de estudio, pero no es contenido del sitio: no se versiona aquí y la
+# herramienta del repositorio lo ignora (vitest, eslint, Tailwind).
+content/works/katanakit-js/

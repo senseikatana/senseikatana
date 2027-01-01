@@ -4,9 +4,10 @@ import type { AuthSession } from '~/types/auth'
 /**
  * Cliente de Neon Auth (Managed Better Auth) para el lado del servidor.
  *
- * El sitio principal es estático (`nuxt generate`), así que la autenticación
- * vive en el despliegue SSR del subdominio de developers. Este módulo habla
- * con la instancia de Neon Auth del proyecto `senseikatana`:
+ * El sitio es una aplicación SSR en Cloudflare Pages: el navegador siempre
+ * habla con nuestro dominio (`/api/auth/**`) y el servidor reenvía las
+ * llamadas al proveedor. Este módulo habla con la instancia de Neon Auth del
+ * proyecto `senseikatana`:
  *
  *   · `proxyAuthRequest` reenvía las llamadas de `/api/auth/**` al proveedor
  *     (login, registro, sesión, cambio de contraseña…) y devuelve las

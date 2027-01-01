@@ -1,19 +1,107 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 
-// Rutas que solo existen en el despliegue SSR del subdominio de developers:
-// la web pública es estática (`nuxt generate`), así que no puede autenticar a
-// nadie. Se excluyen del prerender para no publicar páginas rotas.
+// Rutas que no se pueden prerenderizar: el panel comprueba la sesión en el
+// servidor y, durante el build, no hay cookie; el middleware redirigiría al
+// acceso y se publicaría una página rota en `/admin`.
 //
 // Ojo: Nitro compara estas rutas por prefijo (`path.startsWith`), así que
 // aquí van sin `/**`: el prefijo ya cubre toda la rama.
-const AUTH_ROUTES = ['login', 'register', 'forgot-password', 'reset-password', 'verify-email']
-const PRERENDER_IGNORE = [
-  ...AUTH_ROUTES.map((route) => `/${route}`),
-  ...AUTH_ROUTES.flatMap((route) => [`/es/${route}`, `/ca/${route}`]),
-  '/admin',
-  '/es/admin',
-  '/ca/admin',
+const PROTECTED_ROUTES = ['/admin', '/es/admin', '/ca/admin']
+
+/** Secciones del sitio, en los tres idiomas. */
+const SITE_SECTIONS = [
+  'about',
+  'blog',
+  'contact',
+  'cv',
+  'developers',
+  'legal',
+  'resources',
+  'services',
+  'works',
+]
+
+/** Secciones con páginas hijas (entradas, detalles, subpáginas). */
+const SITE_SECTIONS_WITH_CHILDREN = ['blog', 'legal', 'resources', 'services']
+
+/**
+ * Slugs de los casos de estudio (colección `works`).
+ *
+ * Se leen del propio contenido para que la lista de rutas que se sirven de
+ * forma estática no se quede atrás cuando se añada un proyecto nuevo.
+ */
+function projectSlugs(): string[] {
+  const dir = fileURLToPath(new URL('./content/works', import.meta.url))
+  try {
+    return readdirSync(dir)
+      .filter((file) => file.endsWith('.md'))
+      .map((file) => file.replace(/\.md$/, ''))
+      .sort()
+  } catch {
+    return []
+  }
+}
+
+/**
+ * Rutas que Cloudflare Pages sirve como HTML prerenderizado, sin invocar el
+ * worker.
+ *
+ * El sitio es una aplicación SSR (el panel necesita el servidor para la
+ * sesión), pero todas las páginas públicas se prerenderizan en el build. La
+ * lista se declara a mano en lugar de dejar que Nitro la genere porque Cloud
+ *flare Pages admite un máximo de 100 reglas en `_routes.json` y la generación
+ * automática se truncaba (y dejaba fuera los recursos estáticos).
+ *
+ * Lo que no esté en la lista no se rompe: lo atiende el worker, que renderiza
+ * la misma página. Y lo que sí está en la lista siempre tiene su archivo
+ * prerenderizado.
+ */
+function prerenderedRoutes(): string[] {
+  const routes = ['/', '/es', '/ca']
+
+  for (const prefix of ['', '/es', '/ca']) {
+    for (const section of SITE_SECTIONS) {
+      routes.push(`${prefix}/${section}`)
+    }
+    for (const section of SITE_SECTIONS_WITH_CHILDREN) {
+      routes.push(`${prefix}/${section}/*`)
+    }
+    routes.push(`${prefix}/auth/*`)
+  }
+
+  // Los casos de estudio llevan el idioma en la URL: en inglés cuelgan de
+  // `/en/*` y en los demás idiomas van uno a uno (los proyectos en español y
+  // catalán comparten el prefijo con las secciones del sitio).
+  routes.push('/en/*')
+  for (const prefix of ['/es', '/ca']) {
+    for (const slug of projectSlugs()) {
+      routes.push(`${prefix}/${slug}`)
+    }
+  }
+
+  return routes
+}
+
+/**
+ * Recursos estáticos que Pages sirve desde su propio servidor de archivos.
+ *
+ * El worker también sabe servirlos (los lleva en su manifiesto y usa el
+ * binding `ASSETS`), pero excluirlos del `_routes.json` evita una invocación
+ * por cada imagen, fuente o icono.
+ */
+const STATIC_ASSET_ROUTES = [
+  '/_nuxt/*',
+  '/__nuxt_content/*',
+  '/brand/*',
+  '/fonts/*',
+  '/icons/*',
+  '/img/*',
+  '/cv/*',
+  '/robots.txt',
+  '/404.html',
 ]
 
 export default defineNuxtConfig({
@@ -23,6 +111,18 @@ export default defineNuxtConfig({
   // arquitectura `linux-x64`) sin que ninguna ruta los use.
   modules: ['@nuxt/content', '@nuxt/eslint'],
   css: ['~/assets/css/main.css'],
+  // Índice de la documentación: los encabezados de nivel 3 cuelgan del nivel 2
+  // en el índice lateral de los casos de estudio (como en la documentación).
+  content: {
+    build: {
+      markdown: {
+        toc: {
+          depth: 3,
+          searchDepth: 3,
+        },
+      },
+    },
+  },
   // Tailwind v4 se integra como plugin de Vite: con el plugin de PostCSS, Vite 8
   // resuelve los `@import` antes de que Tailwind pueda expandir sus directivas.
   vite: {
@@ -49,33 +149,55 @@ export default defineNuxtConfig({
   // View Transitions nativas de Nuxt (API del navegador) para el cambio de página.
   experimental: {
     viewTransition: true,
+    // La página de error 404 se prerenderiza a `404.html`: las páginas
+    // públicas se sirven como archivos estáticos y, cuando una ruta no
+    // existe, Pages necesita un `404.html` en el despliegue (si no, devuelve
+    // la portada con un 200).
+    prerenderErrorPages: [404],
   },
   runtimeConfig: {
     // Base URL de la instancia de Neon Auth (Managed Better Auth) del proyecto
     // `senseikatana`. Solo se usa en el servidor: el navegador siempre habla
     // con `/api/auth/**` y el servidor reenvía las llamadas.
     neonAuthBaseUrl: process.env.NUXT_NEON_AUTH_BASE_URL ?? '',
-    // 'site' para la web pública estática; 'developers' para el despliegue SSR
-    // del subdominio de developers (solo sirve sus rutas).
-    deployTarget: process.env.NUXT_DEPLOY_TARGET ?? 'site',
     public: {
       // Clave del CV cifrado. Si se deja vacía, la clave llega en el fragmento
       // de la URL (`/cv#<clave>`), igual que en el sitio original.
       cvKey: process.env.CV_KEY ?? '',
-      // Origen del sitio público (enlaces "volver al sitio").
+      // Origen del sitio (enlaces absolutos, correos de recuperación…).
       siteOrigin: process.env.NUXT_PUBLIC_SITE_ORIGIN ?? 'https://senseikatana.com',
-      // Origen del panel de developers (subdominio con el despliegue SSR).
-      panelOrigin: process.env.NUXT_PUBLIC_PANEL_ORIGIN ?? 'https://devs.senseikatana.com',
     },
   },
   nitro: {
-    // El despliegue del subdominio de developers se compila aparte para no
-    // pisar la build de la web pública.
+    // El preset `cloudflare_pages` deja el resultado en `dist/`; el proyecto
+    // lo publica en `.output/` (es lo que consume `wrangler pages deploy`).
     output: {
-      dir: process.env.NUXT_DEPLOY_TARGET === 'developers' ? '.output-developers' : '.output',
+      dir: '.output',
+    },
+    // Qué rutas se sirven de forma estática y cuál pasa por el worker.
+    // `defaultRoutes: false` desactiva la lista automática de Nitro (que se
+    // truncaba en las 100 reglas de Cloudflare Pages) y deja solo la nuestra.
+    cloudflare: {
+      pages: {
+        defaultRoutes: false,
+        routes: {
+          include: ['/*'],
+          exclude: [...STATIC_ASSET_ROUTES, ...prerenderedRoutes()],
+        },
+      },
     },
     prerender: {
-      ignore: PRERENDER_IGNORE,
+      // El sitio es una aplicación SSR (el panel necesita servidor para la
+      // sesión), pero las páginas públicas se prerenderizan: se sirven como
+      // HTML estático desde el edge y solo el worker atiende `/api/auth/**`
+      // y el panel.
+      //
+      // `/404.html` se prerenderiza a propósito: Pages lo necesita para
+      // devolver un 404 real cuando una ruta no existe (si no, sirve la
+      // portada con un 200).
+      crawlLinks: true,
+      routes: ['/', '/404.html'],
+      ignore: PROTECTED_ROUTES,
     },
   },
   routeRules: {

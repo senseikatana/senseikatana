@@ -9,6 +9,9 @@ export default withNuxt(
     rules: {
       'vue/multi-word-component-names': 'off',
     },
+    // El clon local del proyecto KatanaKit JS es otro repositorio (con su
+    // propio eslint y sus propias reglas): no lo analizamos desde aquí.
+    ignores: ['content/works/katanakit-js/**'],
   },
   // Your custom configs here
 )

@@ -53,17 +53,19 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
-      # Static build: `nuxt generate` emits the prerendered site to
-      # `.output/public`, which is what Cloudflare Pages hosts. `CV_KEY` is the
-      # only build-time env this Nuxt app reads (runtimeConfig.public.cvKey).
-      - name: Build static site
-        run: bun run generate
+      # Build: `nuxt build` with the `cloudflare_pages` preset writes the
+      # prerendered pages and the worker to `.output`, which is what Cloudflare
+      # Pages hosts. `CV_KEY` y `NUXT_NEON_AUTH_BASE_URL` son las variables que
+      # la app lee en tiempo de build.
+      - name: Build site
+        run: bun run build
         env:
           CV_KEY: ${{ secrets.CV_KEY }}
+          NUXT_NEON_AUTH_BASE_URL: ${{ secrets.NUXT_NEON_AUTH_BASE_URL }}
 
       - name: Deploy to Cloudflare Pages
         if: ${{ inputs.dry_run != true }}
-        run: bunx wrangler@4.145.0 pages deploy .output/public --project-name "$PAGES_PROJECT_NAME" --branch main
+        run: bunx wrangler@4.145.0 pages deploy .output --project-name "$PAGES_PROJECT_NAME" --branch main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -88,7 +90,7 @@ jobs:
           curl -s -o /dev/null -w 'www  %{http_code} -> %{redirect_url}\n' --max-time 10 https://www.senseikatana.com/
 
           echo "== routes =="
-          for path in / /works /works/empresaplana /about /services /contact /affiliate /p/privacy; do
+          for path in / /works /en/empresaplana /es/numplate /ca/numplate /about /services /contact /auth/signin /admin /works/empresaplana; do
             printf '%-26s %s\n' "${path}" \
               "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 10 "https://senseikatana.com${path}")"
           done
