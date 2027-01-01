@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.7.1] - 2027-01-01
+
+Maintenance release with 1 change.
+
+- 🧹 chore(release): actualiza versión a 3.7.0 `b5ccf51`
+  - `package.json`
+- 🚀 feat(profile): actualiza identidad, correo y recursos de marca `1598ebc`
+- 🐛 fix(cv): saca cv.enc del prefijo /cv y acepta claves hex; script de cifrado `24f9127`
+- 🐛 fix(admin): borrado de archivos por query y sign-out con cuerpo JSON `970135c`
+- 🚀 feat(admin): panel de contenido y archivos con Neon y SSR dinámico `4c46a2b`
+- 🚀 feat(blog): galería de imágenes con visor nativo `b555e0d`
+
 ## [3.7.0] - 2027-01-01
 
 Highlights: feat(profile): actualiza identidad, correo y recursos de marca and fix(cv): saca cv.enc del prefijo /cv y acepta claves hex; script de cifrado, plus 41 more changes.
