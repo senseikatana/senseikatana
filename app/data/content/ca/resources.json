@@ -1,0 +1,159 @@
+{
+  "copy": {
+    "pages": {
+      "resources": {
+        "back": "recursos",
+        "disclosureLabel": "transparència",
+        "disclosure": "Alguns enllaços d’aquesta pàgina són d’afiliat. Si compres a través d’ells puc guanyar una comissió sense cost extra per a tu. Només recomano productes que he fet servir jo mateix. Els articles de segona mà els venc jo o estan llistats a Wallapop i Vinted, i aquests enllaços no em paguen res.",
+        "disclosureShort": "Alguns enllaços d’aquesta pàgina són d’afiliat. Si compres a través d’ells puc guanyar una comissió sense cost extra per a tu. Només recomano productes que he fet servir jo mateix.",
+        "cta": "Suggerir una eina o fer una pregunta",
+        "footerMeta": "Sergio Jurado · Cambrils · Tarragona · les recomanacions es revisen quan canvien productes, preus o condicions.",
+        "metaListed": "{count} llistats",
+        "metaTesting": "en proves",
+        "index": {
+          "seoTitle": "Recursos — Sergio Jurado",
+          "seoDescription": "Eines, cursos i equip que valen la pena: el que recomano (i pel que guanyo comissió) i el que revenc de segona mà.",
+          "kicker": "recursos · eines i equip",
+          "title": "Eines que recomano per a codi, operacions i contingut visual",
+          "intro": "Soc Sergio Jurado — desenvolupador fullstack, operador logístic i creador de contingut de Cambrils. Aquí guardo les eines, cursos i recursos que van sobreviure a la feina real, explicats amb els seus contres en lloc de hype — a més de l’equip que ja no necessito i estic revenent.",
+          "recommendedTitle": "Cursos i infoproductes recomanats",
+          "recommendedEmpty": "Els primers cursos i eines estan en proves. Quan un sobrevisqui a un projecte real apareixerà aquí amb el seu preu, els seus contres i el seu enllaç de Hotmart.",
+          "allProducts": "tots els productes recomanats",
+          "moreTitle": "Més sobre com funciona aquesta pàgina",
+          "productsDesc": "Els productes que van sobreviure a un projecte real, amb el seu preu, els seus contres i el seu enllaç de Hotmart.",
+          "secondHandKicker": "segona mà",
+          "secondHandTitle": "Equip que ja no necessito",
+          "secondHandDesc": "Maquinari i equip que ja no faig servir: es ven directament o està llistat a Wallapop i Vinted.",
+          "criteriaKicker": "criteri i mètode",
+          "criteriaTitle": "Què es guanya una recomanació",
+          "criteriaDesc": "Com filtro eines, les provo en feina real i decideixo quan un producte no encaixa.",
+          "faqKicker": "preguntes freqüents",
+          "faqTitle": "Preguntes que la gent fa de veritat",
+          "faqDesc": "Transparència, comissions, temes i com suggerir una eina o un curs.",
+          "ariaOpenProducts": "Obrir Cursos i infoproductes recomanats",
+          "ariaOpenSecondHand": "Obrir Equip que ja no necessito",
+          "ariaOpenCriteria": "Obrir Què es guanya una recomanació",
+          "ariaOpenFaq": "Obrir Preguntes que la gent fa de veritat"
+        },
+        "products": {
+          "seoTitle": "Productes recomanats — Sergio Jurado",
+          "seoDescription": "Només els productes que van sobreviure a un projecte real entren en aquesta llista.",
+          "kicker": "recursos · productes recomanats",
+          "title": "Cursos i infoproductes recomanats",
+          "intro": "Només els productes que van sobreviure a un projecte real entren en aquesta llista. Cada entrada indica el seu preu, els seus contres i per a qui no és.",
+          "sectionTitle": "Cursos i infoproductes",
+          "affiliateNote": "enllaç d’afiliat · preu sense canvis",
+          "hotmartLink": "enllaç de hotmart",
+          "material": "material",
+          "empty": "Els primers cursos i eines estan en proves. Quan un sobrevisqui a un projecte real apareixerà aquí amb el seu preu, els seus contres i el seu enllaç de Hotmart.",
+          "open": "obre"
+        },
+        "secondHand": {
+          "seoTitle": "Segona mà — Sergio Jurado",
+          "seoDescription": "Maquinari i equip que ja no faig servir: es ven directament o està llistat a Wallapop i Vinted, amb estat i preu clars.",
+          "kicker": "recursos · segona mà",
+          "title": "Equip que ja no necessito",
+          "intro": "Algunes coses només són útils una vegada. En lloc de deixar-les en una caixa, les venc: algunes directament des de Cambrils, altres llistades a Wallapop i Vinted. Cada entrada indica l’estat, el preu i on és de veritat l’article.",
+          "noteLabel": "nota",
+          "note": "Els preus i la disponibilitat surten de l’anunci de la plataforma, així que poden canviar sense avís. Aquests enllaços no em paguen res: ni comissió, ni programa d’afiliats, només una segona vida per a l’equip.",
+          "availableTitle": "Disponible ara",
+          "sold": "venut",
+          "seeListing": "veure l’anunci",
+          "empty": "No hi ha res llistat ara mateix. La llista s’actualitza cada poques setmanes — escriu-me des de la pàgina de contacte si busques alguna cosa concreta.",
+          "directSale": "Venda directa",
+          "externalListing": "Anunci extern",
+          "cta": "Preguntar per una peça",
+          "footerMeta": "Sergio Jurado · Cambrils · Tarragona · lliuraments a Cambrils i Tarragona, enviament disponible per a peces grans."
+        },
+        "faq": {
+          "seoTitle": "Preguntes freqüents — Sergio Jurado",
+          "seoDescription": "Respostes clares sobre transparència, comissions i com entren les eines en la llista.",
+          "kicker": "recursos · preguntes freqüents",
+          "title": "Preguntes que la gent fa de veritat",
+          "intro": "Respostes clares sobre transparència, comissions i com entren les eines en la llista.",
+          "sectionTitle": "Preguntes freqüents",
+          "items": [
+            {
+              "question": "Els enllaços d’afiliat em costen més?",
+              "answer": "No. El preu el posa el venedor i és el mateix tant si fas servir el meu enllaç com si no. Si un enllaç és d’afiliat, ho indica."
+            },
+            {
+              "question": "Només recomanes el que et paga?",
+              "answer": "No. Moltes eines que faig servir cada dia no tenen programa d’afiliats, i es poden esmentar igual. La comissió mai decideix si alguna cosa val la pena escriure’n."
+            },
+            {
+              "question": "Quins temes cobreixes?",
+              "answer": "Desenvolupament fullstack, operacions logístiques i inventari, i producció de contingut visual — les tres àrees del meu CV. Si no he fet servir una eina en una d’aquestes àrees, no la ressenyo."
+            },
+            {
+              "question": "Puc suggerir una eina o un curs?",
+              "answer": "Sí. Envia-la des de la pàgina de contacte amb quin problema resol i què et va agradar o no. Provo els suggeriments igual que tot la resta."
+            },
+            {
+              "question": "Vens alguna cosa tu mateix?",
+              "answer": "Sí — el maquinari i l’equip que ja no faig servir. Cada peça indica el seu estat i preu, i l’anunci és amb mi o a Wallapop i Vinted. Aquests enllaços no em paguen res."
+            },
+            {
+              "question": "Com funcionen els enllaços de Hotmart?",
+              "answer": "Són enllaços d’afiliat: el preu el posa el venedor i es manté igual per a tu, i jo guanyo una comissió si compres. El material promocional que Hotmart ofereix per a cada producte està enllaçat al costat, perquè puguis revisar el temari abans de pagar."
+            }
+          ]
+        },
+        "howIChoose": {
+          "seoTitle": "Com trio — Sergio Jurado",
+          "seoDescription": "Les regles que aplico abans de publicar un enllaç: feina real, tres enfocaments i el lector abans que la comissió.",
+          "kicker": "recursos · com trio",
+          "title": "Què es guanya una recomanació",
+          "intro": "Una recomanació ha de sobreviure a un projecte real i a una explicació clara d’on es queda curta. Aquestes són les regles que aplico abans de publicar un enllaç.",
+          "filtersTitle": "Els tres filtres",
+          "filters": [
+            {
+              "title": "Provat en feina real",
+              "body": "Tota recomanació ha de sobreviure a un projecte real — un ERP, un torn de magatzem o un muntatge de vídeo. Si només queda bé en una demo, no entra a la llista."
+            },
+            {
+              "title": "Tres enfocaments, una pàgina",
+              "body": "Treballo en desenvolupament fullstack, operacions logístiques i creació de contingut visual. Aquesta barreja defineix les categories que segueixo: eines de desenvolupament, programari d’inventari i comerç, i recursos de producció."
+            },
+            {
+              "title": "El lector va abans que la comissió",
+              "body": "Cap comissió no val la pena per recomanar una cosa que no encaixa. Si existeix una alternativa gratuïta millor, ho diré abans de mencionar-ne una de pagament."
+            }
+          ],
+          "methodTitle": "Com provo abans de recomanar",
+          "steps": [
+            {
+              "title": "Partir d’un problema real",
+              "body": "Una eina es guanya un lloc només quan elimina una fricció concreta: un recompte manual de stock, un desplegament repetit o una edició lenta. Comença pel flux de treball, no pel catàleg."
+            },
+            {
+              "title": "Llegir el preu, la llicència i els límits",
+              "body": "Revisa renovacions, llicències, opcions d’exportació, tractament de dades i termini de devolució abans d’invertir-hi temps. Una eina barata que atrapa les teves dades surt cara."
+            },
+            {
+              "title": "Fer-la servir en un projecte real",
+              "body": "Construeix la funció, executa l’inventari o acaba l’edició. Pren notes del temps de configuració, de les asprors i del que amaga la documentació."
+            },
+            {
+              "title": "Escriure els contres, després l’enllaç",
+              "body": "Publica què va resoldre i on es va quedar curta, incloent-hi per a qui no l’hauria de comprar. Declara la relació d’afiliat clarament per sobre del primer enllaç."
+            },
+            {
+              "title": "Revisar i retirar",
+              "body": "Torna a comprovar preus i funcions amb regularitat. Quan un producte canvia les condicions o deixa de valer la pena, retira’l. Una recomanació desfasada costa confiança."
+            }
+          ],
+          "checklistTitle": "Abans de publicar un enllaç",
+          "checklist": [
+            "La relació d’afiliat es declara abans del primer enllaç.",
+            "Cada afirmació es remunta a alguna cosa que vaig fer servir o vaig verificar jo mateix.",
+            "La recomanació encaixa amb el problema del lector, no amb la comissió més alta.",
+            "El preu, la llicència i les condicions de devolució es diuen clarament.",
+            "També s’escriu per a qui no és el producte."
+          ]
+        },
+        "openPage": "obre la pàgina"
+      }
+    }
+  }
+}

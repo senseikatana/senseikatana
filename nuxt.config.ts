@@ -1,5 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { readdirSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -28,18 +28,17 @@ const SITE_SECTIONS = [
 const SITE_SECTIONS_WITH_CHILDREN = ['blog', 'legal', 'resources', 'services']
 
 /**
- * Slugs de los casos de estudio (colección `works`).
+ * Slugs de los casos de estudio.
  *
- * Se leen del propio contenido para que la lista de rutas que se sirven de
- * forma estática no se quede atrás cuando se añada un proyecto nuevo.
+ * Se leen del propio contenido (el JSON de works) para que la lista de rutas
+ * que se sirven de forma estática no se quede atrás cuando se añada un
+ * proyecto nuevo.
  */
 function projectSlugs(): string[] {
-  const dir = fileURLToPath(new URL('./content/works', import.meta.url))
+  const file = fileURLToPath(new URL('./app/data/content/en/works.json', import.meta.url))
   try {
-    return readdirSync(dir)
-      .filter((file) => file.endsWith('.md'))
-      .map((file) => file.replace(/\.md$/, ''))
-      .sort()
+    const { items } = JSON.parse(readFileSync(file, 'utf8')) as { items: Array<{ slug: string }> }
+    return items.map((item) => item.slug).sort()
   } catch {
     return []
   }
@@ -94,7 +93,6 @@ function prerenderedRoutes(): string[] {
  */
 const STATIC_ASSET_ROUTES = [
   '/_nuxt/*',
-  '/__nuxt_content/*',
   '/brand/*',
   '/fonts/*',
   '/icons/*',
@@ -109,7 +107,19 @@ export default defineNuxtConfig({
   // plano y recursos estáticos de `public/`, sin transformaciones IPX. Activar
   // el módulo solo añadiría los binarios de `sharp` al build (con el aviso de
   // arquitectura `linux-x64`) sin que ninguna ruta los use.
-  modules: ['@nuxt/content', '@nuxt/eslint'],
+  modules: ['@nuxtjs/mdc', '@nuxt/eslint'],
+  // El contenido del sitio vive en `app/data/content/<idioma>/<pagina>.json`
+  // (ver `CONTENT.md`). Los cuerpos largos son Markdown y se pintan con MDC:
+  // `@nuxtjs/mdc` es el renderizador que los convierte en HTML.
+  mdc: {
+    // Shiki con los mismos temas que usa el resto del sitio; sin la ruta
+    // `/api/_mdc/highlight` porque el resaltado se hace en el servidor.
+    highlight: { noApiRoute: true },
+    // Componentes `Prose*` para el HTML del Markdown.
+    components: { prose: true },
+    // Enlaces ancla en los titulos de segundo a cuarto nivel.
+    headings: { anchorLinks: { h2: true, h3: true, h4: true } },
+  },
   css: ['~/assets/css/main.css'],
   // Tailwind v4 se integra como plugin de Vite: con el plugin de PostCSS, Vite 8
   // resuelve los `@import` antes de que Tailwind pueda expandir sus directivas.
@@ -132,6 +142,10 @@ export default defineNuxtConfig({
     },
   },
   devtools: { enabled: true },
+  // El contenido ya no vive en `content/`: solo queda el clon local de
+  // KatanaKit JS (otro repositorio). Se ignora para que ni el watcher ni el
+  // build lo recorran.
+  ignore: ['content/**'],
   // Fecha de compatibilidad recomendada para Nuxt 4.7 (ver fallback en nuxt/dist).
   compatibilityDate: '2025-07-15',
   // View Transitions nativas de Nuxt (API del navegador) para el cambio de página.
@@ -249,6 +263,22 @@ export default defineNuxtConfig({
     },
   },
   hooks: {
+    /**
+     * `app/components/content` sustituye a los componentes `Prose*` de MDC.
+     *
+     * Sin `pathPrefix: false` el componente se llamaria `ContentProsePre` y
+     * no pisaria al `ProsePre` de MDC, que es el que usa el Markdown. Con
+     * `global: true` se registra en la aplicación: el renderizador de MDC
+     * busca los componentes `Prose*` por nombre entre los globales.
+     */
+    'components:dirs'(dirs) {
+      dirs.unshift({
+        path: fileURLToPath(new URL('./app/components/content', import.meta.url)),
+        pathPrefix: false,
+        prefix: '',
+        global: true,
+      })
+    },
     'vite:extendConfig'(config) {
       // Vite 8 deprecó `css.devSourcemap` en favor de `dev.sourcemap.css`.
       // @nuxt/vite-builder todavía envía la opción antigua, así que la migramos

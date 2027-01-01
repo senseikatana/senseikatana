@@ -39,7 +39,6 @@ const isPinned = computed(() => props.pinned ?? props.post.pinned)
     :style="{ '--i': index % 3 }"
   >
     <div
-      v-if="post.cover"
       class="media relative overflow-hidden bg-ink"
       :class="
         featured
@@ -48,8 +47,8 @@ const isPinned = computed(() => props.pinned ?? props.post.pinned)
       "
     >
       <img
-        :src="post.cover"
-        :alt="post.coverAlt || ''"
+        :src="coverOr(post.cover)"
+        :alt="post.coverAlt || post.title"
         loading="lazy"
         decoding="async"
         class="zoom-img absolute inset-0 size-full object-cover">

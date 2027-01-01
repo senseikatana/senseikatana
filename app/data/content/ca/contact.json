@@ -1,0 +1,62 @@
+{
+  "copy": {
+    "sections": {
+      "contact": {
+        "kicker": "hola",
+        "title": "Fem alguna cosa útil.",
+        "body": "Des d'una eina d'operacions o un tauler intern fins a una web o contingut visual: explica'm què necessites i et respondré amb un pla clar.",
+        "channelsTitle": "Canals directes",
+        "channelsIntro": "Sense bústia corporativa ni tiquets: tria el canal més ràpid per a tu i escriu-me directament.",
+        "responseTime": "contesto en ~24h entre setmana",
+        "telegram": "Telegram",
+        "telegramHint": "Preguntes ràpides i fitxers. És la via més ràpida.",
+        "whatsapp": "WhatsApp Business",
+        "whatsappHint": "Notes de veu, fotos i documents. Ideal per a briefings ràpids.",
+        "signal": "Signal",
+        "signalHint": "Xat privat xifrat. Bo per a converses ràpides i segures.",
+        "email": "Correu",
+        "emailHint": "El millor per a briefings detallats, propostes i adjunts.",
+        "linkedin": "LinkedIn",
+        "linkedinHint": "Saluda i mira el meu perfil públic.",
+        "github": "GitHub",
+        "githubHint": "El codi darrere dels projectes.",
+        "basedIn": "residencia",
+        "languages": "idiomes",
+        "languagesValue": "Castellà · Català · Anglès",
+        "availability": "disponibilitat",
+        "projects": "projectes i col·laboracions",
+        "form": {
+          "channelLabel": "envia-ho per",
+          "channelEmail": "formulari",
+          "channelWhatsapp": "whatsapp",
+          "channelTelegram": "telegram",
+          "name": "Nom",
+          "email": "Correu",
+          "message": "Missatge",
+          "namePlaceholder": "El teu nom",
+          "emailPlaceholder": "tu@empresa.com",
+          "messagePlaceholder": "Què estàs construint i on t'has encallat?",
+          "submit": "Enviar missatge",
+          "submitWhatsapp": "Obrir WhatsApp",
+          "submitTelegram": "Obrir Telegram",
+          "sending": "Enviant…",
+          "sent": "Missatge enviat — responc aviat.",
+          "opened": "Obrint l'aplicació amb el missatge a punt.",
+          "note": "sense newsletter, sense CRM — només jo.",
+          "error": "Alguna cosa ha anat malament. Prova un altre canal o escriu-me directament.",
+          "directNote": "Prefereixes el teu propi client de correu?",
+          "mailFallback": "Obrir l'esborrany",
+          "mailSubject": "Consulta de projecte per a Sergio Jurado",
+          "directGreeting": "Hola Sergio, soc {name}."
+        }
+      }
+    },
+    "pages": {
+      "contact": {
+        "seoTitle": "Contacte — Sergio Jurado",
+        "seoDescription": "Telegram, WhatsApp Business o correu: tria el canal que et vagi millor. Aplicacions web, eines internes, integracions o contingut visual.",
+        "kicker": "contacte"
+      }
+    }
+  }
+}

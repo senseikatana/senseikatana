@@ -48,9 +48,7 @@ const bentoWorks = computed(() => homeWorks.value.slice(1))
     <!-- Navegación: cabecera de la página, encima del hero. -->
     <SiteHeader />
 
-    <!-- El hero rota las promesas de los servicios: se las pasan los
-         servicios que ya se cargan para la sección de abajo. -->
-    <HeroSection :services="services ?? []" />
+    <HeroSection />
 
     <section id="work" aria-labelledby="work-title" class="section pb-0">
       <div class="page-shell">

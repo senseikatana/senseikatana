@@ -53,7 +53,7 @@ useSeo({
     </div>
 
     <div class="page-shell pt-10 pb-20 sm:pt-12">
-      <ContentRenderer :value="service" class="post-body max-w-3xl border-t border-line pt-10" />
+      <MDC :value="service.body" class="post-body max-w-3xl border-t border-line pt-10" />
 
       <div class="mt-12 max-w-3xl border-t border-line pt-8">
         <NuxtLink :to="localePath(locale, '/contact')" class="btn group">

@@ -2,12 +2,6 @@
 
 /* Tailwind v4 no autodetecta fuentes cuando se usa `source(none)`. */
 @source '../../../app/**/*.{vue,ts}';
-/* Solo el contenido del sitio: las colecciones de `content/` y sus variantes
-   traducidas en `content/i18n/`. El clon local de KatanaKit JS vive dentro de
-   `content/works/` pero es otro repositorio, así que queda fuera. */
-@source '../../../content/*.md';
-@source '../../../content/*/*.md';
-@source '../../../content/i18n/*/*.md';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -651,70 +645,14 @@
     line-height: 1.45;
   }
 
+  /* --- Lead del hero -------------------------------------------------------
+     El saludo (`.hero-title`) es el titular; el lead es la frase que explica
+     a que se dedica, un pelín mas grande que el texto de cuerpo pero bastante
+     mas pequena que el saludo. */
   .hero-lead {
     color: var(--ink-2);
-    font-size: clamp(1.08rem, 1rem + 0.4vw, 1.32rem);
-    line-height: 1.55;
-  }
-
-  /* El CTA fijo va en su propia linea, en tinta fuerte: la promesa que rota
-     va debajo, en el rojo de marca. */
-  .hero-lead-cta {
-    display: block;
-    color: var(--ink);
-  }
-
-  /* --- Cola rotativa del hero ---------------------------------------------
-     Al final del CTA se encadenan las promesas de los servicios: se
-     escriben palabra a palabra, se mantienen y se borran. El cursor
-     parpadea durante todo el ciclo. */
-  .rotating-tail {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* La cola mas larga se pinta invisible: reserva el alto de la linea para
-     que el texto no salte de linea al cambiar y los botones no se muevan. */
-  .rotating-tail-sizer {
-    grid-area: 1 / 1;
-    visibility: hidden;
-  }
-
-  .rotating-tail-line {
-    grid-area: 1 / 1;
-  }
-
-  /* La parte que rota va en el rojo de marca: es la palabra que cambia y
-     por eso tiene que destacar. */
-  .rotating-tail-words {
-    color: var(--signal);
-    font-weight: 600;
-  }
-
-  .rotating-caret {
-    display: inline-block;
-    width: 0.09em;
-    height: 1em;
-    margin-left: 0.06em;
-    vertical-align: -0.12em;
-    background: var(--signal);
-    animation: caret-blink 1s steps(2, start) infinite;
-  }
-
-  @keyframes caret-blink {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .rotating-caret {
-      animation: none;
-    }
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem);
+    line-height: 1.45;
   }
 
   .meta {

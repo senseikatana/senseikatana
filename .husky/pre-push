@@ -9,4 +9,4 @@ GG_SHIELD_BIN="$(command -v ggshield 2>/dev/null || true)"
 # Los diccionarios de idioma se excluyen del escaneo: son cadenas de interfaz
 # ("confirmPassword": "Repeteix la contrasenya nova") y el detector genérico
 # de contraseña las marca como secreto. No contienen credenciales.
-"$GG_SHIELD_BIN" secret scan pre-push --exclude "app/i18n/locales/**" "$@"
+"$GG_SHIELD_BIN" secret scan pre-push --exclude "app/i18n/locales/**/*.json" --exclude "app/data/content/**/*.json" "$@"

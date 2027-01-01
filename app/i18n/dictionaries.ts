@@ -1,16 +1,20 @@
-import ca from './locales/ca.json'
-import en from './locales/en.json'
-import es from './locales/es.json'
+/**
+ * Diccionarios de idioma.
+ *
+ * El texto del sitio vive en `app/data/content/<idioma>/<pagina>.json`: un
+ * fichero por pagina y por idioma. Aquí se reúne lo que es de la i18n y no del
+ * contenido (nombres de idioma, atributos de HTML) y se reexporta el
+ * diccionario ya fusionado.
+ */
+import {
+  dictionaries,
+  localeCodes,
+  type Dictionary,
+  type LocaleCode,
+} from '~/data/content/dictionaries'
 
-/** Códigos de idioma soportados por el sitio. */
-export const localeCodes = ['en', 'es', 'ca'] as const
-
-export type LocaleCode = (typeof localeCodes)[number]
-
-/** Un diccionario es el JSON de `en`, que actúa como referencia de forma. */
-export type Dictionary = typeof en
-
-export const dictionaries: Record<LocaleCode, Dictionary> = { en, es, ca }
+export { dictionaries, localeCodes }
+export type { Dictionary, LocaleCode }
 
 /** Nombre legible de cada idioma (para el selector). */
 export const localeLabels: Record<LocaleCode, string> = {

@@ -1,210 +1,102 @@
 import type {
-  BlogCollectionItem,
-  LegalCollectionItem,
-  ServicesCollectionItem,
-  WorksCollectionItem,
-} from '@nuxt/content'
-import type { LocaleCode } from '~/i18n/dictionaries'
+  BlogEntry,
+  CollectionName,
+  Collections,
+  LegalEntry,
+  LocaleCode,
+  ServiceEntry,
+  WorkEntry,
+} from '~/data/content/types'
 import { localePathFor, projectPathFor } from '~/i18n/paths'
 import { blogTagSlug } from '~/utils/blogTags'
 
 /**
- * Entrada de contenido con su slug público.
+ * Contenido del sitio por idioma.
  *
- * Las colecciones originales (inglés) no declaran `slug` en el frontmatter:
- * el identificador sale del nombre del archivo. Las variantes traducidas sí
- * lo declaran, porque su archivo lleva el sufijo del idioma (`.es`, `.ca`).
- * Normalizar aquí permite que todo el sitio compare por `slug`.
- */
-type WithSlug<T> = T & { slug: string }
-
-/** Slug público de una entrada a partir de su ruta (`/works/x` → `x`). */
-function slugFromPath(path: string): string {
-  return path.split('/').filter(Boolean).pop() ?? ''
-}
-
-/**
- * Campos del proyecto que necesita el índice.
+ * Los datos vienen de `app/data/content/<idioma>/<pagina>.json`: cada pagina
+ * y cada idioma tienen su fichero, y las colecciones (servicios, proyectos,
+ * entradas del journal, documentos legales) son la lista `items` de los
+ * ficheros de servicios, works, blog y legal.
  *
- * El cuerpo del documento (la documentación en Markdown) no viaja en el
- * índice: solo lo necesita la ficha del proyecto, que lo pide aparte. Así el
- * payload de `/works` no arrastra el texto de todos los casos de estudio.
+ * Las colecciones son pesadas (cada elemento lleva su cuerpo Markdown) y no
+ * viajan en el bundle del navegador: el servidor las lee de
+ * `app/data/content/collections.ts` y el navegador las pide a
+ * `/api/content/<coleccion>`. El resultado es el mismo en los dos casos.
+ *
+ * Cada elemento lleva su ruta publica (`path`): la de su idioma, para que los
+ * enlaces apunten siempre a la versión que se está viendo. Los proyectos son la
+ * excepción: su URL lleva siempre el idioma (`/en/numplate`, `/es/numplate`).
  */
-const WORK_SUMMARY_FIELDS = [
-  'path',
-  'title',
-  'summary',
-  'description',
-  'tags',
-  'liveUrl',
-  'sourceUrl',
-  'year',
-  'role',
-  'client',
-  'category',
-  'disciplines',
-  'sortOrder',
-  'featured',
-  'cover',
-  'coverAlt',
-  'results',
-  'shots',
-] as const
+
+/** Entrada de contenido con su ruta publica. */
+type WithPath<T> = T & { path: string }
 
 /**
- * Devuelve los documentos de una colección en el idioma activo. En inglés se
- * leen las colecciones originales; en español y catalán se leen las variantes
- * `*I18n` y se les devuelve la ruta traducida (`/es/blog/slug`), de forma que
- * los enlaces apunten siempre a la versión del idioma que se está viendo.
+ * Elementos de una coleccion en un idioma.
  *
- * `pathFor` permite cambiar la forma de la URL: los proyectos no cuelgan de
- * `/works`, sino de `/[lang]/[projectSlug]`.
- *
- * `select` acota los campos devueltos: es lo que mantiene fuera del payload
- * del índice el cuerpo Markdown de cada documento.
+ * En el servidor se leen del modulo `collections.ts`; en el navegador se
+ * piden a la API. La rama del servidor se elimina al empaquetar para el
+ * navegador, de modo que las colecciones no llegan al bundle.
  */
-async function queryLocalized<T extends { path: string; slug?: string }>(
-  collection: 'works' | 'services' | 'blog' | 'legal',
+async function loadCollection<K extends CollectionName>(
   locale: LocaleCode,
-  base: string,
-  pathFor?: (locale: LocaleCode, slug: string) => string,
-  select?: readonly string[],
-): Promise<Array<Record<string, unknown>>> {
-  if (locale === 'en') {
-    const query = queryCollection(collection) as unknown as {
-      select: (...fields: string[]) => unknown
-      all: () => Promise<unknown[]>
-    }
-    const rows = (await (
-      select ? (query.select(...select) as { all: () => Promise<unknown[]> }) : query
-    ).all()) as Array<Record<string, unknown> & { path: string }>
-    return rows.map((row) => {
-      const slug = slugFromPath(row.path)
-      return {
-        ...row,
-        slug,
-        path: pathFor ? pathFor(locale, slug) : row.path,
-        stem: row.path.replace(/^\//, ''),
-      }
-    })
+  name: K,
+): Promise<Collections[K]> {
+  if (import.meta.server) {
+    const { collections } = await import('~/data/content/collections')
+    return collections[locale]?.[name] ?? ([] as Collections[K])
   }
 
-  const builder = queryCollection(
-    `${collection}I18n` as 'worksI18n' | 'servicesI18n' | 'blogI18n' | 'legalI18n',
-  ) as unknown as {
-    where: (
-      field: string,
-      op: string,
-      value: unknown,
-    ) => {
-      select: (...fields: string[]) => {
-        all: () => Promise<unknown[]>
-      }
-      all: () => Promise<unknown[]>
-    }
-    select: (...fields: string[]) => { all: () => Promise<unknown[]> }
-  }
-
-  const filtered = builder.where('locale', '=', locale)
-  const rows = (await (
-    select ? filtered.select(...select, 'locale', 'slug') : filtered
-  ).all()) as T[]
-
-  return rows.map((row) => {
-    const slug = row.slug ?? slugFromPath(row.path)
-    return {
-      ...row,
-      slug,
-      path: pathFor ? pathFor(locale, slug) : localePathFor(locale, `${base}/${slug}`),
-      stem: `${base}/${slug}`,
-    }
+  return await $fetch<Collections[K]>(`/api/content/${name}`, {
+    query: { locale },
   })
 }
 
-/** Lista de proyectos en el idioma activo, ordenados como en el original. */
-export async function fetchWorks(locale: LocaleCode): Promise<WithSlug<WorksCollectionItem>[]> {
-  const entries = await queryLocalized<{ path: string; slug?: string }>(
-    'works',
-    locale,
-    '/works',
-    projectPathFor,
-    WORK_SUMMARY_FIELDS,
-  )
-  const works = entries as unknown as WithSlug<WorksCollectionItem>[]
-  return [...works].sort((a, b) => Number(a.sortOrder ?? 99) - Number(b.sortOrder ?? 99))
-}
-
-/**
- * Documento completo de un proyecto: incluye el cuerpo Markdown (la
- * documentación) que el índice no necesita.
- */
-async function queryWorkDocument(
-  locale: LocaleCode,
-  slug: string,
-): Promise<WithSlug<WorksCollectionItem> | undefined> {
-  if (locale === 'en') {
-    const row = await queryCollection('works').path(`/works/${slug}`).first()
-    return row
-      ? ({
-          ...row,
-          slug,
-          path: projectPathFor(locale, slug),
-        } as WithSlug<WorksCollectionItem>)
-      : undefined
-  }
-
-  const row = await queryCollection('worksI18n')
-    .where('locale', '=', locale)
-    .where('slug', '=', slug)
-    .first()
-
-  return row
-    ? ({
-        ...row,
-        slug,
-        path: projectPathFor(locale, slug),
-      } as WithSlug<WorksCollectionItem>)
-    : undefined
-}
-
-/** Proyecto por slug en el idioma activo, con fallback al inglés. */
-export async function fetchWork(
-  locale: LocaleCode,
-  slug: string,
-): Promise<WithSlug<WorksCollectionItem> | undefined> {
-  const match = await queryWorkDocument(locale, slug)
-  if (match) return match
-  if (locale === 'en') return undefined
-  return queryWorkDocument('en', slug)
-}
-
 /** Servicios en el idioma activo, ordenados como en el original. */
-export async function fetchServices(
-  locale: LocaleCode,
-): Promise<WithSlug<ServicesCollectionItem>[]> {
-  const entries = await queryLocalized<{ path: string; slug?: string }>(
-    'services',
-    locale,
-    '/services',
-  )
-  const services = entries as unknown as WithSlug<ServicesCollectionItem>[]
-  return [...services].sort((a, b) => Number(a.order ?? 99) - Number(b.order ?? 99))
+export async function fetchServices(locale: LocaleCode): Promise<WithPath<ServiceEntry>[]> {
+  const services = await loadCollection(locale, 'services')
+  return [...services]
+    .sort((a, b) => a.order - b.order)
+    .map((service) => ({
+      ...service,
+      path: localePathFor(locale, `/services/${service.slug}`),
+    }))
 }
 
 /** Servicio por slug en el idioma activo, con fallback al inglés. */
 export async function fetchService(
   locale: LocaleCode,
   slug: string,
-): Promise<WithSlug<ServicesCollectionItem> | undefined> {
-  const entries = await fetchServices(locale)
-  const match = entries.find((entry) => entry.slug === slug)
+): Promise<WithPath<ServiceEntry> | undefined> {
+  const services = await fetchServices(locale)
+  const match = services.find((service) => service.slug === slug)
   if (match) return match
   if (locale === 'en') return undefined
-  const fallback =
-    (await queryCollection('services').path(`/services/${slug}`).first()) ?? undefined
+
+  const fallback = (await fetchServices('en')).find((service) => service.slug === slug)
   return fallback
-    ? ({ ...fallback, slug: slugFromPath(fallback.path) } as WithSlug<ServicesCollectionItem>)
-    : undefined
+}
+
+/** Lista de proyectos en el idioma activo, ordenados como en el original. */
+export async function fetchWorks(locale: LocaleCode): Promise<WithPath<WorkEntry>[]> {
+  const works = await loadCollection(locale, 'works')
+  return [...works]
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((work) => ({ ...work, path: projectPathFor(locale, work.slug) }))
+}
+
+/** Proyecto por slug en el idioma activo, con fallback al inglés. */
+export async function fetchWork(
+  locale: LocaleCode,
+  slug: string,
+): Promise<WithPath<WorkEntry> | undefined> {
+  const works = await fetchWorks(locale)
+  const match = works.find((work) => work.slug === slug)
+  if (match) return match
+  if (locale === 'en') return undefined
+
+  const fallback = (await fetchWorks('en')).find((work) => work.slug === slug)
+  return fallback
 }
 
 /**
@@ -215,60 +107,56 @@ export async function fetchService(
  * página (y queda fijada sola). Las fijadas a mano (`pinned: true`) conservan
  * su distintivo, pero no se adelantan en la lista.
  */
-export async function fetchBlogPosts(locale: LocaleCode): Promise<WithSlug<BlogCollectionItem>[]> {
-  const entries = await queryLocalized<{ path: string; slug?: string }>('blog', locale, '/blog')
-  const posts = entries as unknown as WithSlug<BlogCollectionItem>[]
+export async function fetchBlogPosts(locale: LocaleCode): Promise<WithPath<BlogEntry>[]> {
+  const posts = await loadCollection(locale, 'blog')
   return [...posts]
     .filter((post) => !post.draft)
-    .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((post) => ({ ...post, path: localePathFor(locale, `/blog/${post.slug}`) }))
 }
 
 /** Entradas del journal que comparten una categoría/tag (slug de URL). */
 export async function fetchBlogPostsByTag(
   locale: LocaleCode,
   tagSlug: string,
-): Promise<WithSlug<BlogCollectionItem>[]> {
+): Promise<WithPath<BlogEntry>[]> {
   const posts = await fetchBlogPosts(locale)
-  return posts.filter((post) => (post.tags ?? []).some((tag) => blogTagSlug(tag) === tagSlug))
+  return posts.filter((post) => post.tags.some((tag) => blogTagSlug(tag) === tagSlug))
 }
 
 /** Entrada del journal por slug en el idioma activo, con fallback al inglés. */
 export async function fetchBlogPost(
   locale: LocaleCode,
   slug: string,
-): Promise<WithSlug<BlogCollectionItem> | undefined> {
-  const entries = await fetchBlogPosts(locale)
-  const match = entries.find((entry) => entry.slug === slug)
+): Promise<WithPath<BlogEntry> | undefined> {
+  const posts = await fetchBlogPosts(locale)
+  const match = posts.find((post) => post.slug === slug)
   if (match) return match
   if (locale === 'en') return undefined
-  const fallback = (await queryCollection('blog').path(`/blog/${slug}`).first()) ?? undefined
+
+  const fallback = (await fetchBlogPosts('en')).find((post) => post.slug === slug)
   return fallback
-    ? ({ ...fallback, slug: slugFromPath(fallback.path) } as WithSlug<BlogCollectionItem>)
-    : undefined
 }
 
 /** Páginas legales del idioma activo, ordenadas como las declara la colección. */
-export async function fetchLegalPages(
-  locale: LocaleCode,
-): Promise<WithSlug<LegalCollectionItem>[]> {
-  const entries = await queryLocalized<{ path: string; slug?: string }>('legal', locale, '/legal')
-  const legal = entries as unknown as WithSlug<LegalCollectionItem>[]
-  return legal
+export async function fetchLegalPages(locale: LocaleCode): Promise<WithPath<LegalEntry>[]> {
+  const legal = await loadCollection(locale, 'legal')
+  return [...legal]
     .filter((entry) => !entry.draft)
-    .sort((a, b) => Number(a.order ?? 99) - Number(b.order ?? 99))
+    .sort((a, b) => a.order - b.order)
+    .map((entry) => ({ ...entry, path: localePathFor(locale, `/legal/${entry.slug}`) }))
 }
 
 /** Página legal por slug en el idioma activo, con fallback al inglés. */
 export async function fetchLegalPage(
   locale: LocaleCode,
   slug: string,
-): Promise<WithSlug<LegalCollectionItem> | undefined> {
-  const entries = await fetchLegalPages(locale)
-  const match = entries.find((entry) => entry.slug === slug)
+): Promise<WithPath<LegalEntry> | undefined> {
+  const pages = await fetchLegalPages(locale)
+  const match = pages.find((entry) => entry.slug === slug)
   if (match) return match
   if (locale === 'en') return undefined
-  const fallback = (await queryCollection('legal').path(`/legal/${slug}`).first()) ?? undefined
+
+  const fallback = (await fetchLegalPages('en')).find((entry) => entry.slug === slug)
   return fallback
-    ? ({ ...fallback, slug: slugFromPath(fallback.path) } as WithSlug<LegalCollectionItem>)
-    : undefined
 }

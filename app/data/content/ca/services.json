@@ -1,0 +1,157 @@
+{
+  "copy": {
+    "pages": {
+      "services": {
+        "seoTitle": "Serveis — Sergio Jurado",
+        "seoDescription": "De la nau del magatzem al front end: webs, eines internes, integracions i contingut visual, de cap a fi.",
+        "kicker": "serveis",
+        "title": "Serveis pensats per a operacions reals.",
+        "intro": "De la nau del magatzem al front end: webs, eines internes, integracions i contingut visual, de cap a fi. Obre un servei per veure què inclou i com funciona.",
+        "sectionTitle": "De la nau del magatzem al front end.",
+        "meta": "06 serveis · de cap a fi"
+      },
+      "serviceDetail": {
+        "back": "tots els serveis",
+        "cta": "Parlar d’un projecte"
+      }
+    }
+  },
+  "items": [
+    {
+      "slug": "content-and-visual-production",
+      "title": "Contingut i producció visual",
+      "description": "Fotografia, vídeo, 3D i contingut digital per a marques que necessiten material visual coherent.",
+      "summary": "Fotografia, vídeo, 3D i contingut digital per a marques que necessiten material visual coherent.",
+      "icon": "pen-line",
+      "order": 5,
+      "body": [
+        "",
+        "## Què faig",
+        "",
+        "- Fotografia i vídeo per a creació de contingut, de producte a lifestyle, rodant en estudi o en exteriors. Ajudant i retoc inclosos.",
+        "- Contingut digital que manté un aspecte coherent a tots els canals. Molts formats, un llenguatge visual fet a mida de la marca i del missatge.",
+        "- Eines d'IA per accelerar la producció i mantenir el material coherent.",
+        "",
+        "## Com funciona",
+        "",
+        "Començo pel missatge i el format, i després rodo o construeixo. Entrego els masters i derivats llestos per a web perquè el material sigui fàcil de reutilitzar.",
+        "",
+        "## Formació",
+        "",
+        "Disseny Multimèdia i 3D (ESI Valladolid) i Cicle Formatiu de Grau Mitjà en Laboratori d’Imatge."
+      ]
+    },
+    {
+      "slug": "integrations-and-automation",
+      "title": "Integracions i automatització",
+      "description": "APIs, webhooks i tasques que connecten el que ja fas servir, perquè les dades deixin de copiar-se a mà.",
+      "summary": "APIs, webhooks i tasques que connecten el que ja fas servir, perquè les dades deixin de copiar-se a mà.",
+      "icon": "plug-zap",
+      "order": 3,
+      "body": [
+        "",
+        "## Què connecto",
+        "",
+        "- APIs REST i webhooks entre eines que no es coneixen.",
+        "- Tasques programades per a importacions, exportacions i informes.",
+        "- Notificacions i fluxos interns disparats per esdeveniments reals.",
+        "",
+        "## Com funciona",
+        "",
+        "Mapejo les dades una vegada, defineixo què passa quan falla un pas i faig que els reintents siguin segurs. Si una integració es pot substituir per un script més petit, t’ho diré abans de vendre’t una plataforma."
+      ]
+    },
+    {
+      "slug": "internal-tools",
+      "title": "Eines internes",
+      "description": "Panells, ERP, WMS i TPV que substitueixen fulls de càlcul paral·lels i processos que només entén una persona.",
+      "summary": "Panells, ERP, WMS i TPV que substitueixen fulls de càlcul paral·lels i processos que només entén una persona.",
+      "icon": "panels-top-left",
+      "order": 2,
+      "body": [
+        "",
+        "## Què construeixo",
+        "",
+        "- Mòduls ERP, WMS i TPV per a vendes, compres, estoc i tancament de caixa.",
+        "- Panells privats sobre dades existents, amb rols i accés verificat al servidor.",
+        "- Panells que substitueixen el full de càlcul que ningú admet tenir.",
+        "",
+        "## Com funciona",
+        "",
+        "Les regles de domini viuen en un nucli testejable separat de la interfície i de la base de dades. El navegador rep una interfície clara; els canvis sensibles es validen i s’escriuen de forma atòmica.",
+        "",
+        "## Construït abans",
+        "",
+        "ERP-Lite, POS System i el panell de continguts d’Empresa Plana."
+      ]
+    },
+    {
+      "slug": "operations-and-inventory",
+      "title": "Suport en operacions i inventari",
+      "description": "Logística de magatzem, control d’inventari, preparació de comandes i maneig de carretilles per a equips que necessiten l’operació sota control.",
+      "summary": "Logística de magatzem, control d’inventari, preparació de comandes i maneig de carretilles per a equips que necessiten l’operació sota control.",
+      "icon": "blocks",
+      "order": 6,
+      "body": [
+        "",
+        "## Què aporto a la nau",
+        "",
+        "- Picking de comandes, recomptes i control d’inventari.",
+        "- Preparació de magatzem i manipulació de caixes.",
+        "- Maneig de carretilles (contrapesada, reach truck, apiladors) i PRL.",
+        "",
+        "## Com funciona",
+        "",
+        "Procediments clars, ús segur de les màquines i registres d’estoc que coincideixen amb el que hi ha a la prestatgeria. He treballat en juntes, repartiment de menjar i equips de jardineria, així que sé què demana una jornada atrafegada a un procés.",
+        "",
+        "## Experiència",
+        "",
+        "Pràctiques de magatzem a Esinsa Gaskets, repartiment logístic a Cambrils i carretiller certificat (IDFO)."
+      ]
+    },
+    {
+      "slug": "performance-and-seo",
+      "title": "Rendiment i SEO",
+      "description": "Core Web Vitals, indexació i contingut tècnic. Menys promeses de posicionament, més dades mesurables.",
+      "summary": "Core Web Vitals, indexació i contingut tècnic. Menys promeses de posicionament, més dades mesurables.",
+      "icon": "gauge",
+      "order": 4,
+      "body": [
+        "",
+        "## Què reviso",
+        "",
+        "- Core Web Vitals i què està fent lenta la pàgina de veritat.",
+        "- Indexació, metadades, canòniques i dades estructurades.",
+        "- URLs multilingües i `hreflang`.",
+        "",
+        "## Com funciona",
+        "",
+        "Mesurar primer i després corregir la causa més gran. Menys scripts de tercers, sortida estàtica quan sigui possible i contingut que respongui a la pregunta que algú ha escrit."
+      ]
+    },
+    {
+      "slug": "web-and-ecommerce",
+      "title": "Web i comerç electrònic",
+      "description": "Webs i botigues que carreguen ràpid, indexen bé i no depenen d’un plugin per funcionar.",
+      "summary": "Webs i botigues que carreguen ràpid, indexen bé i no depenen d’un plugin per funcionar.",
+      "icon": "monitor",
+      "order": 1,
+      "body": [
+        "",
+        "## Què construeixo",
+        "",
+        "- Webs corporatives i portfolis amb marcatge net i semàntic.",
+        "- Catàlegs i petits fluxos de comerç electrònic connectats a les eines que ja fas servir.",
+        "- Webs multilingües amb rutes ES / CA / EN i `hreflang` coherent.",
+        "",
+        "## Com funciona",
+        "",
+        "Parteixo del contingut i de l’operació, no del tema. La web es genera de forma estàtica quan es pot, així carrega ràpid i continua sent barata d’allotjar; les parts que han de canviar viuen en un panell o en un CMS senzill.",
+        "",
+        "## Encaixa amb",
+        "",
+        "Un equip que vol una web que pugui mantenir sense trucar a un desenvolupador per cada línia de text."
+      ]
+    }
+  ]
+}

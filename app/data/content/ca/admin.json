@@ -1,0 +1,90 @@
+{
+  "copy": {
+    "pages": {
+      "admin": {
+        "kicker": "panell de developers",
+        "signOut": "Tanca la sessió",
+        "signedInAs": "Sessió iniciada com a {email}",
+        "nav": {
+          "aria": "Seccions del panell",
+          "overview": "Resum",
+          "security": "Seguretat",
+          "members": "Membres",
+          "notifications": "Notificacions"
+        },
+        "overview": {
+          "title": "Resum",
+          "lead": "Tot el teu compte en una pantalla: sessió, organització i accessos ràpids.",
+          "session": "Sessió",
+          "email": "Correu",
+          "verified": "Verificat",
+          "yes": "Sí",
+          "no": "Encara no",
+          "sessions": "Sessions actives",
+          "organization": "Organització",
+          "noOrganization": "Encara no pertanyes a cap organització.",
+          "quick": "Accessos ràpids"
+        },
+        "quick": {
+          "security": "Canviar contrasenya i sessions",
+          "members": "Gestionar l'equip",
+          "notifications": "Preferències d'avisos"
+        },
+        "security": {
+          "title": "Seguretat",
+          "lead": "Contrasenya, verificació del correu i els dispositius amb la sessió iniciada.",
+          "password": "Contrasenya",
+          "currentPassword": "Contrasenya actual",
+          "updatePassword": "Actualitza la contrasenya",
+          "passwordChanged": "Contrasenya actualitzada. S'han tancat les altres sessions.",
+          "wrongPassword": "La contrasenya actual no és correcta.",
+          "email": "Verificació del correu",
+          "emailLead": "Verifica el teu correu per rebre els avisos importants sobre les claus.",
+          "sendVerification": "Envia el correu de verificació",
+          "verificationSent": "Correu de verificació enviat.",
+          "sessions": "Sessions actives",
+          "revoke": "Tanca",
+          "noSessions": "No hi ha altres sessions.",
+          "unknownDevice": "Dispositiu desconegut"
+        },
+        "members": {
+          "title": "Membres",
+          "lead": "L'equip que comparteix les teves claus i la teva organització.",
+          "organizations": "Organitzacions",
+          "active": "activa",
+          "newOrganization": "Nova organització",
+          "namePlaceholder": "Nom de l'organització",
+          "slugPlaceholder": "slug (opcional)",
+          "create": "Crea",
+          "created": "Organització creada.",
+          "createError": "No s'ha pogut crear l'organització.",
+          "noOrganizations": "Encara no hi ha organitzacions.",
+          "people": "Persones",
+          "noMembers": "No hi ha membres en l'organització activa.",
+          "invite": "Convida algú",
+          "sendInvite": "Envia la invitació",
+          "invited": "Invitació creada.",
+          "inviteError": "No s'ha pogut crear la invitació."
+        },
+        "notifications": {
+          "title": "Notificacions",
+          "lead": "Tria de què vols assabentar-te. Les preferències es desen en aquest navegador.",
+          "items": {
+            "deploys": {
+              "title": "Desplegaments",
+              "description": "Un avís quan surti una versió nova de l'API o del servidor MCP."
+            },
+            "incidents": {
+              "title": "Incidències",
+              "description": "Només els problemes: quan alguna cosa cau o va lent."
+            },
+            "newsletter": {
+              "title": "Butlletí",
+              "description": "De tant en tant, un correu amb treballs nous i notes."
+            }
+          }
+        }
+      }
+    }
+  }
+}

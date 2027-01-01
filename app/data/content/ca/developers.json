@@ -1,0 +1,40 @@
+{
+  "copy": {
+    "pages": {
+      "developers": {
+        "seoTitle": "Developers — Sergio Jurado",
+        "seoDescription": "API, servidor MCP i panell de developers: integra el que construeixo i gestiona les teves claus.",
+        "kicker": "developers",
+        "title": "Construeix sobre el que lliuro.",
+        "lead": "Una API documentada, un servidor MCP per als editors i un panell per gestionar les claus, l'equip i el consum.",
+        "cards": {
+          "api": {
+            "title": "API REST",
+            "description": "Endpoints amb JSON d'entrada i de sortida, versionats i documentats.",
+            "point1": "Tokens amb permisos per projecte",
+            "point2": "Escriptures idempotents i webhooks",
+            "point3": "Límits d'ús publicats a les capçaleres"
+          },
+          "mcp": {
+            "title": "Servidor MCP",
+            "description": "Les mateixes eines dins de l'editor, amb un token personal.",
+            "point1": "Funciona amb els editors d'IA habituals",
+            "point2": "Tokens de només lectura per a revisions",
+            "point3": "Una ordre per executar-lo en local"
+          },
+          "panel": {
+            "title": "Panell de developers",
+            "description": "On es gestionen les claus, l'equip i les sessions.",
+            "point1": "Claus per entorn",
+            "point2": "Rols d'equip i invitacions",
+            "point3": "Consum i registre d'activitat"
+          }
+        },
+        "cta": {
+          "signIn": "Obre el panell",
+          "register": "Crea un compte"
+        }
+      }
+    }
+  }
+}

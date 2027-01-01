@@ -40,10 +40,9 @@ const meta = computed(() =>
       :data-testid="`work-card-${slug}-cover`"
       class="media relative block aspect-[4/3] overflow-hidden rounded-[var(--radius)] border border-line bg-paper-2 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
     >
-      <!-- Portada real del proyecto (screenshot / imagen), sin malla. -->
+      <!-- Portada del proyecto; si no tiene, la imagen genérica del sitio. -->
       <img
-        v-if="work.cover"
-        :src="work.cover"
+        :src="coverOr(work.cover)"
         :alt="work.coverAlt || work.title"
         loading="lazy"
         decoding="async"
@@ -60,7 +59,6 @@ const meta = computed(() =>
       >
         <AppIcon name="arrow-up-right" size="size-4" />
       </span>
-      <span class="sr-only">{{ t('common.noCover') }}</span>
     </NuxtLink>
 
     <NuxtLink

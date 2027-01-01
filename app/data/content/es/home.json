@@ -1,0 +1,181 @@
+{
+  "copy": {
+    "home": {
+      "kicker": "Cuaderno de taller",
+      "title": "Antes de la primera línea de código.",
+      "intro": "El mejor punto de partida no es una lista de funcionalidades. Es mirar de cerca en qué momento una tarea se vuelve más difícil de lo necesario.",
+      "steps": [
+        {
+          "title": "Seguir el flujo real",
+          "description": "Mirá a alguien haciendo la tarea. Las planillas, los atajos y los traspasos muestran dónde se traba."
+        },
+        {
+          "title": "Construir lo mínimo que sirva",
+          "description": "Elegí un cuello de botella. Probá una versión que lo resuelva sin cambiar todo lo demás."
+        },
+        {
+          "title": "Dejarlo fácil de mantener",
+          "description": "Dejá por escrito qué cambió, por qué funciona y qué revisar si algo falla."
+        }
+      ],
+      "reading": {
+        "kicker": "Del cuaderno / 01",
+        "title": "¿Qué reglas deberían quedar fuera del framework?",
+        "description": "Un ejemplo chico en Nuxt muestra cómo separar las reglas del producto del código que lo conecta con el resto del mundo.",
+        "link": "Leé la nota de arquitectura (en inglés)"
+      },
+      "next": {
+        "kicker": "Tu turno",
+        "title": "¿Qué debería llevar un paso y termina llevando cinco?",
+        "description": "Contame cómo lo hacés hoy y dónde te trabás. No necesitás una especificación para empezar a hablar.",
+        "link": "Contame qué te está frenando"
+      }
+    },
+    "stats": [
+      {
+        "value": "6",
+        "label": "años entre operaciones, logística y código"
+      },
+      {
+        "value": "4",
+        "label": "librerías open-source de KatanaKit"
+      },
+      {
+        "value": "3",
+        "label": "idiomas: castellano · catalán · inglés"
+      },
+      {
+        "value": "2",
+        "label": "stacks principales: TypeScript y Python"
+      }
+    ],
+    "manifesto": [
+      "Las operaciones van primero. El trabajo práctico en almacenes, repartos y atención al cliente me enseñó cómo se usa el software de verdad: bajo presión de tiempo, con stock real y personas reales.",
+      "Fullstack, con límites claros. Construyo con TypeScript, Python, SQL y herramientas sencillas y fiables; las reglas de dominio siguen siendo legibles y la interfaz sigue siendo honesta.",
+      "El contenido es parte del producto. De la fotografía y el vídeo al 3D y el contenido digital, el oficio visual y la comunicación clara ayudan a la gente a entender lo que está viendo.",
+      "Fiabilidad en entornos dinámicos. Me mantengo analítico, adaptable y comprometido con el aprendizaje continuo; documento lo que importa y termino lo que empiezo."
+    ],
+    "sections": {
+      "work": {
+        "kicker": "proyectos recientes",
+        "title": "Tres productos en producción, de principio a fin.",
+        "meta": "2026 · herramientas de IA, torneos y calculadoras",
+        "all": "todos los proyectos · páginas de proyecto"
+      },
+      "services": {
+        "kicker": "servicios",
+        "title": "De la nave del almacén al front end.",
+        "meta": "06 servicios · de principio a fin"
+      },
+      "stack": {
+        "kicker": "herramientas",
+        "title": "Las herramientas que se ganan su sitio.",
+        "meta": "agrupadas por donde hacen el trabajo",
+        "note": "sin porcentajes ni barras de nivel — solo las herramientas que me dejan usar a solas."
+      },
+      "about": {
+        "cta": "Más sobre mí"
+      },
+      "proof": {
+        "kicker": "principios",
+        "title": "Fiabilidad, a la vista."
+      },
+      "journal": {
+        "kicker": "diario",
+        "title": "Notas desde el taller.",
+        "all": "Leer el diario"
+      },
+      "resources": {
+        "kicker": "recursos · hotmart",
+        "title": "Una estantería pequeña, sin ruido.",
+        "intro": "Cursos, guías y herramientas que uso de verdad y que sobreviven a proyectos reales. Cada recomendación dice su precio, sus contras y para quién no es.",
+        "stamp": "estantería de afiliado",
+        "disclosure": "Algunos enlaces son de afiliado de Hotmart: a ti te cuesta lo mismo y a mí me ayuda a mantener el taller abierto.",
+        "cta": "Ver todos los recursos",
+        "criteriaCta": "Cómo elijo",
+        "affiliateTag": "enlace de afiliado",
+        "testingTag": "en pruebas",
+        "openTag": "abrir",
+        "shelf": [
+          {
+            "id": "courses",
+            "label": "01 · cursos y guías",
+            "title": "Lo que estoy probando ahora mismo",
+            "body": "Cuando un curso o una herramienta sobrevive a un proyecto real, aparece aquí con su precio, sus contras y su enlace de Hotmart.",
+            "cta": "Productos recomendados",
+            "to": "/resources/products"
+          },
+          {
+            "id": "criteria",
+            "label": "02 · criterio",
+            "title": "Qué se gana una recomendación",
+            "body": "Primero el trabajo real, tres filtros y quien lee antes que la comisión. Las reglas antes de que ningún enlace esté vivo.",
+            "cta": "Cómo elijo",
+            "to": "/resources/how-i-choose"
+          },
+          {
+            "id": "faq",
+            "label": "03 · letra pequeña",
+            "title": "Afiliación, reembolsos y preguntas",
+            "body": "Respuestas claras sobre cómo funcionan los enlaces de Hotmart, cuánto te cuestan a ti y cómo sugerir un curso.",
+            "cta": "Leer las preguntas",
+            "to": "/resources/faq"
+          }
+        ]
+      },
+      "trusted": {
+        "kicker": "confían en",
+        "title": "Marcas y equipos con los que",
+        "titleAccent": "trabajo.",
+        "lead": "Estudios, plataformas y productos que confían en el taller con su web, su panel o su documentación.",
+        "note": "Cada logotipo es una relación real: un proyecto entregado, una herramienta usada a diario o una colaboración todavía abierta.",
+        "ctaTitle": "Tu marca",
+        "ctaHint": "Trabajamos juntos",
+        "brands": [
+          {
+            "name": "Daath Design",
+            "role": "diseño web · estudio de Freiya",
+            "logo": "/img/daathdesign-logo-white.png",
+            "url": "https://daathdesign.com/"
+          },
+          {
+            "name": "Nuxt",
+            "role": "framework y DX",
+            "logo": "",
+            "url": "https://nuxt.com/"
+          },
+          {
+            "name": "Astro",
+            "role": "webs content-first",
+            "logo": "",
+            "url": "https://astro.build/"
+          },
+          {
+            "name": "Cloudflare",
+            "role": "edge y páginas",
+            "logo": "",
+            "url": "https://cloudflare.com/"
+          },
+          {
+            "name": "Bun",
+            "role": "runtime y tooling",
+            "logo": "",
+            "url": "https://bun.sh/"
+          },
+          {
+            "name": "Prisma",
+            "role": "capa de datos",
+            "logo": "",
+            "url": "https://prisma.io/"
+          },
+          {
+            "name": "Hotmart",
+            "role": "cursos y productos",
+            "logo": "",
+            "url": "https://hotmart.com/"
+          }
+        ]
+      }
+    }
+  }
+}

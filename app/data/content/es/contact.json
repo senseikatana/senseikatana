@@ -1,0 +1,62 @@
+{
+  "copy": {
+    "sections": {
+      "contact": {
+        "kicker": "hola",
+        "title": "Hagamos algo útil.",
+        "body": "Desde una herramienta de operaciones o un panel interno hasta una web o contenido visual: cuéntame qué necesitas y te responderé con un plan claro.",
+        "channelsTitle": "Canales directos",
+        "channelsIntro": "Sin buzón corporativo ni tickets: elige el canal más rápido para ti y escríbeme directamente.",
+        "responseTime": "respondo en ~24h entre semana",
+        "telegram": "Telegram",
+        "telegramHint": "Preguntas rápidas y archivos. Es la vía más rápida.",
+        "whatsapp": "WhatsApp Business",
+        "whatsappHint": "Notas de voz, fotos y documentos. Ideal para briefings rápidos.",
+        "signal": "Signal",
+        "signalHint": "Chat privado cifrado. Bueno para conversaciones rápidas y seguras.",
+        "email": "Correo",
+        "emailHint": "Lo mejor para briefings detallados, propuestas y adjuntos.",
+        "linkedin": "LinkedIn",
+        "linkedinHint": "Saluda y mira mi perfil público.",
+        "github": "GitHub",
+        "githubHint": "El código detrás de los proyectos.",
+        "basedIn": "residencia",
+        "languages": "idiomas",
+        "languagesValue": "Castellano · Catalán · Inglés",
+        "availability": "disponibilidad",
+        "projects": "proyectos y colaboraciones",
+        "form": {
+          "channelLabel": "envíalo por",
+          "channelEmail": "formulario",
+          "channelWhatsapp": "whatsapp",
+          "channelTelegram": "telegram",
+          "name": "Nombre",
+          "email": "Correo",
+          "message": "Mensaje",
+          "namePlaceholder": "Tu nombre",
+          "emailPlaceholder": "tu@empresa.com",
+          "messagePlaceholder": "¿Qué estás construyendo y dónde estás atascado?",
+          "submit": "Enviar mensaje",
+          "submitWhatsapp": "Abrir WhatsApp",
+          "submitTelegram": "Abrir Telegram",
+          "sending": "Enviando…",
+          "sent": "Mensaje enviado — respondo pronto.",
+          "opened": "Abriendo la aplicación con el mensaje listo.",
+          "note": "sin newsletter, sin CRM — solo yo.",
+          "error": "Algo ha fallado. Prueba otro canal o escríbeme directamente.",
+          "directNote": "¿Prefieres tu propio gestor de correo?",
+          "mailFallback": "Abrir el borrador",
+          "mailSubject": "Consulta de proyecto para Sergio Jurado",
+          "directGreeting": "Hola Sergio, soy {name}."
+        }
+      }
+    },
+    "pages": {
+      "contact": {
+        "seoTitle": "Contacto — Sergio Jurado",
+        "seoDescription": "Telegram, WhatsApp Business o correo: elige el canal que te resulte más cómodo. Aplicaciones web, herramientas internas, integraciones o contenido visual.",
+        "kicker": "contacto"
+      }
+    }
+  }
+}

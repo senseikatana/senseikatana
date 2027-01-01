@@ -1,0 +1,157 @@
+{
+  "copy": {
+    "pages": {
+      "services": {
+        "seoTitle": "Services — Sergio Jurado",
+        "seoDescription": "From the warehouse floor to the front end: websites, internal tools, integrations and visual content, delivered end to end.",
+        "kicker": "services",
+        "title": "Services built for real operations.",
+        "intro": "From the warehouse floor to the front end: websites, internal tools, integrations and visual content, delivered end to end. Open a service for what it includes and how it works.",
+        "sectionTitle": "From the warehouse floor to the front end.",
+        "meta": "06 services · end to end"
+      },
+      "serviceDetail": {
+        "back": "all services",
+        "cta": "Talk about a project"
+      }
+    }
+  },
+  "items": [
+    {
+      "slug": "content-and-visual-production",
+      "title": "Content & visual production",
+      "description": "Photography, video, 3D and digital content for brands that need coherent visual material.",
+      "summary": "Photography, video, 3D and digital content for brands that need coherent visual material.",
+      "icon": "pen-line",
+      "order": 5,
+      "body": [
+        "",
+        "## What I make",
+        "",
+        "- Photography and video for content creation, from product to lifestyle, shooting in studio or on location. Assistant and retouching included.",
+        "- Digital content that keeps a coherent look across channels. Many formats, one visual language made to fit the brand and the message.",
+        "- AI tools are used to speed up production and keep the material consistent.",
+        "",
+        "## How it works",
+        "",
+        "Start with the message and the format, then shoot or build. Deliver masters plus web-ready derivatives so the material is easy to reuse.",
+        "",
+        "## Background",
+        "",
+        "Multimedia & 3D Design (ESI Valladolid) and Intermediate Vocational Training in Image Laboratory."
+      ]
+    },
+    {
+      "slug": "integrations-and-automation",
+      "title": "Integrations and automation",
+      "description": "APIs, webhooks and jobs that connect what you already use, so data stops being copied by hand.",
+      "summary": "APIs, webhooks and jobs that connect what you already use, so data stops being copied by hand.",
+      "icon": "plug-zap",
+      "order": 3,
+      "body": [
+        "",
+        "## What I connect",
+        "",
+        "- REST APIs and webhooks between tools that do not know about each other.",
+        "- Scheduled jobs for imports, exports and reports.",
+        "- Notifications and internal workflows triggered by real events.",
+        "",
+        "## How it works",
+        "",
+        "I map the data once, define what happens when a step fails and make retries safe. If an integration can be replaced by a smaller script, I will tell you before selling a platform."
+      ]
+    },
+    {
+      "slug": "internal-tools",
+      "title": "Internal tools",
+      "description": "Dashboards, ERP, WMS and POS that replace parallel spreadsheets and processes only one person understands.",
+      "summary": "Dashboards, ERP, WMS and POS that replace parallel spreadsheets and processes only one person understands.",
+      "icon": "panels-top-left",
+      "order": 2,
+      "body": [
+        "",
+        "## What I build",
+        "",
+        "- ERP, WMS and POS modules for sales, purchasing, stock and cash closing.",
+        "- Private panels over existing data, with roles and server-side access.",
+        "- Dashboards that replace the spreadsheet nobody admits owning.",
+        "",
+        "## How it works",
+        "",
+        "The domain rules live in a testable core separate from the UI and the database. The browser gets a clear interface; sensitive changes are validated and written atomically.",
+        "",
+        "## Built before",
+        "",
+        "ERP-Lite, POS System and the Empresa Plana content panel."
+      ]
+    },
+    {
+      "slug": "operations-and-inventory",
+      "title": "Operations & inventory support",
+      "description": "Warehouse logistics, inventory control, order preparation and forklift operation for teams that need the operation under control.",
+      "summary": "Warehouse logistics, inventory control, order preparation and forklift operation for teams that need the operation under control.",
+      "icon": "blocks",
+      "order": 6,
+      "body": [
+        "",
+        "## What I bring to the floor",
+        "",
+        "- Order picking, counts and inventory control.",
+        "- Warehouse preparation and box handling.",
+        "- Forklift operation (counterbalance, reach truck, stackers) and PRL.",
+        "",
+        "## How it works",
+        "",
+        "Clear procedures, safe machine use and stock records that match what is on the shelf. I have worked in gaskets, food delivery and gardening crews, so I know what a busy shift asks of a process.",
+        "",
+        "## Background",
+        "",
+        "Warehouse internship at Esinsa Gaskets, logistics delivery in Cambrils and certified forklift operator (IDFO)."
+      ]
+    },
+    {
+      "slug": "performance-and-seo",
+      "title": "Performance and SEO",
+      "description": "Core Web Vitals, indexing and technical content. Fewer ranking promises, more measurable data.",
+      "summary": "Core Web Vitals, indexing and technical content. Fewer ranking promises, more measurable data.",
+      "icon": "gauge",
+      "order": 4,
+      "body": [
+        "",
+        "## What I check",
+        "",
+        "- Core Web Vitals and what is actually making the page slow.",
+        "- Indexing, metadata, canonicals and structured data.",
+        "- Multilingual URLs and `hreflang`.",
+        "",
+        "## How it works",
+        "",
+        "Measure first, then fix the biggest cause. Fewer third-party scripts, static output where possible and content that answers the question someone typed."
+      ]
+    },
+    {
+      "slug": "web-and-ecommerce",
+      "title": "Web and e-commerce",
+      "description": "Sites and stores that load fast, index well and do not depend on a plugin to work.",
+      "summary": "Sites and stores that load fast, index well and do not depend on a plugin to work.",
+      "icon": "monitor",
+      "order": 1,
+      "body": [
+        "",
+        "## What I build",
+        "",
+        "- Marketing sites and portfolios with clean, semantic markup.",
+        "- Catalogues and small e-commerce flows connected to the tools you already use.",
+        "- Multilingual sites with ES / CA / EN routes and consistent `hreflang`.",
+        "",
+        "## How it works",
+        "",
+        "I start from the content and the operation, not the theme. The site is generated statically when it can be, so it loads fast and stays cheap to host; the parts that need to change live in a panel or a simple CMS.",
+        "",
+        "## Good fit",
+        "",
+        "A team that wants a site they can maintain without calling a developer for every line of copy."
+      ]
+    }
+  ]
+}

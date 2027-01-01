@@ -1,0 +1,159 @@
+{
+  "copy": {
+    "pages": {
+      "resources": {
+        "back": "recursos",
+        "disclosureLabel": "transparencia",
+        "disclosure": "Algunos enlaces de esta página son de afiliado. Si compras a través de ellos puedo ganar una comisión sin coste extra para ti. Solo recomiendo productos que he usado yo mismo. Los artículos de segunda mano los vendo yo o están listados en Wallapop y Vinted, y esos enlaces no me pagan nada.",
+        "disclosureShort": "Algunos enlaces de esta página son de afiliado. Si compras a través de ellos puedo ganar una comisión sin coste extra para ti. Solo recomiendo productos que he usado yo mismo.",
+        "cta": "Sugerir una herramienta o hacer una pregunta",
+        "footerMeta": "Sergio Jurado · Cambrils · Tarragona · las recomendaciones se revisan cuando cambian productos, precios o condiciones.",
+        "metaListed": "{count} listados",
+        "metaTesting": "en pruebas",
+        "index": {
+          "seoTitle": "Recursos — Sergio Jurado",
+          "seoDescription": "Herramientas, cursos y equipo que valen la pena: lo que recomiendo (y por lo que gano comisión) y lo que revendo de segunda mano.",
+          "kicker": "recursos · herramientas y equipo",
+          "title": "Herramientas que recomiendo para código, operaciones y contenido visual",
+          "intro": "Soy Sergio Jurado — desarrollador fullstack, operador logístico y creador de contenido de Cambrils. Aquí guardo las herramientas, cursos y recursos que sobrevivieron al trabajo real, explicados con sus contras en vez de hype — además del equipo que ya no necesito y estoy revendiendo.",
+          "recommendedTitle": "Cursos e infoproductos recomendados",
+          "recommendedEmpty": "Los primeros cursos y herramientas están en pruebas. Cuando uno sobreviva a un proyecto real aparecerá aquí con su precio, sus contras y su enlace de Hotmart.",
+          "allProducts": "todos los productos recomendados",
+          "moreTitle": "Más sobre cómo funciona esta página",
+          "productsDesc": "Los productos que sobrevivieron a un proyecto real, con su precio, sus contras y su enlace de Hotmart.",
+          "secondHandKicker": "segunda mano",
+          "secondHandTitle": "Equipo que ya no necesito",
+          "secondHandDesc": "Hardware y equipo que ya no uso: se vende directamente o está listado en Wallapop y Vinted.",
+          "criteriaKicker": "criterio y método",
+          "criteriaTitle": "Qué se gana una recomendación",
+          "criteriaDesc": "Cómo filtro herramientas, las pruebo en trabajo real y decido cuándo un producto no encaja.",
+          "faqKicker": "preguntas frecuentes",
+          "faqTitle": "Preguntas que la gente hace de verdad",
+          "faqDesc": "Transparencia, comisiones, temas y cómo sugerir una herramienta o un curso.",
+          "ariaOpenProducts": "Abrir Cursos e infoproductos recomendados",
+          "ariaOpenSecondHand": "Abrir Equipo que ya no necesito",
+          "ariaOpenCriteria": "Abrir Qué se gana una recomendación",
+          "ariaOpenFaq": "Abrir Preguntas que la gente hace de verdad"
+        },
+        "products": {
+          "seoTitle": "Productos recomendados — Sergio Jurado",
+          "seoDescription": "Solo los productos que sobrevivieron a un proyecto real entran en esta lista.",
+          "kicker": "recursos · productos recomendados",
+          "title": "Cursos e infoproductos recomendados",
+          "intro": "Solo los productos que sobrevivieron a un proyecto real entran en esta lista. Cada entrada indica su precio, sus contras y para quién no es.",
+          "sectionTitle": "Cursos e infoproductos",
+          "affiliateNote": "enlace de afiliado · precio sin cambios",
+          "hotmartLink": "enlace de hotmart",
+          "material": "material",
+          "empty": "Los primeros cursos y herramientas están en pruebas. Cuando uno sobreviva a un proyecto real aparecerá aquí con su precio, sus contras y su enlace de Hotmart.",
+          "open": "abrir"
+        },
+        "secondHand": {
+          "seoTitle": "Segunda mano — Sergio Jurado",
+          "seoDescription": "Hardware y equipo que ya no uso: se vende directamente o está listado en Wallapop y Vinted, con estado y precio claros.",
+          "kicker": "recursos · segunda mano",
+          "title": "Equipo que ya no necesito",
+          "intro": "Algunas cosas solo son útiles una vez. En vez de dejarlas en una caja, las vendo: algunas directamente desde Cambrils, otras listadas en Wallapop y Vinted. Cada entrada indica el estado, el precio y dónde está de verdad el artículo.",
+          "noteLabel": "nota",
+          "note": "Los precios y la disponibilidad salen del anuncio de la plataforma, así que pueden cambiar sin aviso. Estos enlaces no me pagan nada: ni comisión, ni programa de afiliados, solo una segunda vida para el equipo.",
+          "availableTitle": "Disponible ahora",
+          "sold": "vendido",
+          "seeListing": "ver el anuncio",
+          "empty": "No hay nada listado ahora mismo. La lista se actualiza cada pocas semanas — escríbeme desde la página de contacto si buscas algo concreto.",
+          "directSale": "Venta directa",
+          "externalListing": "Anuncio externo",
+          "cta": "Preguntar por una pieza",
+          "footerMeta": "Sergio Jurado · Cambrils · Tarragona · entregas en Cambrils y Tarragona, envío disponible para piezas grandes."
+        },
+        "faq": {
+          "seoTitle": "Preguntas frecuentes — Sergio Jurado",
+          "seoDescription": "Respuestas claras sobre transparencia, comisiones y cómo entran las herramientas en la lista.",
+          "kicker": "recursos · preguntas frecuentes",
+          "title": "Preguntas que la gente hace de verdad",
+          "intro": "Respuestas claras sobre transparencia, comisiones y cómo entran las herramientas en la lista.",
+          "sectionTitle": "Preguntas frecuentes",
+          "items": [
+            {
+              "question": "¿Los enlaces de afiliado me cuestan más?",
+              "answer": "No. El precio lo pone el vendedor y es el mismo uses mi enlace o no. Si un enlace es de afiliado, está indicado."
+            },
+            {
+              "question": "¿Solo recomiendas lo que te paga?",
+              "answer": "No. Muchas herramientas que uso a diario no tienen programa de afiliados, y se pueden mencionar igual. La comisión nunca decide si algo merece la pena escribir sobre ello."
+            },
+            {
+              "question": "¿Qué temas cubres?",
+              "answer": "Desarrollo fullstack, operaciones logísticas e inventario, y producción de contenido visual — las tres áreas de mi CV. Si no he usado una herramienta en una de esas áreas, no la reseño."
+            },
+            {
+              "question": "¿Puedo sugerir una herramienta o un curso?",
+              "answer": "Sí. Mándala desde la página de contacto con qué problema resuelve y qué te gustó o no. Pruebo las sugerencias igual que todo lo demás."
+            },
+            {
+              "question": "¿Vendes algo tú mismo?",
+              "answer": "Sí — el hardware y el equipo que ya no uso. Cada pieza indica su estado y precio, y el anuncio está conmigo o en Wallapop y Vinted. Esos enlaces no me pagan nada."
+            },
+            {
+              "question": "¿Cómo funcionan los enlaces de Hotmart?",
+              "answer": "Son enlaces de afiliado: el precio lo pone el vendedor y se mantiene igual para ti, y yo gano una comisión si compras. El material promocional que Hotmart ofrece para cada producto está enlazado al lado, para que puedas revisar el temario antes de pagar."
+            }
+          ]
+        },
+        "howIChoose": {
+          "seoTitle": "Cómo elijo — Sergio Jurado",
+          "seoDescription": "Las reglas que aplico antes de publicar un enlace: trabajo real, tres enfoques y el lector antes que la comisión.",
+          "kicker": "recursos · cómo elijo",
+          "title": "Qué se gana una recomendación",
+          "intro": "Una recomendación tiene que sobrevivir a un proyecto real y a una explicación clara de dónde se queda corta. Estas son las reglas que aplico antes de publicar un enlace.",
+          "filtersTitle": "Los tres filtros",
+          "filters": [
+            {
+              "title": "Probado en trabajo real",
+              "body": "Toda recomendación tiene que sobrevivir a un proyecto real — un ERP, un turno de almacén o un montaje de vídeo. Si solo queda bien en una demo, no entra en la lista."
+            },
+            {
+              "title": "Tres enfoques, una página",
+              "body": "Trabajo en desarrollo fullstack, operaciones logísticas y creación de contenido visual. Esa mezcla define las categorías que sigo: herramientas de desarrollo, software de inventario y comercio, y recursos de producción."
+            },
+            {
+              "title": "El lector va antes que la comisión",
+              "body": "Ninguna comisión merece recomendar algo que no encaja. Si existe una alternativa gratuita mejor, lo diré antes de mencionar una de pago."
+            }
+          ],
+          "methodTitle": "Cómo pruebo antes de recomendar",
+          "steps": [
+            {
+              "title": "Partir de un problema real",
+              "body": "Una herramienta se gana un sitio solo cuando elimina una fricción concreta: un recuento manual de stock, un despliegue repetido o una edición lenta. Empieza por el flujo de trabajo, no por el catálogo."
+            },
+            {
+              "title": "Leer el precio, la licencia y los límites",
+              "body": "Revisa renovaciones, licencias, opciones de exportación, tratamiento de datos y plazo de devolución antes de invertir tiempo. Una herramienta barata que atrapa tus datos sale cara."
+            },
+            {
+              "title": "Usarla en un proyecto real",
+              "body": "Construye la función, ejecuta el inventario o termina la edición. Toma notas del tiempo de configuración, las asperezas y lo que esconde la documentación."
+            },
+            {
+              "title": "Escribir los contras, luego el enlace",
+              "body": "Publica qué resolvió y dónde se quedó corta, incluyendo para quién no debería comprarla. Declara la relación de afiliado claramente encima del primer enlace."
+            },
+            {
+              "title": "Revisar y retirar",
+              "body": "Vuelve a comprobar precios y funciones con regularidad. Cuando un producto cambia sus condiciones o deja de merecer la pena, retíralo. Una recomendación desfasada cuesta confianza."
+            }
+          ],
+          "checklistTitle": "Antes de publicar un enlace",
+          "checklist": [
+            "La relación de afiliado se declara antes del primer enlace.",
+            "Cada afirmación se remonta a algo que usé o verifiqué yo mismo.",
+            "La recomendación encaja con el problema del lector, no con la comisión más alta.",
+            "El precio, la licencia y las condiciones de devolución se dicen claramente.",
+            "También se escribe para quién no es el producto."
+          ]
+        },
+        "openPage": "abrir página"
+      }
+    }
+  }
+}

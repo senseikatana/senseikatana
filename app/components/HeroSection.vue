@@ -3,29 +3,11 @@
  * Hero de la portada: presentación sobre la ilustración de fondo. Las cifras
  * viven en el manifiesto, donde se animan al entrar en pantalla.
  *
- * El lead son dos piezas: una frase fija que hace de CTA ("Traeme el cuello
- * de botella") y, debajo, la promesa concreta de cada servicio del sitio,
- * escrita palabra a palabra con un caret que parpadea. Las promesas salen del
- * propio contenido (`heroLine` en cada servicio), así que el hero y la
- * sección de servicios nunca se contradicen.
+ * El lead es el tagline: dos frases que explican a qué se dedica. Sale del
+ * diccionario (`ui.heroTagline`), así que se edita desde el JSON del idioma.
  */
 const { profile } = useSiteData()
 const { t, locale, localePath } = useI18n()
-
-const props = defineProps<{
-  /** Servicios de la portada: de aquí sale la cola rotativa del hero. */
-  services: Array<{ heroLine?: string }>
-}>()
-
-/** Frase fija del lead: el CTA que abre el hero. */
-const lead = computed(() => t('ui.heroLead'))
-
-/** Colas rotativas: la promesa de cada servicio, tal cual la define el contenido. */
-const tails = computed(() =>
-  props.services
-    .map((service) => service.heroLine?.trim())
-    .filter((line): line is string => Boolean(line)),
-)
 </script>
 
 <template>
@@ -43,14 +25,12 @@ const tails = computed(() =>
         <div class="rise min-w-0">
           <h1 id="hero-title" class="display hero-title">
             <span class="block">
-              {{ t('ui.hello') }} {{ profile.name }}<span class="text-signal">.</span>
+              {{ t('ui.hello') }}
+              <span class="text-signal">{{ profile.name }}.</span>
             </span>
           </h1>
 
-          <p class="hero-lead mt-6 max-w-[46ch]">
-            <span class="hero-lead-cta">{{ lead }}</span>
-            <RotatingTail :tails="tails" />
-          </p>
+          <p class="hero-lead mt-6 max-w-[46ch]">{{ t('ui.heroTagline') }}</p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <NuxtLink

@@ -1,0 +1,157 @@
+{
+  "copy": {
+    "pages": {
+      "services": {
+        "seoTitle": "Servicios — Sergio Jurado",
+        "seoDescription": "De la nave del almacén al front end: webs, herramientas internas, integraciones y contenido visual, de principio a fin.",
+        "kicker": "servicios",
+        "title": "Servicios pensados para operaciones reales.",
+        "intro": "De la nave del almacén al front end: webs, herramientas internas, integraciones y contenido visual, de principio a fin. Abre un servicio para ver qué incluye y cómo funciona.",
+        "sectionTitle": "De la nave del almacén al front end.",
+        "meta": "06 servicios · de principio a fin"
+      },
+      "serviceDetail": {
+        "back": "todos los servicios",
+        "cta": "Hablar de un proyecto"
+      }
+    }
+  },
+  "items": [
+    {
+      "slug": "content-and-visual-production",
+      "title": "Contenido y producción visual",
+      "description": "Fotografía, vídeo, 3D y contenido digital para marcas que necesitan material visual coherente.",
+      "summary": "Fotografía, vídeo, 3D y contenido digital para marcas que necesitan material visual coherente.",
+      "icon": "pen-line",
+      "order": 5,
+      "body": [
+        "",
+        "## Qué hago",
+        "",
+        "- Fotografía y vídeo para creación de contenido, de producto a lifestyle, rodando en estudio o en exteriores. Ayudante y retoque incluidos.",
+        "- Contenido digital que mantiene un aspecto coherente en todos los canales. Muchos formatos, un lenguaje visual hecho a medida de la marca y del mensaje.",
+        "- Herramientas de IA para acelerar la producción y mantener el material coherente.",
+        "",
+        "## Cómo funciona",
+        "",
+        "Empiezo por el mensaje y el formato, y después ruedo o construyo. Entrego los masters y derivados listos para web para que el material sea fácil de reutilizar.",
+        "",
+        "## Formación",
+        "",
+        "Diseño Multimedia y 3D (ESI Valladolid) y Ciclo Formativo de Grado Medio en Laboratorio de Imagen."
+      ]
+    },
+    {
+      "slug": "integrations-and-automation",
+      "title": "Integraciones y automatización",
+      "description": "APIs, webhooks y tareas que conectan lo que ya usas, para que los datos dejen de copiarse a mano.",
+      "summary": "APIs, webhooks y tareas que conectan lo que ya usas, para que los datos dejen de copiarse a mano.",
+      "icon": "plug-zap",
+      "order": 3,
+      "body": [
+        "",
+        "## Qué conecto",
+        "",
+        "- APIs REST y webhooks entre herramientas que no se conocen.",
+        "- Tareas programadas para importaciones, exportaciones e informes.",
+        "- Notificaciones y flujos internos disparados por eventos reales.",
+        "",
+        "## Cómo funciona",
+        "",
+        "Mapeo los datos una vez, defino qué pasa cuando falla un paso y hago que los reintentos sean seguros. Si una integración se puede sustituir por un script más pequeño, te lo diré antes de venderte una plataforma."
+      ]
+    },
+    {
+      "slug": "internal-tools",
+      "title": "Herramientas internas",
+      "description": "Paneles, ERP, WMS y TPV que sustituyen hojas de cálculo paralelas y procesos que solo entiende una persona.",
+      "summary": "Paneles, ERP, WMS y TPV que sustituyen hojas de cálculo paralelas y procesos que solo entiende una persona.",
+      "icon": "panels-top-left",
+      "order": 2,
+      "body": [
+        "",
+        "## Qué construyo",
+        "",
+        "- Módulos ERP, WMS y TPV para ventas, compras, stock y cierre de caja.",
+        "- Paneles privados sobre datos existentes, con roles y acceso verificado en el servidor.",
+        "- Paneles que sustituyen la hoja de cálculo que nadie admite tener.",
+        "",
+        "## Cómo funciona",
+        "",
+        "Las reglas de dominio viven en un núcleo testeable separado de la interfaz y de la base de datos. El navegador recibe una interfaz clara; los cambios sensibles se validan y se escriben de forma atómica.",
+        "",
+        "## Construido antes",
+        "",
+        "ERP-Lite, POS System y el panel de contenidos de Empresa Plana."
+      ]
+    },
+    {
+      "slug": "operations-and-inventory",
+      "title": "Apoyo en operaciones e inventario",
+      "description": "Logística de almacén, control de inventario, preparación de pedidos y manejo de carretillas para equipos que necesitan la operación bajo control.",
+      "summary": "Logística de almacén, control de inventario, preparación de pedidos y manejo de carretillas para equipos que necesitan la operación bajo control.",
+      "icon": "blocks",
+      "order": 6,
+      "body": [
+        "",
+        "## Qué aporto en la nave",
+        "",
+        "- Picking de pedidos, recuentos y control de inventario.",
+        "- Preparación de almacén y manipulación de cajas.",
+        "- Manejo de carretillas (contrapesada, reach truck, apiladores) y PRL.",
+        "",
+        "## Cómo funciona",
+        "",
+        "Procedimientos claros, uso seguro de las máquinas y registros de stock que coinciden con lo que hay en la estantería. He trabajado en juntas, reparto de comida y equipos de jardinería, así que sé qué le pide un turno ajetreado a un proceso.",
+        "",
+        "## Experiencia",
+        "",
+        "Prácticas de almacén en Esinsa Gaskets, reparto logístico en Cambrils y carretillero certificado (IDFO)."
+      ]
+    },
+    {
+      "slug": "performance-and-seo",
+      "title": "Rendimiento y SEO",
+      "description": "Core Web Vitals, indexación y contenido técnico. Menos promesas de posicionamiento, más datos medibles.",
+      "summary": "Core Web Vitals, indexación y contenido técnico. Menos promesas de posicionamiento, más datos medibles.",
+      "icon": "gauge",
+      "order": 4,
+      "body": [
+        "",
+        "## Qué reviso",
+        "",
+        "- Core Web Vitals y qué está haciendo lenta la página de verdad.",
+        "- Indexación, metadatos, canónicas y datos estructurados.",
+        "- URLs multilingües y `hreflang`.",
+        "",
+        "## Cómo funciona",
+        "",
+        "Medir primero y después corregir la causa mayor. Menos scripts de terceros, salida estática cuando sea posible y contenido que responda a la pregunta que alguien ha escrito."
+      ]
+    },
+    {
+      "slug": "web-and-ecommerce",
+      "title": "Web y comercio electrónico",
+      "description": "Webs y tiendas que cargan rápido, indexan bien y no dependen de un plugin para funcionar.",
+      "summary": "Webs y tiendas que cargan rápido, indexan bien y no dependen de un plugin para funcionar.",
+      "icon": "monitor",
+      "order": 1,
+      "body": [
+        "",
+        "## Qué construyo",
+        "",
+        "- Webs corporativas y portfolios con marcado limpio y semántico.",
+        "- Catálogos y pequeños flujos de comercio electrónico conectados a las herramientas que ya usas.",
+        "- Webs multilingües con rutas ES / CA / EN y `hreflang` coherente.",
+        "",
+        "## Cómo funciona",
+        "",
+        "Parto del contenido y de la operación, no del tema. La web se genera de forma estática cuando se puede, así carga rápido y sigue siendo barata de alojar; las partes que tienen que cambiar viven en un panel o en un CMS sencillo.",
+        "",
+        "## Encaja con",
+        "",
+        "Un equipo que quiere una web que pueda mantener sin llamar a un desarrollador por cada línea de texto."
+      ]
+    }
+  ]
+}

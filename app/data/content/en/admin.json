@@ -1,0 +1,90 @@
+{
+  "copy": {
+    "pages": {
+      "admin": {
+        "kicker": "developer panel",
+        "signOut": "Sign out",
+        "signedInAs": "Signed in as {email}",
+        "nav": {
+          "aria": "Panel sections",
+          "overview": "Overview",
+          "security": "Security",
+          "members": "Members",
+          "notifications": "Notifications"
+        },
+        "overview": {
+          "title": "Overview",
+          "lead": "Everything about your account in one screen: session, organization and quick shortcuts.",
+          "session": "Session",
+          "email": "Email",
+          "verified": "Verified",
+          "yes": "Yes",
+          "no": "Not yet",
+          "sessions": "Active sessions",
+          "organization": "Organization",
+          "noOrganization": "You do not belong to any organization yet.",
+          "quick": "Shortcuts"
+        },
+        "quick": {
+          "security": "Change password and sessions",
+          "members": "Manage the team",
+          "notifications": "Notification preferences"
+        },
+        "security": {
+          "title": "Security",
+          "lead": "Password, email verification and the devices that are signed in.",
+          "password": "Password",
+          "currentPassword": "Current password",
+          "updatePassword": "Update password",
+          "passwordChanged": "Password updated. Other sessions were closed.",
+          "wrongPassword": "The current password is not correct.",
+          "email": "Email verification",
+          "emailLead": "Verify your email to receive the important notices about your keys.",
+          "sendVerification": "Send verification email",
+          "verificationSent": "Verification email sent.",
+          "sessions": "Active sessions",
+          "revoke": "Revoke",
+          "noSessions": "No other sessions.",
+          "unknownDevice": "Unknown device"
+        },
+        "members": {
+          "title": "Members",
+          "lead": "The team that shares your keys and your organization.",
+          "organizations": "Organizations",
+          "active": "active",
+          "newOrganization": "New organization",
+          "namePlaceholder": "Organization name",
+          "slugPlaceholder": "slug (optional)",
+          "create": "Create",
+          "created": "Organization created.",
+          "createError": "The organization could not be created.",
+          "noOrganizations": "No organizations yet.",
+          "people": "People",
+          "noMembers": "No members in the active organization.",
+          "invite": "Invite someone",
+          "sendInvite": "Send invitation",
+          "invited": "Invitation created.",
+          "inviteError": "The invitation could not be created."
+        },
+        "notifications": {
+          "title": "Notifications",
+          "lead": "Choose what you want to hear about. The preferences are saved in this browser.",
+          "items": {
+            "deploys": {
+              "title": "Deployments",
+              "description": "A note when a new version of the API or the MCP server goes live."
+            },
+            "incidents": {
+              "title": "Incidents",
+              "description": "Only the problems: when something is down or slow."
+            },
+            "newsletter": {
+              "title": "Newsletter",
+              "description": "The occasional email about new work and notes."
+            }
+          }
+        }
+      }
+    }
+  }
+}

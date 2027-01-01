@@ -1,0 +1,21 @@
+{
+  "copy": {
+    "pages": {
+      "cv": {
+        "seoTitle": "CV — Sergio Jurado",
+        "seoDescription": "Sergio Jurado — CV, disponible en aquest enllaç directe.",
+        "kicker": "privat",
+        "statusChecking": "Comprovant el CV…",
+        "statusLoaded": "CV carregat.",
+        "unavailableLabel": "CV no disponible",
+        "unavailableNoKey": "Aquest CV no està disponible ara mateix. Demana un enllaç nou.",
+        "unavailableOldBrowser": "Aquest navegador no pot desxifrar el CV aquí. Obre l’enllaç per HTTPS en un navegador modern.",
+        "unavailableDecrypt": "No s’ha pogut desxifrar aquest CV. Demana un enllaç nou.",
+        "unavailableTitle": "Aquest CV no està enllaçat des de les pàgines públiques. Si el necessites, escriu a",
+        "openPdf": "Obrir PDF",
+        "downloadCv": "Descarregar CV",
+        "note": "El PDF es va desxifrar en aquest navegador i no s’ha pujat res enlloc. Pots tancar aquesta pestanya quan acabis."
+      }
+    }
+  }
+}

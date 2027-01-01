@@ -36,10 +36,10 @@ const isPinned = computed(() => props.pinned ?? props.post.pinned)
       :data-testid="`home-journal-${slug}`"
       class="entry-link block focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
     >
-      <div v-if="post.cover" class="media entry-media relative overflow-hidden">
+      <div class="media entry-media relative overflow-hidden">
         <img
-          :src="post.cover"
-          :alt="post.coverAlt || ''"
+          :src="coverOr(post.cover)"
+          :alt="post.coverAlt || post.title"
           loading="lazy"
           decoding="async"
           class="zoom-img size-full object-cover">

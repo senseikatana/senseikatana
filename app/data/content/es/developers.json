@@ -1,0 +1,40 @@
+{
+  "copy": {
+    "pages": {
+      "developers": {
+        "seoTitle": "Developers — Sergio Jurado",
+        "seoDescription": "API, servidor MCP y panel de developers: integra lo que construyo y gestiona tus claves.",
+        "kicker": "developers",
+        "title": "Construye sobre lo que entrego.",
+        "lead": "Una API documentada, un servidor MCP para los editores y un panel para gestionar tus claves, tu equipo y tu consumo.",
+        "cards": {
+          "api": {
+            "title": "API REST",
+            "description": "Endpoints con JSON de entrada y de salida, versionados y documentados.",
+            "point1": "Tokens con permisos por proyecto",
+            "point2": "Escrituras idempotentes y webhooks",
+            "point3": "Límites de uso publicados en las cabeceras"
+          },
+          "mcp": {
+            "title": "Servidor MCP",
+            "description": "Las mismas herramientas dentro del editor, con un token personal.",
+            "point1": "Funciona con los editores de IA habituales",
+            "point2": "Tokens de solo lectura para revisiones",
+            "point3": "Un comando para ejecutarlo en local"
+          },
+          "panel": {
+            "title": "Panel de developers",
+            "description": "Donde se gestionan las claves, el equipo y las sesiones.",
+            "point1": "Claves por entorno",
+            "point2": "Roles de equipo e invitaciones",
+            "point3": "Consumo y registro de actividad"
+          }
+        },
+        "cta": {
+          "signIn": "Abrir el panel",
+          "register": "Crear una cuenta"
+        }
+      }
+    }
+  }
+}

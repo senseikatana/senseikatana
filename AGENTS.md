@@ -74,17 +74,24 @@ cualquier cambio debe ser incremental y verificado: no se rompe lo que ya funcio
 
 ## Convenciones
 
-- Nuxt 4 con `app/` como raíz y contenido en `content/` (colecciones en `content.config.ts`).
+- Nuxt 4 con `app/` como raíz. El contenido del sitio vive en ficheros JSON
+  (`app/data/content/<idioma>/<pagina>.json`) y el Markdown se renderiza con
+  `@nuxtjs/mdc`. La guía de edición está en `CONTENT.md`.
 - Tailwind v4 se integra como plugin de Vite desde `app/assets/css/main.css`: si añades carpetas con clases, actualiza los `@source`.
-- Comentarios y textos de UI en español; el sitio es multiidioma (`en`, `es`, `ca`) en `app/i18n/locales`.
-- Los diccionarios de `app/i18n/locales` son la fuente de verdad de los datos de perfil y la UI. `app/data/` solo contiene los módulos TS que importa la app (`contact.ts`, `resources.ts`, `stack.ts`).
-- Los proyectos y el blog viven en `content/` (fuente en inglés + variantes `es`/`ca` en `content/i18n/`).
-- **La ficha de proyecto se lee como documentación**: el cuerpo Markdown de
-  `content/works/*.md` es la única fuente de verdad (no hay `sections` en el
-  frontmatter). Se renderiza con `ContentRenderer` y sus encabezados alimentan
-  el índice lateral (`app/components/ProjectToc.vue` + `app/utils/docToc.ts`).
-  El índice no viaja en el payload de `/works`: `fetchWorks` usa `.select()` y
-  el cuerpo solo se pide en la ficha (`fetchWork`).
+- Comentarios y textos de UI en español; el sitio es multiidioma (`en`, `es`, `ca`).
+- La **copia** de cada idioma son los apartados `copy` de
+  `app/data/content/<idioma>/*.json`, fusionados en `app/data/content/dictionaries.ts`.
+  Las **colecciones** (servicios, works, blog y legal) son los `items` de los
+  JSON de esa página, normalizados en `app/data/content/collections.ts`: es un
+  módulo de servidor y el navegador las pide a `/api/content/<coleccion>`.
+  `app/data/` conserva además los módulos TS de contacto y recursos
+  (`contact.ts`, `resources.ts`, `stack.ts`).
+- Los proyectos y el blog viven en esos JSON (los cuerpos son Markdown como
+  array de líneas). `content/` solo conserva el clon local de
+  `content/works/katanakit-js/`, que es otro repositorio (ignorado por git).
+- **Galerías en el blog**: un artículo puede incluir un bloque MDC `::gallery`
+  dentro de su `body` (ver `app/components/content/Gallery.vue` y `CONTENT.md`).
+  Usa el `<dialog>` nativo así que no añade dependencias al bundle.
 - Dominio canónico único: `https://senseikatana.com`.
 
 ## Identidad y despliegue

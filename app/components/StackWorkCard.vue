@@ -21,7 +21,6 @@ const slug = computed(() => props.work.path.split('/').filter(Boolean).pop() ?? 
 const order = computed(() => String(props.index + 1).padStart(2, '0'))
 const totalLabel = computed(() => String(props.total).padStart(2, '0'))
 const meta = computed(() => [props.work.client, props.work.year].filter(Boolean).join(' · '))
-const variant = computed(() => String(props.index % 4))
 </script>
 
 <template>
@@ -38,15 +37,11 @@ const variant = computed(() => String(props.index % 4))
     >
       <div aria-hidden="true" class="media absolute inset-0 rounded-[inherit]">
         <img
-          v-if="work.cover"
-          :src="work.cover"
+          :src="coverOr(work.cover)"
           :alt="work.coverAlt || work.title"
           loading="lazy"
           decoding="async"
           class="zoom-img h-full w-full object-cover">
-        <div v-else class="work-cover" :data-variant="variant">
-          <div class="work-cover-grid" />
-        </div>
       </div>
 
       <div class="stack-overlay">

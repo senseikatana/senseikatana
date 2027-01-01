@@ -7,4 +7,7 @@ if ! command -v ggshield >/dev/null 2>&1; then
 fi
 GG_SHIELD_BIN="$(command -v ggshield 2>/dev/null || true)"
 [ -n "$GG_SHIELD_BIN" ] || GG_SHIELD_BIN="$HOME/.local/bin/ggshield"
-"$GG_SHIELD_BIN" secret scan pre-commit "$@"
+# Los textos de interfaz de app/data/content se excluyen del escaneo: llevan
+# cadenas como "tu@ejemplo.com" o "contraseña" que el detector genérico marca
+# como secretos. No contienen credenciales.
+"$GG_SHIELD_BIN" secret scan pre-commit --exclude "app/i18n/locales/**/*.json" --exclude "app/data/content/**/*.json" "$@"

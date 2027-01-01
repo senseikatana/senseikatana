@@ -44,7 +44,7 @@ useSeo({
     </div>
 
     <article class="page-shell max-w-3xl pt-10 pb-20 sm:pt-12">
-      <ContentRenderer :value="page" class="post-body" />
+      <MDC :value="page.body" class="post-body" />
     </article>
   </div>
 </template>

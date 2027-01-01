@@ -1,0 +1,635 @@
+{
+  "copy": {
+    "pages": {
+      "works": {
+        "seoTitle": "Works — Sergio Jurado",
+        "seoDescription": "Every project in one place: the brief, the decisions, the stack and the result.",
+        "kicker": "works · project pages",
+        "title": "Projects, and how they were built.",
+        "intro": "Every project in one place: the brief, the decisions, the stack and the result. Open a project page for the full case study, or jump straight to the live site or source code.",
+        "cta": "Start a project",
+        "count": "{count} projects",
+        "gridTitle": "all work",
+        "gridMeta": "internal project pages",
+        "filterLabel": "Filter by project type",
+        "layoutLabel": "Layout",
+        "all": "All",
+        "clearFilters": "Clear filters",
+        "grid": "Grid",
+        "list": "List",
+        "empty": "No projects match this filter."
+      },
+      "workDetail": {
+        "kicker": "works · case study",
+        "back": "all works",
+        "live": "Live demo",
+        "source": "View code",
+        "role": "role",
+        "period": "period",
+        "client": "client",
+        "stack": "stack",
+        "linksAria": "Project links",
+        "talk": "talk about a project like this",
+        "talkCta": "Let's talk",
+        "moreAria": "More case studies",
+        "previous": "previous",
+        "next": "next",
+        "resultsTitle": "the results"
+      }
+    }
+  },
+  "items": [
+    {
+      "slug": "eightbull",
+      "title": "EightBull",
+      "summary": "Tournament platform for pool and darts with USDC entry fees on Base: visible prize pools, verifiable payouts and clear rules.",
+      "description": "Tournament platform for pool and darts with USDC entry fees on Base: visible prize pools, verifiable payouts and clear rules.",
+      "tags": [
+        "astro",
+        "typescript",
+        "cloudflare",
+        "base",
+        "usdc"
+      ],
+      "liveUrl": "https://eightbull.senseikatana.com",
+      "sourceUrl": "",
+      "year": "2026",
+      "role": "Design & full-stack implementation",
+      "client": "Tournament platform",
+      "category": "Web3 / tournaments",
+      "disciplines": [
+        "Web app",
+        "Platform"
+      ],
+      "sortOrder": 2,
+      "cover": "/img/works/eightbull.png",
+      "coverAlt": "Screenshot of EightBull",
+      "featured": true,
+      "results": [
+        {
+          "label": "Tournaments live",
+          "value": "3"
+        },
+        {
+          "label": "Entry currency",
+          "value": "USDC"
+        }
+      ],
+      "sections": [
+        {
+          "title": "the brief",
+          "body": "Pool and darts tournaments with entry fees and prizes in USDC on Base, published in a way players can check before joining."
+        },
+        {
+          "title": "the challenge",
+          "body": "Explaining prize pools, payouts and rules without the usual noise around crypto products."
+        },
+        {
+          "title": "the approach",
+          "body": "A clear Astro front end that puts tournaments, prize pools and payout rules on the surface, with the API behind it doing the accounting."
+        },
+        {
+          "title": "the outcome",
+          "body": "EightBull is live at eightbull.senseikatana.com with the tournament ladder, entry fees in USDC and verifiable payouts."
+        }
+      ],
+      "shots": [],
+      "body": [
+        "",
+        "## Context",
+        "",
+        "EightBull runs pool and darts tournaments with entry fees in USDC on Base. Players need to see the prize pool, how payouts work and what the rules are before they sign up.",
+        "",
+        "## Decision",
+        "",
+        "Keep the public front end direct: tournaments first, money and rules in plain sight, and the API responsible for the data behind them.",
+        "",
+        "## Technical details",
+        "",
+        "- Astro front end with a dedicated API on `api.eightbull.senseikatana.com`.",
+        "- Entry fees and prizes in USDC on Base.",
+        "- Live at [eightbull.senseikatana.com](https://eightbull.senseikatana.com).",
+        "",
+        "## What I learned",
+        "",
+        "Crypto products earn trust the same way any other product does: say where the money goes and show the rules before anyone has to ask."
+      ]
+    },
+    {
+      "slug": "empresaplana",
+      "title": "Empresa Plana",
+      "summary": "Public site and internal panel over one data model: the team publishes, the site serves static.",
+      "description": "Public site and internal panel over one data model: the team publishes, the site serves static.",
+      "tags": [
+        "astro",
+        "typescript",
+        "prisma",
+        "insforge",
+        "cloudflare",
+        "tailwind"
+      ],
+      "liveUrl": "https://empresaplana.cat",
+      "sourceUrl": "https://github.com/senseikatana/empresaplana.cat",
+      "year": "2026",
+      "role": "Technical design & full-stack implementation",
+      "client": "Empresa Plana · transport and logistics",
+      "category": "transport and logistics",
+      "disciplines": [
+        "Web app"
+      ],
+      "sortOrder": 4,
+      "cover": "/img/works/empresaplana.png",
+      "coverAlt": "Screenshot of Empresa Plana",
+      "featured": true,
+      "results": [
+        {
+          "label": "Languages",
+          "value": "ES / CA"
+        },
+        {
+          "label": "Content editors",
+          "value": "1"
+        }
+      ],
+      "sections": [
+        {
+          "title": "the challenge",
+          "body": "The public site and internal content management lived in two worlds: duplicated content, hand-made changes and no single source of truth."
+        },
+        {
+          "title": "the approach",
+          "body": "An Astro site with ES/CA i18n and a private panel over the same data model (Prisma + InsForge): server-side auth, content management and deployment on Cloudflare."
+        },
+        {
+          "title": "the outcome",
+          "body": "One model for site and back office: the team publishes from the panel while the site serves static content, with no manual rebuilds."
+        }
+      ],
+      "shots": [],
+      "body": [
+        "",
+        "## Context",
+        "",
+        "Empresa Plana needed a corporate website with Catalan and Spanish content, plus an internal tool so the team could edit that content without depending on development.",
+        "",
+        "## Decision",
+        "",
+        "Instead of two applications with two databases, the project uses a single Prisma schema. The panel writes; the site reads and generates static HTML. Languages are routes, not copies of the content.",
+        "",
+        "## Technical details",
+        "",
+        "- Language-prefixed routes and consistent `hreflang`.",
+        "- Server-side authentication and sessions.",
+        "- Versioned migrations and reproducible seeds.",
+        "- Static build deployed on Cloudflare.",
+        "",
+        "## What I learned",
+        "",
+        "The panel and the site share more than it looks. When the data model is the same, half of the sync bugs disappear before they exist."
+      ]
+    },
+    {
+      "slug": "erp-lite",
+      "title": "ERP-Lite",
+      "summary": "Multi-company ERP with a FastAPI API and Nuxt front end: sales, purchasing, warehouse and transport in one system.",
+      "description": "Multi-company ERP with a FastAPI API and Nuxt front end: sales, purchasing, warehouse and transport in one system.",
+      "tags": [
+        "fastapi",
+        "python",
+        "nuxt",
+        "typescript",
+        "postgresql",
+        "docker"
+      ],
+      "liveUrl": "",
+      "sourceUrl": "https://github.com/senseikatana/erp-lite-dashboard",
+      "year": "2026",
+      "role": "Architecture & full-stack development",
+      "client": "ERP-Lite · ERP / operations",
+      "category": "ERP / operations",
+      "disciplines": [
+        "Web app",
+        "ERP"
+      ],
+      "sortOrder": 5,
+      "cover": "/img/works/erp-lite.png",
+      "coverAlt": "Editorial cover for ERP-Lite",
+      "featured": true,
+      "results": [
+        {
+          "label": "Companies",
+          "value": "3"
+        },
+        {
+          "label": "Modules",
+          "value": "4"
+        }
+      ],
+      "sections": [
+        {
+          "title": "the challenge",
+          "body": "Several companies, one ERP: sales, purchasing, warehouse and transport without mixing data between legal entities."
+        },
+        {
+          "title": "the approach",
+          "body": "A FastAPI API with SQLAlchemy and JWT, a Nuxt front end with Pinia and i18n, Docker Compose for development and versioned migrations."
+        },
+        {
+          "title": "the outcome",
+          "body": "A multi-company base with separated modules and one front end for sales, purchasing and stock operations."
+        }
+      ],
+      "shots": [],
+      "body": [
+        "",
+        "## Context",
+        "",
+        "A lightweight ERP for groups with several companies. Each company has its own catalogue, customers and stock, but they share the same application and deployment.",
+        "",
+        "## Decision",
+        "",
+        "The backend exposes resources per company and isolation is enforced in the data layer, not in the interface. The front end does not know about the database: it consumes the API and represents state.",
+        "",
+        "## Technical details",
+        "",
+        "- JWT authentication and role-based permissions.",
+        "- SQLAlchemy with per-request sessions.",
+        "- Versioned migrations and sample data.",
+        "- `docker-compose` to start API and front end in one command.",
+        "",
+        "## What I learned",
+        "",
+        "Multi-company is not a `tenant_id` column on every table. It is a design decision that has to live in queries, indexes and tests."
+      ]
+    },
+    {
+      "slug": "hueplay",
+      "title": "Hueplay",
+      "summary": "Interactive tool for reading the difference between HSL and OKLCH.",
+      "description": "Interactive tool for reading the difference between HSL and OKLCH.",
+      "tags": [
+        "typescript",
+        "color",
+        "tooling",
+        "open source"
+      ],
+      "liveUrl": "",
+      "sourceUrl": "https://github.com/senseikatana/hueplay",
+      "year": "2026",
+      "role": "Build",
+      "client": "Open source · personal tool",
+      "category": "personal tool",
+      "disciplines": [
+        "Tool",
+        "Open source"
+      ],
+      "sortOrder": 8,
+      "cover": "/img/works/hueplay.png",
+      "coverAlt": "Editorial cover for Hueplay",
+      "featured": false,
+      "results": [
+        {
+          "label": "Colour models",
+          "value": "2"
+        }
+      ],
+      "sections": [
+        {
+          "title": "the challenge",
+          "body": "HSL is familiar but perceptually uneven, while OKLCH is more consistent but harder to reason about when you are coming from HSL values."
+        },
+        {
+          "title": "the approach",
+          "body": "An interactive playground that puts both colour models side by side so you can move a colour and see how the numbers and the perceived result change."
+        },
+        {
+          "title": "the outcome",
+          "body": "A small tool for designers and developers to compare HSL and OKLCH in practice instead of reading definitions."
+        }
+      ],
+      "shots": [],
+      "body": [
+        "",
+        "## Context",
+        "",
+        "Colour tokens are easier to maintain when the model matches perception. HSL is widely understood; OKLCH is more perceptually uniform. Hueplay exists to make the gap between them visible.",
+        "",
+        "## Decision",
+        "",
+        "Show both representations at once and let the colour itself be the control. The useful lesson is seeing which value stays stable and which one drifts when lightness changes.",
+        "",
+        "## Technical details",
+        "",
+        "- TypeScript implementation.",
+        "- Interactive HSL and OKLCH comparison.",
+        "- Built as an open-source companion for design-token work.",
+        "",
+        "## What I learned",
+        "",
+        "Colour systems are easier to explain with a slider than with a paragraph."
+      ]
+    },
+    {
+      "slug": "katanakit-js",
+      "title": "KatanaKit JS",
+      "summary": "Framework-agnostic TypeScript service toolkit built on hexagonal architecture, with safe results and adapter subpath exports.",
+      "description": "Framework-agnostic TypeScript service toolkit built on hexagonal architecture, with safe results and adapter subpath exports.",
+      "tags": [
+        "typescript",
+        "bun",
+        "architecture",
+        "open source",
+        "npm"
+      ],
+      "liveUrl": "https://www.npmjs.com/package/katanakit-js",
+      "sourceUrl": "https://github.com/senseikatana/katanakit-js",
+      "year": "2026",
+      "role": "Author & maintainer",
+      "client": "Open source · KatanaKit",
+      "category": "KatanaKit",
+      "disciplines": [
+        "Open source"
+      ],
+      "sortOrder": 7,
+      "cover": "/img/works/katanakit-js.png",
+      "coverAlt": "Editorial cover for KatanaKit JS",
+      "featured": false,
+      "results": [
+        {
+          "label": "Subpath exports",
+          "value": "4"
+        },
+        {
+          "label": "ADR documents",
+          "value": "3"
+        }
+      ],
+      "sections": [
+        {
+          "title": "the brief",
+          "body": "KatanaKit JS is a framework-agnostic TypeScript service toolkit. It gives applications a small core with clear boundaries instead of another wrapper around a framework. The core depends on nothing: domain rules and use cases expose ports, and adapters live behind subpath exports."
+        },
+        {
+          "title": "the challenge",
+          "body": "Service code often couples business rules to the framework, the HTTP client and the database, so swapping any of them becomes a rewrite."
+        },
+        {
+          "title": "the approach",
+          "body": "A hexagonal core with explicit ports, safe result types instead of thrown exceptions, singleton facades for infrastructure and adapter subpath exports so applications only load what they use."
+        },
+        {
+          "title": "the outcome",
+          "body": "A reusable TypeScript toolkit documented as code, with architecture decision records covering hexagonal boundaries, adapters and WordPress role handling."
+        }
+      ],
+      "shots": [],
+      "body": [
+        "",
+        "## Context",
+        "",
+        "KatanaKit JS is a framework-agnostic TypeScript service toolkit. It gives applications a small core with clear boundaries instead of another wrapper around a framework.",
+        "",
+        "## Decision",
+        "",
+        "The core depends on nothing: domain rules and use cases expose ports, and adapters live behind subpath exports. Results are explicit and safe, and infrastructure is reached through singleton facades.",
+        "",
+        "## Technical details",
+        "",
+        "- Hexagonal core with ports and adapters.",
+        "- Safe results for operations that can fail.",
+        "- Adapter subpath exports to keep bundles small.",
+        "- Architecture decision records versioned with the code.",
+        "- Docs as code, generated alongside the package.",
+        "",
+        "## What I learned",
+        "",
+        "A toolkit earns its place when it makes the boring path the easy path. Explicit boundaries and predictable errors matter more than clever abstractions."
+      ]
+    },
+    {
+      "slug": "mi-suite",
+      "title": "Mi Suite",
+      "summary": "Private AI tools workspace for businesses: one login, one panel and every tool in its place.",
+      "description": "Private AI tools workspace for businesses: one login, one panel and every tool in its place.",
+      "tags": [
+        "astro",
+        "typescript",
+        "cloudflare",
+        "ai tools"
+      ],
+      "liveUrl": "https://suite.senseikatana.com",
+      "sourceUrl": "https://github.com/senseikatana/suite-vivirdeia",
+      "year": "2026",
+      "role": "Design & full-stack implementation",
+      "client": "Everybody in the suite and the suite itself",
+      "category": "AI / tools and workspace toolkit",
+      "disciplines": [
+        "spa",
+        "Web app",
+        "Platform"
+      ],
+      "sortOrder": 1,
+      "cover": "/img/works/mi-suite.png",
+      "coverAlt": "Cover image of Mi Suite",
+      "featured": true,
+      "results": [
+        {
+          "label": "Tools in the suite",
+          "value": "6"
+        },
+        {
+          "label": "Login gate",
+          "value": "1"
+        }
+      ],
+      "sections": [
+        {
+          "title": "the brief",
+          "body": "A single entry point for a growing set of AI tools aimed at businesses, with a private workspace behind a login."
+        },
+        {
+          "title": "the challenge",
+          "body": "Keeping the suite coherent as tools are added, without turning the entry point into a loose list of links."
+        },
+        {
+          "title": "the approach",
+          "body": "An Astro front end with a login-gated panel and a shared layout, so every tool sits inside the same visual and interaction system."
+        },
+        {
+          "title": "the outcome",
+          "body": "Mi Suite is live at suite.senseikatana.com: the root sends visitors to the login and the workspace opens behind it."
+        }
+      ],
+      "shots": [],
+      "body": [
+        "",
+        "## Context",
+        "",
+        "Mi Suite groups a growing set of AI tools for businesses in one private workspace. The root of the domain sends visitors to the login; everything else lives behind it.",
+        "",
+        "## Decision",
+        "",
+        "Treat the suite as one product rather than a directory of experiments: shared navigation, one visual language and a single login flow, so new tools do not start from zero every time.",
+        "",
+        "## Technical details",
+        "",
+        "- Astro front end built and deployed for production.",
+        "- Login-gated workspace with a shared panel layout.",
+        "- Live at [suite.senseikatana.com](https://suite.senseikatana.com).",
+        "",
+        "## What I learned",
+        "",
+        "A suite is mostly consistency. The more tools it holds, the more the shared shell has to get out of the way."
+      ]
+    },
+    {
+      "slug": "numplate",
+      "title": "NumPlate",
+      "summary": "Spanish plate numerology calculator: type a plate (4 numbers + 3 letters) and read its number at a glance.",
+      "description": "Spanish plate numerology calculator: type a plate (4 numbers + 3 letters) and read its number at a glance.",
+      "tags": [
+        "astro",
+        "typescript",
+        "cloudflare",
+        "calculator"
+      ],
+      "liveUrl": "https://numplate.senseikatana.com",
+      "sourceUrl": "https://github.com/senseikatana/numplate",
+      "year": "2026",
+      "role": "Build",
+      "client": "Plate calculator",
+      "category": "Side project / tool",
+      "disciplines": [
+        "Web app",
+        "Tool"
+      ],
+      "sortOrder": 3,
+      "cover": "/img/works/numplate.png",
+      "coverAlt": "Screenshot of NumPlate",
+      "featured": true,
+      "results": [
+        {
+          "label": "Inputs",
+          "value": "1"
+        },
+        {
+          "label": "Result time",
+          "value": "<1s"
+        }
+      ],
+      "sections": [
+        {
+          "title": "the brief",
+          "body": "A simple calculator for reading the number of a Spanish plate from its four numbers and three letters."
+        },
+        {
+          "title": "the challenge",
+          "body": "Turning a playful idea into a clear, fast tool without adding more interface than it needs."
+        },
+        {
+          "title": "the approach",
+          "body": "A small domain model, one direct input and a result you can read at a glance."
+        },
+        {
+          "title": "the outcome",
+          "body": "NumPlate is live at numplate.senseikatana.com and open source on GitHub."
+        }
+      ],
+      "shots": [],
+      "body": [
+        "",
+        "## Context",
+        "",
+        "NumPlate is a numerology calculator for Spanish plates: four numbers and three letters go in, and the plate's number comes out.",
+        "",
+        "## Decision",
+        "",
+        "Keep the scope narrow, the domain model explicit and the interface direct. A side project is a good place to test whether a small idea can stay small.",
+        "",
+        "## Technical details",
+        "",
+        "- Astro front end built and deployed for production.",
+        "- TypeScript implementation, open source on GitHub.",
+        "- Live at [numplate.senseikatana.com](https://numplate.senseikatana.com).",
+        "",
+        "## What I learned",
+        "",
+        "The fastest tools are the ones that ask for one thing and answer immediately."
+      ]
+    },
+    {
+      "slug": "pos-system",
+      "title": "POS System",
+      "summary": "Point of sale configurable per business domain, with a hexagonal core and atomic transactions.",
+      "description": "Point of sale configurable per business domain, with a hexagonal core and atomic transactions.",
+      "tags": [
+        "nuxt",
+        "vue",
+        "typescript",
+        "prisma",
+        "postgresql",
+        "tailwind"
+      ],
+      "liveUrl": "",
+      "sourceUrl": "https://github.com/senseikatana/pos-system",
+      "year": "2026",
+      "role": "Architecture & full-stack development",
+      "client": "POS System · retail / point of sale",
+      "category": "retail / point of sale",
+      "disciplines": [
+        "Web app",
+        "ERP"
+      ],
+      "sortOrder": 6,
+      "cover": "/img/works/pos-system.png",
+      "coverAlt": "Editorial cover for POS System",
+      "featured": true,
+      "results": [
+        {
+          "label": "Sectors",
+          "value": "3"
+        },
+        {
+          "label": "Atomic transactions",
+          "value": "Yes"
+        }
+      ],
+      "sections": [
+        {
+          "title": "the challenge",
+          "body": "A point of sale that works equally well for hardware, retail and electronics without forking the codebase for every client."
+        },
+        {
+          "title": "the approach",
+          "body": "A framework-agnostic domain core, ports and adapters, Prisma with atomic transactions, RBAC and domain events. Barcode scanner and customer account credit."
+        },
+        {
+          "title": "the outcome",
+          "body": "A core configurable through product and unit metadata, with sales, customer debt and cash closing in the same transaction."
+        }
+      ],
+      "shots": [],
+      "body": [
+        "",
+        "## Context",
+        "",
+        "Every business calls the same things by different names: unit, kilo, box, metre. A closed POS forces you to duplicate the project for every sector.",
+        "",
+        "## Decision",
+        "",
+        "The domain knows nothing about Vue or Prisma. Use cases orchestrate ports, and infrastructure implements those ports with Prisma. Charging, stock deduction and customer debt happen in one atomic transaction.",
+        "",
+        "## Technical details",
+        "",
+        "- Hexagonal architecture with ports and adapters.",
+        "- RBAC for administrator and cashier, verified on the server.",
+        "- Domain events for completed sale and low stock.",
+        "- Interchangeable payment strategies: cash, card and account credit.",
+        "",
+        "## What I learned",
+        "",
+        "Real configurability is not in the forms: it is in the model. If the product can describe its units and metadata, the POS does not need an `if` per sector."
+      ]
+    }
+  ]
+}

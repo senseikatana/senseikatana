@@ -1,0 +1,181 @@
+{
+  "copy": {
+    "home": {
+      "kicker": "Quadern de taller",
+      "title": "Abans de la primera línia de codi.",
+      "intro": "El millor punt de partida no és una llista de funcionalitats. És mirar de prop quan una tasca es fa més difícil del que cal.",
+      "steps": [
+        {
+          "title": "Seguir el flux real",
+          "description": "Mira com algú fa la tasca. Els fulls de càlcul, les dreceres i els traspassos t’ensenyen on s’encalla."
+        },
+        {
+          "title": "Construir el mínim que sigui útil",
+          "description": "Tria un coll d’ampolla. Prova una versió que el resolgui sense canviar tota la resta."
+        },
+        {
+          "title": "Fer que sigui fàcil de mantenir",
+          "description": "Deixa per escrit què ha canviat, per què funciona i què cal revisar si alguna cosa falla."
+        }
+      ],
+      "reading": {
+        "kicker": "Del quadern / 01",
+        "title": "Quines regles haurien de quedar fora del framework?",
+        "description": "Un exemple senzill en Nuxt mostra com separar les regles del producte del codi que el connecta amb la resta del món.",
+        "link": "Llegeix la nota d’arquitectura (en anglès)"
+      },
+      "next": {
+        "kicker": "El teu torn",
+        "title": "Què hauria de fer-se en un pas i n’acaba necessitant cinc?",
+        "description": "Explica’m com ho fas ara i on t’encalles. No et cal cap especificació per començar a parlar-ne.",
+        "link": "Explica’m què et frena"
+      }
+    },
+    "stats": [
+      {
+        "value": "6",
+        "label": "anys entre operacions, logística i codi"
+      },
+      {
+        "value": "4",
+        "label": "llibreries open-source de KatanaKit"
+      },
+      {
+        "value": "3",
+        "label": "idiomes: castellà · català · anglès"
+      },
+      {
+        "value": "2",
+        "label": "stacks principals: TypeScript i Python"
+      }
+    ],
+    "manifesto": [
+      "Les operacions van primer. El treball pràctic en magatzems, repartiments i atenció al client em va ensenyar com es fa servir el programari de veritat: sota pressió de temps, amb estoc real i persones reals.",
+      "Fullstack, amb límits clars. Construeixo amb TypeScript, Python, SQL i eines senzilles i fiables; les regles de domini segueixen sent llegibles i la interfície segueix sent honesta.",
+      "El contingut és part del producte. De la fotografia i el vídeo al 3D i el contingut digital, l'ofici visual i la comunicació clara ajuden la gent a entendre què està mirant.",
+      "Fiabilitat en entorns dinàmics. Em mantinc analític, adaptable i compromès amb l'aprenentatge continu; documento el que importa i acabo el que començo."
+    ],
+    "sections": {
+      "work": {
+        "kicker": "projectes recents",
+        "title": "Tres productes en producció, de principi a fi.",
+        "meta": "2026 · eines d’IA, tornejos i calculadores",
+        "all": "tots els projectes · pàgines de projecte"
+      },
+      "services": {
+        "kicker": "serveis",
+        "title": "De la nau del magatzem al front end.",
+        "meta": "06 serveis · de principi a fi"
+      },
+      "stack": {
+        "kicker": "eines",
+        "title": "Les eines que es guanyen el seu lloc.",
+        "meta": "agrupades per on fan el treball",
+        "note": "sense percentatges ni barres de nivell — només les eines que em deixen usar sol."
+      },
+      "about": {
+        "cta": "Més sobre mi"
+      },
+      "proof": {
+        "kicker": "principis",
+        "title": "Fiabilitat, a la vista."
+      },
+      "journal": {
+        "kicker": "diari",
+        "title": "Notes des del taller.",
+        "all": "Llegir el diari"
+      },
+      "resources": {
+        "kicker": "recursos · hotmart",
+        "title": "Una prestatgeria petita, sense soroll.",
+        "intro": "Cursos, guies i eines que faig servir de debò i que sobreviuen a projectes reals. Cada recomanació diu el seu preu, els seus contres i per a qui no és.",
+        "stamp": "prestatgeria d'afiliat",
+        "disclosure": "Alguns enllaços són d'afiliat de Hotmart: a tu et costa el mateix i a mi m'ajuda a mantenir el taller obert.",
+        "cta": "Veure tots els recursos",
+        "criteriaCta": "Com trio",
+        "affiliateTag": "enllaç d'afiliat",
+        "testingTag": "en proves",
+        "openTag": "obrir",
+        "shelf": [
+          {
+            "id": "courses",
+            "label": "01 · cursos i guies",
+            "title": "El que estic provant ara mateix",
+            "body": "Quan un curs o una eina sobreviu a un projecte real, apareix aquí amb el seu preu, els seus contres i el seu enllaç de Hotmart.",
+            "cta": "Productes recomanats",
+            "to": "/resources/products"
+          },
+          {
+            "id": "criteria",
+            "label": "02 · criteri",
+            "title": "Què es guanya una recomanació",
+            "body": "Primer la feina real, tres filtres i qui llegeix abans que la comissió. Les regles abans que cap enllaç estigui viu.",
+            "cta": "Com trio",
+            "to": "/resources/how-i-choose"
+          },
+          {
+            "id": "faq",
+            "label": "03 · lletra petita",
+            "title": "Afiliació, reemborsaments i preguntes",
+            "body": "Respostes clares sobre com funcionen els enllaços de Hotmart, quant et costen a tu i com suggerir un curs.",
+            "cta": "Llegir les preguntes",
+            "to": "/resources/faq"
+          }
+        ]
+      },
+      "trusted": {
+        "kicker": "confien en",
+        "title": "Marques i equips amb qui",
+        "titleAccent": "treballo.",
+        "lead": "Estudis, plataformes i productes que confien en el taller amb el seu web, el seu panell o la seva documentació.",
+        "note": "Cada logotip és una relació real: un projecte lliurat, una eina usada a diari o una col·laboració encara oberta.",
+        "ctaTitle": "La teva marca",
+        "ctaHint": "Treballem junts",
+        "brands": [
+          {
+            "name": "Daath Design",
+            "role": "disseny web · estudi de Freiya",
+            "logo": "/img/daathdesign-logo-white.png",
+            "url": "https://daathdesign.com/"
+          },
+          {
+            "name": "Nuxt",
+            "role": "framework i DX",
+            "logo": "",
+            "url": "https://nuxt.com/"
+          },
+          {
+            "name": "Astro",
+            "role": "webs content-first",
+            "logo": "",
+            "url": "https://astro.build/"
+          },
+          {
+            "name": "Cloudflare",
+            "role": "edge i pàgines",
+            "logo": "",
+            "url": "https://cloudflare.com/"
+          },
+          {
+            "name": "Bun",
+            "role": "runtime i tooling",
+            "logo": "",
+            "url": "https://bun.sh/"
+          },
+          {
+            "name": "Prisma",
+            "role": "capa de dades",
+            "logo": "",
+            "url": "https://prisma.io/"
+          },
+          {
+            "name": "Hotmart",
+            "role": "cursos i productes",
+            "logo": "",
+            "url": "https://hotmart.com/"
+          }
+        ]
+      }
+    }
+  }
+}

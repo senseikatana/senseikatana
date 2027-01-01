@@ -44,9 +44,8 @@ useSeo({
       class="blog-hero on-ink relative isolate flex overflow-hidden"
     >
       <img
-        v-if="post.cover"
-        :src="post.cover"
-        :alt="post.coverAlt || ''"
+        :src="coverOr(post.cover)"
+        :alt="post.coverAlt || post.title"
         data-testid="blog-post-cover"
         fetchpriority="high"
         decoding="async"
@@ -87,7 +86,7 @@ useSeo({
     </header>
 
     <article data-testid="blog-post" class="page-shell max-w-4xl pt-10 pb-20 sm:pt-12">
-      <ContentRenderer :value="post" class="post-body" />
+      <MDC :value="post.body" class="post-body" />
     </article>
   </div>
 </template>

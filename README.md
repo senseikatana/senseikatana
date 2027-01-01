@@ -26,13 +26,28 @@ Rutas de interés:
 
 Los idiomas siguen el modelo _inglés en la raíz_: `/es/...` y `/ca/...`.
 
+### Contenido en JSON
+
+Todo el texto y los datos del sitio viven en ficheros JSON: uno por página y
+por idioma, en `app/data/content/<idioma>/<pagina>.json` (`site.json`,
+`home.json`, `works.json`, `services.json`, `blog.json`, `legal.json`…).
+Cada fichero lleva la copia de la página (`copy`) y, cuando la página lista
+contenido, sus elementos (`items`).
+
+Los textos se leen con `t('pages.services.title')` y las colecciones con los
+ayudantes de `app/composables/useLocalizedContent.ts` (`fetchServices`,
+`fetchWorks`, `fetchBlogPosts`, `fetchLegalPages`). Los cuerpos largos van en
+Markdown dentro del JSON, como array de líneas. Las colecciones las sirve el
+servidor en `/api/content/<coleccion>`, así que no viajan en el bundle.
+
+La guía completa de edición está en **[CONTENT.md](CONTENT.md)**.
+
 ### Casos de estudio como documentación
 
 La ficha de cada proyecto (`app/components/WorkDetailView.vue`) se lee como
-documentación: el cuerpo Markdown del archivo de `content/works/` se renderiza
-con `ContentRenderer` y sus encabezados alimentan el índice lateral
-(`app/components/ProjectToc.vue`). El cuerpo es la única fuente de verdad: no
-hay `sections` en el frontmatter.
+documentación: el bloque `sections` del elemento (en
+`app/data/content/<idioma>/works.json`) es la fuente de verdad y cada sección
+se pinta como un apartado numerado.
 
 ## Proyectos
 

@@ -1,0 +1,40 @@
+{
+  "copy": {
+    "pages": {
+      "developers": {
+        "seoTitle": "Developers — Sergio Jurado",
+        "seoDescription": "API, MCP server and the developer panel: integrate what I build and manage your keys.",
+        "kicker": "developers",
+        "title": "Build on top of what I ship.",
+        "lead": "A documented API, an MCP server for editors and a panel to manage your keys, your team and your usage.",
+        "cards": {
+          "api": {
+            "title": "REST API",
+            "description": "Endpoints with JSON in and JSON out, versioned and documented.",
+            "point1": "Tokens with scopes per project",
+            "point2": "Idempotent writes and webhooks",
+            "point3": "Rate limits published in the headers"
+          },
+          "mcp": {
+            "title": "MCP server",
+            "description": "The same tools inside the editor, with a personal token.",
+            "point1": "Works with the main AI editors",
+            "point2": "Read-only tokens for reviews",
+            "point3": "One command to run it locally"
+          },
+          "panel": {
+            "title": "Developer panel",
+            "description": "Where the keys, the team and the sessions are managed.",
+            "point1": "Keys per environment",
+            "point2": "Team roles and invitations",
+            "point3": "Usage and audit trail"
+          }
+        },
+        "cta": {
+          "signIn": "Open the panel",
+          "register": "Create an account"
+        }
+      }
+    }
+  }
+}

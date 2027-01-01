@@ -1,0 +1,21 @@
+{
+  "copy": {
+    "pages": {
+      "cv": {
+        "seoTitle": "CV — Sergio Jurado",
+        "seoDescription": "Sergio Jurado — CV, available at this direct link.",
+        "kicker": "private",
+        "statusChecking": "Checking CV…",
+        "statusLoaded": "CV loaded.",
+        "unavailableLabel": "CV unavailable",
+        "unavailableNoKey": "This CV is not available right now. Ask for a fresh link.",
+        "unavailableOldBrowser": "This browser cannot decrypt the CV here. Open the link over HTTPS in a modern browser.",
+        "unavailableDecrypt": "This CV could not be decrypted. Ask for a fresh link.",
+        "unavailableTitle": "This CV is not linked from the public pages. If you need it, write to",
+        "openPdf": "Open PDF",
+        "downloadCv": "Download CV",
+        "note": "The PDF was decrypted in this browser and nothing was uploaded anywhere. You can close this tab when you are done."
+      }
+    }
+  }
+}

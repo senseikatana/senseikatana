@@ -1,0 +1,159 @@
+{
+  "copy": {
+    "pages": {
+      "resources": {
+        "back": "resources",
+        "disclosureLabel": "disclosure",
+        "disclosure": "Some links on this page are affiliate links. If you buy through them I may earn a commission at no extra cost to you. I only recommend products I have used myself. Second-hand items are sold by me or listed on Wallapop and Vinted, and those links pay me nothing.",
+        "disclosureShort": "Some links on this page are affiliate links. If you buy through them I may earn a commission at no extra cost to you. I only recommend products I have used myself.",
+        "cta": "Suggest a tool or ask a question",
+        "footerMeta": "Sergio Jurado · Cambrils · Tarragona · recommendations are revisited when products, prices or terms change.",
+        "metaListed": "{count} listed",
+        "metaTesting": "in testing",
+        "index": {
+          "seoTitle": "Resources — Sergio Jurado",
+          "seoDescription": "Tools, courses and gear worth your money: what I recommend (and earn a commission on) and what I am reselling second hand.",
+          "kicker": "resources · tools & gear",
+          "title": "Tools I recommend for code, operations and visual content",
+          "intro": "I’m Sergio Jurado — fullstack developer, logistics operator and content creator from Cambrils. This is where I keep the tools, courses and resources that survived real work, explained with their trade-offs instead of hype — plus the gear I no longer need and am reselling.",
+          "recommendedTitle": "Recommended courses & infoproducts",
+          "recommendedEmpty": "The first courses and tools are being tested. When one survives a real project it will be listed here with its price, trade-offs and Hotmart link.",
+          "allProducts": "all recommended products",
+          "moreTitle": "More about how this page works",
+          "productsDesc": "The products that survived a real project, with their price, trade-offs and Hotmart link.",
+          "secondHandKicker": "second hand",
+          "secondHandTitle": "Gear I no longer need",
+          "secondHandDesc": "Hardware and equipment I am not using anymore: sold directly or listed on Wallapop and Vinted.",
+          "criteriaKicker": "criteria & method",
+          "criteriaTitle": "What earns a recommendation",
+          "criteriaDesc": "How I filter tools, test them on real work and decide where a product does not fit.",
+          "faqKicker": "faq",
+          "faqTitle": "Questions people actually ask",
+          "faqDesc": "Disclosure, commissions, topics and how to suggest a tool or course.",
+          "ariaOpenProducts": "Open Recommended courses & infoproducts",
+          "ariaOpenSecondHand": "Open Gear I no longer need",
+          "ariaOpenCriteria": "Open What earns a recommendation",
+          "ariaOpenFaq": "Open Questions people actually ask"
+        },
+        "products": {
+          "seoTitle": "Recommended products — Sergio Jurado",
+          "seoDescription": "Only products that survived a real project make this list.",
+          "kicker": "resources · recommended products",
+          "title": "Recommended courses & infoproducts",
+          "intro": "Only products that survived a real project make this list. Each entry states its price, trade-offs and who it is not for.",
+          "sectionTitle": "Courses & infoproducts",
+          "affiliateNote": "affiliate link · price unchanged",
+          "hotmartLink": "hotmart link",
+          "material": "material",
+          "empty": "The first courses and tools are being tested. When one survives a real project it will be listed here with its price, trade-offs and Hotmart link.",
+          "open": "open"
+        },
+        "secondHand": {
+          "seoTitle": "Second hand — Sergio Jurado",
+          "seoDescription": "Hardware and equipment I no longer use: sold directly or listed on Wallapop and Vinted, with condition and price in plain text.",
+          "kicker": "resources · second hand",
+          "title": "Gear I no longer need",
+          "intro": "Some things are only useful once. Instead of letting them sit in a box, I sell them: some directly from Cambrils, others listed on Wallapop and Vinted. Every entry states the condition, the price and where the item actually lives.",
+          "noteLabel": "note",
+          "note": "Prices and availability come from the platform listing, so they can change without notice. These links pay me nothing: no commission, no affiliate programme, just a second life for the gear.",
+          "availableTitle": "Available now",
+          "sold": "sold",
+          "seeListing": "see the listing",
+          "empty": "Nothing is listed at the moment. The list refreshes every few weeks — ask me through the contact page if you are looking for something specific.",
+          "directSale": "Direct sale",
+          "externalListing": "External listing",
+          "cta": "Ask about a piece of gear",
+          "footerMeta": "Sergio Jurado · Cambrils · Tarragona · handovers in Cambrils and Tarragona, shipping available for bigger pieces."
+        },
+        "faq": {
+          "seoTitle": "FAQ — Sergio Jurado",
+          "seoDescription": "Straight answers about disclosure, commissions and how tools get on the list.",
+          "kicker": "resources · faq",
+          "title": "Questions people actually ask",
+          "intro": "Straight answers about disclosure, commissions and how tools get on the list.",
+          "sectionTitle": "Frequently asked questions",
+          "items": [
+            {
+              "question": "Do affiliate links cost me more?",
+              "answer": "No. The price is set by the seller and is the same whether you use my link or not. If a link is an affiliate link, it is labelled."
+            },
+            {
+              "question": "Do you only recommend what pays?",
+              "answer": "No. Plenty of tools I use daily have no affiliate programme at all, and they can be mentioned just as easily. Commission never decides whether something is worth writing about."
+            },
+            {
+              "question": "What topics do you cover?",
+              "answer": "Fullstack development, logistics and inventory operations, and visual content production — the three areas in my CV. If I have not used a tool in one of those areas, I do not review it."
+            },
+            {
+              "question": "Can I suggest a tool or course?",
+              "answer": "Yes. Send it through the contact page with what problem it solves and what you liked or disliked. I test suggestions the same way as everything else."
+            },
+            {
+              "question": "Do you sell anything yourself?",
+              "answer": "Yes — the hardware and equipment I no longer use. Each piece states its condition and price, and the listing lives either with me or on Wallapop and Vinted. Those links pay me nothing."
+            },
+            {
+              "question": "How do the Hotmart links work?",
+              "answer": "They are affiliate links: the price is set by the seller and stays the same for you, and I get a commission if you buy. The promotional material Hotmart provides for each product is linked next to it, so you can check the syllabus before paying."
+            }
+          ]
+        },
+        "howIChoose": {
+          "seoTitle": "How I choose — Sergio Jurado",
+          "seoDescription": "The rules I apply before a link goes live: real work, three lenses and the reader before the commission.",
+          "kicker": "resources · how I choose",
+          "title": "What earns a recommendation",
+          "intro": "A recommendation has to survive a real project and a clear explanation of where it falls short. These are the rules I apply before a link goes live.",
+          "filtersTitle": "The three filters",
+          "filters": [
+            {
+              "title": "Tested in real work",
+              "body": "Every recommendation has to survive a real project — an ERP build, a warehouse shift or a video edit. If it only looks good in a demo, it does not make the list."
+            },
+            {
+              "title": "Three lenses, one page",
+              "body": "I work across fullstack development, logistics operations and visual content creation. That mix shapes the categories I follow: developer tooling, inventory and commerce software, and production resources."
+            },
+            {
+              "title": "The reader comes before the commission",
+              "body": "No commission is worth recommending something that does not fit. If a better free option exists, I will say so before mentioning a paid one."
+            }
+          ],
+          "methodTitle": "How I test before recommending",
+          "steps": [
+            {
+              "title": "Start from a real problem",
+              "body": "A tool earns a place only when it removes a specific friction: a manual stock count, a repeated deployment or a slow edit. Start with the workflow, not the catalogue."
+            },
+            {
+              "title": "Read the price, licence and limits",
+              "body": "Check renewals, seats, export options, data handling and the refund window before spending time on it. A cheap tool that traps your data is expensive."
+            },
+            {
+              "title": "Use it on a real project",
+              "body": "Build the feature, run the inventory or finish the edit. Keep notes on setup time, rough edges and the things the documentation hides."
+            },
+            {
+              "title": "Write the trade-offs, then the link",
+              "body": "Publish what it solved and where it fell short, including who should not buy it. Disclose the affiliate relationship clearly above the first link."
+            },
+            {
+              "title": "Review and retire",
+              "body": "Recheck prices and features on a schedule. When a product changes terms or stops being worth it, remove it. A stale recommendation costs trust."
+            }
+          ],
+          "checklistTitle": "Before a link goes live",
+          "checklist": [
+            "The affiliate relationship is disclosed above the first link.",
+            "Every claim traces back to something I used or verified myself.",
+            "The recommendation fits the reader’s problem, not the highest commission.",
+            "Price, licence and refund terms are stated plainly.",
+            "Who the product is not for is written down too."
+          ]
+        },
+        "openPage": "open page"
+      }
+    }
+  }
+}

@@ -22,10 +22,9 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@nuxt/content": "^3.17.1",
     "@nuxt/eslint": "1.17.0",
     "@nuxt/image": "2.2.1",
-    "better-sqlite3": "^13.2.0",
+    "@nuxtjs/mdc": "^0.23.7",
     "eslint": "^10.17.0",
     "katanakit-js": "^7.2.0",
     "lucide-vue-next": "1.0.0",
