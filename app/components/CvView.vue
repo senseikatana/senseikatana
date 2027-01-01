@@ -5,8 +5,9 @@
  */
 /**
  * Página del CV. El PDF nunca se publica en claro: se guarda cifrado con
- * AES-GCM en `/cv/cv.enc` y se descifra en el navegador con la clave que
- * llega en el fragmento de la URL (`#<clave>`) o desde la configuración.
+ * AES-GCM en `/cv-data/cv.enc` (fuera de `/cv` para no chocar con la ruta de
+ * la página) y se descifra en el navegador con la clave que llega en el
+ * fragmento de la URL (`#<clave>`) o desde la configuración.
  */
 const config = useRuntimeConfig()
 const route = useRoute()
@@ -27,7 +28,16 @@ const frame = ref<HTMLIFrameElement | null>(null)
 const openLink = ref<HTMLAnchorElement | null>(null)
 const downloadLink = ref<HTMLAnchorElement | null>(null)
 
-function base64UrlToBytes(value: string): Uint8Array {
+function keyToBytes(value: string): Uint8Array {
+  // Acepta claves en hexadecimal (32/48/64 caracteres) o base64url; ambas son
+  // representaciones habituales de una clave AES de 128, 192 o 256 bits.
+  if (/^(?:[0-9a-fA-F]{2}){16,32}$/.test(value)) {
+    const bytes = new Uint8Array(value.length / 2)
+    for (let i = 0; i < bytes.length; i += 1) {
+      bytes[i] = Number.parseInt(value.slice(i * 2, i * 2 + 2), 16)
+    }
+    return bytes
+  }
   const normalized = value.replace(/-/g, '+').replace(/_/g, '/')
   const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4)
   const binary = atob(padded)
@@ -57,10 +67,10 @@ async function unlockCv() {
   }
 
   try {
-    const keyBytes = base64UrlToBytes(keyValue)
-    if (keyBytes.length !== 32) throw new Error('invalid key')
+    const keyBytes = keyToBytes(keyValue)
+    if (![16, 24, 32].includes(keyBytes.length)) throw new Error('invalid key')
 
-    const response = await fetch('/cv/cv.enc', { cache: 'no-store', credentials: 'omit' })
+    const response = await fetch('/cv-data/cv.enc', { cache: 'no-store', credentials: 'omit' })
     if (!response.ok) throw new Error('file unavailable')
 
     const packed = new Uint8Array(await response.arrayBuffer())

@@ -160,6 +160,25 @@ identidad de marca de referencia está en `public/brand/BRAND.md`.
 Variables de entorno: `NUXT_NEON_AUTH_BASE_URL`, `NUXT_PUBLIC_SITE_ORIGIN`,
 `NUXT_PUBLIC_PANEL_ORIGIN` y `CV_KEY` (ver `.env.example`).
 
+### CV privado
+
+La página del CV está en `/cv` (también `/es/cv` y `/ca/cv`), excluida de
+buscadores y sin enlaces desde el resto del sitio. El PDF viaja cifrado
+(AES-GCM) en `public/cv-data/cv.enc` y se descifra en el navegador con
+`CV_KEY` (hex o base64url); el enlace para compartir es
+`https://senseikatana.com/cv` (la clave va embebida en el build) o
+`/cv#<clave>` si se deja `CV_KEY` vacía.
+
+Para sustituir el PDF:
+
+```bash
+bun run cv:encrypt ruta/al/cv.pdf   # usa CV_KEY de .env o genera una nueva
+bun run build && bun run deploy     # publica el PDF cifrado actualizado
+```
+
+El directorio `public/cv-data/` no puede llamarse `cv` porque choca con la ruta
+de la página en Cloudflare Pages.
+
 ## Tailwind CSS
 
 Tailwind v4 está integrado como plugin de Vite (`@tailwindcss/vite`) y se carga desde

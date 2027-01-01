@@ -17,7 +17,7 @@ const STATIC_ASSET_ROUTES = [
   '/fonts/*',
   '/icons/*',
   '/img/*',
-  '/cv/*',
+  '/cv-data/*',
   '/robots.txt',
   '/404.html',
 ]
