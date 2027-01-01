@@ -7,10 +7,11 @@ import { deleteStorageObject } from '../../utils/storage'
 export default defineEventHandler(async (event) => {
   await requireAdmin(event)
 
-  const body = await readBody<{ key?: unknown }>(event).catch(() => null)
+  // La clave viaja en la query (`?key=...`). Leer un cuerpo JSON en un DELETE
+  // hacía que el runtime de Cloudflare Workers cancelara la petición por
+  // quedarse esperando el body.
   const queryKey = getQuery(event).key
-  const key =
-    body && typeof body.key === 'string' ? body.key : typeof queryKey === 'string' ? queryKey : ''
+  const key = typeof queryKey === 'string' ? queryKey : ''
 
   if (!isUploadKey(key)) {
     throw createError({ statusCode: 400, statusMessage: 'Clave de archivo no válida' })

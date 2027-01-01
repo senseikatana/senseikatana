@@ -125,7 +125,7 @@ async function onDelete(file: SiteFileInfo) {
   try {
     await $fetch('/api/admin/files', {
       method: 'DELETE',
-      body: { key: file.key },
+      query: { key: file.key },
     })
     files.value = files.value.filter((item) => item.key !== file.key)
     notice.value = t('pages.admin.files.deleted')

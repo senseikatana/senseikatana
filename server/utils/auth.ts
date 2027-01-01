@@ -57,7 +57,11 @@ export async function proxyAuthRequest(event: H3Event, path: string): Promise<vo
   const url = getRequestURL(event)
   const target = `${base}/${path}${url.search}`
   const method = event.method
-  const body = method === 'GET' || method === 'HEAD' ? undefined : await readRawBody(event, 'utf8')
+  const rawBody =
+    method === 'GET' || method === 'HEAD' ? undefined : await readRawBody(event, 'utf8')
+  // Si no hay cuerpo, no se envía cadena vacía: `fetch` le pondría
+  // `content-type: text/plain` y el proveedor rechazaría la petición con 415.
+  const body = rawBody && rawBody.length > 0 ? rawBody : undefined
 
   const upstream = await fetch(target, {
     method,

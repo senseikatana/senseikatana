@@ -58,7 +58,8 @@ export function useAuth() {
   async function signOut(): Promise<void> {
     pending.value = true
     try {
-      await $fetch('/api/auth/sign-out', { method: 'POST' })
+      // Cuerpo JSON vacío: el proveedor exige `application/json` para el POST.
+      await $fetch('/api/auth/sign-out', { method: 'POST', body: {} })
     } catch {
       // Si el proveedor falla, la sesión local se limpia igualmente.
     } finally {
