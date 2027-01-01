@@ -7,6 +7,9 @@ description: Logística de magatzem, control d’inventari, preparació de coman
 summary: Logística de magatzem, control d’inventari, preparació de comandes i maneig
   de carretilles per a equips que necessiten l’operació sota control.
 icon: blocks
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Faig que l’estoc quadri de debò.'
 order: 6
 ---
 

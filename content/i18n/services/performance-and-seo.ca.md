@@ -7,6 +7,9 @@ description: Core Web Vitals, indexació i contingut tècnic. Menys promeses de 
 summary: Core Web Vitals, indexació i contingut tècnic. Menys promeses de posicionament,
   més dades mesurables.
 icon: gauge
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Faig webs ràpides i fàcils de trobar.'
 order: 4
 ---
 

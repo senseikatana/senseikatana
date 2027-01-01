@@ -7,6 +7,9 @@ description: Paneles, ERP, WMS y TPV que sustituyen hojas de cálculo paralelas 
 summary: Paneles, ERP, WMS y TPV que sustituyen hojas de cálculo paralelas y procesos
   que solo entiende una persona.
 icon: panels-top-left
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Sustituyo hojas de cálculo por paneles.'
 order: 2
 ---
 

@@ -6,8 +6,7 @@
     "location": "Tarragona, Espanya",
     "monogram": "(sk):",
     "availability": "disponible per a projectes i col·laboracions",
-    "email": "workjourney759@protonmail.com",
-    "intro": "Professional analític i orientat al detall que uneix la logística d'emmagatzematge amb el desenvolupament fullstack i la creació de contingut digital. Construeixo eines web pràctiques, mantinc les operacions i l'inventari sota control i creo contingut visual amb resolució estructurada de problemes i fiabilitat."
+    "email": "workjourney759@protonmail.com"
   },
   "techChips": [
     "typescript",
@@ -235,8 +234,7 @@
     "on": "a",
     "portraitAlt": "Retrat de Sergio Jurado",
     "hello": "Hola, soc",
-    "heroAka": "també conegut com a",
-    "alsoKnownAs": "També em coneixen com a",
+    "heroLead": "Porta’m el coll d’ampolla.",
     "stack": "Stack",
     "craft": "Oficis",
     "about": "sobre mi",

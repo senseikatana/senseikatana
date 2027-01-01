@@ -7,6 +7,9 @@ description: Webs y tiendas que cargan rápido, indexan bien y no dependen de un
 summary: Webs y tiendas que cargan rápido, indexan bien y no dependen de un plugin
   para funcionar.
 icon: monitor
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Construyo webs que cargan rápido y venden.'
 order: 1
 ---
 

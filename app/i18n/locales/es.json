@@ -6,8 +6,7 @@
     "location": "Tarragona, España",
     "monogram": "(sk):",
     "availability": "disponible para proyectos y colaboraciones",
-    "email": "workjourney759@protonmail.com",
-    "intro": "Profesional analítico y orientado al detalle que une la logística de almacén con el desarrollo fullstack y la creación de contenido digital. Construyo herramientas web prácticas, mantengo las operaciones y el inventario bajo control y creo contenido visual con resolución estructurada de problemas y fiabilidad."
+    "email": "workjourney759@protonmail.com"
   },
   "techChips": [
     "typescript",
@@ -235,8 +234,7 @@
     "on": "en",
     "portraitAlt": "Retrato de Sergio Jurado",
     "hello": "Hola, soy",
-    "heroAka": "también conocido como",
-    "alsoKnownAs": "También me conocen como",
+    "heroLead": "Traeme el cuello de botella.",
     "stack": "Stack",
     "craft": "Oficios",
     "about": "sobre mí",

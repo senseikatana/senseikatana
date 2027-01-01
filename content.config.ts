@@ -50,6 +50,10 @@ const serviceSchema = z.object({
   description: z.string().default(''),
   summary: z.string().default(''),
   icon: z.string().default(''),
+  // Promesa concreta del servicio, en el idioma del documento. El hero del
+  // home la hace rotar bajo su CTA: por eso los servicios son la fuente de
+  // las frases del hero y no los diccionarios.
+  heroLine: z.string().default(''),
   order: z.number().default(99),
 })
 

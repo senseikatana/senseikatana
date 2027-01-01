@@ -7,6 +7,9 @@ description: APIs, webhooks i tasques que connecten el que ja fas servir, perqu�
 summary: APIs, webhooks i tasques que connecten el que ja fas servir, perquè les dades
   deixin de copiar-se a mà.
 icon: plug-zap
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Connecto eines que no es parlaven.'
 order: 3
 ---
 

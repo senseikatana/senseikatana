@@ -7,6 +7,9 @@ description: Panells, ERP, WMS i TPV que substitueixen fulls de càlcul paral·l
 summary: Panells, ERP, WMS i TPV que substitueixen fulls de càlcul paral·lels i processos
   que només entén una persona.
 icon: panels-top-left
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Substitueixo fulls de càlcul per panels.'
 order: 2
 ---
 

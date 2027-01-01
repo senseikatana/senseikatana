@@ -3,6 +3,9 @@ title: 'Integrations and automation'
 description: 'APIs, webhooks and jobs that connect what you already use, so data stops being copied by hand.'
 summary: 'APIs, webhooks and jobs that connect what you already use, so data stops being copied by hand.'
 icon: 'plug-zap'
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'I connect tools that never talked.'
 order: 3
 ---
 

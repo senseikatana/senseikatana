@@ -7,6 +7,9 @@ description: Core Web Vitals, indexación y contenido técnico. Menos promesas d
 summary: Core Web Vitals, indexación y contenido técnico. Menos promesas de posicionamiento,
   más datos medibles.
 icon: gauge
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Hago webs rápidas y fáciles de encontrar.'
 order: 4
 ---
 

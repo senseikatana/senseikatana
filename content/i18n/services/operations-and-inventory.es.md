@@ -7,6 +7,9 @@ description: Logística de almacén, control de inventario, preparación de pedi
 summary: Logística de almacén, control de inventario, preparación de pedidos y manejo
   de carretillas para equipos que necesitan la operación bajo control.
 icon: blocks
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Hago que el stock cuadre de verdad.'
 order: 6
 ---
 

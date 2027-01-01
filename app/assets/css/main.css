@@ -639,13 +639,6 @@
     letter-spacing: -0.04em;
   }
 
-  .hero-handle {
-    font-size: clamp(1.35rem, 2.2vw, 2rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    font-weight: 600;
-  }
-
   .subhead {
     letter-spacing: -0.025em;
     font-weight: 500;
@@ -660,8 +653,68 @@
 
   .hero-lead {
     color: var(--ink-2);
-    font-size: clamp(1rem, 0.94rem + 0.32vw, 1.14rem);
+    font-size: clamp(1.08rem, 1rem + 0.4vw, 1.32rem);
     line-height: 1.55;
+  }
+
+  /* El CTA fijo va en su propia linea, en tinta fuerte: la promesa que rota
+     va debajo, en el rojo de marca. */
+  .hero-lead-cta {
+    display: block;
+    color: var(--ink);
+  }
+
+  /* --- Cola rotativa del hero ---------------------------------------------
+     Al final del CTA se encadenan las promesas de los servicios: se
+     escriben palabra a palabra, se mantienen y se borran. El cursor
+     parpadea durante todo el ciclo. */
+  .rotating-tail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* La cola mas larga se pinta invisible: reserva el alto de la linea para
+     que el texto no salte de linea al cambiar y los botones no se muevan. */
+  .rotating-tail-sizer {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .rotating-tail-line {
+    grid-area: 1 / 1;
+  }
+
+  /* La parte que rota va en el rojo de marca: es la palabra que cambia y
+     por eso tiene que destacar. */
+  .rotating-tail-words {
+    color: var(--signal);
+    font-weight: 600;
+  }
+
+  .rotating-caret {
+    display: inline-block;
+    width: 0.09em;
+    height: 1em;
+    margin-left: 0.06em;
+    vertical-align: -0.12em;
+    background: var(--signal);
+    animation: caret-blink 1s steps(2, start) infinite;
+  }
+
+  @keyframes caret-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rotating-caret {
+      animation: none;
+    }
   }
 
   .meta {

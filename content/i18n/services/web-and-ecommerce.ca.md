@@ -7,6 +7,9 @@ description: Webs i botigues que carreguen ràpid, indexen bé i no depenen d’
 summary: Webs i botigues que carreguen ràpid, indexen bé i no depenen d’un plugin
   per funcionar.
 icon: monitor
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Construeixo webs que carreguen ràpid i venen.'
 order: 1
 ---
 

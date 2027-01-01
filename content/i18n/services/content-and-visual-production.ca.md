@@ -7,6 +7,9 @@ description: Fotografia, vídeo, 3D i contingut digital per a marques que necess
 summary: Fotografia, vídeo, 3D i contingut digital per a marques que necessiten material
   visual coherent.
 icon: pen-line
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Faig contingut que sembla de marca.'
 order: 5
 ---
 

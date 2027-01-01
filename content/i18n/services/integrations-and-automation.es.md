@@ -7,6 +7,9 @@ description: APIs, webhooks y tareas que conectan lo que ya usas, para que los d
 summary: APIs, webhooks y tareas que conectan lo que ya usas, para que los datos dejen
   de copiarse a mano.
 icon: plug-zap
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'Conecto herramientas que no se hablaban.'
 order: 3
 ---
 

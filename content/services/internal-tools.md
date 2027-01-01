@@ -3,6 +3,9 @@ title: 'Internal tools'
 description: 'Dashboards, ERP, WMS and POS that replace parallel spreadsheets and processes only one person understands.'
 summary: 'Dashboards, ERP, WMS and POS that replace parallel spreadsheets and processes only one person understands.'
 icon: 'panels-top-left'
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'I replace spreadsheets with real panels.'
 order: 2
 ---
 

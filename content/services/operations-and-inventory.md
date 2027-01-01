@@ -3,6 +3,9 @@ title: 'Operations & inventory support'
 description: 'Warehouse logistics, inventory control, order preparation and forklift operation for teams that need the operation under control.'
 summary: 'Warehouse logistics, inventory control, order preparation and forklift operation for teams that need the operation under control.'
 icon: 'blocks'
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'I make stock counts add up.'
 order: 6
 ---
 

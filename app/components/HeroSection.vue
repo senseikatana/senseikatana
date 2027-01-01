@@ -1,10 +1,31 @@
 <script setup lang="ts">
-/** Hero de la portada: presentación sobre la ilustración de fondo. Las cifras
- *  viven en el manifiesto, donde se animan al entrar en pantalla. */
-import { BASED_IN_VALUE } from '~/data/contact'
-
+/**
+ * Hero de la portada: presentación sobre la ilustración de fondo. Las cifras
+ * viven en el manifiesto, donde se animan al entrar en pantalla.
+ *
+ * El lead son dos piezas: una frase fija que hace de CTA ("Traeme el cuello
+ * de botella") y, debajo, la promesa concreta de cada servicio del sitio,
+ * escrita palabra a palabra con un caret que parpadea. Las promesas salen del
+ * propio contenido (`heroLine` en cada servicio), así que el hero y la
+ * sección de servicios nunca se contradicen.
+ */
 const { profile } = useSiteData()
 const { t, locale, localePath } = useI18n()
+
+const props = defineProps<{
+  /** Servicios de la portada: de aquí sale la cola rotativa del hero. */
+  services: Array<{ heroLine?: string }>
+}>()
+
+/** Frase fija del lead: el CTA que abre el hero. */
+const lead = computed(() => t('ui.heroLead'))
+
+/** Colas rotativas: la promesa de cada servicio, tal cual la define el contenido. */
+const tails = computed(() =>
+  props.services
+    .map((service) => service.heroLine?.trim())
+    .filter((line): line is string => Boolean(line)),
+)
 </script>
 
 <template>
@@ -18,31 +39,20 @@ const { t, locale, localePath } = useI18n()
     <div aria-hidden="true" class="hero-cover" />
 
     <div class="shell relative pt-[clamp(2rem,5vw,4.5rem)] pb-[clamp(3.5rem,7vw,6rem)]">
-      <div class="rise flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <p class="meta flex items-center gap-2 !text-ink-2">
-          <span aria-hidden="true" class="size-2 rounded-full bg-signal" />
-          {{ profile.availability }}
-        </p>
-        <p class="meta">@senseikatana · {{ BASED_IN_VALUE }}</p>
-      </div>
-
-      <div class="mt-10 grid gap-y-10 sm:mt-12">
+      <div class="rise grid gap-y-10 sm:mt-0">
         <div class="rise min-w-0">
           <h1 id="hero-title" class="display hero-title">
             <span class="block">
               {{ t('ui.hello') }} {{ profile.name }}<span class="text-signal">.</span>
             </span>
-            <span class="hero-handle mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span class="meta !text-mute">{{ t('ui.heroAka') }}</span>
-              <span class="text-signal">@senseikatana</span>
-            </span>
           </h1>
 
-          <p class="hero-lead mt-6 max-w-[54ch]">
-            {{ profile.intro }}
+          <p class="hero-lead mt-6 max-w-[46ch]">
+            <span class="hero-lead-cta">{{ lead }}</span>
+            <RotatingTail :tails="tails" />
           </p>
 
-          <div class="mt-7 flex flex-wrap items-center gap-3">
+          <div class="mt-8 flex flex-wrap items-center gap-3">
             <NuxtLink
               :to="localePath(locale, '/contact')"
               data-testid="hero-cta-contact"

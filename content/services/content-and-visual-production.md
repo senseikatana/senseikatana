@@ -3,6 +3,9 @@ title: 'Content & visual production'
 description: 'Photography, video, 3D and digital content for brands that need coherent visual material.'
 summary: 'Photography, video, 3D and digital content for brands that need coherent visual material.'
 icon: 'pen-line'
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'I make content that looks premium.'
 order: 5
 ---
 

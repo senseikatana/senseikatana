@@ -3,6 +3,9 @@ title: 'Web and e-commerce'
 description: 'Sites and stores that load fast, index well and do not depend on a plugin to work.'
 summary: 'Sites and stores that load fast, index well and do not depend on a plugin to work.'
 icon: 'monitor'
+# Frase corta del hero del home: la solucion que ofrece este servicio
+# (ver content.config.ts).
+heroLine: 'I build webs that sell and load fast.'
 order: 1
 ---
 
