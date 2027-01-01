@@ -61,6 +61,24 @@ mantienen como candidatos a mejoras de rendimiento, diseño y accesibilidad.
 | EightBull | https://eightbull.senseikatana.com | Astro | Torneos con premios en USDC                          |
 | NumPlate  | https://numplate.senseikatana.com  | Astro | Calculadora de numerología de matrículas españolas   |
 
+## Correo
+
+Direcciones comerciales de `senseikatana.com` gestionadas con Cloudflare Email
+Service (Email Routing para recibir y Email Sending para enviar):
+
+| Dirección                  | Uso                |
+| -------------------------- | ------------------ |
+| `support@senseikatana.com` | Soporte            |
+| `billing@senseikatana.com` | Facturación        |
+| `contact@senseikatana.com` | Contacto general   |
+| `hello@senseikatana.com`   | Primer contacto    |
+| `sales@senseikatana.com`   | Ventas             |
+| `noreply@senseikatana.com` | Envíos automáticos |
+
+La recepción usa los MX de Cloudflare (`route1/2/3.mx.cloudflare.net`) y el
+envío está verificado con DKIM (`cf-bounce`), SPF en `cf-bounce` y DMARC
+(`p=reject`).
+
 ## Setup
 
 Make sure to install dependencies:
